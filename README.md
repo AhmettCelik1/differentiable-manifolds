@@ -1,4 +1,4 @@
-# Differentiable Manifolds – Diferansiyellenebilir Manifoldlar
+# MAT5109 — Differentiable Manifolds / Diferansiyellenebilir Manifoldlar
 
 An interactive textbook and lecture notes for differentiable manifolds, in English and Turkish.
 

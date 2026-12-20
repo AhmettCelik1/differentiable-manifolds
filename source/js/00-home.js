@@ -176,7 +176,7 @@ WIDGETS.torusFlow = host => {
 };
 
 // top of the first page: title, short text, two buttons and the picture
-const hero = (title, text, first, notebook) => `<section class="hero"><div><h1><span>${UI.course}</span>${title}</h1><p class="lead">${text}</p>
+const hero = (title, text, first, notebook) => `<section class="hero"><div><p class="course-code">MAT5109</p><h1><span>${UI.course}</span>${title}</h1><p class="lead">${text}</p>
 <div class="btns"><a class="btn main" href="#topology">${first}</a><a class="btn" href="${NOTEBOOKS[LANG]}" target="_blank" rel="noopener">${notebook}</a></div></div><div class="art" data-run="torusFlow"></div></section>`;
 
 // one card for every part of the course
