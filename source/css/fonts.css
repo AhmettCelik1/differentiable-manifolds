@@ -1,10 +1,4 @@
-/* Latin Modern, the fonts of LaTeX (GUST Font License) */
-@font-face { font-family: 'LM Roman'; src: url(../lib/fonts/lmroman10-regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'LM Roman'; src: url(../lib/fonts/lmroman10-bold.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'LM Roman'; src: url(../lib/fonts/lmroman10-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: 'LM Sans'; src: url(../lib/fonts/lmsans10-regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'LM Sans'; src: url(../lib/fonts/lmsans10-bold.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'LM Sans'; src: url(../lib/fonts/lmsans10-oblique.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+/* Lato for text, Latin Modern Mono for the numbers in the figures (GUST Font License) */
 @font-face { font-family: 'LM Mono'; src: url(../lib/fonts/lmmono10-regular.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face{font-family:Lato;src:url(../lib/fonts/lato-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Lato;src:url(../lib/fonts/lato-Bold.woff2) format('woff2');font-weight:700;font-display:swap}

@@ -71,7 +71,7 @@ function initReader() {
   document.addEventListener('keydown',e=>{
     if(e.key==='/' && !e.ctrlKey && !e.metaKey && !e.target.matches('input,select,textarea') && !document.querySelector('.expanded')){
       e.preventDefault();
-      if(innerWidth<=960)document.body.classList.add('menu-open');
+      if(innerWidth<=1000)document.body.classList.add('menu-open');
       search.focus();
     }
   });

@@ -12,7 +12,7 @@ const chapterTr = c => { if (LANG === 'tr') CHAPTERS[CHAPTERS.findIndex(x => x.i
 const H = String.raw;                                  // keeps the backslashes of LaTeX
 const fig = id => `<div class="demo" data-demo="${id}"></div>`;
 // a numbered box such as "Definition 3.1 (chart)"; the number is written by openChapter
-const numbered = (cls, kind, name, body) => `<div class="box ${cls}"><span class="tag">${UI[kind]} <span class="no"></span> <i>(${name})</i></span>${body}</div>`;
+const numbered = (cls, kind, name, body) => `<div class="box ${cls}"><span class="tag"><b>${UI[kind]} <span class="no"></span></b> — <i>${name}</i></span>${body}</div>`;
 const defn = (name, body) => numbered('def', 'def', name, body);
 const thm = (name, body) => numbered('thm', 'thm', name, body);
 const lemma = (name, body) => numbered('thm', 'lemma', name, body);
@@ -60,25 +60,26 @@ const currentChapter = () => CHAPTERS.find(c => '#' + c.id === location.hash) ||
 
 // contents list on the left; the open chapter also shows its sections
 function buildSide() {
-  const now = currentChapter(), done = store.done; let part = '', html = '';
-  CHAPTERS.forEach((c, i) => {
-    if (c.part !== part) { part = c.part; html += `<h4>${part}</h4>`; }
-    const fin = done.includes(c.id);
-    html += `<a href="#${c.id}" ${c === now ? 'aria-current="page"' : ''}><span>${i ? String(i).padStart(2,'0') : icon('home')}</span><span>${c.title}</span><span>${fin ? '✓' : ''}</span></a>`;
-    if (c === now && i) html += '<div class="parts">' + [...document.querySelectorAll('main h2')].map((h, k) => `<a href="#${c.id}" data-sec="${k}">${h.innerHTML}</a>`).join('') + '</div>';
+  const now = currentChapter(), done = store.done;
+  const link = (c, cls, text) => `<a ${cls} href="#${c.id}" ${c === now ? 'aria-current="page"' : ''}>${text}</a>`;
+  let part = '', html = link(CHAPTERS[0], 'class="home"', CHAPTERS[0].title);
+  CHAPTERS.slice(1).forEach((c, k) => {
+    if (c.part !== part) { html += `${part ? '</div>' : ''}<h4>${c.part}</h4><div class="chapters">`; part = c.part; }
+    html += link(c, '', `<span>${k + 1}</span><span>${c.title}</span>${done.includes(c.id) ? '<span class="tick">✓</span>' : ''}`);
+    if (c === now) html += '<div class="parts">' + [...document.querySelectorAll('main h2')].map((h, j) => `<a href="#${c.id}" data-sec="${j}">${h.innerHTML}</a>`).join('') + '</div>';
   });
-  const list = document.getElementById('list');
-  list.innerHTML = `<div class="progress"><span>${LANG === 'tr' ? 'İlerleme' : 'Course progress'}</span><b>${done.length} / ${CHAPTERS.length - 1}</b>
-  <progress max="${CHAPTERS.length - 1}" value="${done.length}"></progress></div>` + html;
+  const list = document.getElementById('list'), menu = list.parentElement;
+  list.innerHTML = html + '</div>';
+  document.querySelector('.progress').innerHTML = `<span>${UI.progress}</span><progress max="${CHAPTERS.length - 1}" value="${done.length}"></progress><span>${done.length} / ${CHAPTERS.length - 1}</span>`;
   const active = list.querySelector('[aria-current]');
-  if (active.offsetTop < list.parentElement.scrollTop || active.getBoundingClientRect().bottom > innerHeight)
-    list.parentElement.scrollTop = Math.max(0, active.offsetTop - 110);
+  if (active.offsetTop < menu.scrollTop || active.getBoundingClientRect().bottom > innerHeight - 80)
+    menu.scrollTop = Math.max(0, active.offsetTop - 110);
 }
 
 // write "3.1", "3.2", ... into the boxes and the figure titles
 function numberAll(main, chapterNumber) {
   main.querySelectorAll('.box .no').forEach((el, k) => { el.textContent = `${chapterNumber}.${k + 1}`; });
-  main.querySelectorAll('.demo > h3').forEach((el, k) => el.insertAdjacentHTML('afterbegin', `<i>${UI.figure} ${chapterNumber ? chapterNumber + '.' : ''}${k + 1}.</i>`));
+  main.querySelectorAll('.demo > h3').forEach((el, k) => el.insertAdjacentHTML('afterbegin', `<i>${UI.figure} ${chapterNumber ? chapterNumber + '.' : ''}${k + 1}</i>`));
 }
 
 function openChapter() {
@@ -86,11 +87,11 @@ function openChapter() {
   document.querySelectorAll('.side,.top').forEach(el=>el.inert=false);
   live.forEach(d => d.destroy()); live = [];
   const prev = CHAPTERS[i - 1], next = CHAPTERS[i + 1], done = store.done.includes(c.id);
-  main.innerHTML = (i ? `<p class="chap">${c.part} &nbsp; / &nbsp; ${UI.chapter} ${String(i).padStart(2,"0")}</p>` : '') + math(c.html)
-    + `<nav class="nextprev">${prev ? `<a class="btn" href="#${prev.id}">${UI.back}: ${prev.title}</a>` : '<span></span>'}`
-    + (i ? `<button class="btn" id="done" type="button" aria-pressed="${done}">${done ? UI.done : UI.mark}</button>` : '')
-    + `${next ? `<a class="btn main" href="#${next.id}">${UI.next}: ${next.title}</a>` : '<span></span>'}</nav>`
-    + `<p class="foot"><span>${UI.course}</span><span>${i ? c.title : ''}</span><span>${i} / ${CHAPTERS.length - 1}</span></p>`;
+  document.querySelector('.crumbs').innerHTML = (i ? [c.part, `${i}. ${c.title}`] : [c.title]).map(x => `<span>${x}</span>`).join('');
+  main.innerHTML = math(c.html)
+    + `<nav class="nextprev">${prev ? `<a href="#${prev.id}">« ${prev.title}</a>` : '<span></span>'}`
+    + (i ? `<button class="btn" id="done" type="button" aria-pressed="${done}">${done ? UI.done : UI.mark}</button>` : '<span></span>')
+    + `${next ? `<a href="#${next.id}">${next.title} »</a>` : '<span></span>'}</nav><p class="foot">${UI.credit}</p>`;
   document.title = i ? `${c.title} – ${UI.course}` : UI.course;
   main.querySelectorAll('[data-demo]').forEach(h => live.push(new Demo(h, DEMOS[h.dataset.demo])));
   main.querySelectorAll('[data-run]').forEach(h => WIDGETS[h.dataset.run](h));
@@ -133,9 +134,38 @@ function icon(name) {
   };
   return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
+// The picture of the site: a torus with a tangent plane and a tangent vector.
+// viewed from height angle e; only the faces that look at us are drawn, far ones first
+function torus() {
+  const R = 1, r = 0.43, e = 0.75, N = 44, K = 20, screen = p => [p[0], -(p[2] * Math.cos(e) + p[1] * Math.sin(e))].map(x => x.toFixed(3)).join(' ');
+  const look = [0, -Math.cos(e), Math.sin(e)], light = unit([-0.45, -0.35, 0.9]);
+  const at = (u, v) => [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
+  const normal = (u, v) => [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)];
+  const path = (points, style) => `<path d="M${points.map(screen).join('L')}" ${style}/>`;
+  const faces = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) {
+    const u = TAU * i / N, v = TAU * j / K, du = TAU / N, dv = TAU / K, mid = at(u + du / 2, v + dv / 2), n = normal(u + du / 2, v + dv / 2);
+    if (dot(n, look) < -0.12) continue;
+    const s = 0.5 + 0.5 * Math.max(0, dot(n, light)), k = (mid[0] + R + r) / (2 * R + 2 * r);       // brightness, blue to violet
+    const c = [[64, 163], [99, 88], [216, 196]].map(([a, b]) => Math.round(255 - (255 - (a + (b - a) * k)) * (1.22 - 0.55 * s)) * (0.55 + 0.45 * s) | 0);
+    faces.push([dot(mid, look), path([at(u, v), at(u + du, v), at(u + du, v + dv), at(u, v + dv)], `fill="rgb(${c})" stroke="rgb(${c})" stroke-width=".006"`)]);
+  }
+  const u = -2.45, v = 0.8, p = at(u, v), a = [-Math.sin(u), Math.cos(u), 0], b = [-Math.sin(v) * Math.cos(u), -Math.sin(v) * Math.sin(u), Math.cos(v)];
+  const on = (s, t) => add(p, add(mul(s, a), mul(t, b))), q = 0.4, tip = on(0.6, 0.2), [x, y] = screen(p).split(' ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -1.38 3 2.62" aria-hidden="true">${faces.sort((f, g) => f[0] - g[0]).map(f => f[1]).join('')}`
+    + path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#ffc861" fill-opacity=".82" stroke="#b9770e" stroke-width=".014" stroke-linejoin="round"')
+    + path([p, tip], 'stroke="#222" stroke-width=".035" stroke-linecap="round"')
+    + path([on(0.5, 0.24), tip, on(0.54, 0.09)], 'fill="none" stroke="#222" stroke-width=".035" stroke-linecap="round" stroke-linejoin="round"')
+    + `<circle cx="${x}" cy="${y}" r=".045" fill="#222"/></svg>`;
+}
+
 function start() {
   initReader();
-  document.querySelector('.brand').innerHTML = `<svg viewBox="0 0 42 36" width="42" height="36" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">${range(0,5,5).map(i=>`<path d="M2 ${11+3*i} C17 ${-9+6*i} 23 ${36-6*i} 40 ${9+3*i}"/>`).join('')}</svg>${UI.course}`;
+  document.querySelector('.brand').innerHTML = torus() + UI.course;
+  document.head.insertAdjacentHTML('beforeend', `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(torus())}">`);
+  const github = document.querySelector('.github');
+  github.title = 'GitHub';
+  github.innerHTML = '<svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="word">GitHub</span>';
   // two download buttons; a small screen shows only "EN" or "TR" next to "PDF"
   document.querySelectorAll('.pdf').forEach(a => {
     const name = UI.pdf[a.hreflang];
@@ -161,5 +191,5 @@ function start() {
   const tick = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; live.forEach(d => d.frame(dt)); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   // the canvas cannot wait for fonts by itself: load them, then draw again
-  Promise.all(['16px "LM Sans"', 'bold 16px "LM Sans"', 'italic 16px KaTeX_Math', 'italic bold 16px KaTeX_Math'].map(f => document.fonts.load(f, 'φA'))).then(() => live.forEach(d => { d.dirty = true; }));
+  Promise.all(['16px Lato', 'bold 16px Lato', 'italic 16px KaTeX_Math', 'italic bold 16px KaTeX_Math'].map(f => document.fonts.load(f, 'φA'))).then(() => live.forEach(d => { d.dirty = true; }));
 }

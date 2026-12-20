@@ -9,17 +9,23 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top">
-  <button class="menu-btn" type="button"></button>
+<nav class="side">
   <a class="brand" href="#home"></a>
-  <a class="pdf" hreflang="en" download></a>
-  <a class="pdf" hreflang="tr" download></a>
-  <button type="button" id="theme" class="tool"></button>
-  <div class="languages"><a hreflang="en" lang="en" title="English">EN</a><a hreflang="tr" lang="tr" title="Türkçe">TR</a></div>
-  <progress id="reading" aria-label="Reading progress" max="1" value="0"></progress>
-</header>
-<div class="frame">
-  <nav class="side"><div class="finder"><input id="search" type="search" autocomplete="off"><kbd>/</kbd></div><div id="matches" hidden></div><div id="list"></div></nav>
+  <div class="finder"><input id="search" type="search" autocomplete="off"><kbd>/</kbd></div>
+  <div class="menu"><div id="matches" hidden></div><div id="list"></div></div>
+  <div class="progress"></div>
+</nav>
+<div class="page">
+  <header class="top">
+    <button class="menu-btn" type="button"></button>
+    <div class="crumbs"></div>
+    <a class="pdf" hreflang="en" download></a>
+    <a class="pdf" hreflang="tr" download></a>
+    <a class="github" href="https://github.com/AhmettCelik1/differentiable-manifolds" target="_blank" rel="noopener"></a>
+    <button type="button" id="theme" class="tool"></button>
+    <div class="languages"><a hreflang="en" lang="en" title="English">EN</a><a hreflang="tr" lang="tr" title="Türkçe">TR</a></div>
+    <progress id="reading" aria-label="Reading progress" max="1" value="0"></progress>
+  </header>
   <main></main>
 </div>
 <script src="lib/katex/katex.min.js"></script>

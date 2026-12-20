@@ -111,29 +111,29 @@ demo('whole', {
   }
 });
 
-// table of contents, grouped by part
+// top of the first page: title, short text, two buttons and the picture
+const hero = (title, text, first, notebook) => `<section class="hero"><div><h1><span>${UI.course}</span>${title}</h1><p class="lead">${text}</p>
+<div class="btns"><a class="btn main" href="#topology">${first}</a><a class="btn" href="${NOTEBOOKS[LANG]}" target="_blank" rel="noopener">${notebook}</a></div></div><div class="art">${torus()}</div></section>`;
+
+// one card for every part of the course
+const PART_SIGNS = ['\\tau', '\\psi', 'T_pM', '\\varphi_t', '\\nabla', 'SO(3)'];
 const tocHtml = () => {
-  let part = '', html = '';
-  CHAPTERS.slice(1).forEach((c, i) => {
-    if (c.part !== part) { part = c.part; html += `<h3>${part}</h3>`; }
-    html += `<div><b>${i + 1}</b><a href="#${c.id}">${c.title}</a><span>${c.idea}</span></div>`;
-  });
-  return `<div class="toc">${html}</div>`;
+  const parts = [...new Set(CHAPTERS.slice(1).map(c => c.part))];
+  return '<div class="parts-grid">' + parts.map((part, k) => `<div class="card"><span class="sign">$${PART_SIGNS[k]}$</span><h3>${part}</h3>`
+    + CHAPTERS.filter(c => c.part === part).map(c => `<p><a href="#${c.id}">${CHAPTERS.indexOf(c)}. ${c.title}</a>${c.idea}</p>`).join('') + '</div>').join('') + '</div>';
 };
 
 chapter({
-  id: 'home', part: '', title: 'Introduction',
+  id: 'home', part: '', title: 'Home',
   get html() { return H`
-<p class="chap">Interactive lecture notes</p>
-<h1>Differentiable Manifolds</h1>
-<p class="lead">How do you do calculus on a curved surface? Explore the same surface through seven layers, from a set of points to parallel transport.</p>
+${hero('Calculus on curved spaces', 'Lecture notes with figures you can move, from a set of points to parallel transport.', 'Start with Chapter 1', 'Read the digital notebook')}
+${tocHtml()}
+<h2>One surface in seven layers</h2>
+<p>Choose a layer to see what each part of the course adds to the same surface.</p>
 ${fig('whole')}
 <h2>How to use these notes</h2>
 <p>The chapters follow the digital notebook of the course, with the same order and the same symbols. Under each title you find links to the matching sections of the notebook. Read the short idea first, play with the figure, and only then read the definition.</p>
-<p>The digital notebook was compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p>
 <p>In the figures <span class="c-x">blue is the first field or direction</span>, <span class="c-y">orange is the second</span>, and <span class="c-m">magenta is the result</span>. You can turn every 3D picture and move the marked points with the mouse.</p>
-<h2>Contents</h2>
-${tocHtml()}
 <h2>The course in six sentences</h2>
 <ol>
 <li>A <b>topology</b> says what "near" means, and a <b>homeomorphism</b> says when two spaces are the same for topology.</li>

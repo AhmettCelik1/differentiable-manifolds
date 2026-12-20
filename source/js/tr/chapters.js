@@ -1,16 +1,15 @@
 // The Turkish lessons use the same chapter IDs, page references and interactive figures.
 chapterTr({
-  id:'home', part:'', title:'Giriş',
+  id:'home', part:'', title:'Ana sayfa',
   get html(){return H`
-<p class="chap">Etkileşimli ders notları</p>
-<h1>Diferansiyellenebilir Manifoldlar</h1>
-<p class="lead">Eğri bir yüzeyde nasıl türev alırız? Nokta kümesinden paralel taşımaya kadar yedi katmanı aynı yüzey üzerinde inceleyin.</p>
+${hero('Eğri uzaylarda analiz', 'Nokta kümesinden paralel taşımaya, şekilleri hareket ettirilebilen ders notları.', '1. bölümden başla', 'Dijital defteri oku')}
+${tocHtml()}
+<h2>Aynı yüzeyde yedi katman</h2>
+<p>Dersin her kısmının aynı yüzeye ne eklediğini görmek için bir katman seçin.</p>
 ${fig('whole')}
 <h2>Bu notlar nasıl kullanılır?</h2>
 <p>Bölüm başındaki bağlantılar dijital defterin ilgili sayfasını açar. Önce şekil üzerinde bir tahminde bulunun. Bir noktayı sürükleyin veya parametreyi değiştirin. Sonra gördüğünüz değişimi tanımdaki ifadeyle karşılaştırın.</p>
-<p>Dijital defter: Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir. Derleyen: Ahmet Çelik.</p>
 <p>Şekillerde genellikle <span class="c-x">mavi ilk yönü</span>, <span class="c-y">turuncu ikinci yönü</span>, <span class="c-m">pembe ise sonucu</span> gösterir. Üç boyutlu yüzeyleri sürükleyerek döndürebilirsiniz.</p>
-<h2>İçindekiler</h2>${tocHtml()}
 <h2>Altı adımda dersin özeti</h2>
 <ol><li>Topoloji yakınlığı, homeomorfizma topolojik eşdeğerliği belirler.</li>
 <li>Manifold yerel olarak Öklid uzayı gibidir. Haritalar koordinat verir. Düzgün geçişler türev almamızı sağlar.</li>
