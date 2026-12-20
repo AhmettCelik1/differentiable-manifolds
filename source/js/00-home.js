@@ -190,13 +190,13 @@ const tocHtml = () => {
 chapter({
   id: 'home', part: '', title: 'Home',
   get html() { return H`
-${hero('Calculus on curved spaces', 'Lecture notes with figures you can move, from a set of points to parallel transport.', 'Start with Chapter 1', 'Read the digital notebook')}
+${hero('Calculus on curved spaces', 'Lecture notes with figures you can move, from a set of points to parallel transport.', 'Start with Chapter 1', 'Read the illustrated lecture notes')}
 ${tocHtml()}
 <h2>One surface in seven layers</h2>
 <p>Choose a layer to see what each part of the course adds to the same surface.</p>
 ${fig('whole')}
 <h2>How to use these notes</h2>
-<p>The chapters follow the digital notebook of the course, with the same order and the same symbols. Under each title you find links to the matching sections of the notebook. Read the short idea first, play with the figure, and only then read the definition.</p>
+<p>The chapters use the notation of the Illustrated Lecture Notes. The links below each chapter title open the corresponding PDF sections. Read the short idea first, play with the figure, and only then read the definition.</p>
 <p>In the figures <span class="c-x">blue is the first field or direction</span>, <span class="c-y">orange is the second</span>, and <span class="c-m">magenta is the result</span>. You can turn every 3D picture and move the marked points with the mouse.</p>
 <h2>The course in six sentences</h2>
 <ol>

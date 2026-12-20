@@ -34,8 +34,8 @@ def build(src, dest):
     page = re.sub(r'<link rel="stylesheet" href="([^"]+)">', pack_css, page)
     page = re.sub(r'<script src="([^"]+)"></script>', pack_js, page)
     # The finished pages are one folder higher than the source files.
-    page = replace_once(page, "'../notes/Digital_Notebook.pdf'", "'notes/Digital_Notebook.pdf'")
-    page = replace_once(page, "'../notes/Dijital_Defter.pdf'", "'notes/Dijital_Defter.pdf'")
+    page = replace_once(page, "'../notes/Differentiable_Manifolds_Lecture_Notes.pdf'", "'notes/Differentiable_Manifolds_Lecture_Notes.pdf'")
+    page = replace_once(page, "'../notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf'", "'notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf'")
     page = replace_once(page, "tr: 'index_tr.html'", "tr: 'Diferansiyellenebilir_Manifoldlar.html'")
     out = ROOT.parent / dest
     out.write_text(page)

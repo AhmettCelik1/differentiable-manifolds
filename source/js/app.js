@@ -21,10 +21,10 @@ const warn = body => `<div class="box warn"><span class="tag">${UI.warn}</span>$
 const note = body => `<div class="box note"><span class="tag">${UI.note}</span>${body}</div>`;
 const proof = (body, name = UI.proof) => `<details class="box proof"><summary>${name}</summary>${body}</details>`;
 
-/* ---------- links to the digital notebook ---------- */
+/* ---------- links to the illustrated lecture notes ---------- */
 const NOTEBOOKS = {
-  en: '../notes/Digital_Notebook.pdf',
-  tr: '../notes/Dijital_Defter.pdf'
+  en: '../notes/Differentiable_Manifolds_Lecture_Notes.pdf',
+  tr: '../notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf'
 };
 // '17.1' means section 17.1. Its pages and title come from js/notebook-pages.js.
 // The printed number is one less than the page number in the PDF file, because of the cover.
@@ -184,7 +184,8 @@ function start() {
   document.querySelectorAll('.pdf').forEach(a => {
     const name = UI.pdf[a.hreflang];
     a.href = NOTEBOOKS[a.hreflang];
-    a.title = name + ' (PDF)';
+    a.title = UI.pdfTitle[a.hreflang];
+    a.setAttribute('aria-label', a.title);
     a.innerHTML = `${icon('download')}<span class="long">${name}</span><span class="short">PDF ${a.hreflang.toUpperCase()}</span>`;
   });
   const menu = document.querySelector('.menu-btn');

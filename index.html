@@ -374,17 +374,19 @@ const PAGES = { en: 'index.html', tr: 'Diferansiyellenebilir_Manifoldlar.html' }
 // fixed words of the page
 const UI = {
   en: {
-    course: 'Differentiable Manifolds', pdf: { en: 'Download English notebook', tr: 'Download Turkish notebook' }, chapters: 'Contents', chapter: 'Chapter', figure: 'Figure',
+    course: 'Differentiable Manifolds', pdf: { en: 'Notes PDF · EN', tr: 'Notes PDF · TR' },
+    pdfTitle: { en: 'Download Illustrated Lecture Notes in English (PDF)', tr: 'Download Şekilli Ders Notları in Turkish (PDF)' }, chapters: 'Contents', chapter: 'Chapter', figure: 'Figure',
     progress: 'Progress', credit: 'Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.',
     def: 'Definition', thm: 'Theorem', lemma: 'Lemma', ex: 'Example', warn: 'Common mistake', note: 'Remark', proof: 'Proof', exercises: 'Exercises',
-    notebook: 'Digital notebook', page: 'p.', try: 'Try this', play: 'Play', pause: 'Pause',
+    notebook: 'Illustrated Lecture Notes', page: 'p.', try: 'Try this', play: 'Play', pause: 'Pause',
     back: 'Back', next: 'Next', done: 'Finished ✓', mark: 'Mark as finished', right: 'Correct.', wrong: 'Not quite.', again: 'Look again, then try another answer.'
   },
   tr: {
-    course: 'Diferansiyellenebilir Manifoldlar', pdf: { en: 'İngilizce defteri indir', tr: 'Türkçe defteri indir' }, chapters: 'İçindekiler', chapter: 'Bölüm', figure: 'Şekil',
+    course: 'Diferansiyellenebilir Manifoldlar', pdf: { en: 'Ders notları PDF · EN', tr: 'Ders notları PDF · TR' },
+    pdfTitle: { en: 'İngilizce şekilli ders notlarını indir (PDF)', tr: 'Türkçe şekilli ders notlarını indir (PDF)' }, chapters: 'İçindekiler', chapter: 'Bölüm', figure: 'Şekil',
     progress: 'İlerleme', credit: 'Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA’nın ders notlarından, izniyle derlenmiştir.',
     def: 'Tanım', thm: 'Teorem', lemma: 'Lemma', ex: 'Örnek', warn: 'Sık yapılan hata', note: 'Açıklama', proof: 'İspat', exercises: 'Alıştırmalar',
-    notebook: 'Dijital defter', page: 's.', try: 'Dene', play: 'Oynat', pause: 'Durdur',
+    notebook: 'Şekilli Ders Notları', page: 's.', try: 'Dene', play: 'Oynat', pause: 'Durdur',
     back: 'Geri', next: 'İleri', done: 'Bitti ✓', mark: 'Bitti olarak işaretle', right: 'Doğru.', wrong: 'Tam değil.', again: 'Tekrar bak, sonra başka bir cevap dene.'
   }
 }[LANG];
@@ -1095,8 +1097,8 @@ function prepareReading(main) {
 
 </script>
 <script>
-// Written by lecture_notes/digital_notebook/build.py: first page, last page and title of every notebook section.
-window.NOTEBOOK_PAGES = {"tr": {"1": [2, 3, "Topolojik Uzaylar ve Metrik Uzaylar"], "2": [3, 6, "Topolojik Manifoldlar"], "3": [6, 7, "Harita ve Atlas"], "4": [7, 9, "Ek Notlar: Düzgün (Smooth) Manifoldlar"], "5": [9, 10, "Ek Notlar: SO(3) Lie Grubu Üzerinde Türevler"], "6": [10, 13, "Manifold Üzerinde Diferansiyellenebilir Yapı"], "7": [13, 15, "Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü"], "8": [15, 16, "İmmersiyon, Gömme ve Submersiyon"], "9": [16, 19, "Tanjant Vektör ve Tanjant Uzay"], "10": [19, 20, "Vektör Alanları, Dual Uzay ve 1-Formlar"], "11": [20, 24, "Tensörler"], "12": [24, 25, "Lie Parantez Operatörü"], "13": [25, 27, "Tekrar Notları (I)"], "14": [27, 28, "Diferansiyellenebilir Manifoldlar (Özet)"], "15": [28, 28, "Lie Parantezi: Yerel İfade ve φ-Bağlı Vektör Alanları"], "16": [28, 32, "1-Parametreli Dönüşüm Grupları ve Lie Türevi"], "17": [32, 45, "Tekrar Notları (II)"], "17.1": [32, 33, "Topolojik manifold"], "17.2": [33, 35, "Diferansiyellenebilir yapı"], "17.3": [35, 36, "Tanımlar ve anlamları"], "17.4": [36, 39, "Türev dönüşümü, immersiyon, submersiyon"], "17.5": [39, 42, "Teğet vektör, teğet uzay, vektör alanı"], "17.6": [42, 42, "Dual uzay ve 1-formlar"], "17.7": [42, 44, "Tensörler"], "17.8": [44, 45, "Afin konneksiyon (giriş), Lie parantezi, Lie türevi"], "18": [45, 50, "Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik"], "18.1": [45, 46, "Lie türevi"], "18.2": [46, 47, "Afin konneksiyon ve kovaryant türev"], "18.3": [47, 49, "Torsiyon ve eğrilik"], "18.4": [49, 50, "Bianchi özdeşlikleri"]}, "en": {"1": [2, 3, "Topological Spaces and Metric Spaces"], "2": [3, 6, "Topological Manifolds"], "3": [6, 7, "Charts and Atlases"], "4": [7, 9, "Additional Notes: Smooth Manifolds"], "5": [9, 10, "Additional Notes: Derivatives on the Lie Group SO(3)"], "6": [10, 13, "Differentiable Structure on a Manifold"], "7": [13, 15, "Maps between Manifolds and the Derivative Map"], "8": [15, 16, "Immersion, Embedding and Submersion"], "9": [16, 19, "Tangent Vectors and the Tangent Space"], "10": [19, 20, "Vector Fields, the Dual Space and 1-Forms"], "11": [20, 24, "Tensors"], "12": [24, 25, "The Lie Bracket Operator"], "13": [25, 27, "Review Notes (I)"], "14": [27, 28, "Differentiable Manifolds (Summary)"], "15": [28, 28, "The Lie Bracket: Local Expression and φ-Related Vector Fields"], "16": [28, 31, "1-Parameter Groups of Transformations and the Lie Derivative"], "17": [31, 45, "Review Notes (II)"], "17.1": [31, 33, "Topological manifold"], "17.2": [33, 35, "Differentiable structure"], "17.3": [35, 36, "Definitions and their meanings"], "17.4": [36, 39, "Derivative map, immersion, submersion"], "17.5": [39, 41, "Tangent vector, tangent space, vector field"], "17.6": [41, 42, "Dual space and 1-forms"], "17.7": [42, 44, "Tensors"], "17.8": [44, 45, "Affine connection (introduction), Lie bracket, Lie derivative"], "18": [45, 50, "Lie Derivative, Affine Connection, Torsion and Curvature"], "18.1": [45, 46, "Lie derivative"], "18.2": [46, 47, "Affine connection and covariant derivative"], "18.3": [47, 48, "Torsion and curvature"], "18.4": [48, 50, "Bianchi identities"]}};
+// Written by lecture_notes/digital_notebook/build.py: first page, last page and title of every section of the illustrated lecture notes.
+window.NOTEBOOK_PAGES = {"en": {"1": [2, 3, "Topological Spaces and Metric Spaces"], "2": [3, 6, "Topological Manifolds"], "3": [6, 7, "Charts and Atlases"], "4": [7, 9, "Additional Notes: Smooth Manifolds"], "5": [9, 10, "Additional Notes: Derivatives on the Lie Group SO(3)"], "6": [10, 13, "Differentiable Structure on a Manifold"], "7": [13, 15, "Maps between Manifolds and the Derivative Map"], "8": [15, 16, "Immersion, Embedding and Submersion"], "9": [16, 19, "Tangent Vectors and the Tangent Space"], "10": [19, 20, "Vector Fields, the Dual Space and 1-Forms"], "11": [20, 24, "Tensors"], "12": [24, 25, "The Lie Bracket Operator"], "13": [25, 27, "Review Notes (I)"], "14": [27, 28, "Differentiable Manifolds (Summary)"], "15": [28, 28, "The Lie Bracket: Local Expression and φ-Related Vector Fields"], "16": [28, 31, "1-Parameter Groups of Transformations and the Lie Derivative"], "17": [31, 45, "Review Notes (II)"], "17.1": [31, 33, "Topological manifold"], "17.2": [33, 35, "Differentiable structure"], "17.3": [35, 36, "Definitions and their meanings"], "17.4": [36, 39, "Derivative map, immersion, submersion"], "17.5": [39, 41, "Tangent vector, tangent space, vector field"], "17.6": [41, 42, "Dual space and 1-forms"], "17.7": [42, 44, "Tensors"], "17.8": [44, 45, "Affine connection (introduction), Lie bracket, Lie derivative"], "18": [45, 50, "Lie Derivative, Affine Connection, Torsion and Curvature"], "18.1": [45, 46, "Lie derivative"], "18.2": [46, 47, "Affine connection and covariant derivative"], "18.3": [47, 48, "Torsion and curvature"], "18.4": [48, 50, "Bianchi identities"]}, "tr": {"1": [2, 3, "Topolojik Uzaylar ve Metrik Uzaylar"], "2": [3, 6, "Topolojik Manifoldlar"], "3": [6, 7, "Harita ve Atlas"], "4": [7, 9, "Ek Notlar: Düzgün (Smooth) Manifoldlar"], "5": [9, 10, "Ek Notlar: SO(3) Lie Grubu Üzerinde Türevler"], "6": [10, 13, "Manifold Üzerinde Diferansiyellenebilir Yapı"], "7": [13, 15, "Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü"], "8": [15, 16, "İmmersiyon, Gömme ve Submersiyon"], "9": [16, 19, "Tanjant Vektör ve Tanjant Uzay"], "10": [19, 20, "Vektör Alanları, Dual Uzay ve 1-Formlar"], "11": [20, 24, "Tensörler"], "12": [24, 25, "Lie Parantez Operatörü"], "13": [25, 27, "Tekrar Notları (I)"], "14": [27, 28, "Diferansiyellenebilir Manifoldlar (Özet)"], "15": [28, 28, "Lie Parantezi: Yerel İfade ve φ-Bağlı Vektör Alanları"], "16": [28, 32, "1-Parametreli Dönüşüm Grupları ve Lie Türevi"], "17": [32, 45, "Tekrar Notları (II)"], "17.1": [32, 33, "Topolojik manifold"], "17.2": [33, 35, "Diferansiyellenebilir yapı"], "17.3": [35, 36, "Tanımlar ve anlamları"], "17.4": [36, 39, "Türev dönüşümü, immersiyon, submersiyon"], "17.5": [39, 42, "Teğet vektör, teğet uzay, vektör alanı"], "17.6": [42, 42, "Dual uzay ve 1-formlar"], "17.7": [42, 44, "Tensörler"], "17.8": [44, 45, "Afin konneksiyon (giriş), Lie parantezi, Lie türevi"], "18": [45, 50, "Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik"], "18.1": [45, 46, "Lie türevi"], "18.2": [46, 47, "Afin konneksiyon ve kovaryant türev"], "18.3": [47, 49, "Torsiyon ve eğrilik"], "18.4": [49, 50, "Bianchi özdeşlikleri"]}};
 
 </script>
 <script>
@@ -1123,10 +1125,10 @@ const warn = body => `<div class="box warn"><span class="tag">${UI.warn}</span>$
 const note = body => `<div class="box note"><span class="tag">${UI.note}</span>${body}</div>`;
 const proof = (body, name = UI.proof) => `<details class="box proof"><summary>${name}</summary>${body}</details>`;
 
-/* ---------- links to the digital notebook ---------- */
+/* ---------- links to the illustrated lecture notes ---------- */
 const NOTEBOOKS = {
-  en: 'notes/Digital_Notebook.pdf',
-  tr: 'notes/Dijital_Defter.pdf'
+  en: 'notes/Differentiable_Manifolds_Lecture_Notes.pdf',
+  tr: 'notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf'
 };
 // '17.1' means section 17.1. Its pages and title come from js/notebook-pages.js.
 // The printed number is one less than the page number in the PDF file, because of the cover.
@@ -1286,7 +1288,8 @@ function start() {
   document.querySelectorAll('.pdf').forEach(a => {
     const name = UI.pdf[a.hreflang];
     a.href = NOTEBOOKS[a.hreflang];
-    a.title = name + ' (PDF)';
+    a.title = UI.pdfTitle[a.hreflang];
+    a.setAttribute('aria-label', a.title);
     a.innerHTML = `${icon('download')}<span class="long">${name}</span><span class="short">PDF ${a.hreflang.toUpperCase()}</span>`;
   });
   const menu = document.querySelector('.menu-btn');
@@ -1623,13 +1626,13 @@ const tocHtml = () => {
 chapter({
   id: 'home', part: '', title: 'Home',
   get html() { return H`
-${hero('Calculus on curved spaces', 'Lecture notes with figures you can move, from a set of points to parallel transport.', 'Start with Chapter 1', 'Read the digital notebook')}
+${hero('Calculus on curved spaces', 'Lecture notes with figures you can move, from a set of points to parallel transport.', 'Start with Chapter 1', 'Read the illustrated lecture notes')}
 ${tocHtml()}
 <h2>One surface in seven layers</h2>
 <p>Choose a layer to see what each part of the course adds to the same surface.</p>
 ${fig('whole')}
 <h2>How to use these notes</h2>
-<p>The chapters follow the digital notebook of the course, with the same order and the same symbols. Under each title you find links to the matching sections of the notebook. Read the short idea first, play with the figure, and only then read the definition.</p>
+<p>The chapters use the notation of the Illustrated Lecture Notes. The links below each chapter title open the corresponding PDF sections. Read the short idea first, play with the figure, and only then read the definition.</p>
 <p>In the figures <span class="c-x">blue is the first field or direction</span>, <span class="c-y">orange is the second</span>, and <span class="c-m">magenta is the result</span>. You can turn every 3D picture and move the marked points with the mouse.</p>
 <h2>The course in six sentences</h2>
 <ol>
@@ -2796,7 +2799,7 @@ ${quiz([
 
 // derivative matrix of a plane field, applied to a vector: (DF at p) v
 const dField = (F, p, v) => { const e = 1e-4; return mul(1 / (2 * e), sub(F(add(p, mul(e, v))), F(sub(p, mul(e, v))))); };
-// [X,Y] = DY(X) - DX(Y), the local formula of the digital notebook (§15)
+// [X,Y] = DY(X) - DX(Y), the local formula in the illustrated lecture notes (§15)
 const bracket = (X, Y, p) => sub(dField(Y, p, X(p)), dField(X, p, Y(p)));
 
 // Closed-form solutions keep the entire shape responsive while scrubbing.
