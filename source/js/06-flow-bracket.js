@@ -2,7 +2,7 @@
 
 // derivative matrix of a plane field, applied to a vector: (DF at p) v
 const dField = (F, p, v) => { const e = 1e-4; return mul(1 / (2 * e), sub(F(add(p, mul(e, v))), F(sub(p, mul(e, v))))); };
-// [X,Y] = DY(X) - DX(Y), the local formula in the illustrated lecture notes (§15)
+// [X,Y] = DY(X) - DX(Y), the local formula in the lecture notes (§15)
 const bracket = (X, Y, p) => sub(dField(Y, p, X(p)), dField(X, p, Y(p)));
 
 // Closed-form solutions keep the entire shape responsive while scrubbing.

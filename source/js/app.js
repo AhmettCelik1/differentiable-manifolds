@@ -21,7 +21,7 @@ const warn = body => `<div class="box warn"><span class="tag">${UI.warn}</span>$
 const note = body => `<div class="box note"><span class="tag">${UI.note}</span>${body}</div>`;
 const proof = (body, name = UI.proof) => `<details class="box proof"><summary>${name}</summary>${body}</details>`;
 
-/* ---------- links to the illustrated lecture notes ---------- */
+/* ---------- links to the lecture notes ---------- */
 const NOTEBOOKS = {
   en: '../notes/Differentiable_Manifolds_Lecture_Notes.pdf',
   tr: '../notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf'
