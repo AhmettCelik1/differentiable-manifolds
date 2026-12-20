@@ -106,6 +106,8 @@ demo('field', {
       ctx.save();ctx.beginPath();ctx.rect(0,top,d.W,d.H-top);ctx.clip();
       ctx.fillStyle=color('panel');ctx.fillRect(0,top,d.W,d.H-top);
       richText(ctx,'f(γ(t))',14,15+top,{size:15,bold:true,c:'magenta'});
+      for(const t of range(-1,1,16))strokePath(ctx,[[point(t,0)[0],top],[point(t,0)[0],d.H]],{c:'line',w:1,a:.5});
+      for(const k of range(0,1,5))strokePath(ctx,[[0,top+k*(d.H-top)],[d.W,top+k*(d.H-top)]],{c:'line',w:1,a:.5});
       for(const t of [-1,0,1]) {
         const x=point(t,0)[0];
         strokePath(ctx,[[x,top+27],[x,d.H-18]],{c:'line',w:1});

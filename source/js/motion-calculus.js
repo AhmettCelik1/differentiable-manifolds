@@ -217,7 +217,7 @@ motionLesson('tensorMotion',{
     return (s,t,k)=>{
       const x=k*(s===2?.64:Math.cos(TAU*(s+t)/4)),y=s===2?-.78:Math.sin(TAU*(s+t)/4+.6);
       const u=[x,.65],v=[.45,y],theta=s===2?1.4*motionWave(t):0;
-      A.begin();
+      A.begin();A.grid(.5,{axes:false});
       for(const w of [circlePoint(theta),circlePoint(theta+PI/2)])A.line([mul(-2,w),mul(2,w)],faint);
       nearArrow(A,[0,0],u,'blue','u');nearArrow(A,[0,0],v,'orange','v');A.title('Inputs and basis');A.end();
       B.begin();B.grid(.5);

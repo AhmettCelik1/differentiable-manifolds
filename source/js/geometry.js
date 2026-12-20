@@ -97,7 +97,7 @@ demo('bundle',{
     return ()=>{
       const t=angle.value*PI/180,p=circle(t),e=[-p[1],p[0]],a=section.value?Math.sin(2*t):speed.value;
       speed.el.hidden=section.value;
-      A.begin();A.circle([0,0],1,{c:'deep',w:2.5});
+      A.begin(); A.grid(.5, { axes: false });A.circle([0,0],1,{c:'deep',w:2.5});
       A.line([sub(p,mul(1.4,e)),add(p,mul(1.4,e))],{c:'orange',w:2});
       A.arrow(p,mul(a,e),{c:'blue',w:4,label:'v'});A.dot(p,{c:'magenta',r:7,label:'p'});
       A.title('S¹');A.end();

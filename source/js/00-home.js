@@ -111,9 +111,58 @@ demo('whole', {
   }
 });
 
+// The moving torus of the first page.
+// The vector field is X = d/du + 0.7 cos(2u) d/dv, so its integral curves are v = c + 0.35 sin(2u).
+// The small arrows follow the flow. The tangent plane travels along the curve with c = 1.35.
+WIDGETS.torusFlow = host => {
+  host.innerHTML = torus(false, TORUS.wide) + '<canvas aria-hidden="true"></canvas>';
+  const canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d'), { R, r, look, at, normal, tangents, screen, wide: box } = TORUS;
+  const bend = (c, u) => c + 0.35 * Math.sin(2 * u);                     // the integral curve
+  const field = (u, v) => {                                              // unit vector in the direction of X
+    const [a, b] = tangents(u, v);
+    return unit(add(mul(R + r * Math.cos(v), a), mul(r * 0.7 * Math.cos(2 * u), b)));
+  };
+  let scale = 1, time = 2.3;
+  const px = p => { const [x, y] = screen(p); return [(x - box[0]) * scale, (y - box[1]) * scale]; };
+  const line = points => { ctx.beginPath(); points.forEach(p => ctx.lineTo(...px(p))); };
+  function arrow(p, w, color, width, head) {                             // from p to p + w
+    const [x, y] = px(p), [X, Y] = px(add(p, w)), l = Math.hypot(X - x, Y - y), h = Math.min(head, l * 0.7);
+    if (l < 1) return;
+    const a = (X - x) / l, b = (Y - y) / l;
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(X - a * h * 0.8, Y - b * h * 0.8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X - a * h - b * h * 0.5, Y - b * h + a * h * 0.5); ctx.lineTo(X - a * h + b * h * 0.5, Y - b * h - a * h * 0.5); ctx.fill();
+  }
+  function draw() {
+    const w = host.querySelector('svg').clientWidth, k = Math.min(devicePixelRatio || 1, 2), h = w * box[3] / box[2];
+    if (!w) return;
+    if (canvas.width !== Math.round(w * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; }
+    ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); scale = w / box[2];
+    // the vector field: arrows fade out where the surface turns away from us
+    for (let j = 0; j < 9; j++) for (let i = 0; i < 13; i++) {
+      const u = TAU * (i + (j % 2) / 2) / 13 + time * 0.22, v = bend(TAU * j / 9, u), seen = dot(normal(u, v), look);
+      ctx.globalAlpha = clamp((seen - 0.08) * 3, 0, 0.9);
+      if (ctx.globalAlpha > 0.02) arrow(at(u, v), mul(0.21, field(u, v)), '#fff', w * 0.0052, w * 0.024);
+    }
+    ctx.globalAlpha = 1;
+    // the path of p, its tangent plane and the vector X at p
+    const u = time * 0.36, v = bend(1.35, u), p = at(u, v), [a, b] = tangents(u, v), q = 0.36;
+    const on = (s, t) => add(p, add(mul(s, a), mul(t, b)));
+    // the trail: 14 lines on top of each other, each one shorter, so it fades out smoothly behind p
+    ctx.globalAlpha = 0.16; ctx.strokeStyle = '#ffc861'; ctx.lineWidth = w * 0.009; ctx.lineCap = 'butt';
+    for (let i = 1; i <= 14; i++) { line(range(u - 0.11 * i, u, 40).map(s => at(s, bend(1.35, s)))); ctx.stroke(); }
+    ctx.globalAlpha = 0.82; line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = '#ffc861'; ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#b9770e'; ctx.lineWidth = w * 0.005; ctx.lineJoin = 'round'; ctx.stroke();
+    arrow(p, mul(0.6, field(u, v)), '#222', w * 0.011, w * 0.05);
+    ctx.beginPath(); ctx.arc(...px(p), w * 0.0145, 0, TAU); ctx.fillStyle = '#222'; ctx.fill();
+  }
+  // "live" is the list of everything that moves on the open page
+  live.push({ destroy() {}, frame(dt) { if (!calm.matches) time += dt; draw(); } });   // stands still if the reader turned animations off
+};
+
 // top of the first page: title, short text, two buttons and the picture
 const hero = (title, text, first, notebook) => `<section class="hero"><div><h1><span>${UI.course}</span>${title}</h1><p class="lead">${text}</p>
-<div class="btns"><a class="btn main" href="#topology">${first}</a><a class="btn" href="${NOTEBOOKS[LANG]}" target="_blank" rel="noopener">${notebook}</a></div></div><div class="art">${torus()}</div></section>`;
+<div class="btns"><a class="btn main" href="#topology">${first}</a><a class="btn" href="${NOTEBOOKS[LANG]}" target="_blank" rel="noopener">${notebook}</a></div></div><div class="art" data-run="torusFlow"></div></section>`;
 
 // one card for every part of the course
 const PART_SIGNS = ['\\tau', '\\psi', 'T_pM', '\\varphi_t', '\\nabla', 'SO(3)'];

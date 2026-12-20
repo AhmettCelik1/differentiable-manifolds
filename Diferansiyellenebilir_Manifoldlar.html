@@ -269,7 +269,8 @@ body:has(.expanded) { overflow:hidden; }
 .hero .btn.main { background:var(--main); }
 .hero .art { position:relative; }
 .hero .art::before { content:""; position:absolute; inset:4% 2%; z-index:-1; border-radius:50%; background:linear-gradient(120deg,#9558b2,#4063d8); filter:blur(56px); opacity:.34; }
-.hero svg { display:block; width:100%; max-width:400px; height:auto; margin:auto; }
+.hero svg { display:block; width:100%; max-width:500px; height:auto; margin:auto; }
+.hero canvas { position:absolute; inset:0; margin:auto; }
 .parts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr)); gap:1.4rem; margin:1.2rem 0 2rem; }
 .card { padding:1.3rem 1.4rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
 .card .sign { display:inline-grid; place-items:center; min-width:46px; height:46px; padding:0 9px; border-radius:7px; background:color-mix(in srgb,var(--main) 15%,var(--bg)); color:var(--main); }
@@ -560,8 +561,12 @@ class View2 {
   grid(step = 1, { c = 'line', axes = true, names = ['x', 'y'] } = {}) {
     if(this.ctx.hideGrid)return;
     const a = this.from([this.px[0], this.px[1] + this.px[3]]), b = this.from([this.px[0] + this.px[2], this.px[1]]);
-    for (let x = Math.ceil(a[0] / step) * step; x <= b[0]; x += step) this.line([[x, a[1]], [x, b[1]]], { c, w: 1 });
-    for (let y = Math.ceil(a[1] / step) * step; y <= b[1]; y += step) this.line([[a[0], y], [b[0], y]], { c, w: 1 });
+    const lines = (h, a1) => {
+      for (let x = Math.ceil(a[0] / h) * h; x <= b[0]; x += h) this.line([[x, a[1]], [x, b[1]]], { c, w: 1, a: a1 });
+      for (let y = Math.ceil(a[1] / h) * h; y <= b[1]; y += h) this.line([[a[0], y], [b[0], y]], { c, w: 1, a: a1 });
+    };
+    if (step * this.s > 70) lines(step / 2, 0.5);                          // wide squares get finer lines in between
+    lines(step, 1);
     if (axes) {
       this.line([[a[0], 0], [b[0], 0]], { c: 'muted', w: 1.4 }); this.line([[0, a[1]], [0, b[1]]], { c: 'muted', w: 1.4 });
       const o = this.to([0, 0]);
@@ -576,6 +581,7 @@ class View2 {
 class View3 {
   constructor(demo, { size = 2, center = [0, 0, 0], yaw = 0.7, pitch = 0.45, rect = [0, 0, 1, 1], spin = 0 }) {
     Object.assign(this, { demo, size, center, yaw, pitch, rect, spin }); this.items = []; this.over = [];
+    this.home = center; this.step = [0.25, 0.5, 1, 2].find(h => h >= size / 4) || 2;       // fixed square size of the space grid
   }
   get ctx() { return this.demo.ctx; }
   camera() {
@@ -605,9 +611,27 @@ class View3 {
   facing(p, n) { return dot(n, this.eye) > 0; }   // is a surface point with normal n turned to the viewer?
 
   begin() { this.camera(); this.layout(); this.items = []; this.over = []; }
+  // The space around the object: a grid on the three far sides of a big box (a floor and two walls).
+  // The grid lines are the planes x, y, z = multiples of the step, so they stay still while the object moves.
+  space() {
+    const ctx = this.ctx, [, , w, h] = this.px, o = this.home, names = [0, 1, 2];
+    if (ctx.hideGrid) return;
+    const L = (Math.max(1.5, 1.05 * Math.max(w, h) / Math.min(w, h)) * this.size + len(sub(this.center, o))) / Math.min(1, this.demo.zoom);
+    const far = names.map(i => o[i] - L * (this.eye[i] < 0 ? -1 : 1));     // the side that is turned away from the reader
+    for (const k of names) {
+      const [i, j] = names.filter(n => n !== k), seen = clamp(4 * Math.abs(this.eye[k]), 0, 1);   // a side seen from its edge fades out
+      const at = (s, t) => { const p = []; p[k] = far[k]; p[i] = s; p[j] = t; return this.to(p); };
+      const [s0, s1, t0, t1] = [o[i] - L, o[i] + L, o[j] - L, o[j] + L];
+      strokePath(ctx, [at(s0, t0), at(s1, t0), at(s1, t1), at(s0, t1)], { close: true, fill: 'panel', fa: [0.35, 0, 0.9][k] * seen, c: 'muted', w: 1, a: 0.3 * seen });
+      ctx.beginPath();
+      for (let s = Math.ceil(s0 / this.step) * this.step; s <= s1; s += this.step) { ctx.moveTo(...at(s, t0).slice(0, 2)); ctx.lineTo(...at(s, t1).slice(0, 2)); }
+      for (let t = Math.ceil(t0 / this.step) * this.step; t <= t1; t += this.step) { ctx.moveTo(...at(s0, t).slice(0, 2)); ctx.lineTo(...at(s1, t).slice(0, 2)); }
+      ctx.strokeStyle = color('line', seen); ctx.lineWidth = 1; ctx.stroke();
+    }
+  }
   push(z, fn, top) { (top ? this.over : this.items).push({ z, fn }); }
   end() {
-    const ctx = this.ctx; ctx.save(); ctx.beginPath(); ctx.rect(...this.px); ctx.clip(); beginLabels(ctx,this.px);
+    const ctx = this.ctx; ctx.save(); ctx.beginPath(); ctx.rect(...this.px); ctx.clip(); this.space(); beginLabels(ctx,this.px);
     this.items.sort((a, b) => a.z - b.z).forEach(i => i.fn(ctx));   // far things first
     this.over.forEach(i => i.fn(ctx)); finishLabels(ctx);
     ctx.restore();
@@ -776,7 +800,7 @@ class Demo {
   viewport(rect){
     if(!this.stacked)return rect;
     const [l,t,w,h]=rect;
-    if(this.host.dataset.demo==='cylinder')return [0,l===.2?0:l===0?.44:.72,1,l===.2?.44:.28];
+    if(this.host.dataset.demo==='cylinder')return [0,w===1?0:l===0?.44:.72,1,w===1?.44:.28];
     return [0,l===0?0:.5,1,.5];
   }
   fit() {
@@ -810,12 +834,10 @@ class Demo {
       turnable ? localize('Drag to rotate','Döndürmek için sürükle') : '';
     if(this.hint.textContent!==hint)this.hint.textContent=hint;
     this.canvas.classList.toggle('handles',!!(turnable||movable));
-    // A narrow gutter keeps axes and level lines of neighbouring plots distinct.
-    if(active.length===2 && active[0].rect[2]<1 && active[1].rect[2]<1){
-      const y=this.stacked, edge=active[1].px[y?1:0];
-      const pts=y?[[0,edge],[this.W,edge]]:[[edge,0],[edge,this.H]];
-      strokePath(this.ctx,pts,{c:'panel',w:7});
-      strokePath(this.ctx,pts,{c:'line',w:1});
+    // A narrow gutter keeps the grids of neighbouring pictures distinct.
+    if(active.length>1)for(const [c,w] of [['panel',7],['line',1]])for(const {px:[l,t,wide,high]} of active){
+      if(l>1)strokePath(this.ctx,[[l,t],[l,t+high]],{c,w});
+      if(t>1)strokePath(this.ctx,[[l,t],[l+wide,t]],{c,w});
     }
   }
   destroy() { this.resize.disconnect(); this.seen.disconnect(); }
@@ -1214,29 +1236,43 @@ function icon(name) {
   };
   return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
-// The picture of the site: a torus with a tangent plane and a tangent vector.
-// viewed from height angle e; only the faces that look at us are drawn, far ones first
-function torus() {
-  const R = 1, r = 0.43, e = 0.75, N = 44, K = 20, screen = p => [p[0], -(p[2] * Math.cos(e) + p[1] * Math.sin(e))].map(x => x.toFixed(3)).join(' ');
-  const look = [0, -Math.cos(e), Math.sin(e)], light = unit([-0.45, -0.35, 0.9]);
-  const at = (u, v) => [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
-  const normal = (u, v) => [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)];
-  const path = (points, style) => `<path d="M${points.map(screen).join('L')}" ${style}/>`;
+// The torus of the logo and of the first page, seen from the height angle e.
+const TORUS = (() => {
+  const R = 1, r = 0.43, e = 0.75;
+  return {
+    R, r, look: [0, -Math.cos(e), Math.sin(e)],                         // direction towards the reader
+    at: (u, v) => [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)],
+    normal: (u, v) => [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)],
+    // unit tangent vectors in the directions of u and v
+    tangents: (u, v) => [[-Math.sin(u), Math.cos(u), 0], [-Math.sin(v) * Math.cos(u), -Math.sin(v) * Math.sin(u), Math.cos(v)]],
+    screen: p => [p[0], -(p[2] * Math.cos(e) + p[1] * Math.sin(e))],
+    box: [-1.5, -1.38, 3, 2.62],                                        // left, top, width, height of the logo
+    wide: [-1.78, -1.4, 3.56, 2.66]                                     // the same for the first page: room for the moving plane
+  };
+})();
+
+// The torus as an SVG picture. The logo also shows a tangent plane and a tangent vector.
+function torus(plane = true, box = TORUS.box) {
+  const { R, r, look, at, normal, tangents, screen } = TORUS, N = 44, K = 20, light = unit([-0.45, -0.35, 0.9]);
+  const path = (points, style) => `<path d="M${points.map(p => screen(p).map(x => x.toFixed(3)).join(' ')).join('L')}" ${style}/>`;
   const faces = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) {
     const u = TAU * i / N, v = TAU * j / K, du = TAU / N, dv = TAU / K, mid = at(u + du / 2, v + dv / 2), n = normal(u + du / 2, v + dv / 2);
-    if (dot(n, look) < -0.12) continue;
+    if (dot(n, look) < -0.12) continue;                                  // this face looks away from us
     const s = 0.5 + 0.5 * Math.max(0, dot(n, light)), k = (mid[0] + R + r) / (2 * R + 2 * r);       // brightness, blue to violet
     const c = [[64, 163], [99, 88], [216, 196]].map(([a, b]) => Math.round(255 - (255 - (a + (b - a) * k)) * (1.22 - 0.55 * s)) * (0.55 + 0.45 * s) | 0);
     faces.push([dot(mid, look), path([at(u, v), at(u + du, v), at(u + du, v + dv), at(u, v + dv)], `fill="rgb(${c})" stroke="rgb(${c})" stroke-width=".006"`)]);
   }
-  const u = -2.45, v = 0.8, p = at(u, v), a = [-Math.sin(u), Math.cos(u), 0], b = [-Math.sin(v) * Math.cos(u), -Math.sin(v) * Math.sin(u), Math.cos(v)];
-  const on = (s, t) => add(p, add(mul(s, a), mul(t, b))), q = 0.4, tip = on(0.6, 0.2), [x, y] = screen(p).split(' ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -1.38 3 2.62" aria-hidden="true">${faces.sort((f, g) => f[0] - g[0]).map(f => f[1]).join('')}`
-    + path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#ffc861" fill-opacity=".82" stroke="#b9770e" stroke-width=".014" stroke-linejoin="round"')
-    + path([p, tip], 'stroke="#222" stroke-width=".035" stroke-linecap="round"')
-    + path([on(0.5, 0.24), tip, on(0.54, 0.09)], 'fill="none" stroke="#222" stroke-width=".035" stroke-linecap="round" stroke-linejoin="round"')
-    + `<circle cx="${x}" cy="${y}" r=".045" fill="#222"/></svg>`;
+  let top = '';
+  if (plane) {
+    const u = -2.45, v = 0.8, p = at(u, v), [a, b] = tangents(u, v);
+    const on = (s, t) => add(p, add(mul(s, a), mul(t, b))), q = 0.4, tip = on(0.6, 0.2), [x, y] = screen(p);
+    top = path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#ffc861" fill-opacity=".82" stroke="#b9770e" stroke-width=".014" stroke-linejoin="round"')
+      + path([p, tip], 'stroke="#222" stroke-width=".035" stroke-linecap="round"')
+      + path([on(0.5, 0.24), tip, on(0.54, 0.09)], 'fill="none" stroke="#222" stroke-width=".035" stroke-linecap="round" stroke-linejoin="round"')
+      + `<circle cx="${x}" cy="${y}" r=".045" fill="#222"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" aria-hidden="true">${faces.sort((f, g) => f[0] - g[0]).map(f => f[1]).join('')}${top}</svg>`;
 }
 
 function start() {
@@ -1375,7 +1411,7 @@ demo('bundle',{
     return ()=>{
       const t=angle.value*PI/180,p=circle(t),e=[-p[1],p[0]],a=section.value?Math.sin(2*t):speed.value;
       speed.el.hidden=section.value;
-      A.begin();A.circle([0,0],1,{c:'deep',w:2.5});
+      A.begin(); A.grid(.5, { axes: false });A.circle([0,0],1,{c:'deep',w:2.5});
       A.line([sub(p,mul(1.4,e)),add(p,mul(1.4,e))],{c:'orange',w:2});
       A.arrow(p,mul(a,e),{c:'blue',w:4,label:'v'});A.dot(p,{c:'magenta',r:7,label:'p'});
       A.title('S¹');A.end();
@@ -1508,9 +1544,58 @@ demo('whole', {
   }
 });
 
+// The moving torus of the first page.
+// The vector field is X = d/du + 0.7 cos(2u) d/dv, so its integral curves are v = c + 0.35 sin(2u).
+// The small arrows follow the flow. The tangent plane travels along the curve with c = 1.35.
+WIDGETS.torusFlow = host => {
+  host.innerHTML = torus(false, TORUS.wide) + '<canvas aria-hidden="true"></canvas>';
+  const canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d'), { R, r, look, at, normal, tangents, screen, wide: box } = TORUS;
+  const bend = (c, u) => c + 0.35 * Math.sin(2 * u);                     // the integral curve
+  const field = (u, v) => {                                              // unit vector in the direction of X
+    const [a, b] = tangents(u, v);
+    return unit(add(mul(R + r * Math.cos(v), a), mul(r * 0.7 * Math.cos(2 * u), b)));
+  };
+  let scale = 1, time = 2.3;
+  const px = p => { const [x, y] = screen(p); return [(x - box[0]) * scale, (y - box[1]) * scale]; };
+  const line = points => { ctx.beginPath(); points.forEach(p => ctx.lineTo(...px(p))); };
+  function arrow(p, w, color, width, head) {                             // from p to p + w
+    const [x, y] = px(p), [X, Y] = px(add(p, w)), l = Math.hypot(X - x, Y - y), h = Math.min(head, l * 0.7);
+    if (l < 1) return;
+    const a = (X - x) / l, b = (Y - y) / l;
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(X - a * h * 0.8, Y - b * h * 0.8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X - a * h - b * h * 0.5, Y - b * h + a * h * 0.5); ctx.lineTo(X - a * h + b * h * 0.5, Y - b * h - a * h * 0.5); ctx.fill();
+  }
+  function draw() {
+    const w = host.querySelector('svg').clientWidth, k = Math.min(devicePixelRatio || 1, 2), h = w * box[3] / box[2];
+    if (!w) return;
+    if (canvas.width !== Math.round(w * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; }
+    ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); scale = w / box[2];
+    // the vector field: arrows fade out where the surface turns away from us
+    for (let j = 0; j < 9; j++) for (let i = 0; i < 13; i++) {
+      const u = TAU * (i + (j % 2) / 2) / 13 + time * 0.22, v = bend(TAU * j / 9, u), seen = dot(normal(u, v), look);
+      ctx.globalAlpha = clamp((seen - 0.08) * 3, 0, 0.9);
+      if (ctx.globalAlpha > 0.02) arrow(at(u, v), mul(0.21, field(u, v)), '#fff', w * 0.0052, w * 0.024);
+    }
+    ctx.globalAlpha = 1;
+    // the path of p, its tangent plane and the vector X at p
+    const u = time * 0.36, v = bend(1.35, u), p = at(u, v), [a, b] = tangents(u, v), q = 0.36;
+    const on = (s, t) => add(p, add(mul(s, a), mul(t, b)));
+    // the trail: 14 lines on top of each other, each one shorter, so it fades out smoothly behind p
+    ctx.globalAlpha = 0.16; ctx.strokeStyle = '#ffc861'; ctx.lineWidth = w * 0.009; ctx.lineCap = 'butt';
+    for (let i = 1; i <= 14; i++) { line(range(u - 0.11 * i, u, 40).map(s => at(s, bend(1.35, s)))); ctx.stroke(); }
+    ctx.globalAlpha = 0.82; line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = '#ffc861'; ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#b9770e'; ctx.lineWidth = w * 0.005; ctx.lineJoin = 'round'; ctx.stroke();
+    arrow(p, mul(0.6, field(u, v)), '#222', w * 0.011, w * 0.05);
+    ctx.beginPath(); ctx.arc(...px(p), w * 0.0145, 0, TAU); ctx.fillStyle = '#222'; ctx.fill();
+  }
+  // "live" is the list of everything that moves on the open page
+  live.push({ destroy() {}, frame(dt) { if (!calm.matches) time += dt; draw(); } });   // stands still if the reader turned animations off
+};
+
 // top of the first page: title, short text, two buttons and the picture
 const hero = (title, text, first, notebook) => `<section class="hero"><div><h1><span>${UI.course}</span>${title}</h1><p class="lead">${text}</p>
-<div class="btns"><a class="btn main" href="#topology">${first}</a><a class="btn" href="${NOTEBOOKS[LANG]}" target="_blank" rel="noopener">${notebook}</a></div></div><div class="art">${torus()}</div></section>`;
+<div class="btns"><a class="btn main" href="#topology">${first}</a><a class="btn" href="${NOTEBOOKS[LANG]}" target="_blank" rel="noopener">${notebook}</a></div></div><div class="art" data-run="torusFlow"></div></section>`;
 
 // one card for every part of the course
 const PART_SIGNS = ['\\tau', '\\psi', 'T_pM', '\\varphi_t', '\\nabla', 'SO(3)'];
@@ -1601,7 +1686,7 @@ demo('hausdorff', {
     return () => {
       const R = r.value;
       v.box=kind.value==='plane' ? [-3,3,-1.6,1.6].map((x,i)=>Math.sign(x)*Math.max(Math.abs(x),Math.abs(p[i>>1])+R+.3,Math.abs(q[i>>1])+R+.3)) : [-3,3,-1.6,1.6];
-      v.begin();
+      v.begin(); v.grid(.5, { axes: false });
       if (kind.value === 'plane') {
         const ok = 2 * R <= dist() + 1e-9, c = ok ? 'green' : 'magenta';
         for (const [x, n, l] of [[p, 'p', 'A_p'], [q, 'q', 'A_q']]) { v.circle(x, R, { c, fill: c, fa: 0.16, dash: [7, 5] }); v.dot(x, { r: 7, label: n }); v.text([x[0], x[1] + R + 0.13], l, { align: 'center', c }); }
@@ -1778,8 +1863,8 @@ demo('zoom', {
       const k = kind.value, r = 0.55 / 40 ** z.value, flat = ['circle', 'eight', 'eight2'].includes(k);
       if (flat) {
         const [f, ts] = curves[k], p = f(ts[0]), n = ts.length * 2;
-        L.begin(); L.line(curve(f, 0, TAU, 200), { c: 'deep', w: 4 }); L.circle(p, Math.max(r, 0.03), { c: 'magenta', w: 2 }); L.dot(p, { c: 'magenta', r: 5, label: 'x', hollow: cut.value }); L.title('The whole space'); L.end();
-        R.begin(); R.circle([0, 0], 1.1, { c: 'magenta', w: 2, fill: 'bg' });
+        L.begin(); L.grid(.5, { axes: false }); L.line(curve(f, 0, TAU, 200), { c: 'deep', w: 4 }); L.circle(p, Math.max(r, 0.03), { c: 'magenta', w: 2 }); L.dot(p, { c: 'magenta', r: 5, label: 'x', hollow: cut.value }); L.title('The whole space'); L.end();
+        R.begin(); R.grid(.5, { axes: false }); R.circle([0, 0], 1.1, { c: 'magenta', w: 2, fill: 'bg' });
         ts.forEach((t0, i) => [-1, 1].forEach((s, j) => {
           const pts = []; for (let q = 0; q <= 300; q++) { const e = s * r * 1.6 * q / 300, x = mul(1.1 / r, sub(f(t0 + e), p)); if (len(x) > 1.1) break; pts.push(x); }
           R.line(pts, { c: cut.value ? cols[i * 2 + j] : 'deep', w: 5 });
@@ -1883,7 +1968,7 @@ demo('sphereAtlas', {
     return () => {
       const i = +act.value, f = charts[i][1], P = f(...q);
       input.set(vecText(q));actual.set(vecText(P),'magenta');
-      D.begin(); D.circle([0, 0], 1, { fill: 'bg', c: 'deep', w: 2, dash: [7, 5] });
+      D.begin(); D.grid(.25, { axes: false }); D.circle([0, 0], 1, { fill: 'bg', c: 'deep', w: 2, dash: [7, 5] });
       for (let k = -4; k <= 4; k++) { const a = k / 4.5, h = Math.sqrt(1 - a * a); D.line([[a, -h], [a, h]], { c: 'blue', w: 1.5 }); D.line([[-h, a], [h, a]], { c: 'orange', w: 1.5 }); }
       D.dot(q, { c: 'magenta', r: 7, label: '(u, v)' }); D.title('D: u² + v² < 1'); D.end();
       v.begin(); v.surface((a, b) => sph(a, b), [0, PI, 24], [0, TAU, 48], { paint: (a, b) => { const p = sph(a, b); return charts.some((c, j) => on[j].value && c[2](p) > 0) ? (charts[i][2](p) > 0 && on[i].value ? 'sea' : 'land') : 'magenta'; }, a: 0.86, wa: 0.08 });
@@ -1927,7 +2012,7 @@ demo('cylinder', {
   title: 'Two charts on the cylinder and the change between them', say: true, ratio: 0.72, max: 620,
   try: ["Move the point slowly past $u_1=0$. The second coordinate jumps, but the jump is at a place that is <b>not in the overlap</b>.", 'Find the two lines on the cylinder that one of the charts misses.'],
   setup(d) {
-    const v = d.view3({ size: 1.75, rect: [0.2, 0, 0.6, 0.58], yaw: 0.5, pitch: 0.4 });
+    const v = d.view3({ size: 1.75, rect: [0, 0, 1, 0.56], yaw: 0.5, pitch: 0.4 });
     const A = d.view2({ box: [-3.6, 3.6, -1.5, 1.5], rect: [0, 0.56, 0.5, 0.44] }), B = d.view2({ box: [-0.5, 6.7, -1.5, 1.5], rect: [0.5, 0.56, 0.5, 0.44] });
     const u = d.slider({ label: 'Angle of the point', min: -PI, max: PI, step: PI/180, value: -PI/3 }), h = d.slider({ label: 'Height $v$', min: -1, max: 1, value: 0.35 });
     const o1 = d.read("$\\psi_1^{-1}(p)=(u_1,v)$"), o2 = d.read('$\\psi_2^{-1}(p)=(u_2,v)$'), o3 = d.read('$\\phi_{12}=\\psi_2^{-1}\\circ\\psi_1$');
@@ -1943,7 +2028,7 @@ demo('cylinder', {
       v.line([f(PI, -1), f(PI, 1)], { c: 'magenta', w: 4 }); v.line([f(0, -1), f(0, 1)], { c: 'violet', w: 4 });
       v.text(f(PI, 1.25), 'missed by ψ₁', { c: 'magenta', align: 'center', size: 15 }); v.text(f(0, -1.22), 'missed by ψ₂', { c: 'violet', align: 'center', size: 15 }); v.dot(f(a, z), { r: 8, label: 'p' }); v.end();
       for (const [V, lo, hi, mid, x, ok, n, m, lab] of [[A, -PI, PI, 0, a, in1, '(u₁, v)', 'U₁', ['−π', 'π']], [B, 0, TAU, PI, a2, in2, '(u₂, v)', 'U₂', ['0', '2π']]]) {
-        V.begin(); const left = V === A ? 'orange' : 'blue', right = V === A ? 'blue' : 'orange', mc = V === A ? 'violet' : 'magenta', ec = V === A ? 'magenta' : 'violet';
+        V.begin(); V.grid(.5, { axes: false }); const left = V === A ? 'orange' : 'blue', right = V === A ? 'blue' : 'orange', mc = V === A ? 'violet' : 'magenta', ec = V === A ? 'magenta' : 'violet';
         V.poly([[lo, -1], [mid, -1], [mid, 1], [lo, 1]], { fill: left, fa: 0.3, w: 0 }); V.poly([[mid, -1], [hi, -1], [hi, 1], [mid, 1]], { fill: right, fa: 0.3, w: 0 });
         for (const e of [lo, hi]) V.line([[e, -1.1], [e, 1.1]], { c: ec, w: 2.5, dash: [6, 5] }); V.line([[mid, -1], [mid, 1]], { c: mc, w: 3 });
         V.text([lo, -1.28], lab[0], { align: 'center' }); V.text([hi, -1.28], lab[1], { align: 'center' }); if (ok) V.dot([x, z], { r: 8, label: n }); V.text([mid, 1.28], m, { align: 'center', bold: true }); V.end();
@@ -1984,7 +2069,7 @@ demo('slice', {
     return t => {
       if (d.playing) s.value = (1 - Math.cos(t * 0.8)) / 2; const k = 1 - s.value;
       const f = (a, r) => Math.abs(k) < 1e-3 ? [a * 1.1, r] : [(1 / k + r) * Math.sin(k * a) * lerp(1.1, 1, k), (1 / k + r) * Math.cos(k * a) - 1 / k + k * k];
-      v.begin(); if (k > 0.92) v.line(curve(a => f(a, 0), 1.2, 1.2 + (TAU - 2.4) * 1, 80), { c: 'muted', w: 2, dash: [6, 6], a: (k-.92)/.08 });
+      v.begin(); v.grid(.5, { axes: false }); if (k > 0.92) v.line(curve(a => f(a, 0), 1.2, 1.2 + (TAU - 2.4) * 1, 80), { c: 'muted', w: 2, dash: [6, 6], a: (k-.92)/.08 });
       for (const r of range(-0.4, 0.4, 8)) v.line(curve(a => f(a, r), -1.2, 1.2, 50), { c: 'orange', w: 1.3 }); for (const a of range(-1.2, 1.2, 12)) v.line([f(a, -0.4), f(a, 0.4)], { c: 'blue', w: 1.3 });
       v.line(curve(a => f(a, 0), -1.2, 1.2, 50), { c: 'magenta', w: 5 }); v.dot(f(0.3, 0), { label: 'p', r: 6 }); v.text(f(1.25, 0), k < 0.2 ? 'x̄₂ = 0' : 'S¹', { c: 'magenta', bold: true }); v.end();
     };
@@ -2031,7 +2116,7 @@ demo('doubling', {
     const v = d.view2({ box: [-3.2, 3.2, -2, 1.5] });
     d.say('$F:S^1\\to S^1$ doubles the angle. In angle coordinates $F$ is just $G(u)=2u$. $F$ is called smooth when all such $G$ are smooth.');
     return t => {
-      if (d.playing) u.value = 1.45 * Math.sin(t * 0.7); const a = u.value, M = [-1.8, 0.35], N = [1.8, 0.35]; v.begin();
+      if (d.playing) u.value = 1.45 * Math.sin(t * 0.7); const a = u.value, M = [-1.8, 0.35], N = [1.8, 0.35]; v.begin(); v.grid(.5, { axes: false });
       for (const [c, lim, n] of [[M, 1.5, 'M'], [N, 3, 'N']]) { v.circle(c, 0.85, { c: 'line', w: 3 }); v.line(curve(s => add(c, [0.85 * Math.cos(s), 0.85 * Math.sin(s)]), -lim, lim), { c: 'deep', w: 4 }); v.text(add(c, [0, 0]), n, { align: 'center', bold: true, size: 20 }); }
       for(const [centre,angle,col] of [[M,a,'blue'],[N,2*a,'orange']]){
         const point=t=>add(centre,[.85*Math.cos(t),.85*Math.sin(t)]);
@@ -2064,11 +2149,11 @@ demo('jacobian', {
       const J = x => add(mul(x[0], c1), mul(x[1], c2)), P = F(p), det = c1[0] * c2[1] - c1[1] * c2[0], H = h.value;
       const reach=Math.max(2.6,...[P,add(P,J(w)),add(P,mul(1/H,sub(F(add(p,mul(H,w))),P)))].flat().map(x=>Math.abs(x)+.4));
       B.box=[-reach,reach,-reach,reach];
-      A.begin();
+      A.begin(); A.grid(.5, { axes: false });
       const g = range(-2, 2, 16);
       for (const s of g) { A.line([[s, -2], [s, 2]], { c: 'blue', w: 1, a: 0.5 }); A.line([[-2, s], [2, s]], { c: 'orange', w: 1, a: 0.5 }); }
       A.circle(p, 0.3, { c: 'green', w: 2.5 }); A.arrow(p, w, { c: 'magenta', w: 4, label: 'v' }); A.dot(add(p, w), { c: 'magenta', r: 5 }); A.dot(p, { r: 7, label: 'p', ly: 16 }); A.title('M'); A.end();
-      B.begin();
+      B.begin(); B.grid(.5, { axes: false });
       for (const s of g) { B.line(curve(t => F([s, t]), -2, 2, 40), { c: 'blue', w: 1, a: 0.5 }); B.line(curve(t => F([t, s]), -2, 2, 40), { c: 'orange', w: 1, a: 0.5 }); }
       B.poly(curve(a => add(P, J([0.3 * Math.cos(a), 0.3 * Math.sin(a)])), 0, TAU, 60), { c: 'green', w: 2.5 });
       B.line(curve(s => F(add(p, mul(s, w))), 0, H, 30), { c: 'muted', w: 2.5 }); B.arrow(P, mul(1 / H, sub(F(add(p, mul(H, w))), P)), { c: 'muted', w: 2.5, a: 0.8 });
@@ -2158,7 +2243,7 @@ demo('sphereRank', {
     return () => {
       const s = Math.sin(a.value), c = Math.cos(a.value), S = Math.sin(b.value), K = Math.cos(b.value), P = sph(a.value, b.value), e1 = [c * K, c * S, -s], e2 = [-s * S, s * K, 0], D = [s * c, -s * s * S, s * s * K, s * s], ok = Math.abs(s) > 1e-10;
       v.begin(); sphereSurface(v); v.axes(1.22); v.arrow(P, mul(0.6, e1), { c: 'blue', w: 4, label: 'F_θ' }); v.arrow(P, mul(0.6, e2), { c: 'orange', w: 4, label: 'F_φ' }); v.dot(P, { r: 6 }); v.end();
-      B.begin(); B.line([[0, 0], [4, 0]], { c: 'muted', w: 1.5 }); ['D₁₂', 'D₁₃', 'D₂₃', 'sum of squares'].forEach((n, i) => { const h = D[i]; B.poly([[i + .2, 0], [i + .8, 0], [i + .8, h], [i + .2, h]], { fill: i === 3 ? 'magenta' : 'deep', fa: 0.75, w: 0 }); B.text([i + .5, h >= 0 ? -0.13 : 0.13], i === 3 ? 'Σ D²' : n, { align: 'center', size: 15 }); B.text([i + .5, h + (h >= 0 ? .12 : -.12)], num(h), { align: 'center', size: 14, c: 'muted' }); }); B.end();
+      B.begin(); B.grid(.5, { axes: false }); B.line([[0, 0], [4, 0]], { c: 'muted', w: 1.5 }); ['D₁₂', 'D₁₃', 'D₂₃', 'sum of squares'].forEach((n, i) => { const h = D[i]; B.poly([[i + .2, 0], [i + .8, 0], [i + .8, h], [i + .2, h]], { fill: i === 3 ? 'magenta' : 'deep', fa: 0.75, w: 0 }); B.text([i + .5, h >= 0 ? -0.13 : 0.13], i === 3 ? 'Σ D²' : n, { align: 'center', size: 15 }); B.text([i + .5, h + (h >= 0 ? .12 : -.12)], num(h), { align: 'center', size: 14, c: 'muted' }); }); B.end();
       o.set(num(s * s, ok && s*s<.01 ? 5 : 2)); r.set(ok ? '2, immersion' : '1, not an immersion here', ok ? 'green' : 'magenta');
       d.say(Math.abs(c) < 1e-10 ? 'On the equator $D_{12}=\\sin\\theta\\cos\\theta=0$. One zero minor proves nothing; another minor is not zero, so the rank is $2$.' : ok ? 'The two arrows are never parallel for $0<\\theta<\\pi$: two independent directions stay independent.' : 'At the pole all $\\phi$ give the same point. That is why the domain is $0<\\theta<\\pi$.');
     };
@@ -2307,7 +2392,7 @@ demo('derivation', {
     d.say("A vector $v=\\alpha'(0)$ <b>is</b> the instruction \"differentiate along me\". Right: the values of $f$ met along the curve, and their slope at $t=0$.");
     return t => {
       const f = fs[k.value][1], n = [-w[1], w[0]], al = s => add(p, add(mul(s, w), mul(bend.value * s * s, n))), e = 1e-4, g = s => f(...al(s)), m = (g(e) - g(-e)) / (2 * e), fx = (f(p[0] + e, p[1]) - f(p[0] - e, p[1])) / (2 * e), fy = (f(p[0], p[1] + e) - f(p[0], p[1] - e)) / (2 * e), s = Math.sin(t);
-      A.begin(); const N = 48; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = 4 / N, x = -2 + i * a, y = -2 + j * a, z = clamp(f(x + a / 2, y + a / 2) / 2.2, -1, 1); A.poly([[x, y], [x + a, y], [x + a, y + a], [x, y + a]], { fill: z > 0 ? 'orange' : 'blue', fa: Math.abs(z)*.47, w: 0 }); }
+      A.begin(); A.grid(.5, { axes: false }); const N = 48; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = 4 / N, x = -2 + i * a, y = -2 + j * a, z = clamp(f(x + a / 2, y + a / 2) / 2.2, -1, 1); A.poly([[x, y], [x + a, y], [x + a, y + a], [x, y + a]], { fill: z > 0 ? 'orange' : 'blue', fa: Math.abs(z)*.47, w: 0 }); }
       A.line(curve(al, -1, 1), { c: 'ink', w: 2.5 }); A.arrow(p, w, { c: 'magenta', w: 4.5, label: 'v' }); A.dot(al(s), { r: 5 }); A.dot(p, { r: 7, label: 'p', ly: 16 }); A.title('M, coloured by f'); A.end();
       const f0 = g(0);
       const reach=Math.max(1.55,...range(-1,1,30).map(u=>Math.abs(g(u)-f0)+.25));
@@ -2463,6 +2548,8 @@ demo('field', {
       ctx.save();ctx.beginPath();ctx.rect(0,top,d.W,d.H-top);ctx.clip();
       ctx.fillStyle=color('panel');ctx.fillRect(0,top,d.W,d.H-top);
       richText(ctx,'f(γ(t))',14,15+top,{size:15,bold:true,c:'magenta'});
+      for(const t of range(-1,1,16))strokePath(ctx,[[point(t,0)[0],top],[point(t,0)[0],d.H]],{c:'line',w:1,a:.5});
+      for(const k of range(0,1,5))strokePath(ctx,[[0,top+k*(d.H-top)],[d.W,top+k*(d.H-top)]],{c:'line',w:1,a:.5});
       for(const t of [-1,0,1]) {
         const x=point(t,0)[0];
         strokePath(ctx,[[x,top+27],[x,d.H-18]],{c:'line',w:1});

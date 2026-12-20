@@ -134,29 +134,43 @@ function icon(name) {
   };
   return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
-// The picture of the site: a torus with a tangent plane and a tangent vector.
-// viewed from height angle e; only the faces that look at us are drawn, far ones first
-function torus() {
-  const R = 1, r = 0.43, e = 0.75, N = 44, K = 20, screen = p => [p[0], -(p[2] * Math.cos(e) + p[1] * Math.sin(e))].map(x => x.toFixed(3)).join(' ');
-  const look = [0, -Math.cos(e), Math.sin(e)], light = unit([-0.45, -0.35, 0.9]);
-  const at = (u, v) => [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
-  const normal = (u, v) => [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)];
-  const path = (points, style) => `<path d="M${points.map(screen).join('L')}" ${style}/>`;
+// The torus of the logo and of the first page, seen from the height angle e.
+const TORUS = (() => {
+  const R = 1, r = 0.43, e = 0.75;
+  return {
+    R, r, look: [0, -Math.cos(e), Math.sin(e)],                         // direction towards the reader
+    at: (u, v) => [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)],
+    normal: (u, v) => [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)],
+    // unit tangent vectors in the directions of u and v
+    tangents: (u, v) => [[-Math.sin(u), Math.cos(u), 0], [-Math.sin(v) * Math.cos(u), -Math.sin(v) * Math.sin(u), Math.cos(v)]],
+    screen: p => [p[0], -(p[2] * Math.cos(e) + p[1] * Math.sin(e))],
+    box: [-1.5, -1.38, 3, 2.62],                                        // left, top, width, height of the logo
+    wide: [-1.78, -1.4, 3.56, 2.66]                                     // the same for the first page: room for the moving plane
+  };
+})();
+
+// The torus as an SVG picture. The logo also shows a tangent plane and a tangent vector.
+function torus(plane = true, box = TORUS.box) {
+  const { R, r, look, at, normal, tangents, screen } = TORUS, N = 44, K = 20, light = unit([-0.45, -0.35, 0.9]);
+  const path = (points, style) => `<path d="M${points.map(p => screen(p).map(x => x.toFixed(3)).join(' ')).join('L')}" ${style}/>`;
   const faces = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) {
     const u = TAU * i / N, v = TAU * j / K, du = TAU / N, dv = TAU / K, mid = at(u + du / 2, v + dv / 2), n = normal(u + du / 2, v + dv / 2);
-    if (dot(n, look) < -0.12) continue;
+    if (dot(n, look) < -0.12) continue;                                  // this face looks away from us
     const s = 0.5 + 0.5 * Math.max(0, dot(n, light)), k = (mid[0] + R + r) / (2 * R + 2 * r);       // brightness, blue to violet
     const c = [[64, 163], [99, 88], [216, 196]].map(([a, b]) => Math.round(255 - (255 - (a + (b - a) * k)) * (1.22 - 0.55 * s)) * (0.55 + 0.45 * s) | 0);
     faces.push([dot(mid, look), path([at(u, v), at(u + du, v), at(u + du, v + dv), at(u, v + dv)], `fill="rgb(${c})" stroke="rgb(${c})" stroke-width=".006"`)]);
   }
-  const u = -2.45, v = 0.8, p = at(u, v), a = [-Math.sin(u), Math.cos(u), 0], b = [-Math.sin(v) * Math.cos(u), -Math.sin(v) * Math.sin(u), Math.cos(v)];
-  const on = (s, t) => add(p, add(mul(s, a), mul(t, b))), q = 0.4, tip = on(0.6, 0.2), [x, y] = screen(p).split(' ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -1.38 3 2.62" aria-hidden="true">${faces.sort((f, g) => f[0] - g[0]).map(f => f[1]).join('')}`
-    + path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#ffc861" fill-opacity=".82" stroke="#b9770e" stroke-width=".014" stroke-linejoin="round"')
-    + path([p, tip], 'stroke="#222" stroke-width=".035" stroke-linecap="round"')
-    + path([on(0.5, 0.24), tip, on(0.54, 0.09)], 'fill="none" stroke="#222" stroke-width=".035" stroke-linecap="round" stroke-linejoin="round"')
-    + `<circle cx="${x}" cy="${y}" r=".045" fill="#222"/></svg>`;
+  let top = '';
+  if (plane) {
+    const u = -2.45, v = 0.8, p = at(u, v), [a, b] = tangents(u, v);
+    const on = (s, t) => add(p, add(mul(s, a), mul(t, b))), q = 0.4, tip = on(0.6, 0.2), [x, y] = screen(p);
+    top = path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#ffc861" fill-opacity=".82" stroke="#b9770e" stroke-width=".014" stroke-linejoin="round"')
+      + path([p, tip], 'stroke="#222" stroke-width=".035" stroke-linecap="round"')
+      + path([on(0.5, 0.24), tip, on(0.54, 0.09)], 'fill="none" stroke="#222" stroke-width=".035" stroke-linecap="round" stroke-linejoin="round"')
+      + `<circle cx="${x}" cy="${y}" r=".045" fill="#222"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" aria-hidden="true">${faces.sort((f, g) => f[0] - g[0]).map(f => f[1]).join('')}${top}</svg>`;
 }
 
 function start() {

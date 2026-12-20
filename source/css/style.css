@@ -251,7 +251,8 @@ body:has(.expanded) { overflow:hidden; }
 .hero .btn.main { background:var(--main); }
 .hero .art { position:relative; }
 .hero .art::before { content:""; position:absolute; inset:4% 2%; z-index:-1; border-radius:50%; background:linear-gradient(120deg,#9558b2,#4063d8); filter:blur(56px); opacity:.34; }
-.hero svg { display:block; width:100%; max-width:400px; height:auto; margin:auto; }
+.hero svg { display:block; width:100%; max-width:500px; height:auto; margin:auto; }
+.hero canvas { position:absolute; inset:0; margin:auto; }
 .parts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr)); gap:1.4rem; margin:1.2rem 0 2rem; }
 .card { padding:1.3rem 1.4rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
 .card .sign { display:inline-grid; place-items:center; min-width:46px; height:46px; padding:0 9px; border-radius:7px; background:color-mix(in srgb,var(--main) 15%,var(--bg)); color:var(--main); }

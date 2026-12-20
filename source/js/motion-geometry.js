@@ -135,7 +135,7 @@ motionLesson('torsionMotion',{
     ['Use the transported vertical vector',H`Y(h)=e^{-ah}\partial_y`,'After moving horizontally, the upward geodesic leg uses the scaled arrow.'],
     ['Compare with the reverse order',H`P_{XY}-P_{YX}=(0,h(e^{-ah}-1))=-h^2T(X,Y)+O(h^3)`,'Two endpoints are separated by the pink gap. The minus sign comes from subtracting the Y-then-X endpoint.']
   ],
-  observe:'This connection has constant commuting connection matrices and zero curvature, yet its torsion is $a\,\partial_y$ on the coordinate pair.',
+  observe:'This connection has constant commuting connection matrices and zero curvature, yet its torsion is $a\\,\\partial_y$ on the coordinate pair.',
   attempt:'Set $a=0$. The two paths then form an ordinary square.',
   parameter:{label:'Connection coefficient $a$',min:-1.25,max:1.25,value:.82},
   setup(d){
@@ -211,10 +211,6 @@ motionLesson('attitudeMotion',{
       const psi=yaw*PI/180,theta=max.value*PI/180*motionEase(t),Y=v=>rotate(v,z,psi);
       const R=v=>Y(rotate(v,direction,theta)), O=[0,0,0], worldAxis=Y(direction);
       V.begin();
-      if(!V.ctx.hideGrid)for(const x of range(-1.5,1.5,12)){
-        V.line([[x,-1.5,-.94],[x,1.5,-.94]],{c:'line',w:1});
-        V.line([[-1.5,x,-.94],[1.5,x,-.94]],{c:'line',w:1});
-      }
       for(const [i,e] of [[1,0,0],[0,1,0],[0,0,1]].entries()){
         V.arrow(O,mul(1.16,e),{c:'muted',w:1.45,a:.65,label:['x','y','z'][i]});
         nearArrow(V,O,mul(1.1,R(e)),['blue','orange','magenta'][i],['b₁','b₂','b₃'][i]);

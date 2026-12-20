@@ -16,8 +16,8 @@ demo('zoom', {
       const k = kind.value, r = 0.55 / 40 ** z.value, flat = ['circle', 'eight', 'eight2'].includes(k);
       if (flat) {
         const [f, ts] = curves[k], p = f(ts[0]), n = ts.length * 2;
-        L.begin(); L.line(curve(f, 0, TAU, 200), { c: 'deep', w: 4 }); L.circle(p, Math.max(r, 0.03), { c: 'magenta', w: 2 }); L.dot(p, { c: 'magenta', r: 5, label: 'x', hollow: cut.value }); L.title('The whole space'); L.end();
-        R.begin(); R.circle([0, 0], 1.1, { c: 'magenta', w: 2, fill: 'bg' });
+        L.begin(); L.grid(.5, { axes: false }); L.line(curve(f, 0, TAU, 200), { c: 'deep', w: 4 }); L.circle(p, Math.max(r, 0.03), { c: 'magenta', w: 2 }); L.dot(p, { c: 'magenta', r: 5, label: 'x', hollow: cut.value }); L.title('The whole space'); L.end();
+        R.begin(); R.grid(.5, { axes: false }); R.circle([0, 0], 1.1, { c: 'magenta', w: 2, fill: 'bg' });
         ts.forEach((t0, i) => [-1, 1].forEach((s, j) => {
           const pts = []; for (let q = 0; q <= 300; q++) { const e = s * r * 1.6 * q / 300, x = mul(1.1 / r, sub(f(t0 + e), p)); if (len(x) > 1.1) break; pts.push(x); }
           R.line(pts, { c: cut.value ? cols[i * 2 + j] : 'deep', w: 5 });
@@ -121,7 +121,7 @@ demo('sphereAtlas', {
     return () => {
       const i = +act.value, f = charts[i][1], P = f(...q);
       input.set(vecText(q));actual.set(vecText(P),'magenta');
-      D.begin(); D.circle([0, 0], 1, { fill: 'bg', c: 'deep', w: 2, dash: [7, 5] });
+      D.begin(); D.grid(.25, { axes: false }); D.circle([0, 0], 1, { fill: 'bg', c: 'deep', w: 2, dash: [7, 5] });
       for (let k = -4; k <= 4; k++) { const a = k / 4.5, h = Math.sqrt(1 - a * a); D.line([[a, -h], [a, h]], { c: 'blue', w: 1.5 }); D.line([[-h, a], [h, a]], { c: 'orange', w: 1.5 }); }
       D.dot(q, { c: 'magenta', r: 7, label: '(u, v)' }); D.title('D: u² + v² < 1'); D.end();
       v.begin(); v.surface((a, b) => sph(a, b), [0, PI, 24], [0, TAU, 48], { paint: (a, b) => { const p = sph(a, b); return charts.some((c, j) => on[j].value && c[2](p) > 0) ? (charts[i][2](p) > 0 && on[i].value ? 'sea' : 'land') : 'magenta'; }, a: 0.86, wa: 0.08 });

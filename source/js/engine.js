@@ -155,8 +155,12 @@ class View2 {
   grid(step = 1, { c = 'line', axes = true, names = ['x', 'y'] } = {}) {
     if(this.ctx.hideGrid)return;
     const a = this.from([this.px[0], this.px[1] + this.px[3]]), b = this.from([this.px[0] + this.px[2], this.px[1]]);
-    for (let x = Math.ceil(a[0] / step) * step; x <= b[0]; x += step) this.line([[x, a[1]], [x, b[1]]], { c, w: 1 });
-    for (let y = Math.ceil(a[1] / step) * step; y <= b[1]; y += step) this.line([[a[0], y], [b[0], y]], { c, w: 1 });
+    const lines = (h, a1) => {
+      for (let x = Math.ceil(a[0] / h) * h; x <= b[0]; x += h) this.line([[x, a[1]], [x, b[1]]], { c, w: 1, a: a1 });
+      for (let y = Math.ceil(a[1] / h) * h; y <= b[1]; y += h) this.line([[a[0], y], [b[0], y]], { c, w: 1, a: a1 });
+    };
+    if (step * this.s > 70) lines(step / 2, 0.5);                          // wide squares get finer lines in between
+    lines(step, 1);
     if (axes) {
       this.line([[a[0], 0], [b[0], 0]], { c: 'muted', w: 1.4 }); this.line([[0, a[1]], [0, b[1]]], { c: 'muted', w: 1.4 });
       const o = this.to([0, 0]);
@@ -171,6 +175,7 @@ class View2 {
 class View3 {
   constructor(demo, { size = 2, center = [0, 0, 0], yaw = 0.7, pitch = 0.45, rect = [0, 0, 1, 1], spin = 0 }) {
     Object.assign(this, { demo, size, center, yaw, pitch, rect, spin }); this.items = []; this.over = [];
+    this.home = center; this.step = [0.25, 0.5, 1, 2].find(h => h >= size / 4) || 2;       // fixed square size of the space grid
   }
   get ctx() { return this.demo.ctx; }
   camera() {
@@ -200,9 +205,27 @@ class View3 {
   facing(p, n) { return dot(n, this.eye) > 0; }   // is a surface point with normal n turned to the viewer?
 
   begin() { this.camera(); this.layout(); this.items = []; this.over = []; }
+  // The space around the object: a grid on the three far sides of a big box (a floor and two walls).
+  // The grid lines are the planes x, y, z = multiples of the step, so they stay still while the object moves.
+  space() {
+    const ctx = this.ctx, [, , w, h] = this.px, o = this.home, names = [0, 1, 2];
+    if (ctx.hideGrid) return;
+    const L = (Math.max(1.5, 1.05 * Math.max(w, h) / Math.min(w, h)) * this.size + len(sub(this.center, o))) / Math.min(1, this.demo.zoom);
+    const far = names.map(i => o[i] - L * (this.eye[i] < 0 ? -1 : 1));     // the side that is turned away from the reader
+    for (const k of names) {
+      const [i, j] = names.filter(n => n !== k), seen = clamp(4 * Math.abs(this.eye[k]), 0, 1);   // a side seen from its edge fades out
+      const at = (s, t) => { const p = []; p[k] = far[k]; p[i] = s; p[j] = t; return this.to(p); };
+      const [s0, s1, t0, t1] = [o[i] - L, o[i] + L, o[j] - L, o[j] + L];
+      strokePath(ctx, [at(s0, t0), at(s1, t0), at(s1, t1), at(s0, t1)], { close: true, fill: 'panel', fa: [0.35, 0, 0.9][k] * seen, c: 'muted', w: 1, a: 0.3 * seen });
+      ctx.beginPath();
+      for (let s = Math.ceil(s0 / this.step) * this.step; s <= s1; s += this.step) { ctx.moveTo(...at(s, t0).slice(0, 2)); ctx.lineTo(...at(s, t1).slice(0, 2)); }
+      for (let t = Math.ceil(t0 / this.step) * this.step; t <= t1; t += this.step) { ctx.moveTo(...at(s0, t).slice(0, 2)); ctx.lineTo(...at(s1, t).slice(0, 2)); }
+      ctx.strokeStyle = color('line', seen); ctx.lineWidth = 1; ctx.stroke();
+    }
+  }
   push(z, fn, top) { (top ? this.over : this.items).push({ z, fn }); }
   end() {
-    const ctx = this.ctx; ctx.save(); ctx.beginPath(); ctx.rect(...this.px); ctx.clip(); beginLabels(ctx,this.px);
+    const ctx = this.ctx; ctx.save(); ctx.beginPath(); ctx.rect(...this.px); ctx.clip(); this.space(); beginLabels(ctx,this.px);
     this.items.sort((a, b) => a.z - b.z).forEach(i => i.fn(ctx));   // far things first
     this.over.forEach(i => i.fn(ctx)); finishLabels(ctx);
     ctx.restore();
@@ -371,7 +394,7 @@ class Demo {
   viewport(rect){
     if(!this.stacked)return rect;
     const [l,t,w,h]=rect;
-    if(this.host.dataset.demo==='cylinder')return [0,l===.2?0:l===0?.44:.72,1,l===.2?.44:.28];
+    if(this.host.dataset.demo==='cylinder')return [0,w===1?0:l===0?.44:.72,1,w===1?.44:.28];
     return [0,l===0?0:.5,1,.5];
   }
   fit() {
@@ -405,12 +428,10 @@ class Demo {
       turnable ? localize('Drag to rotate','Döndürmek için sürükle') : '';
     if(this.hint.textContent!==hint)this.hint.textContent=hint;
     this.canvas.classList.toggle('handles',!!(turnable||movable));
-    // A narrow gutter keeps axes and level lines of neighbouring plots distinct.
-    if(active.length===2 && active[0].rect[2]<1 && active[1].rect[2]<1){
-      const y=this.stacked, edge=active[1].px[y?1:0];
-      const pts=y?[[0,edge],[this.W,edge]]:[[edge,0],[edge,this.H]];
-      strokePath(this.ctx,pts,{c:'panel',w:7});
-      strokePath(this.ctx,pts,{c:'line',w:1});
+    // A narrow gutter keeps the grids of neighbouring pictures distinct.
+    if(active.length>1)for(const [c,w] of [['panel',7],['line',1]])for(const {px:[l,t,wide,high]} of active){
+      if(l>1)strokePath(this.ctx,[[l,t],[l,t+high]],{c,w});
+      if(t>1)strokePath(this.ctx,[[l,t],[l+wide,t]],{c,w});
     }
   }
   destroy() { this.resize.disconnect(); this.seen.disconnect(); }

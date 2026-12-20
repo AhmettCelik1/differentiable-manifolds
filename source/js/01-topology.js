@@ -54,7 +54,7 @@ demo('hausdorff', {
     return () => {
       const R = r.value;
       v.box=kind.value==='plane' ? [-3,3,-1.6,1.6].map((x,i)=>Math.sign(x)*Math.max(Math.abs(x),Math.abs(p[i>>1])+R+.3,Math.abs(q[i>>1])+R+.3)) : [-3,3,-1.6,1.6];
-      v.begin();
+      v.begin(); v.grid(.5, { axes: false });
       if (kind.value === 'plane') {
         const ok = 2 * R <= dist() + 1e-9, c = ok ? 'green' : 'magenta';
         for (const [x, n, l] of [[p, 'p', 'A_p'], [q, 'q', 'A_q']]) { v.circle(x, R, { c, fill: c, fa: 0.16, dash: [7, 5] }); v.dot(x, { r: 7, label: n }); v.text([x[0], x[1] + R + 0.13], l, { align: 'center', c }); }

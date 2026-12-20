@@ -4,7 +4,7 @@ demo('cylinder', {
   title: 'Two charts on the cylinder and the change between them', say: true, ratio: 0.72, max: 620,
   try: ["Move the point slowly past $u_1=0$. The second coordinate jumps, but the jump is at a place that is <b>not in the overlap</b>.", 'Find the two lines on the cylinder that one of the charts misses.'],
   setup(d) {
-    const v = d.view3({ size: 1.75, rect: [0.2, 0, 0.6, 0.58], yaw: 0.5, pitch: 0.4 });
+    const v = d.view3({ size: 1.75, rect: [0, 0, 1, 0.56], yaw: 0.5, pitch: 0.4 });
     const A = d.view2({ box: [-3.6, 3.6, -1.5, 1.5], rect: [0, 0.56, 0.5, 0.44] }), B = d.view2({ box: [-0.5, 6.7, -1.5, 1.5], rect: [0.5, 0.56, 0.5, 0.44] });
     const u = d.slider({ label: 'Angle of the point', min: -PI, max: PI, step: PI/180, value: -PI/3 }), h = d.slider({ label: 'Height $v$', min: -1, max: 1, value: 0.35 });
     const o1 = d.read("$\\psi_1^{-1}(p)=(u_1,v)$"), o2 = d.read('$\\psi_2^{-1}(p)=(u_2,v)$'), o3 = d.read('$\\phi_{12}=\\psi_2^{-1}\\circ\\psi_1$');
@@ -20,7 +20,7 @@ demo('cylinder', {
       v.line([f(PI, -1), f(PI, 1)], { c: 'magenta', w: 4 }); v.line([f(0, -1), f(0, 1)], { c: 'violet', w: 4 });
       v.text(f(PI, 1.25), 'missed by ψ₁', { c: 'magenta', align: 'center', size: 15 }); v.text(f(0, -1.22), 'missed by ψ₂', { c: 'violet', align: 'center', size: 15 }); v.dot(f(a, z), { r: 8, label: 'p' }); v.end();
       for (const [V, lo, hi, mid, x, ok, n, m, lab] of [[A, -PI, PI, 0, a, in1, '(u₁, v)', 'U₁', ['−π', 'π']], [B, 0, TAU, PI, a2, in2, '(u₂, v)', 'U₂', ['0', '2π']]]) {
-        V.begin(); const left = V === A ? 'orange' : 'blue', right = V === A ? 'blue' : 'orange', mc = V === A ? 'violet' : 'magenta', ec = V === A ? 'magenta' : 'violet';
+        V.begin(); V.grid(.5, { axes: false }); const left = V === A ? 'orange' : 'blue', right = V === A ? 'blue' : 'orange', mc = V === A ? 'violet' : 'magenta', ec = V === A ? 'magenta' : 'violet';
         V.poly([[lo, -1], [mid, -1], [mid, 1], [lo, 1]], { fill: left, fa: 0.3, w: 0 }); V.poly([[mid, -1], [hi, -1], [hi, 1], [mid, 1]], { fill: right, fa: 0.3, w: 0 });
         for (const e of [lo, hi]) V.line([[e, -1.1], [e, 1.1]], { c: ec, w: 2.5, dash: [6, 5] }); V.line([[mid, -1], [mid, 1]], { c: mc, w: 3 });
         V.text([lo, -1.28], lab[0], { align: 'center' }); V.text([hi, -1.28], lab[1], { align: 'center' }); if (ok) V.dot([x, z], { r: 8, label: n }); V.text([mid, 1.28], m, { align: 'center', bold: true }); V.end();
@@ -61,7 +61,7 @@ demo('slice', {
     return t => {
       if (d.playing) s.value = (1 - Math.cos(t * 0.8)) / 2; const k = 1 - s.value;
       const f = (a, r) => Math.abs(k) < 1e-3 ? [a * 1.1, r] : [(1 / k + r) * Math.sin(k * a) * lerp(1.1, 1, k), (1 / k + r) * Math.cos(k * a) - 1 / k + k * k];
-      v.begin(); if (k > 0.92) v.line(curve(a => f(a, 0), 1.2, 1.2 + (TAU - 2.4) * 1, 80), { c: 'muted', w: 2, dash: [6, 6], a: (k-.92)/.08 });
+      v.begin(); v.grid(.5, { axes: false }); if (k > 0.92) v.line(curve(a => f(a, 0), 1.2, 1.2 + (TAU - 2.4) * 1, 80), { c: 'muted', w: 2, dash: [6, 6], a: (k-.92)/.08 });
       for (const r of range(-0.4, 0.4, 8)) v.line(curve(a => f(a, r), -1.2, 1.2, 50), { c: 'orange', w: 1.3 }); for (const a of range(-1.2, 1.2, 12)) v.line([f(a, -0.4), f(a, 0.4)], { c: 'blue', w: 1.3 });
       v.line(curve(a => f(a, 0), -1.2, 1.2, 50), { c: 'magenta', w: 5 }); v.dot(f(0.3, 0), { label: 'p', r: 6 }); v.text(f(1.25, 0), k < 0.2 ? 'x̄₂ = 0' : 'S¹', { c: 'magenta', bold: true }); v.end();
     };
@@ -108,7 +108,7 @@ demo('doubling', {
     const v = d.view2({ box: [-3.2, 3.2, -2, 1.5] });
     d.say('$F:S^1\\to S^1$ doubles the angle. In angle coordinates $F$ is just $G(u)=2u$. $F$ is called smooth when all such $G$ are smooth.');
     return t => {
-      if (d.playing) u.value = 1.45 * Math.sin(t * 0.7); const a = u.value, M = [-1.8, 0.35], N = [1.8, 0.35]; v.begin();
+      if (d.playing) u.value = 1.45 * Math.sin(t * 0.7); const a = u.value, M = [-1.8, 0.35], N = [1.8, 0.35]; v.begin(); v.grid(.5, { axes: false });
       for (const [c, lim, n] of [[M, 1.5, 'M'], [N, 3, 'N']]) { v.circle(c, 0.85, { c: 'line', w: 3 }); v.line(curve(s => add(c, [0.85 * Math.cos(s), 0.85 * Math.sin(s)]), -lim, lim), { c: 'deep', w: 4 }); v.text(add(c, [0, 0]), n, { align: 'center', bold: true, size: 20 }); }
       for(const [centre,angle,col] of [[M,a,'blue'],[N,2*a,'orange']]){
         const point=t=>add(centre,[.85*Math.cos(t),.85*Math.sin(t)]);
@@ -141,11 +141,11 @@ demo('jacobian', {
       const J = x => add(mul(x[0], c1), mul(x[1], c2)), P = F(p), det = c1[0] * c2[1] - c1[1] * c2[0], H = h.value;
       const reach=Math.max(2.6,...[P,add(P,J(w)),add(P,mul(1/H,sub(F(add(p,mul(H,w))),P)))].flat().map(x=>Math.abs(x)+.4));
       B.box=[-reach,reach,-reach,reach];
-      A.begin();
+      A.begin(); A.grid(.5, { axes: false });
       const g = range(-2, 2, 16);
       for (const s of g) { A.line([[s, -2], [s, 2]], { c: 'blue', w: 1, a: 0.5 }); A.line([[-2, s], [2, s]], { c: 'orange', w: 1, a: 0.5 }); }
       A.circle(p, 0.3, { c: 'green', w: 2.5 }); A.arrow(p, w, { c: 'magenta', w: 4, label: 'v' }); A.dot(add(p, w), { c: 'magenta', r: 5 }); A.dot(p, { r: 7, label: 'p', ly: 16 }); A.title('M'); A.end();
-      B.begin();
+      B.begin(); B.grid(.5, { axes: false });
       for (const s of g) { B.line(curve(t => F([s, t]), -2, 2, 40), { c: 'blue', w: 1, a: 0.5 }); B.line(curve(t => F([t, s]), -2, 2, 40), { c: 'orange', w: 1, a: 0.5 }); }
       B.poly(curve(a => add(P, J([0.3 * Math.cos(a), 0.3 * Math.sin(a)])), 0, TAU, 60), { c: 'green', w: 2.5 });
       B.line(curve(s => F(add(p, mul(s, w))), 0, H, 30), { c: 'muted', w: 2.5 }); B.arrow(P, mul(1 / H, sub(F(add(p, mul(H, w))), P)), { c: 'muted', w: 2.5, a: 0.8 });
@@ -235,7 +235,7 @@ demo('sphereRank', {
     return () => {
       const s = Math.sin(a.value), c = Math.cos(a.value), S = Math.sin(b.value), K = Math.cos(b.value), P = sph(a.value, b.value), e1 = [c * K, c * S, -s], e2 = [-s * S, s * K, 0], D = [s * c, -s * s * S, s * s * K, s * s], ok = Math.abs(s) > 1e-10;
       v.begin(); sphereSurface(v); v.axes(1.22); v.arrow(P, mul(0.6, e1), { c: 'blue', w: 4, label: 'F_θ' }); v.arrow(P, mul(0.6, e2), { c: 'orange', w: 4, label: 'F_φ' }); v.dot(P, { r: 6 }); v.end();
-      B.begin(); B.line([[0, 0], [4, 0]], { c: 'muted', w: 1.5 }); ['D₁₂', 'D₁₃', 'D₂₃', 'sum of squares'].forEach((n, i) => { const h = D[i]; B.poly([[i + .2, 0], [i + .8, 0], [i + .8, h], [i + .2, h]], { fill: i === 3 ? 'magenta' : 'deep', fa: 0.75, w: 0 }); B.text([i + .5, h >= 0 ? -0.13 : 0.13], i === 3 ? 'Σ D²' : n, { align: 'center', size: 15 }); B.text([i + .5, h + (h >= 0 ? .12 : -.12)], num(h), { align: 'center', size: 14, c: 'muted' }); }); B.end();
+      B.begin(); B.grid(.5, { axes: false }); B.line([[0, 0], [4, 0]], { c: 'muted', w: 1.5 }); ['D₁₂', 'D₁₃', 'D₂₃', 'sum of squares'].forEach((n, i) => { const h = D[i]; B.poly([[i + .2, 0], [i + .8, 0], [i + .8, h], [i + .2, h]], { fill: i === 3 ? 'magenta' : 'deep', fa: 0.75, w: 0 }); B.text([i + .5, h >= 0 ? -0.13 : 0.13], i === 3 ? 'Σ D²' : n, { align: 'center', size: 15 }); B.text([i + .5, h + (h >= 0 ? .12 : -.12)], num(h), { align: 'center', size: 14, c: 'muted' }); }); B.end();
       o.set(num(s * s, ok && s*s<.01 ? 5 : 2)); r.set(ok ? '2, immersion' : '1, not an immersion here', ok ? 'green' : 'magenta');
       d.say(Math.abs(c) < 1e-10 ? 'On the equator $D_{12}=\\sin\\theta\\cos\\theta=0$. One zero minor proves nothing; another minor is not zero, so the rank is $2$.' : ok ? 'The two arrows are never parallel for $0<\\theta<\\pi$: two independent directions stay independent.' : 'At the pole all $\\phi$ give the same point. That is why the domain is $0<\\theta<\\pi$.');
     };

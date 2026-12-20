@@ -67,7 +67,7 @@ demo('derivation', {
     d.say("A vector $v=\\alpha'(0)$ <b>is</b> the instruction \"differentiate along me\". Right: the values of $f$ met along the curve, and their slope at $t=0$.");
     return t => {
       const f = fs[k.value][1], n = [-w[1], w[0]], al = s => add(p, add(mul(s, w), mul(bend.value * s * s, n))), e = 1e-4, g = s => f(...al(s)), m = (g(e) - g(-e)) / (2 * e), fx = (f(p[0] + e, p[1]) - f(p[0] - e, p[1])) / (2 * e), fy = (f(p[0], p[1] + e) - f(p[0], p[1] - e)) / (2 * e), s = Math.sin(t);
-      A.begin(); const N = 48; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = 4 / N, x = -2 + i * a, y = -2 + j * a, z = clamp(f(x + a / 2, y + a / 2) / 2.2, -1, 1); A.poly([[x, y], [x + a, y], [x + a, y + a], [x, y + a]], { fill: z > 0 ? 'orange' : 'blue', fa: Math.abs(z)*.47, w: 0 }); }
+      A.begin(); A.grid(.5, { axes: false }); const N = 48; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = 4 / N, x = -2 + i * a, y = -2 + j * a, z = clamp(f(x + a / 2, y + a / 2) / 2.2, -1, 1); A.poly([[x, y], [x + a, y], [x + a, y + a], [x, y + a]], { fill: z > 0 ? 'orange' : 'blue', fa: Math.abs(z)*.47, w: 0 }); }
       A.line(curve(al, -1, 1), { c: 'ink', w: 2.5 }); A.arrow(p, w, { c: 'magenta', w: 4.5, label: 'v' }); A.dot(al(s), { r: 5 }); A.dot(p, { r: 7, label: 'p', ly: 16 }); A.title('M, coloured by f'); A.end();
       const f0 = g(0);
       const reach=Math.max(1.55,...range(-1,1,30).map(u=>Math.abs(g(u)-f0)+.25));

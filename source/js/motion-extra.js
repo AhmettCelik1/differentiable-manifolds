@@ -17,6 +17,7 @@ motionLesson('atlasMotion',{
       const n=[p[0]/(1-z),p[1]/(1-z),0],s=[p[0]/(1+z),p[1]/(1+z),0];
       v.size=1.43+.8*Math.max(len(n),len(s));
       v.begin();sphereSurface(v,{a:.63,wa:.14});
+      v.poly([[-3,-3,0],[3,-3,0],[3,3,0],[-3,3,0]],{fill:'land',fa:.3,c:'muted',w:1,a:.5,lift:-9});   // the plane of both charts
       if(!v.ctx.hideGrid)for(const q of range(-3,3,12)){
         v.line([[q,-3,0],[q,3,0]],{c:'muted',w:.75,a:.32});
         v.line([[-3,q,0],[3,q,0]],{c:'muted',w:.75,a:.32});
