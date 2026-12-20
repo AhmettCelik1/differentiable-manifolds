@@ -50,7 +50,7 @@ motionLesson('transitionMotion',{
   stages:[
     ['Start in the blue disk',H`${blue('(u,v)')}=(x,y)`,'The first chart forgets z on the upper hemisphere.'],
     ['Lift back to the sphere',H`${pink('p')}=(u,v,\sqrt{1-u^2-v^2})`,'The moving dot recovers the point where x and z are positive.'],
-    ['Project to orange coordinates',H`\psi_2^{-1}\psi_1(u,v)=${orange(H`(v,\sqrt{1-u^2-v^2})`)}`,'The second chart forgets x. Both coordinates refer to the same point.']
+    ['Project to orange coordinates',H`\psi_5^{-1}\psi_1(u,v)=${orange(H`(v,\sqrt{1-u^2-v^2})`)}`,'Chart 5 forgets x. Both pairs of coordinates refer to the same point.']
   ],
   observe:'The transition is a lift followed by a projection. Follow the green dot and compare the two coordinate pairs.',
   attempt:'Change $v$ and repeat the lift. The positive square root comes from the chosen hemisphere.',

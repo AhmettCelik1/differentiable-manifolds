@@ -270,7 +270,7 @@ body:has(.expanded) { overflow:hidden; }
 .hero .art { position:relative; }
 .hero .art::before { content:""; position:absolute; inset:4% 2%; z-index:-1; border-radius:50%; background:linear-gradient(120deg,#9558b2,#4063d8); filter:blur(56px); opacity:.34; }
 .hero svg { display:block; width:100%; max-width:500px; height:auto; margin:auto; }
-.hero canvas { position:absolute; inset:0; margin:auto; }
+.hero canvas { position:absolute; inset:0; width:100%; height:100%; max-width:500px; margin:auto; }
 .parts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr)); gap:1.4rem; margin:1.2rem 0 2rem; }
 .card { padding:1.3rem 1.4rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
 .card .sign { display:inline-grid; place-items:center; min-width:46px; height:46px; padding:0 9px; border-radius:7px; background:color-mix(in srgb,var(--main) 15%,var(--bg)); color:var(--main); }
@@ -306,7 +306,7 @@ body:has(.expanded) { overflow:hidden; }
   h2 { font-size:1.4rem; }
   .hero { grid-template-columns:1fr; gap:1rem; padding:1.4rem 0 2rem; }
   .hero .art { order:-1; }
-  .hero svg { max-width:240px; }
+  .hero svg, .hero canvas { max-width:240px; }
   .demo:not([data-demo=whole]) > h3, .demo .tools { grid-column:1 / -1; }
   .demo > h3 { border-bottom:0; }
   .demo:not([data-demo=whole]) .controls { grid-template-columns:1fr; }
@@ -1096,7 +1096,7 @@ function prepareReading(main) {
 </script>
 <script>
 // Written by lecture_notes/digital_notebook/build.py: first page, last page and title of every notebook section.
-window.NOTEBOOK_PAGES = {"tr": {"1": [2, 3, "Topolojik Uzaylar ve Metrik Uzaylar"], "2": [3, 6, "Topolojik Manifoldlar"], "3": [6, 7, "Harita ve Atlas"], "4": [7, 9, "Ek Notlar: Düzgün (Smooth) Manifoldlar"], "5": [9, 10, "Ek Notlar: SO(3) Lie Grubu Üzerinde Türevler"], "6": [10, 13, "Manifold Üzerinde Diferansiyellenebilir Yapı"], "7": [13, 15, "Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü"], "8": [15, 16, "İmmersiyon, Gömme ve Submersiyon"], "9": [16, 19, "Tanjant Vektör ve Tanjant Uzay"], "10": [19, 20, "Vektör Alanları, Dual Uzay ve 1-Formlar"], "11": [20, 24, "Tensörler"], "12": [24, 25, "Lie Parantez Operatörü"], "13": [25, 27, "Tekrar Notları (I)"], "14": [27, 28, "Diferansiyellenebilir Manifoldlar (Özet)"], "15": [28, 28, "Lie Parantezi: Yerel İfade ve φ-Bağlı Vektör Alanları"], "16": [28, 32, "1-Parametreli Dönüşüm Grupları ve Lie Türevi"], "17": [32, 45, "Tekrar Notları (II)"], "17.1": [32, 33, "Topolojik manifold"], "17.2": [33, 35, "Diferansiyellenebilir yapı"], "17.3": [35, 36, "Tanımlar ve anlamları"], "17.4": [36, 39, "Türev dönüşümü, immersiyon, submersiyon"], "17.5": [39, 41, "Teğet vektör, teğet uzay, vektör alanı"], "17.6": [41, 42, "Dual uzay ve 1-formlar"], "17.7": [42, 44, "Tensörler"], "17.8": [44, 45, "Afin konneksiyon (giriş), Lie parantezi, Lie türevi"], "18": [45, 50, "Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik"], "18.1": [45, 46, "Lie türevi"], "18.2": [46, 47, "Afin konneksiyon ve kovaryant türev"], "18.3": [47, 49, "Torsiyon ve eğrilik"], "18.4": [49, 50, "Bianchi özdeşlikleri"]}, "en": {"1": [2, 3, "Topological Spaces and Metric Spaces"], "2": [3, 6, "Topological Manifolds"], "3": [6, 7, "Charts and Atlases"], "4": [7, 9, "Additional Notes: Smooth Manifolds"], "5": [9, 10, "Additional Notes: Derivatives on the Lie Group SO(3)"], "6": [10, 13, "Differentiable Structure on a Manifold"], "7": [13, 14, "Maps between Manifolds and the Derivative Map"], "8": [14, 16, "Immersion, Embedding and Submersion"], "9": [16, 18, "Tangent Vectors and the Tangent Space"], "10": [18, 20, "Vector Fields, the Dual Space and 1-Forms"], "11": [20, 23, "Tensors"], "12": [23, 25, "The Lie Bracket Operator"], "13": [25, 27, "Review Notes (I)"], "14": [27, 27, "Differentiable Manifolds (Summary)"], "15": [27, 28, "The Lie Bracket: Local Expression and φ-Related Vector Fields"], "16": [28, 31, "1-Parameter Groups of Transformations and the Lie Derivative"], "17": [31, 45, "Review Notes (II)"], "17.1": [31, 32, "Topological manifold"], "17.2": [32, 34, "Differentiable structure"], "17.3": [34, 36, "Definitions and their meanings"], "17.4": [36, 38, "Derivative map, immersion, submersion"], "17.5": [38, 41, "Tangent vector, tangent space, vector field"], "17.6": [41, 42, "Dual space and 1-forms"], "17.7": [42, 43, "Tensors"], "17.8": [43, 45, "Affine connection (introduction), Lie bracket, Lie derivative"], "18": [45, 49, "Lie Derivative, Affine Connection, Torsion and Curvature"], "18.1": [45, 45, "Lie derivative"], "18.2": [45, 46, "Affine connection and covariant derivative"], "18.3": [46, 48, "Torsion and curvature"], "18.4": [48, 49, "Bianchi identities"]}};
+window.NOTEBOOK_PAGES = {"tr": {"1": [2, 3, "Topolojik Uzaylar ve Metrik Uzaylar"], "2": [3, 6, "Topolojik Manifoldlar"], "3": [6, 7, "Harita ve Atlas"], "4": [7, 9, "Ek Notlar: Düzgün (Smooth) Manifoldlar"], "5": [9, 10, "Ek Notlar: SO(3) Lie Grubu Üzerinde Türevler"], "6": [10, 13, "Manifold Üzerinde Diferansiyellenebilir Yapı"], "7": [13, 15, "Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü"], "8": [15, 16, "İmmersiyon, Gömme ve Submersiyon"], "9": [16, 19, "Tanjant Vektör ve Tanjant Uzay"], "10": [19, 20, "Vektör Alanları, Dual Uzay ve 1-Formlar"], "11": [20, 24, "Tensörler"], "12": [24, 25, "Lie Parantez Operatörü"], "13": [25, 27, "Tekrar Notları (I)"], "14": [27, 28, "Diferansiyellenebilir Manifoldlar (Özet)"], "15": [28, 28, "Lie Parantezi: Yerel İfade ve φ-Bağlı Vektör Alanları"], "16": [28, 32, "1-Parametreli Dönüşüm Grupları ve Lie Türevi"], "17": [32, 45, "Tekrar Notları (II)"], "17.1": [32, 33, "Topolojik manifold"], "17.2": [33, 35, "Diferansiyellenebilir yapı"], "17.3": [35, 36, "Tanımlar ve anlamları"], "17.4": [36, 39, "Türev dönüşümü, immersiyon, submersiyon"], "17.5": [39, 42, "Teğet vektör, teğet uzay, vektör alanı"], "17.6": [42, 42, "Dual uzay ve 1-formlar"], "17.7": [42, 44, "Tensörler"], "17.8": [44, 45, "Afin konneksiyon (giriş), Lie parantezi, Lie türevi"], "18": [45, 50, "Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik"], "18.1": [45, 46, "Lie türevi"], "18.2": [46, 47, "Afin konneksiyon ve kovaryant türev"], "18.3": [47, 49, "Torsiyon ve eğrilik"], "18.4": [49, 50, "Bianchi özdeşlikleri"]}, "en": {"1": [2, 3, "Topological Spaces and Metric Spaces"], "2": [3, 6, "Topological Manifolds"], "3": [6, 7, "Charts and Atlases"], "4": [7, 9, "Additional Notes: Smooth Manifolds"], "5": [9, 10, "Additional Notes: Derivatives on the Lie Group SO(3)"], "6": [10, 13, "Differentiable Structure on a Manifold"], "7": [13, 15, "Maps between Manifolds and the Derivative Map"], "8": [15, 16, "Immersion, Embedding and Submersion"], "9": [16, 19, "Tangent Vectors and the Tangent Space"], "10": [19, 20, "Vector Fields, the Dual Space and 1-Forms"], "11": [20, 24, "Tensors"], "12": [24, 25, "The Lie Bracket Operator"], "13": [25, 27, "Review Notes (I)"], "14": [27, 28, "Differentiable Manifolds (Summary)"], "15": [28, 28, "The Lie Bracket: Local Expression and φ-Related Vector Fields"], "16": [28, 31, "1-Parameter Groups of Transformations and the Lie Derivative"], "17": [31, 45, "Review Notes (II)"], "17.1": [31, 33, "Topological manifold"], "17.2": [33, 35, "Differentiable structure"], "17.3": [35, 36, "Definitions and their meanings"], "17.4": [36, 39, "Derivative map, immersion, submersion"], "17.5": [39, 41, "Tangent vector, tangent space, vector field"], "17.6": [41, 42, "Dual space and 1-forms"], "17.7": [42, 44, "Tensors"], "17.8": [44, 45, "Affine connection (introduction), Lie bracket, Lie derivative"], "18": [45, 50, "Lie Derivative, Affine Connection, Torsion and Curvature"], "18.1": [45, 46, "Lie derivative"], "18.2": [46, 47, "Affine connection and covariant derivative"], "18.3": [47, 48, "Torsion and curvature"], "18.4": [48, 50, "Bianchi identities"]}};
 
 </script>
 <script>
@@ -1567,9 +1567,9 @@ WIDGETS.torusFlow = host => {
     ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X - a * h - b * h * 0.5, Y - b * h + a * h * 0.5); ctx.lineTo(X - a * h + b * h * 0.5, Y - b * h - a * h * 0.5); ctx.fill();
   }
   function draw() {
-    const w = host.querySelector('svg').clientWidth, k = Math.min(devicePixelRatio || 1, 2), h = w * box[3] / box[2];
+    const w = host.querySelector('svg').getBoundingClientRect().width, k = Math.min(devicePixelRatio || 1, 2), h = w * box[3] / box[2];
     if (!w) return;
-    if (canvas.width !== Math.round(w * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; }
+    if (canvas.width !== Math.round(w * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); }
     ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); scale = w / box[2];
     // the vector field: arrows fade out where the surface turns away from us
     for (let j = 0; j < 9; j++) for (let i = 0; i < 13; i++) {
@@ -1589,8 +1589,23 @@ WIDGETS.torusFlow = host => {
     arrow(p, mul(0.6, field(u, v)), '#222', w * 0.011, w * 0.05);
     ctx.beginPath(); ctx.arc(...px(p), w * 0.0145, 0, TAU); ctx.fillStyle = '#222'; ctx.fill();
   }
-  // "live" is the list of everything that moves on the open page
-  live.push({ destroy() {}, frame(dt) { if (!calm.matches) time += dt; draw(); } });   // stands still if the reader turned animations off
+  let visible=false, dirty=true;
+  const intersection=new IntersectionObserver(entries=>{
+    visible=entries.at(-1).isIntersecting;
+    dirty=true;
+  });
+  const resize=new ResizeObserver(()=>{dirty=true;});
+  intersection.observe(host);
+  resize.observe(host);
+  live.push({
+    destroy(){intersection.disconnect();resize.disconnect();},
+    frame(dt){
+      if(!visible || document.hidden)return;
+      const moving=!calm.matches;
+      if(moving)time+=dt;
+      if(moving||dirty){draw();dirty=false;}
+    }
+  });
 };
 
 // top of the first page: title, short text, two buttons and the picture
@@ -1745,7 +1760,7 @@ demo('homeo', {
 
 demo('stereo', {
   title: 'Stereographic projection: a sphere without one point is a plane', say: true, ratio: 0.66,
-  try: ["Drag the point $P'$ in the plane far away. Where does $P$ go?", 'Turn on the grid: straight lines of the plane become circles through the removed point.', 'Look at $t$: it is the ratio $r/R$ from the notebook.'],
+  try: ["Drag the point $P'$ in the plane far away. Where does $P$ go?", localize('Turn on the grid. Straight lines of the plane become circles with the projection point deleted.','Izgarayı açın. Düzlemdeki doğrular, izdüşüm noktası çıkarılmış çemberlere dönüşür.'), localize('When $R>0$, compare $t$ with the ratio $r/R$. At the south pole the ratio is undefined, but the line parameter is $t=1$.','$R>0$ iken $t$ ile $r/R$ oranını karşılaştırın. Güney kutbunda oran tanımsızdır ve doğru parametresi $t=1$ olur.')],
   setup(d) {
     const v = d.view3({ size: 2.5, center: [0.2, 0, 0.75], yaw: 0.55, pitch: 0.32 });
     const a = d.slider({ label: '$a$', min: -4, max: 4, value: -1.3 }), b = d.slider({ label: '$b$', min: -4, max: 4, value: 2.2 });
@@ -2933,7 +2948,7 @@ chapter({
 ${refs(['16'], '§19.2')}
 <p class="lead">A vector field tells every point which velocity to take. If all points obey for the time $t$, the whole manifold moves. This motion $\varphi_t$ and the field $X$ contain the same information.</p>
 ${fig('flow')}
-${defn('1-parameter group of diffeomorphisms', H`<p>A smooth map $\varphi:\R\times M\to M$, $(t,p)\mapsto\varphi_t(p)$ with</p><ul><li>$\varphi_0(p)=p$,</li><li>$\varphi_s\circ\varphi_t=\varphi_{s+t}$.</li></ul><p>Then $\varphi_t^{-1}=\varphi_{-t}$, so every $\varphi_t$ is a diffeomorphism. If $t$ is allowed only in an interval, we say <b>local</b> 1-parameter group.</p>`)}
+${defn('1-parameter group of diffeomorphisms', H`<p>A smooth map $\varphi:\R\times M\to M$, $(t,p)\mapsto\varphi_t(p)$ with</p><ul><li>$\varphi_0(p)=p$,</li><li>$\varphi_s\circ\varphi_t=\varphi_{s+t}$.</li></ul><p>Then $\varphi_t^{-1}=\varphi_{-t}$, so every $\varphi_t$ is a diffeomorphism. A <b>local flow</b> is defined on an open subset of $\R\times M$ containing $\{0\}\times M$. Its group law holds wherever both sides are defined.</p>`)}
 <h2>From the flow to the field and back</h2>
 $$X_pf=\frac{d}{dt}f(\varphi_t(p))\Big|_{t=0}=\lim_{t\to0}\frac1t\big[f(\varphi_t(p))-f(p)\big]$$
 <p>The path $\gamma_p(t)=\varphi_t(p)$ is the <b>orbit</b> of $p$. It is an <b>integral curve</b> of $X$: $\gamma_p'(t)=X(\gamma_p(t))$. In the other direction, every field $X$ has a local flow around each point.</p>
@@ -2989,7 +3004,7 @@ chapter({
   id: 'lie-derivative', part: 'Motion', title: 'The Lie derivative', idea: 'Differentiate any tensor along a flow.',
   html: H`
 <h1>The Lie derivative</h1>
-${refs(['16', '18.1'])}
+${refs(['16', '18', '18.1'])}
 <p class="lead">To differentiate a vector field we must compare arrows at two different points, and these live in two different tangent spaces. First solution: let the flow of $X$ carry one arrow to the other point.</p>
 ${fig('lieder')}
 ${defn('Lie derivative', H`<p>Let $\varphi_t$ be the flow of $X$ and $\Phi$ a tensor field. With $\widetilde\varphi_t$ the induced map that carries tensors from $\varphi_t^{-1}(p)$ to $p$:</p>$$(\Lie_X\Phi)_p=\lim_{t\to0}\frac1t\big[\Phi_p-(\widetilde\varphi_t\Phi)_p\big].$$`)}
@@ -3345,7 +3360,7 @@ ${refs(['5'])}
 <p>Follow a single axis. The faint frame shows the original orientation, the solid frame the changed one. The magenta arrow marks the rotation axis. Compare both panels after changing $R_1$.</p>
 ${fig('so3')}
 <p>The error readout is the Frobenius norm of the difference of the two rotation matrices. A zero reading means that all three output basis vectors agree to the displayed precision.</p>
-${ex(H`$\partial R_2/\partial R_0$ for $R_2=R_1R_0$`, H`<ol><li><b>Disturb the input</b> from the left: $R_0^+=\exp(\hat\omega)R_0$, so $R_2^+=R_1\exp(\hat\omega)R_0$.</li><li><b>Define the output change:</b> $R_2^+=\exp(\hat\varepsilon)R_2$.</li><li><b>Solve:</b> $\exp(\hat\varepsilon)=R_1\exp(\hat\omega)R_0(R_1R_0)^{-1}=R_1\exp(\hat\omega)R_1^{-1}$.</li><li><b>Adjoint identity:</b> $R_1\exp(\hat\omega)R_1^{-1}=\exp\big((\Ad_{R_1}\omega)^\wedge\big)$, so $\varepsilon=\Ad_{R_1}\omega$.</li><li>For $SO(3)$, $\Ad_R=R$. Hence</li></ol>$$\pd{R_2}{R_0}=\pd{\varepsilon}{\omega}\Big|_{\omega=0}=R_1 .$$`)}
+${ex(H`$\partial R_2/\partial R_0$ for $R_2=R_1R_0$`, H`<ol><li><b>Disturb the input</b> from the left: $R_0^+=\exp(\hat\omega)R_0$, so $R_2^+=R_1\exp(\hat\omega)R_0$.</li><li><b>Define the output change:</b> $R_2^+=\exp(\hat\varepsilon)R_2$.</li><li><b>Solve:</b> $\exp(\hat\varepsilon)=R_1\exp(\hat\omega)R_0(R_1R_0)^{-1}=R_1\exp(\hat\omega)R_1^{-1}$.</li><li><b>Adjoint identity:</b> $R_1\exp(\hat\omega)R_1^{-1}=\exp\big((\Ad_{R_1}\omega)^\wedge\big)$, so $\varepsilon=\Ad_{R_1}\omega$ for small perturbations, where the exponential is injective.</li><li>For $SO(3)$, $\Ad_R=R$. Hence</li></ol>$$\pd{R_2}{R_0}=\pd{\varepsilon}{\omega}\Big|_{\omega=0}=R_1 .$$`)}
 ${ex(H`$\partial R_2/\partial R_1$`, H`<p>$R_2^+=\exp(\hat\omega_1)R_1R_0=\exp(\hat\omega_1)R_2$. So $\varepsilon=\omega_1$ and $\pd{R_2}{R_1}=I$.</p>`)}
 <p>In the language of Chapter 5: the derivative of a map between manifolds is the derivative of the <b>output tangent coordinates</b> with respect to the <b>input tangent coordinates</b>.</p>
 ${note(H`<p>$\hat\omega$ (or $[\omega]_\times$) is the skew-symmetric matrix of the vector $\omega$: $\hat\omega v=\omega\times v$. $\exp(\hat\omega)$ is the rotation about the axis $\omega$ by the angle $|\omega|$. So the tangent space is flat like $\R^3$, and $\exp$ leads from this flat space to the set of rotations.</p><p>Do not mix left and right multiplication: the results ($R_1$ and $I$) look like this because we disturb <b>from the left</b>.</p>`)}
@@ -3749,7 +3764,7 @@ motionLesson('transitionMotion',{
   stages:[
     ['Start in the blue disk',H`${blue('(u,v)')}=(x,y)`,'The first chart forgets z on the upper hemisphere.'],
     ['Lift back to the sphere',H`${pink('p')}=(u,v,\sqrt{1-u^2-v^2})`,'The moving dot recovers the point where x and z are positive.'],
-    ['Project to orange coordinates',H`\psi_2^{-1}\psi_1(u,v)=${orange(H`(v,\sqrt{1-u^2-v^2})`)}`,'The second chart forgets x. Both coordinates refer to the same point.']
+    ['Project to orange coordinates',H`\psi_5^{-1}\psi_1(u,v)=${orange(H`(v,\sqrt{1-u^2-v^2})`)}`,'Chart 5 forgets x. Both pairs of coordinates refer to the same point.']
   ],
   observe:'The transition is a lift followed by a projection. Follow the green dot and compare the two coordinate pairs.',
   attempt:'Change $v$ and repeat the lift. The positive square root comes from the chosen hemisphere.',

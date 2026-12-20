@@ -154,7 +154,7 @@ chapter({
 ${refs(['16'], '§19.2')}
 <p class="lead">A vector field tells every point which velocity to take. If all points obey for the time $t$, the whole manifold moves. This motion $\varphi_t$ and the field $X$ contain the same information.</p>
 ${fig('flow')}
-${defn('1-parameter group of diffeomorphisms', H`<p>A smooth map $\varphi:\R\times M\to M$, $(t,p)\mapsto\varphi_t(p)$ with</p><ul><li>$\varphi_0(p)=p$,</li><li>$\varphi_s\circ\varphi_t=\varphi_{s+t}$.</li></ul><p>Then $\varphi_t^{-1}=\varphi_{-t}$, so every $\varphi_t$ is a diffeomorphism. If $t$ is allowed only in an interval, we say <b>local</b> 1-parameter group.</p>`)}
+${defn('1-parameter group of diffeomorphisms', H`<p>A smooth map $\varphi:\R\times M\to M$, $(t,p)\mapsto\varphi_t(p)$ with</p><ul><li>$\varphi_0(p)=p$,</li><li>$\varphi_s\circ\varphi_t=\varphi_{s+t}$.</li></ul><p>Then $\varphi_t^{-1}=\varphi_{-t}$, so every $\varphi_t$ is a diffeomorphism. A <b>local flow</b> is defined on an open subset of $\R\times M$ containing $\{0\}\times M$. Its group law holds wherever both sides are defined.</p>`)}
 <h2>From the flow to the field and back</h2>
 $$X_pf=\frac{d}{dt}f(\varphi_t(p))\Big|_{t=0}=\lim_{t\to0}\frac1t\big[f(\varphi_t(p))-f(p)\big]$$
 <p>The path $\gamma_p(t)=\varphi_t(p)$ is the <b>orbit</b> of $p$. It is an <b>integral curve</b> of $X$: $\gamma_p'(t)=X(\gamma_p(t))$. In the other direction, every field $X$ has a local flow around each point.</p>
@@ -210,7 +210,7 @@ chapter({
   id: 'lie-derivative', part: 'Motion', title: 'The Lie derivative', idea: 'Differentiate any tensor along a flow.',
   html: H`
 <h1>The Lie derivative</h1>
-${refs(['16', '18.1'])}
+${refs(['16', '18', '18.1'])}
 <p class="lead">To differentiate a vector field we must compare arrows at two different points, and these live in two different tangent spaces. First solution: let the flow of $X$ carry one arrow to the other point.</p>
 ${fig('lieder')}
 ${defn('Lie derivative', H`<p>Let $\varphi_t$ be the flow of $X$ and $\Phi$ a tensor field. With $\widetilde\varphi_t$ the induced map that carries tensors from $\varphi_t^{-1}(p)$ to $p$:</p>$$(\Lie_X\Phi)_p=\lim_{t\to0}\frac1t\big[\Phi_p-(\widetilde\varphi_t\Phi)_p\big].$$`)}

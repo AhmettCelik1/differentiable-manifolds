@@ -134,9 +134,9 @@ WIDGETS.torusFlow = host => {
     ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X - a * h - b * h * 0.5, Y - b * h + a * h * 0.5); ctx.lineTo(X - a * h + b * h * 0.5, Y - b * h - a * h * 0.5); ctx.fill();
   }
   function draw() {
-    const w = host.querySelector('svg').clientWidth, k = Math.min(devicePixelRatio || 1, 2), h = w * box[3] / box[2];
+    const w = host.querySelector('svg').getBoundingClientRect().width, k = Math.min(devicePixelRatio || 1, 2), h = w * box[3] / box[2];
     if (!w) return;
-    if (canvas.width !== Math.round(w * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; }
+    if (canvas.width !== Math.round(w * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); }
     ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); scale = w / box[2];
     // the vector field: arrows fade out where the surface turns away from us
     for (let j = 0; j < 9; j++) for (let i = 0; i < 13; i++) {
@@ -156,8 +156,23 @@ WIDGETS.torusFlow = host => {
     arrow(p, mul(0.6, field(u, v)), '#222', w * 0.011, w * 0.05);
     ctx.beginPath(); ctx.arc(...px(p), w * 0.0145, 0, TAU); ctx.fillStyle = '#222'; ctx.fill();
   }
-  // "live" is the list of everything that moves on the open page
-  live.push({ destroy() {}, frame(dt) { if (!calm.matches) time += dt; draw(); } });   // stands still if the reader turned animations off
+  let visible=false, dirty=true;
+  const intersection=new IntersectionObserver(entries=>{
+    visible=entries.at(-1).isIntersecting;
+    dirty=true;
+  });
+  const resize=new ResizeObserver(()=>{dirty=true;});
+  intersection.observe(host);
+  resize.observe(host);
+  live.push({
+    destroy(){intersection.disconnect();resize.disconnect();},
+    frame(dt){
+      if(!visible || document.hidden)return;
+      const moving=!calm.matches;
+      if(moving)time+=dt;
+      if(moving||dirty){draw();dirty=false;}
+    }
+  });
 };
 
 // top of the first page: title, short text, two buttons and the picture

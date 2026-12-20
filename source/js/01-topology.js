@@ -113,7 +113,7 @@ demo('homeo', {
 
 demo('stereo', {
   title: 'Stereographic projection: a sphere without one point is a plane', say: true, ratio: 0.66,
-  try: ["Drag the point $P'$ in the plane far away. Where does $P$ go?", 'Turn on the grid: straight lines of the plane become circles through the removed point.', 'Look at $t$: it is the ratio $r/R$ from the notebook.'],
+  try: ["Drag the point $P'$ in the plane far away. Where does $P$ go?", localize('Turn on the grid. Straight lines of the plane become circles with the projection point deleted.','Izgarayı açın. Düzlemdeki doğrular, izdüşüm noktası çıkarılmış çemberlere dönüşür.'), localize('When $R>0$, compare $t$ with the ratio $r/R$. At the south pole the ratio is undefined, but the line parameter is $t=1$.','$R>0$ iken $t$ ile $r/R$ oranını karşılaştırın. Güney kutbunda oran tanımsızdır ve doğru parametresi $t=1$ olur.')],
   setup(d) {
     const v = d.view3({ size: 2.5, center: [0.2, 0, 0.75], yaw: 0.55, pitch: 0.32 });
     const a = d.slider({ label: '$a$', min: -4, max: 4, value: -1.3 }), b = d.slider({ label: '$b$', min: -4, max: 4, value: 2.2 });

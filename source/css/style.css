@@ -252,7 +252,7 @@ body:has(.expanded) { overflow:hidden; }
 .hero .art { position:relative; }
 .hero .art::before { content:""; position:absolute; inset:4% 2%; z-index:-1; border-radius:50%; background:linear-gradient(120deg,#9558b2,#4063d8); filter:blur(56px); opacity:.34; }
 .hero svg { display:block; width:100%; max-width:500px; height:auto; margin:auto; }
-.hero canvas { position:absolute; inset:0; margin:auto; }
+.hero canvas { position:absolute; inset:0; width:100%; height:100%; max-width:500px; margin:auto; }
 .parts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr)); gap:1.4rem; margin:1.2rem 0 2rem; }
 .card { padding:1.3rem 1.4rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
 .card .sign { display:inline-grid; place-items:center; min-width:46px; height:46px; padding:0 9px; border-radius:7px; background:color-mix(in srgb,var(--main) 15%,var(--bg)); color:var(--main); }
@@ -288,7 +288,7 @@ body:has(.expanded) { overflow:hidden; }
   h2 { font-size:1.4rem; }
   .hero { grid-template-columns:1fr; gap:1rem; padding:1.4rem 0 2rem; }
   .hero .art { order:-1; }
-  .hero svg { max-width:240px; }
+  .hero svg, .hero canvas { max-width:240px; }
   .demo:not([data-demo=whole]) > h3, .demo .tools { grid-column:1 / -1; }
   .demo > h3 { border-bottom:0; }
   .demo:not([data-demo=whole]) .controls { grid-template-columns:1fr; }
