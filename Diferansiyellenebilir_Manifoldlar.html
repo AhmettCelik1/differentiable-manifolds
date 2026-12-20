@@ -2015,7 +2015,7 @@ ${defn('atlas', H`<p>A collection of charts $\{(\psi_\alpha,W_\alpha)\}_{\alpha\
 ${ex('four charts for the circle', H`<div class="scroll"><table><tr><th>Region of $S^1$</th><th>Coordinate</th><th>Inverse</th></tr>
 <tr><td>$U_1:\ y>0$</td><td>$\varphi_1(x,y)=x$</td><td>$(x,\sqrt{1-x^2})$</td></tr><tr><td>$U_2:\ y<0$</td><td>$\varphi_2(x,y)=x$</td><td>$(x,-\sqrt{1-x^2})$</td></tr>
 <tr><td>$U_3:\ x>0$</td><td>$\varphi_3(x,y)=y$</td><td>$(\sqrt{1-y^2},y)$</td></tr><tr><td>$U_4:\ x<0$</td><td>$\varphi_4(x,y)=y$</td><td>$(-\sqrt{1-y^2},y)$</td></tr></table></div><p>Where $U_1$ and $U_3$ overlap, $\varphi_3\circ\varphi_1^{-1}(x)=\sqrt{1-x^2}$ on $(0,1)$. This is smooth, and the next chapter explains why that matters.</p>`)}
-${warn(H`<p>Two directions are in use. In most of the notebook $\psi$ goes <b>from</b> $\E^n$ <b>to</b> $M$. In §4 and in part of §7 the letters $\varphi,\psi$ go from $M$ to $\E^n$. Both are correct; always write the domain and the target.</p>`)}
+${warn(H`<p>Two directions are in use. In most of the lecture notes $\psi$ goes <b>from</b> $\E^n$ <b>to</b> $M$. In §4 and in part of §7 the letters $\varphi,\psi$ go from $M$ to $\E^n$. Both are correct; always write the domain and the target.</p>`)}
 ${note(H`<p>A chart is <b>not</b> the manifold. It is a system of addresses for a region of the manifold. The same point can have two different addresses in two charts. The real objects on a manifold (points, tangent vectors, curvature) must not depend on the address. This is the meaning of "independent of coordinates" in the whole course.</p><p>One chart is not enough for the sphere: $S^2$ is compact, and a non-empty open subset of $\E^2$ is not compact. We need at least two charts, for example two stereographic projections.</p>`)}
 ${quiz([
   ['What is the smallest number of charts in an atlas of $S^2$?', ['1', '2', '6'], 1, 'Two stereographic projections, from the north and from the south pole, are enough. Six is just a convenient choice.'],
@@ -2113,7 +2113,7 @@ ${fig('compat')}
 <p>Reflect the graph of $F(x)=x^3+ax$ in the diagonal. The reflected curve is the graph of the inverse. What happens at the origin as $a$ decreases to zero?</p>
 ${fig('inverse')}
 ${defn('diffeomorphism',H`<p>A smooth bijection with a smooth inverse is a diffeomorphism. For $a\ge0$ our map is strictly increasing and onto, so it is a homeomorphism. The extra condition becomes visible in the chain rule.</p>$$\begin{aligned} F^{-1}(F(x))&=x,\\ (F^{-1})'(F(x))\,(3x^2+a)&=1.\end{aligned}$$<p>For $a>0$ the derivative never vanishes, so the inverse function theorem gives a smooth inverse everywhere. For $a=0$ the second line would be impossible at $x=0$.</p>`)}
-<p class="refs">The pair $t$, $t^3$ is an extra example, not from the notebook.</p>
+<p class="refs">The pair $t$, $t^3$ is an extra example, not from the lecture notes.</p>
 ${ex(H`two charts on the paraboloid`, H`<p>$\psi_1(u,v)=(u,v,u^2+v^2)$ and $\psi_2(s,t)=(s+t,\ s-t,\ 2s^2+2t^2)$ on $M=\{z=x^2+y^2\}$.</p>
 <ol><li><b>The image is in $M$:</b> $(s+t)^2+(s-t)^2=2s^2+2t^2$.</li><li><b>Inverses:</b> $\psi_1^{-1}(x,y,z)=(x,y)$ and $\psi_2^{-1}(x,y,z)=\big(\tfrac{x+y}2,\tfrac{x-y}2\big)$. Both are continuous, so both are homeomorphisms.</li><li><b>Cover:</b> $W_1=W_2=M$.</li><li><b>Transitions:</b> $\psi_2^{-1}\circ\psi_1(u,v)=\big(\tfrac{u+v}2,\tfrac{u-v}2\big)$ and $\psi_1^{-1}\circ\psi_2(s,t)=(s+t,s-t)$. Polynomials, so $C^\infty$.</li></ol>`)}
 <h2>Submanifolds</h2>
@@ -2350,13 +2350,13 @@ const bowl = (v, o = {}) => v.surface((r, a) => low(PARAB(r * Math.cos(a), r * M
 
 demo('tangent', {
   title: 'The tangent plane of the paraboloid $\\varphi(u,v)=(u,v,u^2+v^2)$', say: true, ratio: 0.66,
-  try: ['Set $a=5$, $b=-2$ at the notebook point. You get $(5,-2,2)$, so this vector is tangent.', 'Switch to the test vector and find the $k$ that puts it in the plane.', 'Move $u$ and $v$: each point has its <b>own</b> tangent plane.'],
+  try: ['Set $a=5$, $b=-2$ at the point from the notes. You get $(5,-2,2)$, so this vector is tangent.', 'Switch to the test vector and find the $k$ that puts it in the plane.', 'Move $u$ and $v$: each point has its <b>own</b> tangent plane.'],
   setup(d) {
     const v = d.view3({ size: 3.4, center: [0.3, 0.4, 2.1], yaw: -0.75, pitch: 0.3 });
     const mode = d.select({ label: 'Vector', options: [['ab', 'a φ_u + b φ_v'], ['k', 'Test vector w = (3, k − 2, k)']], change: m => { show(); } });
     const a = d.slider({ label: '$a$', min: -5, max: 5, value: 5, step: 0.1 }), b = d.slider({ label: '$b$', min: -5, max: 5, value: -2, step: 0.1 }), k = d.slider({ label: '$k$', min: -3, max: 4, value: 2.5, step: 1/300,fmt:x=>Math.abs(x-2/3)<1e-9?'2/3':num(x,3) });
     const u = d.slider({ label: '$u$', min: -1.8, max: 1.8, value: 1 }), w = d.slider({ label: '$v$', min: -2, max: 2, value: 2 });
-    d.button('Notebook point $(1,2)$', () => { u.value = 1; w.value = 2; });
+    d.button('Point from the notes $(1,2)$', () => { u.value = 1; w.value = 2; });
     const solve=d.button(localize('Solve for k','k değerini bul'),()=>{
       const k0=(6*u.value-4*w.value)/(1-2*w.value);
       if(Number.isFinite(k0)) {
@@ -2378,7 +2378,7 @@ demo('tangent', {
       v.arrow(low(P), low(mul(q, X)), { c: ok ? 'green' : 'magenta', w: 4.5, label: mode.value === 'ab' ? 'v' : 'w' }); v.dot(low(P), { r: 7, label: 'P' }); v.end();
       o1.set(`${vecText(xu)}, ${vecText(xv)}`); o2.set(vecText(X)); o3.set(num(t,Math.abs(t)<.01 && !ok?5:2), ok ? 'green' : 'magenta');
       d.say(mode.value==='k' && solve.disabled ? localize('Solve the scalar equation $(1-2v)k=6u-4v$. If the left coefficient vanishes, check whether the right side also vanishes.', '$(1-2v)k=6u-4v$ eşitliğinde sol katsayı sıfırsa sağ tarafı da inceleyin.') : mode.value === 'ab' ? 'Every combination $a\\varphi_u+b\\varphi_v=(a,\\,b,\\,2ua+2vb)$ stays in the plane. These are all the tangent vectors at $P$.'
-        : ok ? 'Now $w\\in T_PM$. At the notebook point the condition $-2x-4y+z=0$ gives $2-3k=0$, so $k=\\tfrac23$.' : 'The arrow sticks out of the plane, so it is not a tangent vector. Change $k$.');
+        : ok ? 'Now $w\\in T_PM$. At the point from the notes the condition $-2x-4y+z=0$ gives $2-3k=0$, so $k=\\tfrac23$.' : 'The arrow sticks out of the plane, so it is not a tangent vector. Change $k$.');
     };
   }
 });
@@ -2697,7 +2697,7 @@ ${fig('field')}
 ${defn('vector field', H`<p>A differentiable map $X:M\to TM=\coprod_pT_pM$ with $X_p\in T_pM$. In coordinates $V=\sum_iv^i\,\dd{x_i}$ with smooth functions $v^i$. The set of all fields is $\vf$. It acts on functions by</p>$$V[f]=\sum_iv^i\,\pd{f}{x_i},\qquad (V[f])(p)=V_p[f].$$`)}
 ${ex('From motion to a derivative', H`<p>For rotation $V=(-y,x)$ and $f=(x^2+y^2)/2$, the two products cancel. Switch to the radial field at the same point. The gradient now points along the velocity, so $V[f]=x^2+y^2$. For the saddle field try $f=xy$. Which quantity stays constant?</p>`)}
 <h2>Is the field tangent to the cylinder?</h2>
-<p>In notebook example 10.2 the field $V=(xz^2,xyz,y^2)$ is evaluated on $x^2+y^2=1$. Its dot product with the unit normal $N=(x,y,0)$ is $x^2z^2+xy^2z$. Compare the two presets. A field along the cylinder must be tangent everywhere to define a field on it.</p>
+<p>In example 10.2 of the lecture notes the field $V=(xz^2,xyz,y^2)$ is evaluated on $x^2+y^2=1$. Its dot product with the unit normal $N=(x,y,0)$ is $x^2z^2+xy^2z$. Compare the two presets. A field along the cylinder must be tangent everywhere to define a field on it.</p>
 ${fig('restrict')}
 <h2>Covectors and 1-forms</h2>
 ${defn('dual space, covector, 1-form', H`<p>A <b>covector</b> is a linear map $\omega_p:T_pM\to\R$. All of them form the <b>dual</b> or <b>cotangent space</b> $T_p^*M$. A <b>1-form</b> gives smoothly one covector at every point: $\omega=\sum a_i(x)\,dx_i$.</p>`)}
@@ -2778,7 +2778,7 @@ ${warn(H`<p>Only the $i$-th slot changes. In the second term all other entries s
 <tr><td>$(n,0)$</td><td>$n$ vectors</td><td>covariant of order $n$</td><td>determinant</td></tr>
 <tr><td>$(2,1)$</td><td>two vectors, gives a vector</td><td>mixed</td><td>torsion $T(X,Y)$</td></tr>
 <tr><td>$(3,1)$</td><td>three vectors, gives a vector</td><td>mixed</td><td>curvature $R(X,Y)Z$</td></tr></table></div>
-<p class="refs">The notebook counts covariant slots first: $T^r_s(V)=T^r(V^*)\otimes T_s(V)$. Some books write the pair the other way round.</p>
+<p class="refs">The lecture notes count covariant slots first: $T^r_s(V)=T^r(V^*)\otimes T_s(V)$. Some books write the pair the other way round.</p>
 ${note(H`<p>If you mix up <b>covariant and contravariant</b>, look at the input: if the input is a <b>vector</b>, it is covariant; if the input is a <b>covector</b>, it is contravariant. Why is a vector itself a tensor? Because $v(\alpha):=\alpha(v)$ is a linear machine that takes a covector and returns a number ($V\cong V^{**}$).</p><p>A machine that "takes vectors and returns a vector" can be changed into a machine that returns a number: apply a covector to the result. This is why $R(X,Y)Z$ has type $(3,1)$.</p>`)}
 <h2>Tensor product</h2>
 ${defn('tensor product', H`$$(f\otimes g)(\alpha_1,\dots,\alpha_n,\beta_1,\dots,\beta_m)=f(\alpha_1,\dots,\alpha_n)\;g(\beta_1,\dots,\beta_m)$$<p>Give the first vectors to $f$, the rest to $g$, and multiply the two numbers.</p>`)}
@@ -2816,7 +2816,7 @@ function planeFlow(kind,[x,y],t) {
 
 demo('flow', {
   title: 'A field produces a flow', say: true, ratio: 0.62,
-  try: ['Use the saddle $X=x\\partial_x-y\\partial_y$ from the notebook: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.', 'Set $s=-t$. The last shape returns to the first one, because $\\varphi_{-t}=\\varphi_t^{-1}$.'],
+  try: ['Use the saddle $X=x\\partial_x-y\\partial_y$ from the lecture notes: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.', 'Set $s=-t$. The last shape returns to the first one, because $\\varphi_{-t}=\\varphi_t^{-1}$.'],
   setup(d) {
     const k = d.select({ label: 'Field $X$', options: ['saddle', 'rot', 'radial', 'shear'].map(a => [a, FIELDS[a][0]]) }), t1 = d.slider({ label: '$t$', min: -1.2, max: 1.2, value: 0.7 }), s = d.slider({ label: '$s$', min: -1.2, max: 1.2, value: 0.35 }), arr = d.toggle({ label: 'Carry the arrow $X_p$ with the flow', value: true }), pl = d.play(false);
     const o1 = d.read('$p$'), o2 = d.read('$\\varphi_t(p)$'), o3 = d.read('$\\varphi_s(\\varphi_t(p))$'), o4 = d.read('$\\varphi_{s+t}(p)$'), v = d.view2({ box: [-3, 3, -2.1, 2.1] }); let c = [0.8, 1.1];
@@ -2859,8 +2859,8 @@ const PAIRS = {
   gen: ['X = −y ∂/∂x + x ∂/∂y,  Y = x ∂/∂x', ([x, y]) => [-y, x], ([x, y]) => [x, 0], '$[X,Y]=-y\\frac{\\partial}{\\partial x}-x\\frac{\\partial}{\\partial y}$.'],
   zero: ['X = ∂/∂x,  Y = ∂/∂y', () => [1, 0], () => [0, 1], 'Coordinate fields always commute: $[X,Y]=0$ and the path closes.'],
   polar: ['X = x ∂/∂x + y ∂/∂y,  Y = −y ∂/∂x + x ∂/∂y', ([x, y]) => [x, y], ([x, y]) => [-y, x], 'Stretching and turning commute: $[X,Y]=0$, although neither field is constant.'],
-  nb: ['§12, p. 27, in the (x, z) plane: X = z ∂/∂z,  Y = x ∂/∂z', ([x, z]) => [0, z], ([x, z]) => [0, x], '$[X,Y]=-x\\frac{\\partial}{\\partial z}=-Y$. Both fields are vertical, but the stretching $X$ also stretches the step made by $Y$.'],
-  tens: ['§17.8, p. 50: X = x ∂/∂x,  Y = ∂/∂x', ([x, y]) => [x, 0], () => [1, 0], 'Here $X=f\\,Y$ with $f=x$. $[Y,Y]=0$ but $[fY,Y]=-\\frac{\\partial}{\\partial x}\\ne f[Y,Y]$. So the bracket is <b>not a tensor</b>.']
+  nb: ['§12, p. 24, in the (x, z) plane: X = z ∂/∂z,  Y = x ∂/∂z', ([x, z]) => [0, z], ([x, z]) => [0, x], '$[X,Y]=-x\\frac{\\partial}{\\partial z}=-Y$. Both fields are vertical, but the stretching $X$ also stretches the step made by $Y$.'],
+  tens: ['§17.8, p. 45: X = x ∂/∂x,  Y = ∂/∂x', ([x, y]) => [x, 0], () => [1, 0], 'Here $X=f\\,Y$ with $f=x$. $[Y,Y]=0$ but $[fY,Y]=-\\frac{\\partial}{\\partial x}\\ne f[Y,Y]$. So the bracket is <b>not a tensor</b>.']
 };
 
 demo('bracket', {
@@ -2992,7 +2992,7 @@ ${proof(H`<p><b>Product rule.</b> $X[Y[fg]]=X[Y[f]]\,g+Y[f]X[g]+X[f]Y[g]+f\,X[Y[
 <p>Write $XYZ$ for $X[Y[Z[f]]]$. Choose any term to reveal the same composition with opposite sign. Each pair contributes zero.</p>
 <div data-run="jacobi"></div>
 <h2>The bracket is not a tensor</h2>
-<p>A tensor must satisfy $T(fX,Y)=f\,T(X,Y)$. But $[fX,Y]=f[X,Y]-Y[f]\,X$. The extra term is not zero in general. Choose the pair "§17.8, p. 50" in the figure. So $[X,Y]_p$ depends not only on $X_p$ and $Y_p$, but on the fields <b>around</b> $p$.</p>
+<p>A tensor must satisfy $T(fX,Y)=f\,T(X,Y)$. But $[fX,Y]=f[X,Y]-Y[f]\,X$. The extra term is not zero in general. Choose the pair "§17.8, p. 45" in the figure. So $[X,Y]_p$ depends not only on $X_p$ and $Y_p$, but on the fields <b>around</b> $p$.</p>
 <h2>Related fields</h2>
 ${defn(H`$\phi$-related`, H`<p>For $\phi:M\to N$, the fields $X\in\chi(M)$ and $\widetilde X\in\chi(N)$ are <b>$\phi$-related</b> if $\phi_*(X_p)=\widetilde X_{\phi(p)}$ for all $p$. Equivalent: $\widetilde X(g)\circ\phi=X(g\circ\phi)$ for all $g$.</p>`)}
 ${lemma('brackets of related fields', H`<p>If $X\sim\widetilde X$ and $Y\sim\widetilde Y$, then $[X,Y]\sim[\widetilde X,\widetilde Y]$.</p>`)}
@@ -3023,7 +3023,7 @@ $$(\Lie_X\omega)(X_1,\dots,X_r)=X\big(\omega(X_1,\dots,X_r)\big)-\sum_{i}\omega(
 $$(\Lie_Xg)(Y,Z)=X\,g(Y,Z)-g([X,Y],Z)-g(Y,[X,Z]),\qquad(\Lie_XT)(Y)=[X,TY]-T[X,Y]$$
 <p>You do not need to memorize three formulas. Each is the product rule solved for the term you want.</p>
 ${fig('lieMetric')}
-<p class="refs">A field with $\Lie_Xg=0$ is called a Killing field. The name is not in the notebook, but it is the standard one.</p>
+<p class="refs">A field with $\Lie_Xg=0$ is called a Killing field. The name is not in the lecture notes, but it is the standard one.</p>
 ${quiz([
   ['$\\Lie_XX=$', ['$X$', '$0$', '$2X$'], 1, '$[X,X]=0$. The flow of $X$ carries $X$ to itself.'],
   ['$\\Lie_{fX}Y$ equals', ['$f\\,\\Lie_XY$', '$f\\,\\Lie_XY-Y[f]\\,X$'], 1, 'This is $[fX,Y]$. The Lie derivative is not linear over functions in $X$.']
@@ -3259,7 +3259,7 @@ ${fig('triangle')}
 ${note(H`<p><b>How to read the formula for $R(X,Y)Z$:</b> $\n_X\n_YZ$ and $\n_Y\n_XZ$ differentiate in two different orders. In general the two paths do not end at the same point; the gap $[X,Y]$ is left between them. The term $\n_{[X,Y]}Z$ closes this gap. What remains is only the curvature of the space (of the connection).</p><p><b>Try it on the Earth:</b> stretch out your arm at the North Pole. Walk down to the equator, go 90° east, and walk back to the pole. You never turned your arm, but it has turned by 90°.</p>`)}
 <h2>Two different defects</h2>
 ${fig('twoConn')}
-<p class="refs">The compass rule is an extra example, not from the notebook. It is defined on the sphere without the two poles.</p>
+<p class="refs">The compass rule is an extra example, not from the lecture notes. It is defined on the sphere without the two poles.</p>
 <div class="scroll"><table><tr><th>Connection on the sphere</th><th>Loop test</th><th>Parallelogram test</th></tr><tr><td>Project into the tangent plane</td><td>turns: $R\ne0$</td><td>no quadratic gap, $T=0$</td></tr><tr><td>Keep the compass direction</td><td>returns unchanged: $R=0$</td><td>gap: $T\ne0$</td></tr></table></div>
 <h2>Euclidean space has neither</h2>
 ${fig('torsionFlat')}
@@ -3442,7 +3442,7 @@ FIGURE_TEXT = {
   "end": "bitiş",
   "Is this family of sets a topology on $X=\\{a,b,c\\}$?": "$X=\\{a,b,c\\}$ üzerindeki bu aile bir topoloji mi?",
   "Choose \"Union is missing\", then repair it with one tick.": "“Birleşim eksik” seçeneğini tek bir işaretle düzeltin.",
-  "Start from \"Only ∅ and X\" and add sets. Can you find a topology with exactly # open sets?": "Yalnız ∅ ve X ile başlayıp kümeler ekleyin. Başka bir topoloji kurabilir misiniz?",
+  "Start from \"Only ∅ and X\" and add sets. Can you find a topology with exactly # open sets?": "Yalnız ∅ ve X ile başlayıp kümeler ekleyin. Tam 5 açık kümesi olan bir topoloji bulabilir misiniz?",
   "Start from (a tick means: the set is open)": "Başlangıç ailesi (işaretli kümeler açık)",
   "A nested family": "İç içe kümeler",
   "Only ∅ and X": "Yalnız ∅ ve X",
@@ -3470,7 +3470,7 @@ FIGURE_TEXT = {
   "Stereographic projection: a sphere without one point is a plane": "Stereografik izdüşüm",
   "Drag the point $P'$ in the plane far away. Where does $P$ go?": "Düzlemdeki $P'$ noktasını uzaklaştırın. $P$ nereye yaklaşıyor?",
   "Turn on the grid: straight lines of the plane become circles through the removed point.": "Izgarayı açın. Düzlemdeki doğrular kürede çemberlere dönüşür.",
-  "Look at $t$: it is the ratio $r/R$ from the notebook.": "$t$ değeri defterdeki $r/R$ oranıdır.",
+  "Look at $t$: it is the ratio $r/R$ from the lecture notes.": "$t$ değeri ders notlarındaki $r/R$ oranıdır.",
   "Carry the plane grid to the sphere": "Düzlemin ızgarasını küreye taşı",
   "Check: $x^#+y^#+(z#)^#$": "Kontrol $x^#+y^#+(z#)^#$",
   "The folded sheet $x(u,v)=(u^#,u^#,v)$": "Katlanmış yüzey $x(u,v)=(u^#,u^#,v)$",
@@ -3488,7 +3488,7 @@ FIGURE_TEXT = {
   "second origin q": "ikinci başlangıç q",
   "radius #: still overlap": "yarıçap #, kesişim var",
   "Both origins share the same punctured line around them. Every neighbourhood of $p$ meets every neighbourhood of $q$ (magenta). The space is locally like $\\R$ but <b>not Hausdorff</b>, so we do not accept it as a manifold.": "İki başlangıcın delinmiş komşulukları ortak noktalar içerir. $p$ ve $q$ ayrılamaz. Uzay yerel olarak $\\R$ gibidir ama Hausdorff koşulunu sağlamaz.",
-  "$f(x,x^#)=(x,#)$ and $f^{#}(x,#)=(x,x^#)$. Both are polynomial, so both are continuous: $f$ is a <b>homeomorphism</b>.": "$f(x,x^#)=(x,#)$ ve $f^{#}(x,#)=(x,x^#)$ polinomlarla verildiğinden süreklidir. Böylece $f$ bir homeomorfizmadır.",
+  "$f(x,x^#)=(x,#)$ and $f^{#}(x,#)=(x,x^#)$. Both are polynomial, so both are continuous: $f$ is a <b>homeomorphism</b>.": "$f(x,x^#)=(x,#)$ ve $f^{#}(x,#)=(x,x^#)$ polinomlarla verildiğinden süreklidir. Böylece $f$ bir homeomorfizmdir.",
   "#π (not included)": "#π (hariç)",
   "The orange neighbourhood is in one piece on the circle but in <b>two far pieces</b> on the interval. The inverse map tears the circle here: it is <b>not continuous</b>.": "Turuncu komşuluk çemberde tek parçayken aralıkta iki uzak parçaya ayrılır. Ters dönüşüm burada sürekli değildir.",
   "N = (#,#,#) removed": "N = (#,#,#) çıkarıldı",
@@ -3519,7 +3519,7 @@ FIGURE_TEXT = {
   "Seen through the magnifier": "Yakından görünüm",
   "# (a line without a point)": "# (bir noktası çıkarılmış doğru)",
   "Near every point the circle is like an interval: $S^#$ is a <b>#-manifold</b>. As a whole it is not $\\R$.": "Her noktanın çevresi bir açık aralığa benzer. Çember bir manifolddur.",
-  "The neighbourhood of the crossing breaks into <b># pieces</b>, a line breaks into #. A homeomorphism keeps the number of pieces, so the figure eight is <b>not a manifold</b>.": "Kesişimi çıkarınca # parça, doğrudan bir nokta çıkarınca # parça kalır. Homeomorfizma parça sayısını korur. Sekiz eğrisi manifold olamaz.",
+  "The neighbourhood of the crossing breaks into <b># pieces</b>, a line breaks into #. A homeomorphism keeps the number of pieces, so the figure eight is <b>not a manifold</b>.": "Kesişimi çıkarınca # parça, doğrudan bir nokta çıkarınca # parça kalır. Homeomorfizm parça sayısını korur. Sekiz eğrisi manifold olamaz.",
   "At an ordinary point the figure eight is fine. One bad point is enough to spoil the whole space.": "Burada bir sorun yok. Ancak tek bir kesişim noktası bile manifold koşulunu bozar.",
   "# (a disc without a point)": "# (bir noktası çıkarılmış disk)",
   "A small patch of the sphere is a slightly bent disc: $S^#$ is a <b>#-manifold</b>.": "Kürenin küçük bir parçası eğilmiş bir disk gibidir. Küre iki boyutlu bir manifolddur.",
@@ -3550,7 +3550,7 @@ FIGURE_TEXT = {
   "Paraboloid: s = (u + v)/# along v = #": "Paraboloit, s = (u + v)/#, v = #",
   "Line with charts t and t³: φ(t) = ∛t": "Doğruda t ve t³ haritaları, φ(t) = ∛t",
   "Slope of the transition map": "Geçiş dönüşümünün eğimi",
-  "A submanifold is a flat slice in good coordinates": "Uygun koordinatlarda altmanifold düz bir dilimdir",
+  "A submanifold is a flat slice in good coordinates": "Uygun koordinatlarda alt manifold düz bir dilimdir",
   "Change to the good coordinates": "Uygun koordinatlara geç",
   "Around a point of $S^#\\subset\\E^#$ use $\\overline x_#=\\theta$ and $\\overline x_#=r#$. In these coordinates the circle is just $\\overline x_#=#$, the way $\\E^#$ sits in $\\E^#$ as $z=#$.": "Çember yakınında açı ve $r-1$ koordinatlarını seçin. Çember, ikinci koordinatın sıfır olduğu düz bir dilime dönüşür.",
   "missed by ψ₁": "ψ₁ dışında",
@@ -3620,12 +3620,12 @@ FIGURE_TEXT = {
   "# − # = #: a sphere": "# − # = #, küre",
   "The fibre over $q$ is the sphere of radius $q$. $F_*$ only sees the radial part of $v$; vectors tangent to the sphere go to $#$.": "$q$ üzerindeki lif, yarıçapı $q$ olan küredir. Türev yalnız radyal bileşeni ölçer.",
   "The tangent plane of the paraboloid $\\varphi(u,v)=(u,v,u^#+v^#)$": "$\\varphi(u,v)=(u,v,u^#+v^#)$ paraboloidinin teğet düzlemi",
-  "Set $a=#$, $b=#$ at the notebook point. You get $(#,#,#)$, so this vector is tangent.": "Defterdeki noktada $a=#$ ve $b=#$ seçin. $(#,#,#)$ vektörü yüzeye teğettir.",
+  "Set $a=#$, $b=#$ at the point from the notes. You get $(#,#,#)$, so this vector is tangent.": "Ders notlarındaki noktada $a=#$ ve $b=#$ seçin. $(#,#,#)$ vektörü yüzeye teğettir.",
   "Switch to the test vector and find the $k$ that puts it in the plane.": "Deneme vektörünü seçip onu düzleme yerleştiren $k$ değerini bulun.",
   "Move $u$ and $v$: each point has its <b>own</b> tangent plane.": "$u$ ve $v$ değerlerini değiştirin. Her noktanın kendi teğet düzlemi vardır.",
   "Vector": "Vektör",
   "Test vector w = (#, k − #, k)": "Deneme vektörü w = (#, k − #, k)",
-  "Notebook point $(#,#)$": "Defterdeki nokta $(#,#)$",
+  "Point from the notes $(#,#)$": "Ders notlarındaki nokta $(#,#)$",
   "$\\varphi_u$ and $\\varphi_v$": "$\\varphi_u$ ve $\\varphi_v$",
   "$\\langle N,\\text{vector}\\rangle$, zero means tangent": "$\\langle N,\\text{vektör}\\rangle$ sıfırsa teğet",
   "A tangent vector eats a function and returns a number": "Teğet vektör bir fonksiyona nasıl etki eder?",
@@ -3640,7 +3640,7 @@ FIGURE_TEXT = {
   "The curve in the parameter plane has velocity $(u',v')=(#,#t)$. The same two numbers are the coefficients on the surface: $\\alpha'(t)=u'\\varphi_u+v'\\varphi_v=\\varphi_u+#t\\,\\varphi_v$.": "Parametre düzlemindeki hız $(u',v')=(#,#t)$ yüzeydeki hızın katsayılarını verir. $\\alpha'=\\varphi_u+#t\\varphi_v$.",
   "Every combination $a\\varphi_u+b\\varphi_v=(a,\\,b,\\,#ua+#vb)$ stays in the plane. These are all the tangent vectors at $P$.": "$a\\varphi_u+b\\varphi_v=(a,b,#ua+#vb)$ biçimindeki tüm vektörler teğettir. Bunlar $T_PM$ uzayını oluşturur.",
   "The arrow sticks out of the plane, so it is not a tangent vector. Change $k$.": "Vektör düzlemin dışına çıkıyor. $k$ değerini değiştirin.",
-  "Now $w\\in T_PM$. At the notebook point the condition $#x#y+z=#$ gives $##k=#$, so $k=\\tfrac#$.": "Şimdi $w\\in T_PM$. Defterdeki noktada $-2x-4y+z=0$ koşulundan $k=2/3$ bulunur.",
+  "Now $w\\in T_PM$. At the point from the notes the condition $#x#y+z=#$ gives $##k=#$, so $k=\\tfrac#$.": "Şimdi $w\\in T_PM$. Ders notlarındaki noktada $-2x-4y+z=0$ koşulundan $k=2/3$ bulunur.",
   "M, coloured by f": "f ile renklendirilen M",
   "straight": "doğru",
   "Field $V$": "Vektör alanı $V$",
@@ -3675,7 +3675,7 @@ FIGURE_TEXT = {
   "$T(v+u,w)\\ne T(v,w)+T(u,w)$. This takes two vectors and gives a number, but it is <b>not bilinear</b>.": "$T(v,w)=|v|\\,|w|$ genel olarak toplamsal değildir. $v$ ile $u$ farklı yönlerdeyken iki sonucu karşılaştırın.",
   "this is the small number in each cell. Only one cell answers $#$. This is why the cells are linearly independent.": "her hücredeki küçük sayıyı verir. Tek bir hücre bir değerini alır. Bu, lineer bağımsızlığı gösterir.",
   "A field produces a flow": "Vektör alanından akışa",
-  "Use the saddle $X=x\\partial_x-y\\partial_y$ from the notebook: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.": "Defterdeki eyer alanını seçin. $\\varphi_t(x,y)=(xe^t,ye^{-t})$ şekli inceltirken alanını korur.",
+  "Use the saddle $X=x\\partial_x-y\\partial_y$ from the lecture notes: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.": "Ders notlarındaki eyer alanını seçin. $\\varphi_t(x,y)=(xe^t,ye^{-t})$ şekli inceltirken alanını korur.",
   "Set $s=-t$. The last shape returns to the first one, because $\\varphi_{-t}=\\varphi_t^{#}$.": "$s=-t$ yapın. $\\varphi_{-t}=\\varphi_t^{-1}$ olduğundan başlangıca dönersiniz.",
   "Field $X$": "Vektör alanı $X$",
   "Carry the arrow $X_p$ with the flow": "$X_p$ vektörünü akışla taşı",
@@ -3826,7 +3826,7 @@ ${fig('whole')}
 <p>Bölüm başındaki bağlantılar Ders Notları PDF’sinin ilgili sayfasını açar. Önce şekil üzerinde bir tahminde bulunun. Bir noktayı sürükleyin veya parametreyi değiştirin. Sonra gördüğünüz değişimi tanımdaki ifadeyle karşılaştırın.</p>
 <p>Şekillerde genellikle <span class="c-x">mavi ilk yönü</span>, <span class="c-y">turuncu ikinci yönü</span>, <span class="c-m">pembe ise sonucu</span> gösterir. Üç boyutlu yüzeyleri sürükleyerek döndürebilirsiniz.</p>
 <h2>Altı adımda dersin özeti</h2>
-<ol><li>Topoloji yakınlığı, homeomorfizma topolojik eşdeğerliği belirler.</li>
+<ol><li>Topoloji yakınlığı, homeomorfizm topolojik eşdeğerliği belirler.</li>
 <li>Manifold yerel olarak Öklid uzayı gibidir. Haritalar koordinat verir. Düzgün geçişler türev almamızı sağlar.</li>
 <li>Teğet uzay yüzeyi, türev dönüşümü de dönüşümü birinci mertebeden yaklaştırır.</li>
 <li>Vektör alanı hareketi belirler. Bir 1-form vektörü ölçer. Tensörler bu işlemi çok sayıda değişkene genişletir.</li>
@@ -3840,15 +3840,15 @@ function lesson(id, part, title, idea, body, questions=[]) {
   chapterTr({id,part,title,idea,html:H`<h1>${title}</h1>${pages}<p class="lead">${idea}</p>${body}${questions.length ? quiz(questions):''}`});
 }
 const yn = ['Evet','Hayır'];
-lesson('topology','Uzay','Topoloji ve homeomorfizma','Uzaklık tanımlamadan da bir noktanın çevresinden ve süreklilikten söz edebiliriz.',H`
+lesson('topology','Uzay','Topoloji ve homeomorfizm','Uzaklık tanımlamadan da bir noktanın çevresinden ve süreklilikten söz edebiliriz.',H`
 ${defn('topoloji',H`$X$ kümesinin alt kümelerinden oluşan $\tau$ ailesi, $\emptyset$ ve $X$ kümelerini içeriyor, keyfî birleşimlere ve sonlu kesişimlere kapalıysa bir topolojidir. Ailenin elemanları açık kümelerdir.`)}
 ${fig('topo3')}
 <h2>Metrik ve Hausdorff koşulu</h2>
 <p>Metrik $d$ simetriktir, negatif değildir, yalnız aynı noktalar için sıfır olur ve üçgen eşitsizliğini sağlar. $B(x,r)=\{y:d(x,y)<r\}$ açık topları bir topoloji üretir.</p>
 ${defn('Hausdorff uzayı',H`Her $p\ne q$ için $p\in A_p$, $q\in A_q$ olacak biçimde $A_p\cap A_q=\emptyset$ koşulunu sağlayan açık komşuluklar bulunur.`)}
 ${fig('hausdorff')}
-<h2>Homeomorfizma</h2>
-${defn('süreklilik',H`$f:X\to Y$ sürekli ise $Y$ içindeki her açığın ters görüntüsü $X$ içinde açıktır. Bu koşul aynı zamanda yeterlidir. Sürekli, bire bir, örten ve tersi sürekli olan dönüşüme <b>homeomorfizma</b> denir.`)}
+<h2>Homeomorfizm</h2>
+${defn('süreklilik',H`$f:X\to Y$ sürekli ise $Y$ içindeki her açığın ters görüntüsü $X$ içinde açıktır. Bu koşul aynı zamanda yeterlidir. Sürekli, bire bir, örten ve tersi sürekli olan dönüşüme <b>homeomorfizm</b> denir.`)}
 ${fig('homeo')}${fig('stereo')}
 <h2>Topoloji sivri ucu algılar mı?</h2>
 ${fig('cusp')}
@@ -3860,7 +3860,7 @@ ${warn(H`$x(u,v)=(u^2,u^3,v)$ için doğru ters $(\sqrt[3]{y},z)$ olur. $\sqrt{x
 lesson('manifolds','Uzay','Topolojik manifoldlar','Bir noktanın çevresini büyütün. Küresel biçim farklı olsa da her nokta çevresinde aynı boyutta düz bir model bulabilir misiniz?',H`
 ${fig('zoom')}
 ${defn('topolojik manifold',H`Hausdorff bir $M$ uzayı, $\R^n$ içindeki açık kümelere homeomorf açık kümelerle sayılabilir bir örtüye sahipse $n$ boyutlu topolojik manifolddur.`)}
-${ex('kesişim noktası',H`Sekiz eğrisinin kesişimini küçük bir komşuluktan çıkardığınızda dört parça kalır. Açık aralıktan bir iç nokta çıkarınca iki parça kalır. Homeomorfizma bu sayıyı değiştiremez.`)}
+${ex('kesişim noktası',H`Sekiz eğrisinin kesişimini küçük bir komşuluktan çıkardığınızda dört parça kalır. Açık aralıktan bir iç nokta çıkarınca iki parça kalır. Homeomorfizm bu sayıyı değiştiremez.`)}
 <h2>Çarpım manifoldları</h2>
 <p>İki manifoldun yerel koordinatlarını yan yana yazınca boyutlar toplanır. Torusta iki bağımsız açı vardır.</p>${fig('glue')}`,[
  ['Çift konide tepe neden sorunludur?',['Hausdorff koşulu bozulur','Tepe çıkarılınca iki parça kalır'],1,'Delinmiş açık disk bağlantılıdır.'],
@@ -3868,7 +3868,7 @@ ${ex('kesişim noktası',H`Sekiz eğrisinin kesişimini küçük bir komşulukta
  [H`$S^1$ ile $\R$ homeomorf mudur?`,yn,1,'Çember kompakttır, gerçek doğru kompakt değildir.']
 ]);
 lesson('charts','Uzay','Harita ve atlas','Bir harita yüzeyin bir bölgesini koordinatlarla ifade eder. Atlas ise haritaların birlikte bütün uzayı örtmesini sağlar.',H`
-${defn('harita',H`Defterde parametrizasyon yönünde $\psi:U\subset\R^n\to W\subset M$ kullanılır. Açık kümeler arasındaki bu homeomorfizmanın tersi $p$ noktasına $\psi^{-1}(p)$ koordinatlarını verir.`)}
+${defn('harita',H`Ders notlarında parametrizasyon yönünde $\psi:U\subset\R^n\to W\subset M$ kullanılır. Açık kümeler arasındaki bu homeomorfizmin tersi $p$ noktasına $\psi^{-1}(p)$ koordinatlarını verir.`)}
 ${fig('sphereAtlas')}
 <h2>Küreyi örtmek</h2>
 ${ex('üst yarımküre',H`$x^2+y^2<1$ için $\psi(x,y)=(x,y,\sqrt{1-x^2-y^2})$. Tersi son bileşeni siler. Diğer eksenlerde de iki işaret seçerek altı haritalı bir atlas elde ederiz.`)}
@@ -3880,11 +3880,11 @@ lesson('smooth','Düzgünlük','Diferansiyellenebilir yapı','İki harita aynı 
 ${defn('geçiş dönüşümü',H`$W_1\cap W_2$ üzerinde $\psi_2^{-1}\circ\psi_1$ dönüşümü ve tersi $C^\infty$ ise haritalar düzgün uyumludur. Uyumlu atlasın belirlediği maksimal atlas diferansiyellenebilir yapıdır.`)}
 ${fig('cylinder')}
 <h2>Uyumluluk</h2>${fig('compat')}
-<h2>Difeomorfizma</h2><p>$F(x)=x^3+ax$ grafiğini köşegene göre yansıtın. $a\ge0$ iken $F$ bir homeomorfizmadır. Tersi de düzgünse bir difeomorfizmadır.</p>
+<h2>Diffeomorfizm</h2><p>$F(x)=x^3+ax$ grafiğini köşegene göre yansıtın. $a\ge0$ iken $F$ bir homeomorfizmdir. Tersi de düzgünse bir diffeomorfizmdir.</p>
 ${fig('inverse')}
 <p>Tersin türevi varsa $(F^{-1})'(F(x))(3x^2+a)=1$ olmalıdır. $a=0$ ve $x=0$ için bu imkânsızdır.</p>
 ${warn(H`$t\mapsto t^3$ düzgündür, ancak tersi sıfırda türevlenemez. Her iki yönü de kontrol edin.`)}
-<h2>Altmanifold</h2>
+<h2>Alt manifold</h2>
 <p>Uygun yerel koordinatlarda son $n-m$ bileşeni sıfırlamak, $m$ boyutlu bir dilim verir. Çember için $r-1=0$ koşulunu izleyin.</p>${fig('slice')}`,[
  ['Geçiş dönüşümünün tanım kümesi nedir?',['Tüm manifold','Kesişimin ilk haritadaki koordinatları'],1,'Nokta iki haritada da bulunmalıdır.'],
  ['Tek yönde düzgünlük yeterli mi?',yn,1,'Ters yönde de düzgünlük gerekir.']
@@ -3905,7 +3905,7 @@ ${proof(H`$(av+bw)[g\circ F]=a v[g\circ F]+b w[g\circ F]$ eşitliği $F_*$ dön�
  ['$F(x,y)=(x^2,y)$ ve $p=(0,1)$ için $F_*(1,0)$ nedir?',['$(0,0)$','$(1,0)$'],0,'İlk sütun bu noktada sıfırdır.']
 ]);
 lesson('immersion','Düzgünlük','İmmersiyon, gömme ve submersiyon','Bir noktada hangi yönlerin kaybolduğunu ve hedefte hangi yönlere ulaşılabildiğini matrisin rankı gösterir.',H`
-${defn('immersiyon ve gömme',H`$F:M^m\to N^n$ için her noktada $\rank F_*=m$ ise $F$ immersiyondur. Ayrıca görüntüsü üzerine homeomorfizma ise gömmedir.`)}
+${defn('immersiyon ve gömme',H`$F:M^m\to N^n$ için her noktada $\rank F_*=m$ ise $F$ immersiyondur. Ayrıca görüntüsü üzerine homeomorfizm ise gömmedir.`)}
 ${fig('immersion')}${fig('sphereRank')}
 <h2>Submersiyon</h2>
 ${defn('submersiyon',H`Her noktada $\rank F_*=n$ ise türev örtendir. Bu durumda $m\ge n$ olur. Boş olmayan $F^{-1}(q)$ liflerinin boyutu $m-n$ olur.`)}
@@ -3917,7 +3917,7 @@ ${fig('fibre')}`,[
 lesson('tangent','Vektörler','Teğet vektör ve teğet uzay','Aynı noktadan geçen tüm düzgün eğrilerin o noktadaki hızları teğet uzayı oluşturur.',H`
 ${fig('tangent')}
 ${defn('teğet vektör',H`$\alpha(0)=p$ için $v_p=\alpha'(0)$ vektörü bir fonksiyonun eğri boyunca değişimini ölçer. $$v_p[f]=\left.\frac{d}{dt}f(\alpha(t))\right|_{t=0}=\sum_i x_i'(0)\left.\pd{f}{x_i}\right|_p.$$`)}
-${ex('defterdeki paraboloit',H`$P=(1,2,5)$ noktasında $\varphi_u=(1,0,2)$ ve $\varphi_v=(0,1,4)$ bir bazdır. Normal $N=(-2,-4,1)$ olur. Vektörlerin koşulu $-2x-4y+z=0$, $P$ noktasından geçen düzlemin denklemi $-2x-4y+z+5=0$ olur.`)}
+${ex('ders notlarındaki paraboloit',H`$P=(1,2,5)$ noktasında $\varphi_u=(1,0,2)$ ve $\varphi_v=(0,1,4)$ bir bazdır. Normal $N=(-2,-4,1)$ olur. Vektörlerin koşulu $-2x-4y+z=0$, $P$ noktasından geçen düzlemin denklemi $-2x-4y+z+5=0$ olur.`)}
 <h2>Türev operatörü</h2>
 <p>Teğet vektör lineerdir ve Leibniz kuralını sağlar. $v_p[fg]=v_p[f]g(p)+f(p)v_p[g]$. Aynı hızdaki iki eğrinin ikinci mertebeden farkları bu sonucu etkilemez.</p>
 ${fig('derivation')}
@@ -3933,7 +3933,7 @@ lesson('fields','Vektörler','Vektör alanları ve 1-formlar','Bir vektör alan�
 ${fig('field')}
 ${defn('vektör alanı',H`$X:M\to TM$ düzgün ve her $p$ için $X_p\in T_pM$ ise $X$ bir vektör alanıdır. Bu alanların kümesi $\chi(M)$ ile gösterilir. $V=\sum_i v^i\dd{x_i}$ alanının bir fonksiyona etkisi $$V[f]=\sum_i v^i\pd f{x_i},\qquad V[f](p)=V_p[f].$$`)}
 ${ex('dönme ve radyal hareket',H`$f=(x^2+y^2)/2$ için $\nabla f=(x,y)$. Dönme alanında $V[f]=-yx+xy=0$ olur. Nokta hareket etse de merkezden uzaklığı değişmez. Aynı noktada radyal alanı seçin. Şimdi $V[f]=x^2+y^2$. Eyer alanında $f=xy$ seçince hangi nicelik sabit kalıyor?`)}
-<h2>Alan silindire teğet mi?</h2><p>Defterdeki Örnek 10.2’de $V=(xz^2,xyz,y^2)$ alanını $x^2+y^2=1$ silindirine kısıtlıyoruz. Birim normal $N=(x,y,0)$ için $V_p\cdot N=x^2z^2+xy^2z$ olur. Silindir boyunca tanımlı bu alanın silindirin kendi vektör alanı olması için her noktada teğet olması gerekirdi. İki örneği karşılaştırın.</p>
+<h2>Alan silindire teğet mi?</h2><p>Ders notlarındaki Örnek 10.2’de $V=(xz^2,xyz,y^2)$ alanını $x^2+y^2=1$ silindirine kısıtlıyoruz. Birim normal $N=(x,y,0)$ için $V_p\cdot N=x^2z^2+xy^2z$ olur. Silindir boyunca tanımlı bu alanın silindirin kendi vektör alanı olması için her noktada teğet olması gerekirdi. İki örneği karşılaştırın.</p>
 ${fig('restrict')}
 <h2>Kovektör ve 1-form</h2>
 ${defn('dual uzay',H`$\omega_p:T_pM\to\R$ lineer dönüşümüne kovektör denir. Tümü $T_p^*M$ koteğet uzayını oluşturur. Her noktada düzgün biçimde bir kovektör seçmek $\omega=\sum_i a_i(x)dx_i$ biçiminde bir 1-form verir.`)}
@@ -3950,7 +3950,7 @@ lesson('tensors','Vektörler','Tensörler','Diğer değişkenler sabitken her de
 ${fig('bilinear')}
 ${defn('çok lineerlik',H`Her $i$ için $$L(\ldots,au+bv,\ldots)=aL(\ldots,u,\ldots)+bL(\ldots,v,\ldots).$$ Sadece tek bir giriş değişir. Diğer bütün girişler aynı kalır.`)}
 <h2>Tensör tipi</h2>
-<p>Defterde $(r,s)$ yazımında önce kovaryant girişler sayılır. Bir 1-formun tipi $(1,0)$, iç çarpımın tipi $(2,0)$ olur. Vektör de $v(\alpha)=\alpha(v)$ eşitliğiyle $(0,1)$ tipinde düşünülebilir. Vektör değerli sonucu bir kovektörle eşleyince torsiyonun tipi $(2,1)$, eğriliğin tipi $(3,1)$ olur.</p>
+<p>Ders notlarında $(r,s)$ yazımında önce kovaryant girişler sayılır. Bir 1-formun tipi $(1,0)$, iç çarpımın tipi $(2,0)$ olur. Vektör de $v(\alpha)=\alpha(v)$ eşitliğiyle $(0,1)$ tipinde düşünülebilir. Vektör değerli sonucu bir kovektörle eşleyince torsiyonun tipi $(2,1)$, eğriliğin tipi $(3,1)$ olur.</p>
 <h2>Tensör çarpımı</h2>
 ${defn('tensör çarpımı',H`$(\alpha\otimes\beta)(v,w)=\alpha(v)\beta(w)$. İlk girişleri ilk çarpana, kalanları ikinci çarpana verip sonuçları çarparız. Bu işlem birleşmelidir ve toplama üzerine dağılır.`)}
 ${ex('sıra önemlidir',H`$v=(1,2)$ ve $w=(3,4)$ için $(dx\otimes dy)(v,w)=4$ iken $(dy\otimes dx)(v,w)=6$ olur.`)}
@@ -4041,7 +4041,7 @@ ${ex('son çarpılan dönüş',H`$R_1$ değişirse $R_2^+=\exp(\hat\omega)R_2$. 
 
 CARDS=[
  ['Topoloji aksiyomları nelerdir?',H`$\emptyset,X\in\tau$. Keyfî birleşimler ve sonlu kesişimler ailede kalır.`],
- ['Homeomorfizma nedir?','Tersi de sürekli olan, sürekli, bire bir ve örten dönüşümdür.'],
+ ['Homeomorfizm nedir?','Tersi de sürekli olan, sürekli, bire bir ve örten dönüşümdür.'],
  ['Topolojik manifold nedir?','Hausdorff, ikinci sayılabilir ve yerel olarak Öklid uzayına homeomorf bir uzaydır.'],
  ['Diferansiyellenebilir yapı nedir?','Düzgün geçişlere sahip maksimal atlas.'],
  ['Türev dönüşümünü tanımlayın.',H`$F_*(v)[g]=v[g\circ F]$. Lineerlik vektörün lineerliğinden gelir.`],

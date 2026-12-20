@@ -11,7 +11,7 @@ ${fig('whole')}
 <p>Bölüm başındaki bağlantılar Ders Notları PDF’sinin ilgili sayfasını açar. Önce şekil üzerinde bir tahminde bulunun. Bir noktayı sürükleyin veya parametreyi değiştirin. Sonra gördüğünüz değişimi tanımdaki ifadeyle karşılaştırın.</p>
 <p>Şekillerde genellikle <span class="c-x">mavi ilk yönü</span>, <span class="c-y">turuncu ikinci yönü</span>, <span class="c-m">pembe ise sonucu</span> gösterir. Üç boyutlu yüzeyleri sürükleyerek döndürebilirsiniz.</p>
 <h2>Altı adımda dersin özeti</h2>
-<ol><li>Topoloji yakınlığı, homeomorfizma topolojik eşdeğerliği belirler.</li>
+<ol><li>Topoloji yakınlığı, homeomorfizm topolojik eşdeğerliği belirler.</li>
 <li>Manifold yerel olarak Öklid uzayı gibidir. Haritalar koordinat verir. Düzgün geçişler türev almamızı sağlar.</li>
 <li>Teğet uzay yüzeyi, türev dönüşümü de dönüşümü birinci mertebeden yaklaştırır.</li>
 <li>Vektör alanı hareketi belirler. Bir 1-form vektörü ölçer. Tensörler bu işlemi çok sayıda değişkene genişletir.</li>
@@ -25,15 +25,15 @@ function lesson(id, part, title, idea, body, questions=[]) {
   chapterTr({id,part,title,idea,html:H`<h1>${title}</h1>${pages}<p class="lead">${idea}</p>${body}${questions.length ? quiz(questions):''}`});
 }
 const yn = ['Evet','Hayır'];
-lesson('topology','Uzay','Topoloji ve homeomorfizma','Uzaklık tanımlamadan da bir noktanın çevresinden ve süreklilikten söz edebiliriz.',H`
+lesson('topology','Uzay','Topoloji ve homeomorfizm','Uzaklık tanımlamadan da bir noktanın çevresinden ve süreklilikten söz edebiliriz.',H`
 ${defn('topoloji',H`$X$ kümesinin alt kümelerinden oluşan $\tau$ ailesi, $\emptyset$ ve $X$ kümelerini içeriyor, keyfî birleşimlere ve sonlu kesişimlere kapalıysa bir topolojidir. Ailenin elemanları açık kümelerdir.`)}
 ${fig('topo3')}
 <h2>Metrik ve Hausdorff koşulu</h2>
 <p>Metrik $d$ simetriktir, negatif değildir, yalnız aynı noktalar için sıfır olur ve üçgen eşitsizliğini sağlar. $B(x,r)=\{y:d(x,y)<r\}$ açık topları bir topoloji üretir.</p>
 ${defn('Hausdorff uzayı',H`Her $p\ne q$ için $p\in A_p$, $q\in A_q$ olacak biçimde $A_p\cap A_q=\emptyset$ koşulunu sağlayan açık komşuluklar bulunur.`)}
 ${fig('hausdorff')}
-<h2>Homeomorfizma</h2>
-${defn('süreklilik',H`$f:X\to Y$ sürekli ise $Y$ içindeki her açığın ters görüntüsü $X$ içinde açıktır. Bu koşul aynı zamanda yeterlidir. Sürekli, bire bir, örten ve tersi sürekli olan dönüşüme <b>homeomorfizma</b> denir.`)}
+<h2>Homeomorfizm</h2>
+${defn('süreklilik',H`$f:X\to Y$ sürekli ise $Y$ içindeki her açığın ters görüntüsü $X$ içinde açıktır. Bu koşul aynı zamanda yeterlidir. Sürekli, bire bir, örten ve tersi sürekli olan dönüşüme <b>homeomorfizm</b> denir.`)}
 ${fig('homeo')}${fig('stereo')}
 <h2>Topoloji sivri ucu algılar mı?</h2>
 ${fig('cusp')}
@@ -45,7 +45,7 @@ ${warn(H`$x(u,v)=(u^2,u^3,v)$ için doğru ters $(\sqrt[3]{y},z)$ olur. $\sqrt{x
 lesson('manifolds','Uzay','Topolojik manifoldlar','Bir noktanın çevresini büyütün. Küresel biçim farklı olsa da her nokta çevresinde aynı boyutta düz bir model bulabilir misiniz?',H`
 ${fig('zoom')}
 ${defn('topolojik manifold',H`Hausdorff bir $M$ uzayı, $\R^n$ içindeki açık kümelere homeomorf açık kümelerle sayılabilir bir örtüye sahipse $n$ boyutlu topolojik manifolddur.`)}
-${ex('kesişim noktası',H`Sekiz eğrisinin kesişimini küçük bir komşuluktan çıkardığınızda dört parça kalır. Açık aralıktan bir iç nokta çıkarınca iki parça kalır. Homeomorfizma bu sayıyı değiştiremez.`)}
+${ex('kesişim noktası',H`Sekiz eğrisinin kesişimini küçük bir komşuluktan çıkardığınızda dört parça kalır. Açık aralıktan bir iç nokta çıkarınca iki parça kalır. Homeomorfizm bu sayıyı değiştiremez.`)}
 <h2>Çarpım manifoldları</h2>
 <p>İki manifoldun yerel koordinatlarını yan yana yazınca boyutlar toplanır. Torusta iki bağımsız açı vardır.</p>${fig('glue')}`,[
  ['Çift konide tepe neden sorunludur?',['Hausdorff koşulu bozulur','Tepe çıkarılınca iki parça kalır'],1,'Delinmiş açık disk bağlantılıdır.'],
@@ -53,7 +53,7 @@ ${ex('kesişim noktası',H`Sekiz eğrisinin kesişimini küçük bir komşulukta
  [H`$S^1$ ile $\R$ homeomorf mudur?`,yn,1,'Çember kompakttır, gerçek doğru kompakt değildir.']
 ]);
 lesson('charts','Uzay','Harita ve atlas','Bir harita yüzeyin bir bölgesini koordinatlarla ifade eder. Atlas ise haritaların birlikte bütün uzayı örtmesini sağlar.',H`
-${defn('harita',H`Defterde parametrizasyon yönünde $\psi:U\subset\R^n\to W\subset M$ kullanılır. Açık kümeler arasındaki bu homeomorfizmanın tersi $p$ noktasına $\psi^{-1}(p)$ koordinatlarını verir.`)}
+${defn('harita',H`Ders notlarında parametrizasyon yönünde $\psi:U\subset\R^n\to W\subset M$ kullanılır. Açık kümeler arasındaki bu homeomorfizmin tersi $p$ noktasına $\psi^{-1}(p)$ koordinatlarını verir.`)}
 ${fig('sphereAtlas')}
 <h2>Küreyi örtmek</h2>
 ${ex('üst yarımküre',H`$x^2+y^2<1$ için $\psi(x,y)=(x,y,\sqrt{1-x^2-y^2})$. Tersi son bileşeni siler. Diğer eksenlerde de iki işaret seçerek altı haritalı bir atlas elde ederiz.`)}
@@ -65,11 +65,11 @@ lesson('smooth','Düzgünlük','Diferansiyellenebilir yapı','İki harita aynı 
 ${defn('geçiş dönüşümü',H`$W_1\cap W_2$ üzerinde $\psi_2^{-1}\circ\psi_1$ dönüşümü ve tersi $C^\infty$ ise haritalar düzgün uyumludur. Uyumlu atlasın belirlediği maksimal atlas diferansiyellenebilir yapıdır.`)}
 ${fig('cylinder')}
 <h2>Uyumluluk</h2>${fig('compat')}
-<h2>Difeomorfizma</h2><p>$F(x)=x^3+ax$ grafiğini köşegene göre yansıtın. $a\ge0$ iken $F$ bir homeomorfizmadır. Tersi de düzgünse bir difeomorfizmadır.</p>
+<h2>Diffeomorfizm</h2><p>$F(x)=x^3+ax$ grafiğini köşegene göre yansıtın. $a\ge0$ iken $F$ bir homeomorfizmdir. Tersi de düzgünse bir diffeomorfizmdir.</p>
 ${fig('inverse')}
 <p>Tersin türevi varsa $(F^{-1})'(F(x))(3x^2+a)=1$ olmalıdır. $a=0$ ve $x=0$ için bu imkânsızdır.</p>
 ${warn(H`$t\mapsto t^3$ düzgündür, ancak tersi sıfırda türevlenemez. Her iki yönü de kontrol edin.`)}
-<h2>Altmanifold</h2>
+<h2>Alt manifold</h2>
 <p>Uygun yerel koordinatlarda son $n-m$ bileşeni sıfırlamak, $m$ boyutlu bir dilim verir. Çember için $r-1=0$ koşulunu izleyin.</p>${fig('slice')}`,[
  ['Geçiş dönüşümünün tanım kümesi nedir?',['Tüm manifold','Kesişimin ilk haritadaki koordinatları'],1,'Nokta iki haritada da bulunmalıdır.'],
  ['Tek yönde düzgünlük yeterli mi?',yn,1,'Ters yönde de düzgünlük gerekir.']
@@ -90,7 +90,7 @@ ${proof(H`$(av+bw)[g\circ F]=a v[g\circ F]+b w[g\circ F]$ eşitliği $F_*$ dön�
  ['$F(x,y)=(x^2,y)$ ve $p=(0,1)$ için $F_*(1,0)$ nedir?',['$(0,0)$','$(1,0)$'],0,'İlk sütun bu noktada sıfırdır.']
 ]);
 lesson('immersion','Düzgünlük','İmmersiyon, gömme ve submersiyon','Bir noktada hangi yönlerin kaybolduğunu ve hedefte hangi yönlere ulaşılabildiğini matrisin rankı gösterir.',H`
-${defn('immersiyon ve gömme',H`$F:M^m\to N^n$ için her noktada $\rank F_*=m$ ise $F$ immersiyondur. Ayrıca görüntüsü üzerine homeomorfizma ise gömmedir.`)}
+${defn('immersiyon ve gömme',H`$F:M^m\to N^n$ için her noktada $\rank F_*=m$ ise $F$ immersiyondur. Ayrıca görüntüsü üzerine homeomorfizm ise gömmedir.`)}
 ${fig('immersion')}${fig('sphereRank')}
 <h2>Submersiyon</h2>
 ${defn('submersiyon',H`Her noktada $\rank F_*=n$ ise türev örtendir. Bu durumda $m\ge n$ olur. Boş olmayan $F^{-1}(q)$ liflerinin boyutu $m-n$ olur.`)}
@@ -102,7 +102,7 @@ ${fig('fibre')}`,[
 lesson('tangent','Vektörler','Teğet vektör ve teğet uzay','Aynı noktadan geçen tüm düzgün eğrilerin o noktadaki hızları teğet uzayı oluşturur.',H`
 ${fig('tangent')}
 ${defn('teğet vektör',H`$\alpha(0)=p$ için $v_p=\alpha'(0)$ vektörü bir fonksiyonun eğri boyunca değişimini ölçer. $$v_p[f]=\left.\frac{d}{dt}f(\alpha(t))\right|_{t=0}=\sum_i x_i'(0)\left.\pd{f}{x_i}\right|_p.$$`)}
-${ex('defterdeki paraboloit',H`$P=(1,2,5)$ noktasında $\varphi_u=(1,0,2)$ ve $\varphi_v=(0,1,4)$ bir bazdır. Normal $N=(-2,-4,1)$ olur. Vektörlerin koşulu $-2x-4y+z=0$, $P$ noktasından geçen düzlemin denklemi $-2x-4y+z+5=0$ olur.`)}
+${ex('ders notlarındaki paraboloit',H`$P=(1,2,5)$ noktasında $\varphi_u=(1,0,2)$ ve $\varphi_v=(0,1,4)$ bir bazdır. Normal $N=(-2,-4,1)$ olur. Vektörlerin koşulu $-2x-4y+z=0$, $P$ noktasından geçen düzlemin denklemi $-2x-4y+z+5=0$ olur.`)}
 <h2>Türev operatörü</h2>
 <p>Teğet vektör lineerdir ve Leibniz kuralını sağlar. $v_p[fg]=v_p[f]g(p)+f(p)v_p[g]$. Aynı hızdaki iki eğrinin ikinci mertebeden farkları bu sonucu etkilemez.</p>
 ${fig('derivation')}
@@ -118,7 +118,7 @@ lesson('fields','Vektörler','Vektör alanları ve 1-formlar','Bir vektör alan�
 ${fig('field')}
 ${defn('vektör alanı',H`$X:M\to TM$ düzgün ve her $p$ için $X_p\in T_pM$ ise $X$ bir vektör alanıdır. Bu alanların kümesi $\chi(M)$ ile gösterilir. $V=\sum_i v^i\dd{x_i}$ alanının bir fonksiyona etkisi $$V[f]=\sum_i v^i\pd f{x_i},\qquad V[f](p)=V_p[f].$$`)}
 ${ex('dönme ve radyal hareket',H`$f=(x^2+y^2)/2$ için $\nabla f=(x,y)$. Dönme alanında $V[f]=-yx+xy=0$ olur. Nokta hareket etse de merkezden uzaklığı değişmez. Aynı noktada radyal alanı seçin. Şimdi $V[f]=x^2+y^2$. Eyer alanında $f=xy$ seçince hangi nicelik sabit kalıyor?`)}
-<h2>Alan silindire teğet mi?</h2><p>Defterdeki Örnek 10.2’de $V=(xz^2,xyz,y^2)$ alanını $x^2+y^2=1$ silindirine kısıtlıyoruz. Birim normal $N=(x,y,0)$ için $V_p\cdot N=x^2z^2+xy^2z$ olur. Silindir boyunca tanımlı bu alanın silindirin kendi vektör alanı olması için her noktada teğet olması gerekirdi. İki örneği karşılaştırın.</p>
+<h2>Alan silindire teğet mi?</h2><p>Ders notlarındaki Örnek 10.2’de $V=(xz^2,xyz,y^2)$ alanını $x^2+y^2=1$ silindirine kısıtlıyoruz. Birim normal $N=(x,y,0)$ için $V_p\cdot N=x^2z^2+xy^2z$ olur. Silindir boyunca tanımlı bu alanın silindirin kendi vektör alanı olması için her noktada teğet olması gerekirdi. İki örneği karşılaştırın.</p>
 ${fig('restrict')}
 <h2>Kovektör ve 1-form</h2>
 ${defn('dual uzay',H`$\omega_p:T_pM\to\R$ lineer dönüşümüne kovektör denir. Tümü $T_p^*M$ koteğet uzayını oluşturur. Her noktada düzgün biçimde bir kovektör seçmek $\omega=\sum_i a_i(x)dx_i$ biçiminde bir 1-form verir.`)}
@@ -135,7 +135,7 @@ lesson('tensors','Vektörler','Tensörler','Diğer değişkenler sabitken her de
 ${fig('bilinear')}
 ${defn('çok lineerlik',H`Her $i$ için $$L(\ldots,au+bv,\ldots)=aL(\ldots,u,\ldots)+bL(\ldots,v,\ldots).$$ Sadece tek bir giriş değişir. Diğer bütün girişler aynı kalır.`)}
 <h2>Tensör tipi</h2>
-<p>Defterde $(r,s)$ yazımında önce kovaryant girişler sayılır. Bir 1-formun tipi $(1,0)$, iç çarpımın tipi $(2,0)$ olur. Vektör de $v(\alpha)=\alpha(v)$ eşitliğiyle $(0,1)$ tipinde düşünülebilir. Vektör değerli sonucu bir kovektörle eşleyince torsiyonun tipi $(2,1)$, eğriliğin tipi $(3,1)$ olur.</p>
+<p>Ders notlarında $(r,s)$ yazımında önce kovaryant girişler sayılır. Bir 1-formun tipi $(1,0)$, iç çarpımın tipi $(2,0)$ olur. Vektör de $v(\alpha)=\alpha(v)$ eşitliğiyle $(0,1)$ tipinde düşünülebilir. Vektör değerli sonucu bir kovektörle eşleyince torsiyonun tipi $(2,1)$, eğriliğin tipi $(3,1)$ olur.</p>
 <h2>Tensör çarpımı</h2>
 ${defn('tensör çarpımı',H`$(\alpha\otimes\beta)(v,w)=\alpha(v)\beta(w)$. İlk girişleri ilk çarpana, kalanları ikinci çarpana verip sonuçları çarparız. Bu işlem birleşmelidir ve toplama üzerine dağılır.`)}
 ${ex('sıra önemlidir',H`$v=(1,2)$ ve $w=(3,4)$ için $(dx\otimes dy)(v,w)=4$ iken $(dy\otimes dx)(v,w)=6$ olur.`)}
@@ -226,7 +226,7 @@ ${ex('son çarpılan dönüş',H`$R_1$ değişirse $R_2^+=\exp(\hat\omega)R_2$. 
 
 CARDS=[
  ['Topoloji aksiyomları nelerdir?',H`$\emptyset,X\in\tau$. Keyfî birleşimler ve sonlu kesişimler ailede kalır.`],
- ['Homeomorfizma nedir?','Tersi de sürekli olan, sürekli, bire bir ve örten dönüşümdür.'],
+ ['Homeomorfizm nedir?','Tersi de sürekli olan, sürekli, bire bir ve örten dönüşümdür.'],
  ['Topolojik manifold nedir?','Hausdorff, ikinci sayılabilir ve yerel olarak Öklid uzayına homeomorf bir uzaydır.'],
  ['Diferansiyellenebilir yapı nedir?','Düzgün geçişlere sahip maksimal atlas.'],
  ['Türev dönüşümünü tanımlayın.',H`$F_*(v)[g]=v[g\circ F]$. Lineerlik vektörün lineerliğinden gelir.`],

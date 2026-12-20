@@ -18,7 +18,7 @@ function planeFlow(kind,[x,y],t) {
 
 demo('flow', {
   title: 'A field produces a flow', say: true, ratio: 0.62,
-  try: ['Use the saddle $X=x\\partial_x-y\\partial_y$ from the notebook: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.', 'Set $s=-t$. The last shape returns to the first one, because $\\varphi_{-t}=\\varphi_t^{-1}$.'],
+  try: ['Use the saddle $X=x\\partial_x-y\\partial_y$ from the lecture notes: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.', 'Set $s=-t$. The last shape returns to the first one, because $\\varphi_{-t}=\\varphi_t^{-1}$.'],
   setup(d) {
     const k = d.select({ label: 'Field $X$', options: ['saddle', 'rot', 'radial', 'shear'].map(a => [a, FIELDS[a][0]]) }), t1 = d.slider({ label: '$t$', min: -1.2, max: 1.2, value: 0.7 }), s = d.slider({ label: '$s$', min: -1.2, max: 1.2, value: 0.35 }), arr = d.toggle({ label: 'Carry the arrow $X_p$ with the flow', value: true }), pl = d.play(false);
     const o1 = d.read('$p$'), o2 = d.read('$\\varphi_t(p)$'), o3 = d.read('$\\varphi_s(\\varphi_t(p))$'), o4 = d.read('$\\varphi_{s+t}(p)$'), v = d.view2({ box: [-3, 3, -2.1, 2.1] }); let c = [0.8, 1.1];
@@ -61,8 +61,8 @@ const PAIRS = {
   gen: ['X = −y ∂/∂x + x ∂/∂y,  Y = x ∂/∂x', ([x, y]) => [-y, x], ([x, y]) => [x, 0], '$[X,Y]=-y\\frac{\\partial}{\\partial x}-x\\frac{\\partial}{\\partial y}$.'],
   zero: ['X = ∂/∂x,  Y = ∂/∂y', () => [1, 0], () => [0, 1], 'Coordinate fields always commute: $[X,Y]=0$ and the path closes.'],
   polar: ['X = x ∂/∂x + y ∂/∂y,  Y = −y ∂/∂x + x ∂/∂y', ([x, y]) => [x, y], ([x, y]) => [-y, x], 'Stretching and turning commute: $[X,Y]=0$, although neither field is constant.'],
-  nb: ['§12, p. 27, in the (x, z) plane: X = z ∂/∂z,  Y = x ∂/∂z', ([x, z]) => [0, z], ([x, z]) => [0, x], '$[X,Y]=-x\\frac{\\partial}{\\partial z}=-Y$. Both fields are vertical, but the stretching $X$ also stretches the step made by $Y$.'],
-  tens: ['§17.8, p. 50: X = x ∂/∂x,  Y = ∂/∂x', ([x, y]) => [x, 0], () => [1, 0], 'Here $X=f\\,Y$ with $f=x$. $[Y,Y]=0$ but $[fY,Y]=-\\frac{\\partial}{\\partial x}\\ne f[Y,Y]$. So the bracket is <b>not a tensor</b>.']
+  nb: ['§12, p. 24, in the (x, z) plane: X = z ∂/∂z,  Y = x ∂/∂z', ([x, z]) => [0, z], ([x, z]) => [0, x], '$[X,Y]=-x\\frac{\\partial}{\\partial z}=-Y$. Both fields are vertical, but the stretching $X$ also stretches the step made by $Y$.'],
+  tens: ['§17.8, p. 45: X = x ∂/∂x,  Y = ∂/∂x', ([x, y]) => [x, 0], () => [1, 0], 'Here $X=f\\,Y$ with $f=x$. $[Y,Y]=0$ but $[fY,Y]=-\\frac{\\partial}{\\partial x}\\ne f[Y,Y]$. So the bracket is <b>not a tensor</b>.']
 };
 
 demo('bracket', {
@@ -194,7 +194,7 @@ ${proof(H`<p><b>Product rule.</b> $X[Y[fg]]=X[Y[f]]\,g+Y[f]X[g]+X[f]Y[g]+f\,X[Y[
 <p>Write $XYZ$ for $X[Y[Z[f]]]$. Choose any term to reveal the same composition with opposite sign. Each pair contributes zero.</p>
 <div data-run="jacobi"></div>
 <h2>The bracket is not a tensor</h2>
-<p>A tensor must satisfy $T(fX,Y)=f\,T(X,Y)$. But $[fX,Y]=f[X,Y]-Y[f]\,X$. The extra term is not zero in general. Choose the pair "§17.8, p. 50" in the figure. So $[X,Y]_p$ depends not only on $X_p$ and $Y_p$, but on the fields <b>around</b> $p$.</p>
+<p>A tensor must satisfy $T(fX,Y)=f\,T(X,Y)$. But $[fX,Y]=f[X,Y]-Y[f]\,X$. The extra term is not zero in general. Choose the pair "§17.8, p. 45" in the figure. So $[X,Y]_p$ depends not only on $X_p$ and $Y_p$, but on the fields <b>around</b> $p$.</p>
 <h2>Related fields</h2>
 ${defn(H`$\phi$-related`, H`<p>For $\phi:M\to N$, the fields $X\in\chi(M)$ and $\widetilde X\in\chi(N)$ are <b>$\phi$-related</b> if $\phi_*(X_p)=\widetilde X_{\phi(p)}$ for all $p$. Equivalent: $\widetilde X(g)\circ\phi=X(g\circ\phi)$ for all $g$.</p>`)}
 ${lemma('brackets of related fields', H`<p>If $X\sim\widetilde X$ and $Y\sim\widetilde Y$, then $[X,Y]\sim[\widetilde X,\widetilde Y]$.</p>`)}
@@ -225,7 +225,7 @@ $$(\Lie_X\omega)(X_1,\dots,X_r)=X\big(\omega(X_1,\dots,X_r)\big)-\sum_{i}\omega(
 $$(\Lie_Xg)(Y,Z)=X\,g(Y,Z)-g([X,Y],Z)-g(Y,[X,Z]),\qquad(\Lie_XT)(Y)=[X,TY]-T[X,Y]$$
 <p>You do not need to memorize three formulas. Each is the product rule solved for the term you want.</p>
 ${fig('lieMetric')}
-<p class="refs">A field with $\Lie_Xg=0$ is called a Killing field. The name is not in the notebook, but it is the standard one.</p>
+<p class="refs">A field with $\Lie_Xg=0$ is called a Killing field. The name is not in the lecture notes, but it is the standard one.</p>
 ${quiz([
   ['$\\Lie_XX=$', ['$X$', '$0$', '$2X$'], 1, '$[X,X]=0$. The flow of $X$ carries $X$ to itself.'],
   ['$\\Lie_{fX}Y$ equals', ['$f\\,\\Lie_XY$', '$f\\,\\Lie_XY-Y[f]\\,X$'], 1, 'This is $[fX,Y]$. The Lie derivative is not linear over functions in $X$.']

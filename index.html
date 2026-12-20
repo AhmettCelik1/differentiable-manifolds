@@ -2015,7 +2015,7 @@ ${defn('atlas', H`<p>A collection of charts $\{(\psi_\alpha,W_\alpha)\}_{\alpha\
 ${ex('four charts for the circle', H`<div class="scroll"><table><tr><th>Region of $S^1$</th><th>Coordinate</th><th>Inverse</th></tr>
 <tr><td>$U_1:\ y>0$</td><td>$\varphi_1(x,y)=x$</td><td>$(x,\sqrt{1-x^2})$</td></tr><tr><td>$U_2:\ y<0$</td><td>$\varphi_2(x,y)=x$</td><td>$(x,-\sqrt{1-x^2})$</td></tr>
 <tr><td>$U_3:\ x>0$</td><td>$\varphi_3(x,y)=y$</td><td>$(\sqrt{1-y^2},y)$</td></tr><tr><td>$U_4:\ x<0$</td><td>$\varphi_4(x,y)=y$</td><td>$(-\sqrt{1-y^2},y)$</td></tr></table></div><p>Where $U_1$ and $U_3$ overlap, $\varphi_3\circ\varphi_1^{-1}(x)=\sqrt{1-x^2}$ on $(0,1)$. This is smooth, and the next chapter explains why that matters.</p>`)}
-${warn(H`<p>Two directions are in use. In most of the notebook $\psi$ goes <b>from</b> $\E^n$ <b>to</b> $M$. In §4 and in part of §7 the letters $\varphi,\psi$ go from $M$ to $\E^n$. Both are correct; always write the domain and the target.</p>`)}
+${warn(H`<p>Two directions are in use. In most of the lecture notes $\psi$ goes <b>from</b> $\E^n$ <b>to</b> $M$. In §4 and in part of §7 the letters $\varphi,\psi$ go from $M$ to $\E^n$. Both are correct; always write the domain and the target.</p>`)}
 ${note(H`<p>A chart is <b>not</b> the manifold. It is a system of addresses for a region of the manifold. The same point can have two different addresses in two charts. The real objects on a manifold (points, tangent vectors, curvature) must not depend on the address. This is the meaning of "independent of coordinates" in the whole course.</p><p>One chart is not enough for the sphere: $S^2$ is compact, and a non-empty open subset of $\E^2$ is not compact. We need at least two charts, for example two stereographic projections.</p>`)}
 ${quiz([
   ['What is the smallest number of charts in an atlas of $S^2$?', ['1', '2', '6'], 1, 'Two stereographic projections, from the north and from the south pole, are enough. Six is just a convenient choice.'],
@@ -2113,7 +2113,7 @@ ${fig('compat')}
 <p>Reflect the graph of $F(x)=x^3+ax$ in the diagonal. The reflected curve is the graph of the inverse. What happens at the origin as $a$ decreases to zero?</p>
 ${fig('inverse')}
 ${defn('diffeomorphism',H`<p>A smooth bijection with a smooth inverse is a diffeomorphism. For $a\ge0$ our map is strictly increasing and onto, so it is a homeomorphism. The extra condition becomes visible in the chain rule.</p>$$\begin{aligned} F^{-1}(F(x))&=x,\\ (F^{-1})'(F(x))\,(3x^2+a)&=1.\end{aligned}$$<p>For $a>0$ the derivative never vanishes, so the inverse function theorem gives a smooth inverse everywhere. For $a=0$ the second line would be impossible at $x=0$.</p>`)}
-<p class="refs">The pair $t$, $t^3$ is an extra example, not from the notebook.</p>
+<p class="refs">The pair $t$, $t^3$ is an extra example, not from the lecture notes.</p>
 ${ex(H`two charts on the paraboloid`, H`<p>$\psi_1(u,v)=(u,v,u^2+v^2)$ and $\psi_2(s,t)=(s+t,\ s-t,\ 2s^2+2t^2)$ on $M=\{z=x^2+y^2\}$.</p>
 <ol><li><b>The image is in $M$:</b> $(s+t)^2+(s-t)^2=2s^2+2t^2$.</li><li><b>Inverses:</b> $\psi_1^{-1}(x,y,z)=(x,y)$ and $\psi_2^{-1}(x,y,z)=\big(\tfrac{x+y}2,\tfrac{x-y}2\big)$. Both are continuous, so both are homeomorphisms.</li><li><b>Cover:</b> $W_1=W_2=M$.</li><li><b>Transitions:</b> $\psi_2^{-1}\circ\psi_1(u,v)=\big(\tfrac{u+v}2,\tfrac{u-v}2\big)$ and $\psi_1^{-1}\circ\psi_2(s,t)=(s+t,s-t)$. Polynomials, so $C^\infty$.</li></ol>`)}
 <h2>Submanifolds</h2>
@@ -2350,13 +2350,13 @@ const bowl = (v, o = {}) => v.surface((r, a) => low(PARAB(r * Math.cos(a), r * M
 
 demo('tangent', {
   title: 'The tangent plane of the paraboloid $\\varphi(u,v)=(u,v,u^2+v^2)$', say: true, ratio: 0.66,
-  try: ['Set $a=5$, $b=-2$ at the notebook point. You get $(5,-2,2)$, so this vector is tangent.', 'Switch to the test vector and find the $k$ that puts it in the plane.', 'Move $u$ and $v$: each point has its <b>own</b> tangent plane.'],
+  try: ['Set $a=5$, $b=-2$ at the point from the notes. You get $(5,-2,2)$, so this vector is tangent.', 'Switch to the test vector and find the $k$ that puts it in the plane.', 'Move $u$ and $v$: each point has its <b>own</b> tangent plane.'],
   setup(d) {
     const v = d.view3({ size: 3.4, center: [0.3, 0.4, 2.1], yaw: -0.75, pitch: 0.3 });
     const mode = d.select({ label: 'Vector', options: [['ab', 'a φ_u + b φ_v'], ['k', 'Test vector w = (3, k − 2, k)']], change: m => { show(); } });
     const a = d.slider({ label: '$a$', min: -5, max: 5, value: 5, step: 0.1 }), b = d.slider({ label: '$b$', min: -5, max: 5, value: -2, step: 0.1 }), k = d.slider({ label: '$k$', min: -3, max: 4, value: 2.5, step: 1/300,fmt:x=>Math.abs(x-2/3)<1e-9?'2/3':num(x,3) });
     const u = d.slider({ label: '$u$', min: -1.8, max: 1.8, value: 1 }), w = d.slider({ label: '$v$', min: -2, max: 2, value: 2 });
-    d.button('Notebook point $(1,2)$', () => { u.value = 1; w.value = 2; });
+    d.button('Point from the notes $(1,2)$', () => { u.value = 1; w.value = 2; });
     const solve=d.button(localize('Solve for k','k değerini bul'),()=>{
       const k0=(6*u.value-4*w.value)/(1-2*w.value);
       if(Number.isFinite(k0)) {
@@ -2378,7 +2378,7 @@ demo('tangent', {
       v.arrow(low(P), low(mul(q, X)), { c: ok ? 'green' : 'magenta', w: 4.5, label: mode.value === 'ab' ? 'v' : 'w' }); v.dot(low(P), { r: 7, label: 'P' }); v.end();
       o1.set(`${vecText(xu)}, ${vecText(xv)}`); o2.set(vecText(X)); o3.set(num(t,Math.abs(t)<.01 && !ok?5:2), ok ? 'green' : 'magenta');
       d.say(mode.value==='k' && solve.disabled ? localize('Solve the scalar equation $(1-2v)k=6u-4v$. If the left coefficient vanishes, check whether the right side also vanishes.', '$(1-2v)k=6u-4v$ eşitliğinde sol katsayı sıfırsa sağ tarafı da inceleyin.') : mode.value === 'ab' ? 'Every combination $a\\varphi_u+b\\varphi_v=(a,\\,b,\\,2ua+2vb)$ stays in the plane. These are all the tangent vectors at $P$.'
-        : ok ? 'Now $w\\in T_PM$. At the notebook point the condition $-2x-4y+z=0$ gives $2-3k=0$, so $k=\\tfrac23$.' : 'The arrow sticks out of the plane, so it is not a tangent vector. Change $k$.');
+        : ok ? 'Now $w\\in T_PM$. At the point from the notes the condition $-2x-4y+z=0$ gives $2-3k=0$, so $k=\\tfrac23$.' : 'The arrow sticks out of the plane, so it is not a tangent vector. Change $k$.');
     };
   }
 });
@@ -2697,7 +2697,7 @@ ${fig('field')}
 ${defn('vector field', H`<p>A differentiable map $X:M\to TM=\coprod_pT_pM$ with $X_p\in T_pM$. In coordinates $V=\sum_iv^i\,\dd{x_i}$ with smooth functions $v^i$. The set of all fields is $\vf$. It acts on functions by</p>$$V[f]=\sum_iv^i\,\pd{f}{x_i},\qquad (V[f])(p)=V_p[f].$$`)}
 ${ex('From motion to a derivative', H`<p>For rotation $V=(-y,x)$ and $f=(x^2+y^2)/2$, the two products cancel. Switch to the radial field at the same point. The gradient now points along the velocity, so $V[f]=x^2+y^2$. For the saddle field try $f=xy$. Which quantity stays constant?</p>`)}
 <h2>Is the field tangent to the cylinder?</h2>
-<p>In notebook example 10.2 the field $V=(xz^2,xyz,y^2)$ is evaluated on $x^2+y^2=1$. Its dot product with the unit normal $N=(x,y,0)$ is $x^2z^2+xy^2z$. Compare the two presets. A field along the cylinder must be tangent everywhere to define a field on it.</p>
+<p>In example 10.2 of the lecture notes the field $V=(xz^2,xyz,y^2)$ is evaluated on $x^2+y^2=1$. Its dot product with the unit normal $N=(x,y,0)$ is $x^2z^2+xy^2z$. Compare the two presets. A field along the cylinder must be tangent everywhere to define a field on it.</p>
 ${fig('restrict')}
 <h2>Covectors and 1-forms</h2>
 ${defn('dual space, covector, 1-form', H`<p>A <b>covector</b> is a linear map $\omega_p:T_pM\to\R$. All of them form the <b>dual</b> or <b>cotangent space</b> $T_p^*M$. A <b>1-form</b> gives smoothly one covector at every point: $\omega=\sum a_i(x)\,dx_i$.</p>`)}
@@ -2778,7 +2778,7 @@ ${warn(H`<p>Only the $i$-th slot changes. In the second term all other entries s
 <tr><td>$(n,0)$</td><td>$n$ vectors</td><td>covariant of order $n$</td><td>determinant</td></tr>
 <tr><td>$(2,1)$</td><td>two vectors, gives a vector</td><td>mixed</td><td>torsion $T(X,Y)$</td></tr>
 <tr><td>$(3,1)$</td><td>three vectors, gives a vector</td><td>mixed</td><td>curvature $R(X,Y)Z$</td></tr></table></div>
-<p class="refs">The notebook counts covariant slots first: $T^r_s(V)=T^r(V^*)\otimes T_s(V)$. Some books write the pair the other way round.</p>
+<p class="refs">The lecture notes count covariant slots first: $T^r_s(V)=T^r(V^*)\otimes T_s(V)$. Some books write the pair the other way round.</p>
 ${note(H`<p>If you mix up <b>covariant and contravariant</b>, look at the input: if the input is a <b>vector</b>, it is covariant; if the input is a <b>covector</b>, it is contravariant. Why is a vector itself a tensor? Because $v(\alpha):=\alpha(v)$ is a linear machine that takes a covector and returns a number ($V\cong V^{**}$).</p><p>A machine that "takes vectors and returns a vector" can be changed into a machine that returns a number: apply a covector to the result. This is why $R(X,Y)Z$ has type $(3,1)$.</p>`)}
 <h2>Tensor product</h2>
 ${defn('tensor product', H`$$(f\otimes g)(\alpha_1,\dots,\alpha_n,\beta_1,\dots,\beta_m)=f(\alpha_1,\dots,\alpha_n)\;g(\beta_1,\dots,\beta_m)$$<p>Give the first vectors to $f$, the rest to $g$, and multiply the two numbers.</p>`)}
@@ -2816,7 +2816,7 @@ function planeFlow(kind,[x,y],t) {
 
 demo('flow', {
   title: 'A field produces a flow', say: true, ratio: 0.62,
-  try: ['Use the saddle $X=x\\partial_x-y\\partial_y$ from the notebook: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.', 'Set $s=-t$. The last shape returns to the first one, because $\\varphi_{-t}=\\varphi_t^{-1}$.'],
+  try: ['Use the saddle $X=x\\partial_x-y\\partial_y$ from the lecture notes: $\\varphi_t(x,y)=(xe^t,ye^{-t})$. The shape gets thin but keeps its area.', 'Set $s=-t$. The last shape returns to the first one, because $\\varphi_{-t}=\\varphi_t^{-1}$.'],
   setup(d) {
     const k = d.select({ label: 'Field $X$', options: ['saddle', 'rot', 'radial', 'shear'].map(a => [a, FIELDS[a][0]]) }), t1 = d.slider({ label: '$t$', min: -1.2, max: 1.2, value: 0.7 }), s = d.slider({ label: '$s$', min: -1.2, max: 1.2, value: 0.35 }), arr = d.toggle({ label: 'Carry the arrow $X_p$ with the flow', value: true }), pl = d.play(false);
     const o1 = d.read('$p$'), o2 = d.read('$\\varphi_t(p)$'), o3 = d.read('$\\varphi_s(\\varphi_t(p))$'), o4 = d.read('$\\varphi_{s+t}(p)$'), v = d.view2({ box: [-3, 3, -2.1, 2.1] }); let c = [0.8, 1.1];
@@ -2859,8 +2859,8 @@ const PAIRS = {
   gen: ['X = −y ∂/∂x + x ∂/∂y,  Y = x ∂/∂x', ([x, y]) => [-y, x], ([x, y]) => [x, 0], '$[X,Y]=-y\\frac{\\partial}{\\partial x}-x\\frac{\\partial}{\\partial y}$.'],
   zero: ['X = ∂/∂x,  Y = ∂/∂y', () => [1, 0], () => [0, 1], 'Coordinate fields always commute: $[X,Y]=0$ and the path closes.'],
   polar: ['X = x ∂/∂x + y ∂/∂y,  Y = −y ∂/∂x + x ∂/∂y', ([x, y]) => [x, y], ([x, y]) => [-y, x], 'Stretching and turning commute: $[X,Y]=0$, although neither field is constant.'],
-  nb: ['§12, p. 27, in the (x, z) plane: X = z ∂/∂z,  Y = x ∂/∂z', ([x, z]) => [0, z], ([x, z]) => [0, x], '$[X,Y]=-x\\frac{\\partial}{\\partial z}=-Y$. Both fields are vertical, but the stretching $X$ also stretches the step made by $Y$.'],
-  tens: ['§17.8, p. 50: X = x ∂/∂x,  Y = ∂/∂x', ([x, y]) => [x, 0], () => [1, 0], 'Here $X=f\\,Y$ with $f=x$. $[Y,Y]=0$ but $[fY,Y]=-\\frac{\\partial}{\\partial x}\\ne f[Y,Y]$. So the bracket is <b>not a tensor</b>.']
+  nb: ['§12, p. 24, in the (x, z) plane: X = z ∂/∂z,  Y = x ∂/∂z', ([x, z]) => [0, z], ([x, z]) => [0, x], '$[X,Y]=-x\\frac{\\partial}{\\partial z}=-Y$. Both fields are vertical, but the stretching $X$ also stretches the step made by $Y$.'],
+  tens: ['§17.8, p. 45: X = x ∂/∂x,  Y = ∂/∂x', ([x, y]) => [x, 0], () => [1, 0], 'Here $X=f\\,Y$ with $f=x$. $[Y,Y]=0$ but $[fY,Y]=-\\frac{\\partial}{\\partial x}\\ne f[Y,Y]$. So the bracket is <b>not a tensor</b>.']
 };
 
 demo('bracket', {
@@ -2992,7 +2992,7 @@ ${proof(H`<p><b>Product rule.</b> $X[Y[fg]]=X[Y[f]]\,g+Y[f]X[g]+X[f]Y[g]+f\,X[Y[
 <p>Write $XYZ$ for $X[Y[Z[f]]]$. Choose any term to reveal the same composition with opposite sign. Each pair contributes zero.</p>
 <div data-run="jacobi"></div>
 <h2>The bracket is not a tensor</h2>
-<p>A tensor must satisfy $T(fX,Y)=f\,T(X,Y)$. But $[fX,Y]=f[X,Y]-Y[f]\,X$. The extra term is not zero in general. Choose the pair "§17.8, p. 50" in the figure. So $[X,Y]_p$ depends not only on $X_p$ and $Y_p$, but on the fields <b>around</b> $p$.</p>
+<p>A tensor must satisfy $T(fX,Y)=f\,T(X,Y)$. But $[fX,Y]=f[X,Y]-Y[f]\,X$. The extra term is not zero in general. Choose the pair "§17.8, p. 45" in the figure. So $[X,Y]_p$ depends not only on $X_p$ and $Y_p$, but on the fields <b>around</b> $p$.</p>
 <h2>Related fields</h2>
 ${defn(H`$\phi$-related`, H`<p>For $\phi:M\to N$, the fields $X\in\chi(M)$ and $\widetilde X\in\chi(N)$ are <b>$\phi$-related</b> if $\phi_*(X_p)=\widetilde X_{\phi(p)}$ for all $p$. Equivalent: $\widetilde X(g)\circ\phi=X(g\circ\phi)$ for all $g$.</p>`)}
 ${lemma('brackets of related fields', H`<p>If $X\sim\widetilde X$ and $Y\sim\widetilde Y$, then $[X,Y]\sim[\widetilde X,\widetilde Y]$.</p>`)}
@@ -3023,7 +3023,7 @@ $$(\Lie_X\omega)(X_1,\dots,X_r)=X\big(\omega(X_1,\dots,X_r)\big)-\sum_{i}\omega(
 $$(\Lie_Xg)(Y,Z)=X\,g(Y,Z)-g([X,Y],Z)-g(Y,[X,Z]),\qquad(\Lie_XT)(Y)=[X,TY]-T[X,Y]$$
 <p>You do not need to memorize three formulas. Each is the product rule solved for the term you want.</p>
 ${fig('lieMetric')}
-<p class="refs">A field with $\Lie_Xg=0$ is called a Killing field. The name is not in the notebook, but it is the standard one.</p>
+<p class="refs">A field with $\Lie_Xg=0$ is called a Killing field. The name is not in the lecture notes, but it is the standard one.</p>
 ${quiz([
   ['$\\Lie_XX=$', ['$X$', '$0$', '$2X$'], 1, '$[X,X]=0$. The flow of $X$ carries $X$ to itself.'],
   ['$\\Lie_{fX}Y$ equals', ['$f\\,\\Lie_XY$', '$f\\,\\Lie_XY-Y[f]\\,X$'], 1, 'This is $[fX,Y]$. The Lie derivative is not linear over functions in $X$.']
@@ -3259,7 +3259,7 @@ ${fig('triangle')}
 ${note(H`<p><b>How to read the formula for $R(X,Y)Z$:</b> $\n_X\n_YZ$ and $\n_Y\n_XZ$ differentiate in two different orders. In general the two paths do not end at the same point; the gap $[X,Y]$ is left between them. The term $\n_{[X,Y]}Z$ closes this gap. What remains is only the curvature of the space (of the connection).</p><p><b>Try it on the Earth:</b> stretch out your arm at the North Pole. Walk down to the equator, go 90° east, and walk back to the pole. You never turned your arm, but it has turned by 90°.</p>`)}
 <h2>Two different defects</h2>
 ${fig('twoConn')}
-<p class="refs">The compass rule is an extra example, not from the notebook. It is defined on the sphere without the two poles.</p>
+<p class="refs">The compass rule is an extra example, not from the lecture notes. It is defined on the sphere without the two poles.</p>
 <div class="scroll"><table><tr><th>Connection on the sphere</th><th>Loop test</th><th>Parallelogram test</th></tr><tr><td>Project into the tangent plane</td><td>turns: $R\ne0$</td><td>no quadratic gap, $T=0$</td></tr><tr><td>Keep the compass direction</td><td>returns unchanged: $R=0$</td><td>gap: $T\ne0$</td></tr></table></div>
 <h2>Euclidean space has neither</h2>
 ${fig('torsionFlat')}

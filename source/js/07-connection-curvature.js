@@ -225,7 +225,7 @@ ${fig('triangle')}
 ${note(H`<p><b>How to read the formula for $R(X,Y)Z$:</b> $\n_X\n_YZ$ and $\n_Y\n_XZ$ differentiate in two different orders. In general the two paths do not end at the same point; the gap $[X,Y]$ is left between them. The term $\n_{[X,Y]}Z$ closes this gap. What remains is only the curvature of the space (of the connection).</p><p><b>Try it on the Earth:</b> stretch out your arm at the North Pole. Walk down to the equator, go 90° east, and walk back to the pole. You never turned your arm, but it has turned by 90°.</p>`)}
 <h2>Two different defects</h2>
 ${fig('twoConn')}
-<p class="refs">The compass rule is an extra example, not from the notebook. It is defined on the sphere without the two poles.</p>
+<p class="refs">The compass rule is an extra example, not from the lecture notes. It is defined on the sphere without the two poles.</p>
 <div class="scroll"><table><tr><th>Connection on the sphere</th><th>Loop test</th><th>Parallelogram test</th></tr><tr><td>Project into the tangent plane</td><td>turns: $R\ne0$</td><td>no quadratic gap, $T=0$</td></tr><tr><td>Keep the compass direction</td><td>returns unchanged: $R=0$</td><td>gap: $T\ne0$</td></tr></table></div>
 <h2>Euclidean space has neither</h2>
 ${fig('torsionFlat')}

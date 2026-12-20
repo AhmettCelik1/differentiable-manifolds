@@ -236,7 +236,7 @@ ${fig('field')}
 ${defn('vector field', H`<p>A differentiable map $X:M\to TM=\coprod_pT_pM$ with $X_p\in T_pM$. In coordinates $V=\sum_iv^i\,\dd{x_i}$ with smooth functions $v^i$. The set of all fields is $\vf$. It acts on functions by</p>$$V[f]=\sum_iv^i\,\pd{f}{x_i},\qquad (V[f])(p)=V_p[f].$$`)}
 ${ex('From motion to a derivative', H`<p>For rotation $V=(-y,x)$ and $f=(x^2+y^2)/2$, the two products cancel. Switch to the radial field at the same point. The gradient now points along the velocity, so $V[f]=x^2+y^2$. For the saddle field try $f=xy$. Which quantity stays constant?</p>`)}
 <h2>Is the field tangent to the cylinder?</h2>
-<p>In notebook example 10.2 the field $V=(xz^2,xyz,y^2)$ is evaluated on $x^2+y^2=1$. Its dot product with the unit normal $N=(x,y,0)$ is $x^2z^2+xy^2z$. Compare the two presets. A field along the cylinder must be tangent everywhere to define a field on it.</p>
+<p>In example 10.2 of the lecture notes the field $V=(xz^2,xyz,y^2)$ is evaluated on $x^2+y^2=1$. Its dot product with the unit normal $N=(x,y,0)$ is $x^2z^2+xy^2z$. Compare the two presets. A field along the cylinder must be tangent everywhere to define a field on it.</p>
 ${fig('restrict')}
 <h2>Covectors and 1-forms</h2>
 ${defn('dual space, covector, 1-form', H`<p>A <b>covector</b> is a linear map $\omega_p:T_pM\to\R$. All of them form the <b>dual</b> or <b>cotangent space</b> $T_p^*M$. A <b>1-form</b> gives smoothly one covector at every point: $\omega=\sum a_i(x)\,dx_i$.</p>`)}
@@ -317,7 +317,7 @@ ${warn(H`<p>Only the $i$-th slot changes. In the second term all other entries s
 <tr><td>$(n,0)$</td><td>$n$ vectors</td><td>covariant of order $n$</td><td>determinant</td></tr>
 <tr><td>$(2,1)$</td><td>two vectors, gives a vector</td><td>mixed</td><td>torsion $T(X,Y)$</td></tr>
 <tr><td>$(3,1)$</td><td>three vectors, gives a vector</td><td>mixed</td><td>curvature $R(X,Y)Z$</td></tr></table></div>
-<p class="refs">The notebook counts covariant slots first: $T^r_s(V)=T^r(V^*)\otimes T_s(V)$. Some books write the pair the other way round.</p>
+<p class="refs">The lecture notes count covariant slots first: $T^r_s(V)=T^r(V^*)\otimes T_s(V)$. Some books write the pair the other way round.</p>
 ${note(H`<p>If you mix up <b>covariant and contravariant</b>, look at the input: if the input is a <b>vector</b>, it is covariant; if the input is a <b>covector</b>, it is contravariant. Why is a vector itself a tensor? Because $v(\alpha):=\alpha(v)$ is a linear machine that takes a covector and returns a number ($V\cong V^{**}$).</p><p>A machine that "takes vectors and returns a vector" can be changed into a machine that returns a number: apply a covector to the result. This is why $R(X,Y)Z$ has type $(3,1)$.</p>`)}
 <h2>Tensor product</h2>
 ${defn('tensor product', H`$$(f\otimes g)(\alpha_1,\dots,\alpha_n,\beta_1,\dots,\beta_m)=f(\alpha_1,\dots,\alpha_n)\;g(\beta_1,\dots,\beta_m)$$<p>Give the first vectors to $f$, the rest to $g$, and multiply the two numbers.</p>`)}

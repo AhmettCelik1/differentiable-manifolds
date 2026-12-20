@@ -6,13 +6,13 @@ const bowl = (v, o = {}) => v.surface((r, a) => low(PARAB(r * Math.cos(a), r * M
 
 demo('tangent', {
   title: 'The tangent plane of the paraboloid $\\varphi(u,v)=(u,v,u^2+v^2)$', say: true, ratio: 0.66,
-  try: ['Set $a=5$, $b=-2$ at the notebook point. You get $(5,-2,2)$, so this vector is tangent.', 'Switch to the test vector and find the $k$ that puts it in the plane.', 'Move $u$ and $v$: each point has its <b>own</b> tangent plane.'],
+  try: ['Set $a=5$, $b=-2$ at the point from the notes. You get $(5,-2,2)$, so this vector is tangent.', 'Switch to the test vector and find the $k$ that puts it in the plane.', 'Move $u$ and $v$: each point has its <b>own</b> tangent plane.'],
   setup(d) {
     const v = d.view3({ size: 3.4, center: [0.3, 0.4, 2.1], yaw: -0.75, pitch: 0.3 });
     const mode = d.select({ label: 'Vector', options: [['ab', 'a φ_u + b φ_v'], ['k', 'Test vector w = (3, k − 2, k)']], change: m => { show(); } });
     const a = d.slider({ label: '$a$', min: -5, max: 5, value: 5, step: 0.1 }), b = d.slider({ label: '$b$', min: -5, max: 5, value: -2, step: 0.1 }), k = d.slider({ label: '$k$', min: -3, max: 4, value: 2.5, step: 1/300,fmt:x=>Math.abs(x-2/3)<1e-9?'2/3':num(x,3) });
     const u = d.slider({ label: '$u$', min: -1.8, max: 1.8, value: 1 }), w = d.slider({ label: '$v$', min: -2, max: 2, value: 2 });
-    d.button('Notebook point $(1,2)$', () => { u.value = 1; w.value = 2; });
+    d.button('Point from the notes $(1,2)$', () => { u.value = 1; w.value = 2; });
     const solve=d.button(localize('Solve for k','k değerini bul'),()=>{
       const k0=(6*u.value-4*w.value)/(1-2*w.value);
       if(Number.isFinite(k0)) {
@@ -34,7 +34,7 @@ demo('tangent', {
       v.arrow(low(P), low(mul(q, X)), { c: ok ? 'green' : 'magenta', w: 4.5, label: mode.value === 'ab' ? 'v' : 'w' }); v.dot(low(P), { r: 7, label: 'P' }); v.end();
       o1.set(`${vecText(xu)}, ${vecText(xv)}`); o2.set(vecText(X)); o3.set(num(t,Math.abs(t)<.01 && !ok?5:2), ok ? 'green' : 'magenta');
       d.say(mode.value==='k' && solve.disabled ? localize('Solve the scalar equation $(1-2v)k=6u-4v$. If the left coefficient vanishes, check whether the right side also vanishes.', '$(1-2v)k=6u-4v$ eşitliğinde sol katsayı sıfırsa sağ tarafı da inceleyin.') : mode.value === 'ab' ? 'Every combination $a\\varphi_u+b\\varphi_v=(a,\\,b,\\,2ua+2vb)$ stays in the plane. These are all the tangent vectors at $P$.'
-        : ok ? 'Now $w\\in T_PM$. At the notebook point the condition $-2x-4y+z=0$ gives $2-3k=0$, so $k=\\tfrac23$.' : 'The arrow sticks out of the plane, so it is not a tangent vector. Change $k$.');
+        : ok ? 'Now $w\\in T_PM$. At the point from the notes the condition $-2x-4y+z=0$ gives $2-3k=0$, so $k=\\tfrac23$.' : 'The arrow sticks out of the plane, so it is not a tangent vector. Change $k$.');
     };
   }
 });

@@ -86,7 +86,7 @@ ${fig('compat')}
 <p>Reflect the graph of $F(x)=x^3+ax$ in the diagonal. The reflected curve is the graph of the inverse. What happens at the origin as $a$ decreases to zero?</p>
 ${fig('inverse')}
 ${defn('diffeomorphism',H`<p>A smooth bijection with a smooth inverse is a diffeomorphism. For $a\ge0$ our map is strictly increasing and onto, so it is a homeomorphism. The extra condition becomes visible in the chain rule.</p>$$\begin{aligned} F^{-1}(F(x))&=x,\\ (F^{-1})'(F(x))\,(3x^2+a)&=1.\end{aligned}$$<p>For $a>0$ the derivative never vanishes, so the inverse function theorem gives a smooth inverse everywhere. For $a=0$ the second line would be impossible at $x=0$.</p>`)}
-<p class="refs">The pair $t$, $t^3$ is an extra example, not from the notebook.</p>
+<p class="refs">The pair $t$, $t^3$ is an extra example, not from the lecture notes.</p>
 ${ex(H`two charts on the paraboloid`, H`<p>$\psi_1(u,v)=(u,v,u^2+v^2)$ and $\psi_2(s,t)=(s+t,\ s-t,\ 2s^2+2t^2)$ on $M=\{z=x^2+y^2\}$.</p>
 <ol><li><b>The image is in $M$:</b> $(s+t)^2+(s-t)^2=2s^2+2t^2$.</li><li><b>Inverses:</b> $\psi_1^{-1}(x,y,z)=(x,y)$ and $\psi_2^{-1}(x,y,z)=\big(\tfrac{x+y}2,\tfrac{x-y}2\big)$. Both are continuous, so both are homeomorphisms.</li><li><b>Cover:</b> $W_1=W_2=M$.</li><li><b>Transitions:</b> $\psi_2^{-1}\circ\psi_1(u,v)=\big(\tfrac{u+v}2,\tfrac{u-v}2\big)$ and $\psi_1^{-1}\circ\psi_2(s,t)=(s+t,s-t)$. Polynomials, so $C^\infty$.</li></ol>`)}
 <h2>Submanifolds</h2>
