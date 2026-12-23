@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. 1-Parametreli Dönüşüm Grupları ve Lie Türevi · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li class="current"><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> 1-Parametreli Dönüşüm Grupları ve Lie Türevi</div>
+    <div class="topbar-links"><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">16</span> 1-Parametreli Dönüşüm Grupları ve Lie Türevi</h1>
+<div class="box definition" id="tanim-16-1"><p><span class="box-head">Tanım 16.1</span> <span class="box-title">(1-parametreli grup)</span>.  <span class="math">M</span>, <span class="math">n</span>-boyutlu manifold ve <span class="math">\varphi:\R\times M\to M</span>, <span class="math">(t,p)\mapsto\varphi_t(p)=\varphi(t,p)</span> diferansiyellenebilir dönüşüm olsun. Eğer</p>
+<ul class="tex-list numbers" style="--label:1.5em"><li><span class="item-label">①</span><div class="item-body"><p><span class="math">\varphi_0(p)=p</span></p></div></li><li><span class="item-label">②</span><div class="item-body"><p><span class="math">s,t\in\R</span> için <span class="math">\varphi_s\circ\varphi_t(p)=\varphi_{s+t}(p)</span></p></div></li></ul>
+<p>ise <span class="math">\R</span>, <span class="math">M</span> üzerine diferansiyellenebilir olarak etki eder. Bu durumda <span class="math">\varphi_t</span>'ye <span class="math">M</span> manifoldu üzerindeki <strong>diffeomorfizmlerin 1-parametreli grubu</strong> denir.</p></div>
+<p>Diffeomorfizmlerin 1-parametreli grubu için <span class="math">\varphi_t^{-1}=\varphi_{-t}</span> olduğundan her <span class="math">\varphi_t</span> dönüşümünün tersi vardır. Bu nedenle <span class="math">\varphi_t</span> diffeomorfizmdir.</p>
+<p><span class="math">*</span> 1-parametreli grubun önemi, <span class="math">M</span> manifoldu üzerindeki bir <span class="math">X</span> vektör alanı <strong>üretmesinden</strong> gelmektedir. <span class="math">M</span> üzerinde üretilen <span class="math">X</span> vektör alanı, <span class="math">p\in M</span> ve <span class="math">f</span>, <span class="math">M</span> üzerindeki diferansiyellenebilir fonksiyon olmak üzere</p>
+<div class="math display">X_pf=\at{\frac{d\,f(\varphi_t(p))}{dt}}{t=0}=\lim_{t\to0}\frac1t\big[f(\varphi_t(p))-f(p)\big]</div>
+<p>ile verilir. <span class="math">f</span> diferansiyellenebilir fonksiyon olduğundan <span class="math">Xf</span> de diferansiyellenebilir bir fonksiyondur.</p>
+<p><span class="math">p\in M</span> için <span class="math">\gamma_p(t)=\varphi_t(p)</span> olsun. Bu durumda <span class="math">\gamma_p</span> eğrisine <span class="math">\varphi_t</span>'nin <span class="math">p</span> noktasından geçen <strong>yörüngesi</strong> denir. O zaman <span class="math">\gamma_p</span> eğrisi <span class="math">X</span> vektör alanının <strong>integral eğrisidir</strong>:</p>
+<div class="math display">\gamma_p'(t)=X(\gamma_p(t)) .</div>
+<p><span class="math">\gamma_p</span> yörüngesi üzerinde herhangi bir <span class="math">q=\gamma_p(s)</span> noktası için <span class="math">X_q</span>, <span class="math">\gamma_p</span> eğrisinin <span class="math">t=s</span>'deki teğet vektörüdür. Gerçekten; <span class="math">\gamma_q(t)=\varphi_t(q)</span> olduğundan, <span class="math">s,t\in\R</span> için <span class="math">\varphi_s\circ\varphi_t(p)=\varphi_{s+t}(p)</span> kullanılırsa</p>
+<div class="math display">\begin{aligned}X_qf&amp;=\lim_{t\to0}\frac1t\big[f(\underbrace{\varphi_t\circ\varphi_s(p)}_{\varphi_{t+s}(p)})-f(\varphi_s(p))\big]
+=\lim_{t\to0}\frac1t\big[(f\circ\varphi_s)(\varphi_t(p))-(f\circ\varphi_s)(p)\big]\\
+X_qf&amp;=X_p(f\circ\varphi_s)=(\varphi_s)_*(X_p)f\end{aligned}</div>
+<div class="math display">\Longrightarrow\ \boxed{\,(\varphi_s)_*(X_p)=X_{\gamma_p(s)}\,}\ \text{elde edilir.}</div>
+<p><strong>Yerel akış</strong>, <span class="math">\R\times M</span> içinde <span class="math">\{0\}\times M</span> kümesini içeren açık bir kümede tanımlıdır. Grup yasası bileşimlerin tanımlı olduğu yerlerde geçerlidir. Yerel akış bir vektör alanı üretir. Her düzgün vektör alanı da her noktanın bir komşuluğunda yerel akış üretir.</p>
+<div class="box theorem" id="lemma-16-2"><p><span class="box-head">Lemma 16.2</span> <span class="box-title">(Lemma <span class="math">(*)</span>)</span>.  <span class="math">f(t,p)</span>, <span class="math">I_\varepsilon\times M</span> üzerinde düzgün bir fonksiyon öyle ki her <span class="math">p\in M</span> için <span class="math">f(0,p)=0</span> olsun; burada <span class="math">I_\varepsilon=(-\varepsilon,+\varepsilon)</span> aralığı ve <span class="math">M</span> diferansiyellenebilir manifolddur. Bu durumda <span class="math">I_\varepsilon\times M</span> üzerinde</p>
+<div class="math display">f(t,p)=t\cdot g(t,p)</div>
+<p>olacak şekilde <span class="math">g(t,p)</span> fonksiyonu vardır; öyle ki <span class="math">g(0,p)=f'(0,p)</span> dir. Burada <span class="math">f'=\pd ft</span> dir.</p></div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Neden: <span class="math">g(t,p)=\int_0^1f'(ts,p)\,ds</span> alınırsa <span class="math">t\,g(t,p)=\int_0^1\frac{d}{ds}f(ts,p)\,ds=f(t,p)-f(0,p)=f(t,p)</span> ve <span class="math">g(0,p)=f'(0,p)</span>.</p></div>
+<div class="box theorem" id="teorem-16-3"><p><span class="box-head">Teorem 16.3</span>.  <span class="math">M</span> bir manifold, <span class="math">X,Y\in\vf</span> olsun. Eğer <span class="math">X</span> vektör alanı <span class="math">\varphi_t</span> yerel 1-parametreli dönüşümünü üretiyorsa bu durumda</p>
+<div class="math display">\boxed{\,[X,Y]=\lim_{t\to0}\frac1t\big[Y-(\varphi_t)_*Y\big]\,}</div>
+<p>dir.</p></div>
+<div class="box proof"><p><em class="box-head">İspat.</em>  <span class="math">f</span>, <span class="math">M</span> manifoldu üzerindeki bir fonksiyon olsun. Bu durumda Lemma <span class="math">(*)</span>'dan (<span class="math">f(\varphi_t(p))-f(p)</span>, <span class="math">t=0</span>'da sıfır olduğundan)</p>
+<div class="math display">f\circ\varphi_t=f+t\,g_t\qquad\text{ve}\qquad g_0=Xf</div>
+<p>olacak şekilde <span class="math">g</span> fonksiyonu vardır. <span class="math">p(t)=\varphi_t^{-1}(p)</span> olmak üzere</p>
+<div class="math display">\big((\varphi_t)_*Y\big)_pf=\big(Y(\underbrace{f\circ\varphi_t}_{f+t\,g_t})\big)_{p(t)}=(Yf)_{p(t)}+t\,(Yg_t)_{p(t)}</div>
+<p>olur. Böylece</p>
+<div class="math display">\begin{aligned}\lim_{t\to0}\frac1t\big[Y-(\varphi_t)_*Y\big]_pf&amp;=\lim_{t\to0}\frac1t\big[(Yf)_p-(Yf)_{p(t)}-t\,(Yg_t)_{p(t)}\big]\\
+&amp;=\underbrace{\lim_{t\to0}\frac1t\big[(Yf)_p-(Yf)_{p(t)}\big]}_{X_p(Yf)\ \text{(tanımdan)}}-\lim_{t\to0}(Yg_t)_{p(t)}\\
+&amp;=X_p(Yf)-Y_pg_0\\
+&amp;=X_p(Yf)-Y_p(Xf)=[X,Y]_p(f)\end{aligned}</div>
+<p>elde edilir. <span class="qed">∎</span></p></div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  <span class="math">p(t)=\varphi_{-t}(p)</span> olduğundan <span class="math">\frac1t[(Yf)(p)-(Yf)(\varphi_{-t}(p))]</span>; <span class="math">u=-t</span> yazılırsa <span class="math">\frac1u[(Yf)(\varphi_u(p))-(Yf)(p)]\to X_p(Yf)</span>.</p></div>
+<div class="box example" id="ornek-16-4"><p><span class="box-head">Örnek 16.4</span>.</p>
+<div class="math display">\phi:\R\times\R^2\to\R^2,\qquad(t,(x,y))\mapsto\phi_t(x,y)=(xe^t,\,ye^{-t})</div>
+<p>ile tanımlı dönüşümü göz önüne alalım. <span class="math">\phi_t</span> diferansiyellenebilir ve birebirdir.</p>
+<p><strong>Örtenlik:</strong> <span class="math">(a,b)\in\R^2</span> alınırsa <span class="math">\phi_t(ae^{-t},be^{t})=(a,b)</span> olacak şekilde <span class="math">(ae^{-t},be^t)\in\R^2</span> bulunur. <span class="math">\phi_t</span> örtendir.</p>
+<p><span class="star">⊛</span> <span class="math">\phi_t(x,y)=(xe^t,ye^{-t})=(a,b)</span>:  <span class="math">xe^t=a</span>, <span class="math">ye^{-t}=b\ \Rightarrow\ x=ae^{-t}</span>, <span class="math">y=be^t</span>.</p>
+<div class="math display">\phi_t^{-1}(x,y)=(xe^{-t},\,ye^t)</div>
+<p>ters dönüşümü diferansiyellenebilirdir. <span class="math">\Rightarrow\phi_t</span> bir <strong>diffeomorfizmdir</strong>.</p>
+<p><span class="math">\phi_0(x,y)=(x,y)</span> bulunur; yani <span class="math">\phi_0</span> birim dönüşümdür. Diğer taraftan</p>
+<div class="math display">\phi_{t+s}(x,y)=(xe^{t+s},\,ye^{-(t+s)})=\phi_t(xe^s,ye^{-s})=\phi_t\phi_s(x,y)</div>
+<p>olduğundan <span class="math">\phi_{t+s}=\phi_t\phi_s</span> olur. Böylece <span class="math">\{\phi_t\}</span>, <span class="math">\R^2</span> uzayının <strong>1-parametreli dönüşümlerinin grubu</strong> olur.</p>
+<p>Şimdi <span class="math">p=(u_0,v_0)\in\R^2</span> belirlenmiş noktayı ve <span class="math">\alpha(t)=\phi_t(p)=(u_0e^t,v_0e^{-t})</span> eğrisini göz önüne alalım. Bu durumda eğrinin teğet vektörü</p>
+<div class="math display">\alpha'(0)=(u_0,-v_0)=u_0\at{\pdd x}{p}-v_0\at{\pdd y}{p}</div>
+<p>olur; çünkü</p>
+<div class="math display">\alpha'(t)=\phi_t'(p)=(u_0e^t,\,-v_0e^{-t}),\qquad \alpha'(0)=(u_0,-v_0)</div>
+<p>dır. Böylece <span class="math">\{\phi_t\}</span> dönüşümünün ürettiği vektör alanı</p>
+<div class="math display">\boxed{\,X=x\pdd x-y\pdd y\,}</div>
+<p>dir.</p></div>
+<div class="box definition" id="tanim-16-5"><p><span class="box-head">Tanım 16.5</span> <span class="box-title">(Lie türevi)</span>.  <span class="math">M</span> bir manifold, <span class="math">X</span> manifold üzerinde bir vektör alanı ve <span class="math">\varphi_t</span> de (<span class="math">X</span>'in ürettiği) 1-parametreli dönüşümlerin grubu olsun. Bu durumda <span class="math">\Phi</span>, <span class="math">M</span> üzerinde bir tensör alanı olmak üzere, <span class="math">\Phi</span> tensörünün <span class="math">X</span> vektör alanına göre <strong>Lie türevi</strong></p>
+<div class="math display">(\Lie_X\Phi)_p=\lim_{t\to0}\frac1t\big[\Phi_p-(\widetilde\varphi_t\Phi)_p\big],\qquad p\in M</div>
+<p>ile tanımlanır. Burada <span class="math">\widetilde\varphi</span>, <span class="math">\mathcal T(\varphi^{-1}(p))</span> tensör cebrinden <span class="math">\mathcal T(p)</span> tensör cebrine bir izomorfizmdir ve</p>
+<div class="math display">(\widetilde\varphi\,\Phi)_p=\widetilde\varphi\big(\Phi_{\varphi^{-1}(p)}\big)</div>
+<p>ile tanımlanır.</p></div>
+<div class="box theorem" id="lemma-16-6"><p><span class="box-head">Lemma 16.6</span> <span class="box-title">(Lie türevinin özellikleri)</span>.  <span class="math">M</span> bir manifold, <span class="math">X</span> manifold üzerindeki vektör alanı ve <span class="math">\Lie_X</span>, <span class="math">X</span> vektör alanına göre Lie türevi olsun. Bu durumda</p>
+<ul class="tex-list numbers" style="--label:1.5em"><li><span class="item-label">①</span><div class="item-body"><p><span class="math">\Lie_X</span>, <span class="math">\mathcal T(M)</span> cebrinin bir türevidir; yani <span class="math">\Lie_X</span> lineer ve <span class="math">\Phi,\Omega\in\mathcal T(M)</span> için</p>
+<div class="math display">\Lie_X(\Phi\otimes\Omega)=\Lie_X\Phi\otimes\Omega+\Phi\otimes\Lie_X\Omega .</div></div></li><li><span class="item-label">②</span><div class="item-body"><p><span class="math">\Lie_X</span> tensörün mertebesini korur; yani <span class="math">\Lie_X(\mathcal T^r_s(M))\subset\mathcal T^r_s(M)</span>.</p></div></li><li><span class="item-label">③</span><div class="item-body"><p><span class="math">\Lie_X</span> ile daraltma operatörü değişimlidir.</p></div></li><li><span class="item-label">④</span><div class="item-body"><p><span class="math">f\in\Cinf(M,\R)</span> için <span class="math">\Lie_Xf=X[f]</span>.</p></div></li><li><span class="item-label">⑤</span><div class="item-body"><p><span class="math">Y\in\vf</span> için <span class="math">\Lie_XY=[X,Y]</span> dir.</p></div></li></ul></div>
+<div class="box proof"><p><em class="box-head">İspat.</em>  <span class="math">\varphi_t</span> ile, <span class="math">X</span> vektör alanı ile üretilen 1-parametreli dönüşümlerin grubunu gösterelim.</p>
+<p>① Lie türevinin tanımından</p>
+<div class="math display">\begin{aligned}\Lie_X(\Phi\otimes\Omega)&amp;=\lim_{t\to0}\frac1t\big[\Phi\otimes\Omega-\widetilde\varphi_t(\Phi\otimes\Omega)\big]
+=\lim_{t\to0}\frac1t\big[\Phi\otimes\Omega-\widetilde\varphi_t(\Phi)\otimes\widetilde\varphi_t(\Omega)\big]\end{aligned}</div>
+<p>olur. Burada <span class="math">\widetilde\varphi_t(\Phi)\otimes\Omega</span> terimi eklenip çıkarılırsa</p>
+<div class="math display">\begin{aligned}\Lie_X(\Phi\otimes\Omega)&amp;=\lim_{t\to0}\frac1t\Big[\Phi\otimes\Omega-\widetilde\varphi_t(\Phi)\otimes\widetilde\varphi_t(\Omega)
++\widetilde\varphi_t(\Phi)\otimes\Omega-\widetilde\varphi_t(\Phi)\otimes\Omega\Big]\\
+&amp;=\lim_{t\to0}\frac1t\big[\Phi-\widetilde\varphi_t(\Phi)\big]\otimes\Omega+\lim_{t\to0}\frac1t\big[\widetilde\varphi_t(\Phi)\otimes(\Omega-\widetilde\varphi_t(\Omega))\big]\\
+&amp;=(\Lie_X\Phi)\otimes\Omega+\Phi\otimes(\Lie_X\Omega)\end{aligned}</div>
+<p>(<span class="math">t\to0</span> iken <span class="math">\widetilde\varphi_t(\Phi)\to\Phi</span>.)</p>
+<p>② ve ③ <span class="math">\widetilde\varphi_t</span> tensörlerin mertebelerini koruduğundan ve daraltma operatörü ile değişimli olduğundan Lie türevi de aynı özellikleri sağlar.</p>
+<p>④ <span class="math">f\in\Cinf(M,\R)</span>:</p>
+<div class="math display">\begin{aligned}(\Lie_Xf)(p)&amp;=\lim_{t\to0}\frac1t\big[f(p)-f(\varphi_t^{-1}(p))\big]=-\lim_{t\to0}\frac1t\big[f(\varphi_t^{-1}(p))-f(p)\big]\end{aligned}</div>
+<p><span class="math">\varphi_t^{-1}=\varphi_{-t}</span> 1-parametreli dönüşümler grubu <span class="math">-X</span> tarafından üretildiğinden</p>
+<div class="math display">\Lie_Xf=-(-Xf)=X[f] .</div>
+<p>⑤ Ödev (aşikâr).</p>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  <span class="math">Y</span> vektör alanı için <span class="math">\widetilde\varphi_tY=(\varphi_t)_*Y</span> dir. Teorem <a href="16-1-parametreli-donusum-gruplari-ve-lie-turevi.html#teorem-16-3">16.3</a>'dan <span class="math">\Lie_XY=\lim_{t\to0}\frac1t[Y-(\varphi_t)_*Y]=[X,Y]</span>.</p></div>
+<p><span class="qed">∎</span></p></div>
+  </main>
+  <nav class="pager"><a class="prev" href="15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span>← Önceki</span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</a><a class="next" href="17-tekrar-notlari-ii.html"><span>Sonraki →</span>Tekrar Notları (II)</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

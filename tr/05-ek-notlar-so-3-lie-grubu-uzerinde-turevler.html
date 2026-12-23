@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Ek Notlar: SO(3) Lie Grubu Üzerinde Türevler · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li class="current"><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a><ul class="toc-sub"><li><a href="#s5-x1">Lie grubu çarpımının bir dönmeye (<span class="math">R_0</span>) göre türevi</a></li><li><a href="#s5-x2">Lie grubu çarpımının bir dönmeye (<span class="math">R_1</span>) göre türevi</a></li></ul></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</div>
+    <div class="topbar-links"><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">5</span> Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</h1>
+<h2 id="s5-x1">Lie grubu çarpımının bir dönmeye (<span class="math">R_0</span>) göre türevi</h2>
+<div class="math display">R_2=f(R_0)=R_1R_0,\qquad R_0,R_1,R_2\in\SO(3),\ R_1\ \text{sabit.}\qquad \pd{R_2}{R_0}\ \text{türevini bulalım.}</div>
+<p>• <strong><span class="math">R_0</span>'a soldan küçük bir değişim (perturbation) uygulayalım.</strong> <span class="math">\omega\in\R^3</span> küçük bir teğet değişim olsun (<span class="math">\hat\omega</span>: ters simetrik matrisi).</p>
+<div class="math display">\begin{aligned}R_0^+&amp;=\exp(\hat\omega)\,R_0\\ R_2^+&amp;=R_1R_0^+=R_1\exp(\hat\omega)\,R_0\end{aligned}</div>
+<p>• <strong>Çıktıdaki değişimi tanımlayalım:</strong> <span class="math">R_2^+=\exp(\hat\varepsilon)\,R_2</span>. <span class="math">R_2=R_1R_0</span> olduğundan</p>
+<div class="math display">\exp(\hat\varepsilon)\,R_1R_0=R_1\exp(\hat\omega)\,R_0 .</div>
+<p>• <strong>Çıktıdaki değişimi çözelim.</strong> İki tarafı sağdan <span class="math">(R_1R_0)^{-1}</span> ile çarpalım:</p>
+<div class="math display">\exp(\hat\varepsilon)=R_1\exp(\hat\omega)\,R_0R_0^{-1}R_1^{-1}=R_1\exp(\hat\omega)\,R_1^{-1}\qquad(R^{-1}=R^{T}).</div>
+<p>• <strong>Adjoint özdeşliğini kullanalım.</strong> Adjoint dönüşümü</p>
+<div class="math display">R_1\exp(\hat\omega)R_1^{-1}=\exp\big((\Ad_{R_1}\omega)^{\wedge}\big)\quad\Longleftrightarrow\quad R_1\exp(\hat\omega)=\exp\big((\Ad_{R_1}\omega)^{\wedge}\big)R_1 .</div>
+<p>eşitliğini sağlar. Yeterince küçük değişimler için üstel dönüşümün yerel tersi olduğundan</p>
+<div class="math display">\exp(\hat\varepsilon)=\exp\big((\Ad_{R_1}\omega)^{\wedge}\big)\ \Longrightarrow\ \hat\varepsilon=(\Ad_{R_1}\omega)^{\wedge}\ \Longrightarrow\ \varepsilon=\Ad_{R_1}\omega .</div>
+<p>• <strong>Türevi hesaplayalım:</strong></p>
+<div class="math display">\pd{R_2}{R_0}=\at{\pd{\varepsilon}{\omega}}{\omega=0},\qquad \varepsilon=\Ad_{R_1}\omega\ \Longrightarrow\ \pd{\varepsilon}{\omega}=\Ad_{R_1}.</div>
+<p>• <strong><span class="math">SO(3)</span> özel durumu:</strong> <span class="math">SO(3)</span> için <span class="math">\Ad_R=R</span> dir. O hâlde</p>
+<div class="math display">\boxed{\ \pd{R_2}{R_0}=R_1\ }</div>
+<p>Anlamı <span class="math">\omega\mapsto\varepsilon=R_1\omega</span> dır: <span class="math">R_0</span>'ın soldan küçük değişimi, <span class="math">R_2</span>'nin soldan değişimi olarak yazıldığında <span class="math">R_1</span> ile döner.</p>
+<p><em>Manifold üzerinde türev, çıktının teğet koordinatlarının girdinin teğet koordinatlarına göre türevidir.</em></p>
+<h2 id="s5-x2">Lie grubu çarpımının bir dönmeye (<span class="math">R_1</span>) göre türevi</h2>
+<div class="math display">R_2=f(R_1)=R_1R_0,\qquad R_0\ \text{sabit.}\qquad\pd{R_2}{R_1}\ \text{türevini bulalım.}</div>
+<p><span class="math">R_1</span>'in soldan değişimi:</p>
+<div class="math display">\begin{aligned}R_1^+&amp;=\exp(\hat\omega_1)\,R_1\\ R_2^+&amp;=R_1^+R_0=\exp(\hat\omega_1)\,R_1R_0,\qquad R_2^+=\exp(\hat\varepsilon)\,R_2\\
+\exp(\hat\omega_1)\,R_1R_0&amp;=\exp(\hat\varepsilon)\,R_1R_0\\
+\exp(\hat\varepsilon)&amp;=\exp(\hat\omega_1)\,R_1R_0(R_1R_0)^{-1}=\exp(\hat\omega_1)\,R_1R_0R_0^{-1}R_1^{-1}=\exp(\hat\omega_1)\\
+\varepsilon&amp;=\omega_1\qquad\text{sıfırın bir komşuluğunda}\end{aligned}</div>
+<div class="math display">\boxed{\ \pd{R_2}{R_1}=\pd{\varepsilon}{\omega_1}=I\ }</div>
+  </main>
+  <nav class="pager"><a class="prev" href="04-ek-notlar-duzgun-smooth-manifoldlar.html"><span>← Önceki</span>Ek Notlar: Düzgün (Smooth) Manifoldlar</a><a class="next" href="06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span>Sonraki →</span>Manifold Üzerinde Diferansiyellenebilir Yapı</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

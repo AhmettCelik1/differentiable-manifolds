@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Tanjant Vektör ve Tanjant Uzay · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li class="current"><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Tanjant Vektör ve Tanjant Uzay</div>
+    <div class="topbar-links"><a href="../en/09-tangent-vectors-and-the-tangent-space.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">9</span> Tanjant Vektör ve Tanjant Uzay</h1>
+<div class="box definition" id="tanim-9-1"><p><span class="box-head">Tanım 9.1</span> <span class="box-title">(Eğriye teğet vektör)</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold ve <span class="math">\alpha:(-\varepsilon,\varepsilon)\to M</span> diferansiyellenebilir bir eğri, <span class="math">\alpha(0)=p</span> olsun. <span class="math">D</span> de <span class="math">p</span> noktasında diferansiyellenebilir fonksiyonların kümesi olsun. Bu durumda <span class="math">D</span> üzerinde tanımlanan</p>
+<div class="math display">\alpha'(0)f=\at{\frac{d\,(f\circ\alpha)}{dt}}{t=0},\qquad f\in D</div>
+<p>ile tanımlı <span class="math">\alpha'(0)</span> fonksiyonuna <span class="math">t=0</span>'da <span class="math">\alpha</span> eğrisine <strong>teğet vektör</strong> denir. Manifoldun bir <span class="math">p</span> noktasındaki <strong>tanjant vektör</strong>, <span class="math">\alpha(0)=p</span> olmak üzere <span class="math">t=0</span>'da bir <span class="math">\alpha</span> eğrisine teğet olan vektördür.</p></div>
+<p><span class="math">M</span> üzerinde bir <span class="math">(\phi,U)</span> koordinat sistemi seçelim. Bu durumda <span class="math">f</span> fonksiyonu ve <span class="math">\alpha</span> eğrisi bu koordinat sisteminde</p>
+<div class="math display">(\phi\circ\alpha)(t)=(x_1(t),x_2(t),\dots,x_n(t))\quad\text{ve}\quad (f\circ\phi^{-1})(q)=f(x_1,x_2,\dots,x_n),\ q\in V=\phi(U)</div>
+<p>olarak ifade edilebilir. <span class="math">f</span> fonksiyonunun <span class="math">\alpha</span> eğrisine kısıtlanması ile</p>
+<div class="math display">\begin{aligned}\alpha'(0)f&amp;=\at{\frac{d}{dt}(f\circ\alpha)}{t=0}=\at{\frac{d}{dt}f(x_1(t),x_2(t),\dots,x_n(t))}{t=0}
+=\sum_{i=1}^{n}x_i'(0)\,\at{\pd{f}{x_i}}{p}\\
+&amp;=\Big(\sum_{i=1}^{n}x_i'(0)\at{\pdd{x_i}}{p}\Big)f .\end{aligned}</div>
+<p>Bu ifade her <span class="math">f</span> için doğru olduğundan</p>
+<div class="math display">\boxed{\,\alpha'(0)=\sum_{i=1}^{n}x_i'(0)\at{\pdd{x_i}}{p}\,}\qquad(*)\qquad\text{(koordinat bileşenlerinin türevine bağlı)}</div>
+<p><span class="math">(*)</span> ifadesi, <span class="math">\alpha</span> eğrisinin <span class="math">p</span> noktasındaki tanjant vektörünün yalnızca eğrinin bu koordinat sistemindeki türevine bağlı olduğunu gösterir.</p>
+<p><span class="math">M</span> manifoldunun <span class="math">p</span> noktasındaki tanjant vektörlerinin kümesi <span class="math">T_pM</span> ile gösterilir. Fonksiyonlardaki toplama işlemi ve skalerle çarpma işlemi ile birlikte bu küme bir vektör uzayı yapısına sahip olur. Bu uzaya manifoldun <span class="math">p</span> noktasındaki <strong>tanjant uzayı</strong> denir.</p>
+<p>Yöne göre türevin özellikleri göz önüne alınarak manifoldun bir <span class="math">p</span> noktasındaki tanjant vektörü aşağıdaki şekilde de tanımlanır.</p>
+<div class="box definition" id="tanim-9-2"><p><span class="box-head">Tanım 9.2</span> <span class="box-title">(Tanjant vektör – cebirsel tanım)</span>.  <span class="math">M</span> bir manifold ve manifold üzerindeki diferansiyellenebilir fonksiyonların kümesi <span class="math">\Cinf(M,\R)</span> olsun. <span class="math">\forall f,g\in\Cinf(M,\R)</span> ve <span class="math">a,b\in\R</span> için</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">i)</span><div class="item-body"><p><span class="math">v_p[af+bg]=a\,v_p[f]+b\,v_p[g]</span> <span class="hfill"></span>(lineerlik)</p></div></li><li><span class="item-label">ii)</span><div class="item-body"><p><span class="math">v_p[f\cdot g]=v_p[f]\,g(p)+f(p)\,v_p[g]</span> <span class="hfill"></span>(Leibniz kuralı)</p></div></li></ul>
+<p>şartlarını sağlayan <span class="math">v_p:\Cinf(M,\R)\to\R</span> dönüşümüne <span class="math">M</span> manifoldunun <span class="math">p</span> noktasındaki <strong>tanjant vektörü</strong> denir.</p></div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  i) ve ii)'nin <span class="math">\alpha'(0)</span> için gösterilmesi:  i) <span class="math">\frac{d}{dt}\big((af+bg)\circ\alpha\big)|_{0}=a\frac{d}{dt}(f\circ\alpha)|_0+b\frac{d}{dt}(g\circ\alpha)|_0</span>.  ii) <span class="math">\frac{d}{dt}\big((f\circ\alpha)(g\circ\alpha)\big)|_0=\alpha'(0)f\cdot g(p)+f(p)\cdot\alpha'(0)g</span> (çarpımın türevi).</p></div>
+<div class="box remark"><p><span class="box-head">Not</span>.  Manifoldun bir <span class="math">p</span> noktasındaki tanjant uzayı ile Öklidyen uzay izomorfik olduğundan tanjant uzayın boyutu manifoldun boyutuna eşittir.</p></div>
+<div class="box example" id="ornek-9-3"><p><span class="box-head">Örnek 9.3</span> <span class="box-title">(Yüzeyin tanjant uzayı)</span>.  <span class="math">r=r(u,v)=(x(u,v),y(u,v),z(u,v))</span>, <span class="math">\R^3</span>'te bir regüler yüzey olsun. Bu yüzey boyutu 2 olan bir manifolddur. Yüzey üzerindeki bir <span class="math">r(t)=r(u(t),v(t))</span> eğrisini göz önüne alalım. Bu durumda eğri üzerindeki tanjant vektörler</p>
+<div class="math display">r'(t)=\pd{r(u,v)}{u}\cdot\frac{du}{dt}+\pd{r(u,v)}{v}\cdot\frac{dv}{dt}=r_u\,u'+r_v\,v'</div>
+<p>dir. Burada <span class="math">r_u=(x_u,y_u,z_u)</span> ve <span class="math">r_v=(x_v,y_v,z_v)</span> şeklindedir. Yüzey regüler olduğundan bu vektörler lineer bağımsızdır. Böylece yüzeye teğet olan her vektör <span class="math">r_u,r_v</span> vektörlerinin bir lineer kombinasyonudur.</p>
+<p>Bir başka deyişle, yüzey üzerindeki bir <span class="math">p</span> noktasında yüzeye teğet bütün vektörlerin kümesi, tabanı <span class="math">r_u</span> ve <span class="math">r_v</span> olan 2-boyutlu bir alt uzaydır. Bu alt uzaya yüzeyin <span class="math">p</span> noktasındaki <strong>teğet düzlemi (tanjant uzay)</strong> denir.</p></div>
+<div class="box example" id="ornek-9-4"><p><span class="box-head">Örnek 9.4</span>.  <span class="math">\varphi(u,v)=(u,v,u^2+v^2)</span> parametrizasyonu ile verilen <span class="math">M</span> regüler yüzeyi üzerindeki <span class="math">\alpha(t)=\varphi(t,t^2)</span> eğrisinin hız vektör alanını bulunuz. Bu vektör alanını eğri boyunca yüzeyin parametre eğrilerinin hız vektörleri cinsinden yazınız.</p></div>
+<div class="box solution-text"><p><span class="box-head">Çözüm</span>.  <span class="math">\alpha(t)=\varphi(t,t^2)=(t,\,t^2,\,t^2+t^4)</span> olduğundan</p>
+<div class="math display">\alpha'(t)=(1,\,2t,\,2t+4t^3)</div>
+<p>elde edilir. Diğer taraftan, yüzeyin eğri boyunca parametre eğrilerinin hız vektörleri: <span class="math">\varphi_u(u,v)=(1,0,2u)</span> ve <span class="math">\varphi_v(u,v)=(0,1,2v)</span> olup eğri boyunca (<span class="math">u=t</span>, <span class="math">v=t^2</span>)</p>
+<div class="math display">\varphi_u(t,t^2)=(1,0,2t),\qquad \varphi_v(t,t^2)=(0,1,2t^2)</div>
+<p>elde ederiz. Şimdi</p>
+<div class="math display">\begin{aligned}\alpha'(t)=(1,2t,2t+4t^3)&amp;=1\cdot(1,0,2t)+2t\cdot(0,1,2t^2)\\
+&amp;=1\cdot\varphi_u+2t\cdot\varphi_v=u'(t)\,\varphi_u+v'(t)\,\varphi_v .\end{aligned}</div></div>
+<div class="box example" id="ornek-9-5"><p><span class="box-head">Örnek 9.5</span> <span class="box-title">(Yeterlilik sorusu)</span>.  <span class="math">\varphi(u,v)=(u,v,u^2+v^2)</span> parametrizasyonu ile verilen bir regüler <span class="math">M</span> yüzeyi veriliyor.</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p><span class="math">P=\varphi(1,2)</span> noktasındaki <span class="math">\vec v_P=(5,-2,2)</span> vektörünün yüzeyin bir tanjant vektörü olduğunu gösteriniz.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">T_PM</span> tanjant uzayının (teğet düzlem) denklemini bulunuz.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">\vec u_P=(3,k-2,k)\in T_PM</span> ise <span class="math">k=?</span></p></div></li></ul></div>
+<p><strong>Çözüm (a).</strong> <span class="math">\vec v_P\in T_PM</span> olması için <span class="math">\vec v_P\in\Span\{\varphi_u(1,2),\varphi_v(1,2)\}</span> olmalıdır.</p>
+<div class="math display">\varphi_u(u,v)=(1,0,2u),\qquad \varphi_v(u,v)=(0,1,2v)</div>
+<p><span class="math">P=\varphi(1,2)=(1,2,5)</span> noktasında, yani <span class="math">(u,v)=(1,2)</span> için</p>
+<div class="math display">\varphi_u(1,2)=(1,0,2),\qquad \varphi_v(1,2)=(0,1,4).</div>
+<p>Dolayısıyla <span class="math">a,b\in\R</span> olmak üzere</p>
+<div class="math display">\begin{aligned}\vec v_P&amp;=a\,\varphi_u(1,2)+b\,\varphi_v(1,2)\\
+(5,-2,2)&amp;=a(1,0,2)+b(0,1,4)=(a,\,b,\,2a+4b)\end{aligned}</div>
+<p><span class="math">a=5</span>, <span class="math">b=-2</span> ve <span class="math">2a+4b=10-8=2</span> eşitliği sağlandığından <span class="math">\vec v_P\in T_PM</span> dir. <span class="math">\vec v_P=(5,-2,2)</span> vektörü <span class="math">M</span> yüzeyinin <span class="math">P</span> noktasında bir teğet vektörüdür.</p>
+<p><strong>Çözüm (b).</strong> <span class="math">T_PM=\Span\{\varphi_u(1,2),\varphi_v(1,2)\}=\Span\{(1,0,2),(0,1,4)\}</span> olduğundan (vektörel çarpım)</p>
+<div class="math display">\begin{vmatrix}x&amp;y&amp;z\\1&amp;0&amp;2\\0&amp;1&amp;4\end{vmatrix}=x(-2)-y(4)+z(1)=-2x-4y+z=0</div>
+<p>eşitliğine göre</p>
+<div class="math display">\boxed{\,T_PM=\{\vec v_P=(x,y,z):-2x-4y+z=0\}\,}</div>
+<p>bulunur.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-0a7741b03b57.svg" width="409" height="111" alt="" loading="lazy"></p></div>
+<p><strong>Çözüm (c).</strong> <span class="math">\vec u_P=(3,k-2,k)\in T_PM</span> olduğundan <span class="math">-2x-4y+z=0</span> denklemini sağlar:</p>
+<div class="math display">-2(3)-4(k-2)+k=0\ \Longrightarrow\ -6-4k+8+k=0\ \Longrightarrow\ 2-3k=0\ \Longrightarrow\ \boxed{k=\tfrac23}.</div>
+<p><span class="math">*</span> <strong>Yüzey üzerinde tanjant vektör nasıl oluşturulur?</strong> (Parametrizasyon varsa tabii): <span class="math">\varphi_u,\varphi_v</span> hesaplanır; <span class="math">a\varphi_u+b\varphi_v</span> şeklindeki her vektör yüzeye teğettir.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="08-immersiyon-gomme-ve-submersiyon.html"><span>← Önceki</span>İmmersiyon, Gömme ve Submersiyon</a><a class="next" href="10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span>Sonraki →</span>Vektör Alanları, Dual Uzay ve 1-Formlar</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

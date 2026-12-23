@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. İmmersiyon, Gömme ve Submersiyon · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li class="current"><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> İmmersiyon, Gömme ve Submersiyon</div>
+    <div class="topbar-links"><a href="../en/08-immersion-embedding-and-submersion.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">8</span> İmmersiyon, Gömme ve Submersiyon</h1>
+<div class="box definition" id="tanim-8-1"><p><span class="box-head">Tanım 8.1</span> <span class="box-title">(İmmersiyon)</span>.  <span class="math">M</span> ve <span class="math">N</span> iki diferansiyellenebilir manifold, <span class="math">F:M\to N</span> bir dönüşüm olsun. Eğer <span class="math">\forall p\in M</span> noktasındaki <span class="math">\at{F_*}{p}</span> dönüşümü 1–1 ise <span class="math">F</span>'ye <strong>immersiyon</strong> denir.</p></div>
+<p>O hâlde <span class="math">F</span> bir immersiyon ise <span class="math">\at{F_*}{p}</span> dönüşümü 1–1 olacağından</p>
+<div class="math display">\rank\at{F_*}{p}=\boy T_pM=\boy M\qquad(\boy=\dim)</div>
+<p>dir.</p>
+<p>Birebir bir immersiyon, <span class="math">M</span>'nin düzgün yapısını görüntüsüne taşır ve görüntü bu yapıyla bir immersiyon alt manifoldu olur. Alt uzay topolojisi taşınan topolojiden farklı olabilir.</p>
+<p><strong>Gömme (embedding).</strong> Bu durumda eğer <span class="math">F</span>, <span class="math">M</span> manifoldundan <span class="math">F(M)</span>'ye bir homeomorfizm ve <span class="math">F(M)</span> de alt uzay topolojisine sahipse <span class="math">F</span> dönüşümüne <strong>embedding (gömme)</strong> denir.</p>
+<div class="box remark"><p><span class="box-head">Not</span>.  İmmersiyon verilmiş ise (lokal olarak) embedding tanımlanabilir: <span class="math">F:M\to N</span> bir immersiyon olsun. Bu durumda her <span class="math">p\in M</span> noktasının bir <span class="math">U</span> komşuluğunda <span class="math">F|_U</span> bir embedding dönüşümüdür.</p></div>
+<p><strong>Ek boyut.</strong> Eğer <span class="math">F</span>, <span class="math">m</span>-boyutlu <span class="math">M</span> manifoldundan <span class="math">n</span>-boyutlu <span class="math">N</span> manifolduna bir immersiyon (<span class="math">F:M^m\to N^n</span>) ise <span class="math">m\le n</span> dir. <span class="math">n-m</span> farkına <span class="math">F</span> immersiyonunun <strong>ek boyutu (co-dimension)</strong> denir.</p>
+<div class="box definition" id="tanim-8-2"><p><span class="box-head">Tanım 8.2</span> <span class="box-title">(Submersiyon)</span>.  <span class="math">M</span> ve <span class="math">N</span> sırasıyla <span class="math">m</span> ve <span class="math">n</span> boyutlu (<span class="math">m\ge n</span>) diferansiyellenebilir manifoldlar ve <span class="math">F:M\to N</span> düzgün bir dönüşüm olsun. Eğer her <span class="math">p\in M</span> noktasında <span class="math">\at{F_*}{p}:T_pM\to T_{F(p)}N</span> dönüşümünün rankı <span class="math">n</span> ise, yani</p>
+<div class="math display">\rank\at{F_*}{p}=\boy N</div>
+<p>ise <span class="math">F</span> dönüşümüne <strong>submersiyon</strong> denir.</p></div>
+<p>Eğer <span class="math">F</span> bir submersiyon ise <span class="math">\forall q\in F(M)</span> için <span class="math">F^{-1}(q)=F_q</span> kümesi <span class="math">M</span> manifoldunun <span class="math">m-n</span> boyutlu bir alt manifoldudur ve <span class="math">F^{-1}(q)</span>'ya submersiyonun <strong>lifi</strong> denir.</p>
+<div class="box example" id="ornek-8-3"><p><span class="box-head">Örnek 8.3</span> <span class="box-title">(Helis)</span>.  Ekseni <span class="math">z</span> koordinat ekseni olan, (<span class="math">x^2+y^2=1</span>) silindiri üzerindeki helisi göz önüne alalım. Bu eğri</p>
+<div class="math display">F:\R\to\R^3,\qquad t\mapsto F(t)=(\cos2\pi t,\ \sin2\pi t,\ t)</div>
+<p>ile tanımlanıyor. <span class="math">F</span> bir immersiyondur; ek boyutu <span class="math">n-m=3-1=2</span> dir.  (<strong>Ödev:</strong> nasıl olduğunu göster.)</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-77de31ad8413.svg" width="154" height="164" alt="" loading="lazy"></p></div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Ödevin çözümü: <span class="math">J(F)=\begin{bmatrix}-2\pi\sin2\pi t\\2\pi\cos2\pi t\\1\end{bmatrix}_{3\times1}</span>. Üçüncü bileşen her <span class="math">t</span> için <span class="math">1\neq0</span> olduğundan <span class="math">\rank J(F)=1=\boy\R</span> dir. O hâlde <span class="math">F_*</span> her noktada 1–1'dir ve <span class="math">F</span> immersiyondur.</p></div></div>
+<div class="box example" id="ornek-8-4"><p><span class="box-head">Örnek 8.4</span> <span class="box-title">(Küre)</span>.  <span class="math">V=\{(\theta,\phi)\mid 0&lt;\theta&lt;\pi,\ 0&lt;\phi&lt;2\pi\}</span> olmak üzere</p>
+<div class="math display">F:V\to\R^3,\qquad (\theta,\phi)\mapsto F(\theta,\phi)=(\underbrace{\sin\theta\cos\phi}_{f_1},\ \underbrace{\sin\theta\sin\phi}_{f_2},\ \underbrace{\cos\theta}_{f_3})</div>
+<p>dönüşümünü göz önüne alalım. Dönüşümün bir immersiyon olduğunu gösteriniz.</p></div>
+<div class="box solution-text"><p><span class="box-head">Çözüm</span>.</p>
+<div class="math display">J(F)=\begin{bmatrix}\cos\theta\cos\phi&amp;-\sin\theta\sin\phi\\ \cos\theta\sin\phi&amp;\sin\theta\cos\phi\\ -\sin\theta&amp;0\end{bmatrix}_{3\times2}</div>
+<p><span class="math">2\times2</span>'lik alt determinantlar:</p>
+<div class="math display">\begin{aligned}D_{12}&amp;=\cos\theta\cos\phi\,\sin\theta\cos\phi+\sin\theta\sin\phi\,\cos\theta\sin\phi=\sin\theta\cos\theta,\\
+D_{13}&amp;=-\sin^2\theta\sin\phi,\qquad D_{23}=\sin^2\theta\cos\phi .\end{aligned}</div>
+<p><span class="math">D_{12}</span>, <span class="math">\theta=\frac\pi2</span> için sıfır olduğundan üçüne birlikte bakılır:</p>
+<div class="math display">D_{12}^2+D_{13}^2+D_{23}^2=\sin^2\theta\cos^2\theta+\sin^4\theta=\sin^2\theta\neq0\qquad(0&lt;\theta&lt;\pi).</div>
+<p>Yani her noktada en az bir <span class="math">2\times2</span> determinant sıfırdan farklıdır. <span class="math">\rank J(F)=2</span> dir <span class="math">\Rightarrow F</span> <strong>immersiyondur</strong>. Ek boyut <span class="math">3-2=1</span> dir. Görüntüsü, sıfır boylamındaki kapalı meridyen (iki kutup dahil) çıkarılmış küredir.</p></div>
+<div class="box example" id="ornek-8-5"><p><span class="box-head">Örnek 8.5</span> <span class="box-title">(Submersiyon)</span>.</p>
+<div class="math display">F:\R^4\to\R^2,\qquad (x_1,x_2,x_3,x_4)\mapsto\frac1{\sqrt2}(x_1+x_3,\ x_2+x_4)</div>
+<div class="math display">J(F)=\frac1{\sqrt2}\begin{bmatrix}1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{bmatrix}</div>
+<p><span class="math">\rank J(F)=2</span> dir. <span class="math">\rank J(F)=\boy\R^2</span> olduğundan <span class="math">F</span> <strong>submersiyondur</strong>. Lifleri</p>
+<div class="math display">Z_1=\pdd{x_1}-\pdd{x_3}\qquad\text{ve}\qquad Z_2=\pdd{x_2}-\pdd{x_4}</div>
+<p>vektörlerinin gerdiği düzleme paralel afin düzlemlerdir. Burada <span class="math">Z_1</span> ve <span class="math">Z_2</span> <strong>dikey vektörlerdir</strong>. (<span class="math">F_*(Z_1)=F_*(Z_2)=0</span>.)</p></div>
+  </main>
+  <nav class="pager"><a class="prev" href="07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span>← Önceki</span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</a><a class="next" href="09-tanjant-vektor-ve-tanjant-uzay.html"><span>Sonraki →</span>Tanjant Vektör ve Tanjant Uzay</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li class="current"><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a><ul class="toc-sub"><li><a href="#s18-1"><span class="secnum">18.1</span> Lie türevi</a></li><li><a href="#s18-2"><span class="secnum">18.2</span> Afin konneksiyon ve kovaryant türev</a></li><li><a href="#s18-3"><span class="secnum">18.3</span> Torsiyon ve eğrilik</a></li><li><a href="#s18-4"><span class="secnum">18.4</span> Bianchi özdeşlikleri</a></li></ul></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</div>
+    <div class="topbar-links"><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">18</span> Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</h1>
+<h2 id="s18-1"><span class="secnum">18.1</span> Lie türevi</h2>
+<div class="box theorem" id="onerme-18-1"><p><span class="box-head">Önerme 18.1</span>.  <span class="math">X\in\vf</span> olsun. <span class="math">X</span> vektör alanına göre Lie türevi <span class="math">\Lie_X</span>:</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>fonksiyon için:  <span class="math">\Lie_Xf=X[f]</span>,  <span class="math">f\in\Cinf(M,\R)</span>,</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>vektör alanı için:  <span class="math">\Lie_XY=[X,Y]</span>,  <span class="math">Y\in\vf</span>.</p></div></li></ul></div>
+<div class="box theorem" id="onerme-18-2"><p><span class="box-head">Önerme 18.2</span>.  <span class="math">M</span> bir manifold ve <span class="math">\Lie_X</span> ve <span class="math">\Lie_Y</span> sırasıyla <span class="math">X,Y</span> vektör alanlarına göre Lie türevleri olsunlar. Bu durumda</p>
+<div class="math display">*\quad\boxed{\,\Lie_{[X,Y]}=[\Lie_X,\Lie_Y]\,}</div>
+<p>dir.</p></div>
+<div class="box proof"><p><em class="box-head">İspat.</em>  <span class="math">[\Lie_X,\Lie_Y]=\Lie_X\Lie_Y-\Lie_Y\Lie_X</span> demektir.</p>
+<p><strong>1. Fonksiyon üzerinde:</strong> <span class="math">f\in\Cinf(M,\R)</span> için</p>
+<div class="math display">\begin{aligned}[\Lie_X,\Lie_Y]f&amp;=\Lie_X(\Lie_Yf)-\Lie_Y(\Lie_Xf)\\
+&amp;=X[Y[f]]-Y[X[f]]=[X,Y][f]=\Lie_{[X,Y]}f\end{aligned}</div>
+<p><strong>2. Vektör alanı üzerinde:</strong> <span class="math">Z\in\vf</span> için</p>
+<div class="math display">\begin{aligned}[\Lie_X,\Lie_Y]Z&amp;=\Lie_X(\Lie_YZ)-\Lie_Y(\Lie_XZ)\\
+&amp;=[X,[Y,Z]]-[Y,[X,Z]]\end{aligned}</div>
+<p>Jacobi özdeşliği: <span class="math">[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0</span>.  <span class="math">[Y,[Z,X]]=-[Y,[X,Z]]</span> olduğundan</p>
+<div class="math display">[X,[Y,Z]]-[Y,[X,Z]]=-[Z,[X,Y]]=[[X,Y],Z]=\Lie_{[X,Y]}Z .</div>
+<p>Her iki durumda da eşitlik sağlanır. <span class="qed">∎</span></p></div>
+<div class="box remark"><p><span class="box-head">Not</span>.  <span class="math">\omega</span>, bir <span class="math">M</span> manifoldu üzerinde <span class="math">r</span>-form ve <span class="math">K</span>, <span class="math">(r,1)</span> mertebeli tensör alanı olmak üzere, bu tensörlerin Lie türevleri sırasıyla</p>
+<div class="math display">(\Lie_X\omega)(X_1,\dots,X_r)=X\big(\omega(X_1,\dots,X_r)\big)-\sum_{i=1}^{r}\omega(X_1,\dots,[X,X_i],\dots,X_r)</div>
+<p>ve</p>
+<div class="math display">(\Lie_XK)(X_1,\dots,X_r)=[X,K(X_1,\dots,X_r)]-\sum_{i=1}^{r}K(X_1,\dots,[X,X_i],\dots,X_r)</div>
+<p>ile tanımlanır. Burada <span class="math">X,X_1,X_2,\dots,X_r\in\vf</span> dir.</p></div>
+<div class="box remark"><p><span class="box-head">Not</span>.  Özel olarak, <span class="math">g</span> <span class="math">(2,0)</span> mertebeli (kovaryant) tensör alanı için</p>
+<div class="math display">(\Lie_Xg)(Y,Z)=X\,g(Y,Z)-g([X,Y],Z)-g(Y,[X,Z]) .</div>
+<p>Eğer <span class="math">T</span>, <span class="math">M</span> manifoldu üzerinde bir lineer dönüşüm (<span class="math">(1,1)</span> tensör alanı) ise</p>
+<div class="math display">(\Lie_XT)(Y)=[X,TY]-T[X,Y]\ \text{dir},\qquad X,Y\in\vf .</div></div>
+<h2 id="s18-2"><span class="secnum">18.2</span> Afin konneksiyon ve kovaryant türev</h2>
+<div class="box definition" id="tanim-18-3"><p><span class="box-head">Tanım 18.3</span> <span class="box-title">(Afin konneksiyon)</span>.  <span class="math">M</span> bir manifold ve manifold üzerindeki vektör alanlarının kümesi <span class="math">\vf</span> olsun. <span class="math">X,Y,Z\in\vf</span> ve <span class="math">f\in\Cinf(M,\R)</span> için</p>
+<div class="math display">\n:\vf\times\vf\to\vf,\qquad(X,Y)\mapsto\n_XY</div>
+<p>ile tanımlı ve</p>
+<ul class="tex-list numbers" style="--label:1.5em"><li><span class="item-label">①</span><div class="item-body"><p><span class="math">\n_{X+Y}Z=\n_XZ+\n_YZ</span></p></div></li><li><span class="item-label">②</span><div class="item-body"><p><span class="math">\n_X(Y+Z)=\n_XY+\n_XZ</span></p></div></li><li><span class="item-label">③</span><div class="item-body"><p><span class="math">\n_{fX}Y=f\,\n_XY</span></p></div></li><li><span class="item-label">④</span><div class="item-body"><p><span class="math">\n_X(fY)=X[f]\,Y+f\,\n_XY</span>  <span class="math">*</span></p></div></li></ul>
+<p>şartlarını sağlayan <span class="math">\n</span> dönüşümüne <strong>afin</strong> veya <strong>lineer konneksiyon</strong> denir. <span class="math">\n_XY</span> vektör alanına, <span class="math">Y</span> vektör alanının <span class="math">X</span> vektör alanı boyunca <strong>kovaryant türevi</strong> denir.</p></div>
+<div class="box example" id="ornek-18-4"><p><span class="box-head">Örnek 18.4</span>.  <span class="math">\E^n</span> Öklidyen uzayda kartezyen koordinat sistemi <span class="math">(x_1,x_2,\dots,x_n)</span> olsun. Bu durumda</p>
+<div class="math display">X=\sum_{i=1}^{n}f^i\pdd{x_i}\quad\text{ve}\quad Y=\sum_{j=1}^{n}g^j\pdd{x_j},</div>
+<p><span class="math">\E^n</span>'de iki vektör alanı olsun. Burada <span class="math">f^i</span> ve <span class="math">g^j</span>, verilen kartezyen koordinatlara göre vektör alanlarının bileşenlerini göstermektedir.</p>
+<div class="math display">\n_XY=\sum_{i=1}^{n}X[g^i]\,\pdd{x_i}=\sum_{i,j=1}^{n}f^j\,\pd{g^i}{x_j}\,\pdd{x_i}</div>
+<p>ile tanımlı dönüşümü göz önüne alırsak, <span class="math">\n</span> afin konneksiyon tanımındaki şartları sağlar. Böylece <span class="math">\n</span>, <span class="math">\E^n</span>'de bir afin konneksiyondur. Bu konneksiyon Öklidyen uzayın <strong>standart konneksiyonudur</strong>.</p>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Lie parantezi ise afin konneksiyon <em>değildir</em>: <span class="math">[fX,Y]=f[X,Y]-Y[f]X</span> olduğundan ③ şartını sağlamaz (bkz. <a href="17-tekrar-notlari-ii.html#l-s-parantez">Bölüm 17</a>).</p></div></div>
+<p><strong>Tensör alanlarının kovaryant türevi.</strong> <span class="math">M</span> bir manifold, <span class="math">\n</span> manifold üzerindeki afin konneksiyon, <span class="math">Y</span> manifold üzerinde vektör alanı ve <span class="math">X_p</span>, <span class="math">p\in M</span> noktasındaki tanjant vektör olsun. Bu durumda <span class="math">\n_XY</span> vektör alanının <span class="math">p</span> noktasındaki değeri <span class="math">\n_{X_p}Y</span> ile tanımlanır. Burada <span class="math">X</span> diferansiyellenebilir vektör alanı öyle ki <span class="math">p</span> noktasındaki değeri <span class="math">X_p</span>'dir.</p>
+<p>Diğer taraftan, <span class="math">r</span>. mertebeden <span class="math">K_1</span> kovaryant tensör alanı ve <span class="math">(r,1)</span> mertebeli <span class="math">K_2</span> tensör alanının kovaryant türevleri sırasıyla</p>
+<div class="math display">(\n_XK_1)(X_1,X_2,\dots,X_r)=X\big(K_1(X_1,\dots,X_r)\big)-\sum_{i=1}^{r}K_1(X_1,\dots,\n_XX_i,\dots,X_r)</div>
+<p>ve</p>
+<div class="math display">(\n_XK_2)(X_1,\dots,X_r)=\n_X\big(K_2(X_1,\dots,X_r)\big)-\sum_{i=1}^{r}K_2(X_1,\dots,\n_XX_i,\dots,X_r)</div>
+<p>ile tanımlanır.</p>
+<p>Burada kovaryant türev (<span class="math">\n_X</span>), tensör alanlarının kovaryantlık derecelerini korur. Bu durumda <span class="math">(r+1,0)</span> ve <span class="math">(r+1,1)</span> mertebeli tensör alanı olan <span class="math">\n K</span> tensör alanı</p>
+<div class="math display">(\n K)(X_1,\dots,X_r,X)=(\n_XK)(X_1,\dots,X_r)</div>
+<p>ile tanımlanır. <strong>Eğer <span class="math">\n K=0</span> ise tensör alanı paraleldir denir.</strong></p>
+<h2 id="s18-3"><span class="secnum">18.3</span> Torsiyon ve eğrilik</h2>
+<div class="box definition" id="tanim-18-5"><p><span class="box-head">Tanım 18.5</span> <span class="box-title">(Torsiyon ve eğrilik tensörü)</span>.  <span class="math">M</span> bir manifold ve <span class="math">\n</span> manifold üzerinde bir lineer konneksiyon olsun. Bu durumda</p>
+<div class="math display">\begin{aligned}T&amp;:\vf\times\vf\to\vf, &amp; (X,Y)&amp;\mapsto T(X,Y)=\n_XY-\n_YX-[X,Y]\end{aligned}</div>
+<p>ve</p>
+<div class="math display">\begin{aligned}R&amp;:\vf\times\vf\times\vf\to\vf, &amp; (X,Y,Z)&amp;\mapsto R(X,Y)Z,\\ &amp;&amp;R(X,Y)Z&amp;=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z\end{aligned}</div>
+<p>(<span class="math">R(X,Y,Z)=R(X,Y)Z</span>) ile tanımlı <span class="math">T</span> ve <span class="math">R</span> tensör alanlarına <span class="math">\n</span> lineer konneksiyonunun sırasıyla <strong>torsiyon tensörü</strong> ve <strong>eğrilik tensörü</strong> denir.</p></div>
+<p><span class="star">⊛</span> <span class="math">T</span>, <span class="math">(2,1)</span> mertebeli tensör alanı;  <span class="math">R</span>, <span class="math">(3,1)</span> mertebeli tensör alanıdır.</p>
+<p><span class="star">⊛</span> <span class="math">T=0</span> olması durumunda <span class="math">\n</span> lineer konneksiyonu <strong>torsiyonsuz</strong> konneksiyondur denir.</p>
+<p><span class="star">⊛</span> Eğer <span class="math">R=0</span> ise <span class="math">M</span> manifoldu <strong>flattır</strong> (düzlemsel) denir.</p>
+<div class="box theorem" id="lemma-18-6"><p><span class="box-head">Lemma 18.6</span>.  <span class="math">M</span> bir manifold, manifold üzerindeki konneksiyon <span class="math">\n</span> ve <span class="math">\n</span> konneksiyonunun torsiyon tensör alanı <span class="math">T</span> olsun. Bu durumda <span class="math">X,Y\in\vf</span> için</p>
+<div class="math display">T(X,Y)=-T(Y,X)</div>
+<p>ve <span class="math">M</span> manifoldunun <span class="math">p</span> noktasındaki torsiyon tensör alanı, <span class="math">X</span> ve <span class="math">Y</span> vektör alanlarının sadece <span class="math">p</span> noktasındaki <span class="math">X_p</span> ve <span class="math">Y_p</span> değerlerine bağlıdır.</p></div>
+<div class="box theorem" id="lemma-18-7"><p><span class="box-head">Lemma 18.7</span>.  <span class="math">M</span> bir manifold, manifold üzerindeki konneksiyon <span class="math">\n</span> ve <span class="math">\n</span> konneksiyonunun eğrilik tensör alanı <span class="math">R</span> olsun. Bu durumda <span class="math">X,Y,Z\in\vf</span> için</p>
+<div class="math display">R(X,Y)Z=-R(Y,X)Z</div>
+<p>dir. <span class="math">M</span> manifoldunun <span class="math">p</span> noktasındaki eğrilik tensör alanı, <span class="math">X,Y,Z</span> vektör alanlarının sadece <span class="math">p</span> noktasındaki <span class="math">X_p,Y_p,Z_p</span> değerlerine bağlıdır.</p></div>
+<div class="box example" id="ornek-18-8"><p><span class="box-head">Örnek 18.8</span> <span class="box-title">(<span class="math">\E^n</span> torsiyonsuzdur)</span>.  <span class="math">\E^n</span> Öklid uzayı ve <span class="math">U</span>, Öklid uzayında açık bir küme olsun. <span class="math">U</span> üzerinde <span class="math">X</span> ve <span class="math">Y</span> vektör alanı seçelim. Bu durumda</p>
+<div class="math display">X=\sum_{i=1}^{n}\lambda_i\pdd{x_i}\quad\text{ve}\quad Y=\sum_{j=1}^{n}\mu_j\pdd{x_j}</div>
+<p>dir. <span class="math">\lambda_1,\dots,\lambda_n</span> ve <span class="math">\mu_1,\dots,\mu_n</span> sırasıyla <span class="math">\E^n</span>'de <span class="math">(x_1,\dots,x_n)</span> kartezyen koordinatlara göre <span class="math">X</span> ve <span class="math">Y</span> vektör alanlarının bileşenleridir.</p>
+<div class="math display">\begin{aligned}\n_XY&amp;=\sum_{j=1}^{n}X[\mu_j]\pdd{x_j}=\sum_{i,j=1}^{n}\lambda_i\,\pd{\mu_j}{x_i}\,\pdd{x_j}\\
+\n_YX&amp;=\sum_{i=1}^{n}Y[\lambda_i]\pdd{x_i}=\sum_{i,j=1}^{n}\mu_j\,\pd{\lambda_i}{x_j}\,\pdd{x_i}\\
+\n_XY-\n_YX&amp;=\sum_{i,j=1}^{n}\Big\{\lambda_i\,\pd{\mu_j}{x_i}\,\pdd{x_j}-\mu_j\,\pd{\lambda_i}{x_j}\,\pdd{x_i}\Big\}=[X,Y]\end{aligned}</div>
+<p>olur.</p>
+<div class="math display">T(X,Y)=\n_XY-\n_YX-[X,Y]=[X,Y]-[X,Y]=0</div>
+<p>Böylece <span class="math">\E^n</span>'de standart konneksiyon <strong>torsiyonsuzdur</strong>.</p></div>
+<p><strong>Eğrilik: <span class="math">\E^n</span> flattır.</strong> <span class="math">\n</span>, <span class="math">M</span> üzerinde bir afin konneksiyon olsun. <span class="math">X,Y,Z\in\vf</span> için</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>torsiyon tensör alanı:  <span class="math">T(X,Y)=\n_XY-\n_YX-[X,Y]</span></p></div></li><li><span class="item-label">•</span><div class="item-body"><p>eğrilik tensör alanı:  <span class="math">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z</span></p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">T=0</span> ise <span class="math">\n</span>'ye <strong>torsiyonsuz</strong>, <span class="math">R=0</span> ise <span class="math">\n</span>'ye <strong>flat (düz)</strong> denir.</p></div></li></ul>
+<div class="box example" id="ornek-18-9"><p><span class="box-head">Örnek 18.9</span>.  <span class="math">\E^n</span> Öklidyen uzay ve <span class="math">U</span>, Öklidyen uzayda açık küme olsun. <span class="math">X,Y\in\chi(U)</span> olmak üzere, bu durumda</p>
+<div class="math display">X=\sum_{i=1}^{n}\lambda_i\pdd{x_i},\qquad Y=\sum_{j=1}^{n}\mu_j\pdd{x_j}</div>
+<p>dir. <span class="math">\n</span>, <span class="math">\E^n</span>'de standart konneksiyon ve <span class="math">Z=\sum_{k=1}^{n}\gamma_k\pdd{x_k}</span> olmak üzere</p>
+<div class="math display">\begin{aligned}\n_X\n_YZ-\n_Y\n_XZ&amp;=(\n_X\n_Y-\n_Y\n_X)\Big(\sum_{k=1}^{n}\gamma_k\pdd{x_k}\Big)\\
+&amp;=\sum_{k=1}^{n}\big(X[Y[\gamma_k]]-Y[X[\gamma_k]]\big)\pdd{x_k}\\
+&amp;=\sum_{k=1}^{n}[X,Y][\gamma_k]\,\pdd{x_k}=\n_{[X,Y]}Z\end{aligned}</div>
+<div class="math display">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z=0\ \Rightarrow\ R=0\quad(\E^n\text{'de})</div>
+<p>elde edilir. Bu ise <span class="math">\E^n</span>'de standart konneksiyonun <strong>flat</strong> olduğunu gösterir. <span class="hfill"></span>(Fonksiyon için: <span class="math">\n_Xf=X[f]</span>.)</p></div>
+<p><strong>Soru:</strong> <span class="math">\E^n</span>'nin torsiyonsuz ve flat olduğunu gösteriniz.  (Çözüm: yukarıdaki iki örnek.)</p>
+<h2 id="s18-4"><span class="secnum">18.4</span> Bianchi özdeşlikleri</h2>
+<div class="box theorem" id="teorem-18-10"><p><span class="box-head">Teorem 18.10</span> <span class="box-title">(Birinci Bianchi özdeşliği)</span>.  <span class="math">M</span> bir manifold, manifold üzerindeki torsiyonsuz konneksiyon <span class="math">\n</span> ve <span class="math">\n</span> konneksiyonunun eğrilik tensör alanı <span class="math">R</span> olsun. Bu durumda</p>
+<div class="math display">\boxed{\,R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0\,}</div>
+<p>sağlanır.</p></div>
+<p><strong>Soru:</strong> Bianchi özdeşliğini ifade et ve ispatla.</p>
+<div class="box proof"><p><em class="box-head">İspat.</em>  <span class="math">X,Y,Z\in\vf</span> olmak üzere</p>
+<div class="math display">\begin{aligned}&amp;R(X,Y)Z+R(Y,Z)X+R(Z,X)Y\\
+&amp;\quad=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z\\
+&amp;\qquad+\n_Y\n_ZX-\n_Z\n_YX-\n_{[Y,Z]}X\\
+&amp;\qquad+\n_Z\n_XY-\n_X\n_ZY-\n_{[Z,X]}Y\\
+&amp;\quad=\n_X(\underbrace{\n_YZ-\n_ZY}_{[Y,Z]})+\n_Y(\underbrace{\n_ZX-\n_XZ}_{[Z,X]})+\n_Z(\underbrace{\n_XY-\n_YX}_{[X,Y]})\\
+&amp;\qquad-\n_{[X,Y]}Z-\n_{[Y,Z]}X-\n_{[Z,X]}Y\end{aligned}</div>
+<p>(<span class="math">\n</span> torsiyonsuz konneksiyon olduğundan <span class="math">\n_YZ-\n_ZY=[Y,Z]</span>; çünkü <span class="math">T(X,Y)=\n_XY-\n_YX-[X,Y]=0</span>.)</p>
+<div class="math display">\begin{aligned}&amp;\quad=\n_X[Y,Z]+\n_Y[Z,X]+\n_Z[X,Y]-\n_{[X,Y]}Z-\n_{[Y,Z]}X-\n_{[Z,X]}Y\\
+&amp;\quad=\big(\n_X[Y,Z]-\n_{[Y,Z]}X\big)+\big(\n_Y[Z,X]-\n_{[Z,X]}Y\big)+\big(\n_Z[X,Y]-\n_{[X,Y]}Z\big)\\
+&amp;\quad=[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]\qquad(\n\text{ torsiyonsuz})\\
+&amp;\quad=0\qquad\text{(Jacobi özdeşliği)}\end{aligned}</div>
+<div class="math display">\Rightarrow\ R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0 .</div>
+<p><span class="qed">∎</span></p></div>
+<div class="box theorem" id="teorem-18-11"><p><span class="box-head">Teorem 18.11</span> <span class="box-title">(İkinci Bianchi özdeşliği)</span>.  <span class="math">M</span> bir manifold, üzerindeki torsiyonsuz konneksiyon <span class="math">\n</span> ve <span class="math">\n</span> konneksiyonunun eğrilik tensör alanı <span class="math">R</span> olsun. Bu durumda <span class="math">X,Y,Z\in\vf</span> için</p>
+<div class="math display">\boxed{\,(\n_XR)(Y,Z)+(\n_YR)(Z,X)+(\n_ZR)(X,Y)=0\,}</div>
+<p>dır.</p></div>
+<div class="box proof"><p><em class="box-head">İspat.</em>  <span class="math">V\in\vf</span> için</p>
+<div class="math display">(\n_XK_2)(X_1,X_2,\dots,X_r)=\n_XK_2(X_1,X_2,\dots,X_r)-\sum_{i=1}^{r}K_2(X_1,\dots,\n_XX_i,\dots,X_r)</div>
+<p>denklemi kullanılarak (<span class="math">R:\vf\times\vf\times\vf\to\vf</span>, <span class="math">(X,Y,Z)\mapsto R(X,Y,Z)=R(X,Y)Z</span>)</p>
+<div class="math display">\begin{aligned}&amp;(\n_XR)(Y,Z,V)+(\n_YR)(Z,X,V)+(\n_ZR)(X,Y,V)\\
+&amp;\ =\n_XR(Y,Z)V-R(\n_XY,Z)V-R(Y,\n_XZ)V-R(Y,Z)\n_XV\\
+&amp;\quad+\n_YR(Z,X)V-R(\n_YZ,X)V-R(Z,\n_YX)V-R(Z,X)\n_YV\\
+&amp;\quad+\n_ZR(X,Y)V-R(\n_ZX,Y)V-R(X,\n_ZY)V-R(X,Y)\n_ZV\end{aligned}</div>
+<p><span class="math">\n</span> torsiyonsuz olduğundan</p>
+<div class="math display">\begin{aligned}&amp;\ =\n_XR(Y,Z)V+\n_YR(Z,X)V+\n_ZR(X,Y)V\\
+&amp;\quad-R(Y,Z)\n_XV-R(Z,X)\n_YV-R(X,Y)\n_ZV\\
+&amp;\quad-R([X,Y],Z)V+R(Y,[Z,X])V-R([Y,Z],X)V\end{aligned}</div>
+<p>olur.</p>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Ara adım: <span class="math">R(U,W)=-R(W,U)</span> ile terimler ikişerli toplanır; örneğin <span class="math">-R(\n_XY,Z)V-R(Z,\n_YX)V=-R(\n_XY-\n_YX,Z)V=-R([X,Y],Z)V</span>.</p></div>
+<p>Bu denklemde <span class="math">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z</span> tanımı uygulanırsa</p>
+<div class="math display">\begin{aligned}&amp;(\n_XR)(Y,Z,V)+(\n_YR)(Z,X,V)+(\n_ZR)(X,Y,V)\\
+&amp;\ =\n_X\n_Y\n_ZV-\n_X\n_Z\n_YV\\
+&amp;\quad-\n_X\n_{[Y,Z]}V\\
+&amp;\quad+\n_Y\n_Z\n_XV-\n_Y\n_X\n_ZV-\n_Y\n_{[Z,X]}V\\
+&amp;\quad+\n_Z\n_X\n_YV-\n_Z\n_Y\n_XV-\n_Z\n_{[X,Y]}V\\
+&amp;\quad-\n_Y\n_Z\n_XV+\n_Z\n_Y\n_XV+\n_{[Y,Z]}\n_XV\\
+&amp;\quad-\n_Z\n_X\n_YV+\n_X\n_Z\n_YV+\n_{[Z,X]}\n_YV\\
+&amp;\quad-\n_X\n_Y\n_ZV+\n_Y\n_X\n_ZV+\n_{[X,Y]}\n_ZV\\
+&amp;\quad-\n_{[X,Y]}\n_ZV+\n_Z\n_{[X,Y]}V+\n_{[[X,Y],Z]}V\\
+&amp;\quad+\n_Y\n_{[Z,X]}V-\n_{[Z,X]}\n_YV-\n_{[Y,[Z,X]]}V\\
+&amp;\quad-\n_{[Y,Z]}\n_XV+\n_X\n_{[Y,Z]}V+\n_{[[Y,Z],X]}V\end{aligned}</div>
+<p>Sadeleştirme yapılınca geriye yalnızca</p>
+<div class="math display">\n_{[[X,Y],Z]}V-\n_{[Y,[Z,X]]}V+\n_{[[Y,Z],X]}V=-\n_{[Z,[X,Y]]+[Y,[Z,X]]+[X,[Y,Z]]}V</div>
+<p>kalır. Alt indisteki toplam, Jacobi özdeşliğinden dolayı <span class="math">0</span>'dır. Böylece</p>
+<div class="math display">(\n_XR)(Y,Z,V)+(\n_YR)(Z,X,V)+(\n_ZR)(X,Y,V)=0</div>
+<p>bulunur. Bu ifade <span class="math">\forall V</span> için doğru olduğundan dolayı ispat tamamlanır. <span class="qed">∎</span></p></div>
+<p><strong>Torsiyonlu durumda Bianchi özdeşlikleri.</strong> Eğer <span class="math">\n</span> torsiyonsuz değilse yukarıdaki Bianchi özdeşlikleri aşağıdaki formları alır.</p>
+<div class="box theorem" id="lemma-18-12"><p><span class="box-head">Lemma 18.12</span>.  <span class="math">M</span> bir manifold, manifold üzerindeki afin konneksiyon <span class="math">\n</span> ve <span class="math">\n</span> konneksiyonunun torsiyon ve eğrilik tensör alanları <span class="math">T</span> ve <span class="math">R</span> olsun. Bu durumda</p>
+<div class="math display">\mathfrak S\{R(X,Y)Z\}=\mathfrak S\{T(T(X,Y),Z)+(\n_XT)(Y,Z)\}</div>
+<p>ve</p>
+<div class="math display">\mathfrak S\{(\n_XR)(Y,Z)+R(T(X,Y),Z)\}=0</div>
+<p>dır. Burada <span class="math">\mathfrak S</span>, <span class="math">X,Y,Z</span> vektör alanları üzerinden dairesel permütasyonu göstermektedir:</p>
+<div class="math display">\mathfrak S\{R(X,Y)Z\}=R(X,Y)Z+R(Y,Z)X+R(Z,X)Y .</div></div>
+<p><span class="math">T=0</span> alınırsa bu lemma yukarıdaki 1. ve 2. Bianchi özdeşliklerini verir.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="17-tekrar-notlari-ii.html"><span>← Önceki</span>Tekrar Notları (II)</a><span></span></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

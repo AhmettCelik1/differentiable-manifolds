@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Charts and Atlases · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li class="current"><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Charts and Atlases</div>
+    <div class="topbar-links"><a href="../tr/03-harita-ve-atlas.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">3</span> Charts and Atlases</h1>
+<div class="box definition" id="tanim-3-1"><p><span class="box-head">Definition 3.1</span> <span class="box-title">(Chart)</span>.  Let <span class="math">M</span> be an <span class="math">n</span>-dimensional topological manifold and <span class="math">W\subset M</span> an open set that is homeomorphic to an open subset of <span class="math">\E^n</span>. Then there is a homeomorphism</p>
+<div class="math display">\psi:U\subset\E^n\to W\subset M\qquad(\psi(U)=W)</div>
+<p>The pair <span class="math">(\psi,W)</span> is called a <strong>coordinate neighbourhood</strong> or a <strong>chart</strong> on <span class="math">M</span>.</p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-5bdf34b14d2c.svg" width="317" height="136" alt="" loading="lazy"></p></div>
+<p>Here the functions <span class="math">u_i:U\to\R</span> are the <strong><span class="math">i</span>-th Euclidean coordinate functions</strong> on <span class="math">U</span>; that is, <span class="math">u_i(P)=p_i</span> for every <span class="math">P=(p_1,p_2,\dots,p_n)\in U</span>. The functions <span class="math">x_i=u_i\circ\psi^{-1}:W\to\R</span> are called the <strong><span class="math">i</span>-th coordinate functions</strong> of <span class="math">W</span>. The <span class="math">n</span>-tuple <span class="math">(x_1,x_2,\dots,x_n)</span> is called the <strong>local coordinate system</strong> on <span class="math">W</span>. For every <span class="math">Q\in W</span>,</p>
+<div class="math display">\psi^{-1}(Q)=(x_1(Q),\dots,x_n(Q)) .</div>
+<div class="box definition" id="tanim-3-2"><p><span class="box-head">Definition 3.2</span> <span class="box-title">(Atlas)</span>.  Let <span class="math">M</span> be an <span class="math">n</span>-dimensional topological manifold and <span class="math">\{W_\alpha\}_{\alpha\in I}</span> an open cover of <span class="math">M</span> by such sets. Then there are homeomorphisms</p>
+<div class="math display">\psi_\alpha:U_\alpha\subset\E^n\to W_\alpha\subset M .</div>
+<p>The collection of charts <span class="math">\{(\psi_\alpha,W_\alpha)\}_{\alpha\in I}</span> is called a <strong>system of coordinate neighbourhoods</strong> or an <strong>atlas</strong> on <span class="math">M</span>.</p></div>
+<div class="box example" id="ornek-3-3"><p><span class="box-head">Example 3.3</span>.  Find an atlas of the unit sphere <span class="math">S^2</span>.</p>
+<div class="math display">S^2=\{(x,y,z)\in\E^3\mid x^2+y^2+z^2=1\}</div>
+<div class="math display">\begin{aligned}W_1&amp;=\{(x,y,z)\in S^2\mid z&gt;0\}, &amp; W_2&amp;=\{(x,y,z)\in S^2\mid z&lt;0\},\\
+W_3&amp;=\{(x,y,z)\in S^2\mid y&gt;0\}, &amp; W_4&amp;=\{(x,y,z)\in S^2\mid y&lt;0\},\\
+W_5&amp;=\{(x,y,z)\in S^2\mid x&gt;0\}, &amp; W_6&amp;=\{(x,y,z)\in S^2\mid x&lt;0\}\end{aligned}</div>
+<p>The sets <span class="math">W_i</span> are open in <span class="math">S^2</span> and <span class="math">S^2=\bigcup_{i=1}^{6}W_i</span>, so the family <span class="math">\{W_i\}_{i\in I}</span> (<span class="math">I=\{1,2,\dots,6\}</span>) is an open cover of <span class="math">S^2</span>. The set</p>
+<div class="math display">D=\{(u,v)\in\E^2\mid u^2+v^2&lt;1\}</div>
+<p>is an open set in <span class="math">\E^2</span>.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-1c7653bc19eb.svg" width="165" height="147" alt="" loading="lazy"></p></div>
+<p>The map</p>
+<div class="math display">\psi_1:D\subset\E^2\to W_1\subset S^2,\qquad (u,v)\mapsto\psi_1(u,v)=\big(u,\,v,\,\sqrt{1-u^2-v^2}\big)</div>
+<p>is a homeomorphism. Here <span class="math">\psi_1^{-1}(x,y,z)=(x,y)</span>. So <span class="math">(\psi_1,W_1)</span> is a chart on <span class="math">S^2</span>.</p>
+<div class="math display">\psi_2:D\subset\E^2\to W_2\subset S^2,\qquad (u,v)\mapsto\psi_2(u,v)=\big(u,\,v,\,-\sqrt{1-u^2-v^2}\big)</div>
+<p>is a homeomorphism, so <span class="math">(\psi_2,W_2)</span> is a chart.</p>
+<div class="math display">\psi_3:D\subset\E^2\to W_3\subset S^2,\qquad (u,v)\mapsto\psi_3(u,v)=\big(u,\,\sqrt{1-u^2-v^2},\,v\big)</div>
+<p>is a homeomorphism, so <span class="math">(\psi_3,W_3)</span> is a chart. In the same way we find the homeomorphisms <span class="math">\psi_4,\psi_5,\psi_6</span> and obtain the <strong>atlas</strong> <span class="math">\{(\psi_i,W_i)\}_{i\in I}</span> on <span class="math">S^2</span>.</p>
+<div class="box added"><p><span class="box-head">[Added note]</span>  The other charts: <span class="math">\psi_4(u,v)=(u,-\sqrt{1-u^2-v^2},v)</span>,  <span class="math">\psi_5(u,v)=(\sqrt{1-u^2-v^2},u,v)</span>,  <span class="math">\psi_6(u,v)=(-\sqrt{1-u^2-v^2},u,v)</span>.</p></div></div>
+  </main>
+  <nav class="pager"><a class="prev" href="02-topological-manifolds.html"><span>← Previous</span>Topological Manifolds</a><a class="next" href="04-additional-notes-smooth-manifolds.html"><span>Next →</span>Additional Notes: Smooth Manifolds</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

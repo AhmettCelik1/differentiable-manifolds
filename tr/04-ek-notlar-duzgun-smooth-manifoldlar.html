@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Ek Notlar: Düzgün (Smooth) Manifoldlar · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li class="current"><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Ek Notlar: Düzgün (Smooth) Manifoldlar</div>
+    <div class="topbar-links"><a href="../en/04-additional-notes-smooth-manifolds.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">4</span> Ek Notlar: Düzgün (Smooth) Manifoldlar</h1>
+<p><strong>Yerel Öklidyen yapı.</strong> Topolojik manifold yerel olarak <span class="math">\R^n</span> içinde bir açık kümeye homeomorftur. Düzgün yapı için koordinat geçişleri de düzgün olmalıdır.</p>
+<p><strong>Örnek: çember.</strong> Her <span class="math">x</span> noktasının çevresinde çemberin küçük bir yayı <span class="math">\cong(\,\cdot\!\longleftrightarrow\!\cdot\,)\subseteq\R^1</span> dir. O hâlde çember 1-boyutlu bir manifolddur (<strong>1-manifold</strong>). Çember <em>yerel olarak</em> <span class="math">\simeq\R</span> dir, fakat <em>bütün olarak</em> (global) <span class="math">S^1\not\cong\R</span> dir.</p>
+<p><strong>Örnek: sekiz eğrisi.</strong> Sekiz eğrisi kesişim noktasının çevresinde <span class="math">\times</span> gibi görünür ve <span class="math">\times\not\cong\R</span> dir. Bu noktada yerel olarak Öklidyen olmadığından manifold <strong>değildir</strong>.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-fe94653fd479.svg" width="464" height="69" alt="" loading="lazy"></p></div>
+<p>• <strong>2 boyut:</strong> Kürede <span class="math">x</span> noktasının çevresindeki küçük bir parça <span class="math">\R^2</span>'deki açık bir diske homeomorftur; o hâlde <span class="math">S^2</span> bir 2-manifolddur.</p>
+<p>• <strong>Çift koni:</strong> çift koninin sıradan bir <span class="math">y</span> noktasının çevresinde <span class="math">\R^2</span>'deki gibi bir disk vardır; fakat <span class="math">x</span> tepe noktasının komşuluğu <span class="math">\not\cong\R^2</span> dir. <strong>(Çift) koni bir manifold değildir.</strong></p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-89a64e3b5bde.svg" width="478" height="76" alt="" loading="lazy"></p></div>
+<div class="box definition" id="tanim-4-1"><p><span class="box-head">Tanım 4.1</span> <span class="box-title">(Düzgün manifold, atlas)</span>.  <span class="math">M</span> düzgün manifold: aşağıdaki şartları sağlayan bir <span class="math">\{(U_\alpha,\varphi_\alpha)\}_\alpha</span> <strong>atlası</strong> (<span class="math">U_\alpha\subseteq M</span> açık) ile birlikte verilen Hausdorff ve sayılabilir bazlı bir topolojik uzaydır:</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">\bigcup_\alpha U_\alpha=M</span>  (örtme),</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">\forall\alpha</span> için <span class="math">\varphi_\alpha:U_\alpha\to V_\alpha=\varphi_\alpha(U_\alpha)\subseteq\R^n</span> birebir (1–1) ve sürekli,   <span class="math">\varphi_\alpha^{-1}:V_\alpha\to U_\alpha</span> de süreklidir; yani <span class="math">\varphi_\alpha</span> bir <strong>homeomorfizmdir</strong>,</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">U_{\alpha\beta}=U_\alpha\cap U_\beta\neq\emptyset</span> ise <span class="math">W_\alpha=\varphi_\alpha(U_{\alpha\beta})</span>, <span class="math">W_\beta=\varphi_\beta(U_{\alpha\beta})</span> olmak üzere</p>
+<div class="math display">\varphi_\beta\circ\varphi_\alpha^{-1}:W_\alpha\to W_\beta\quad\text{bileşkesi \textbf{düzgündür}}.</div></div></li></ul></div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Burada <span class="math">V_\alpha</span> kümeleri <span class="math">\R^n</span>'de açıktır. Hausdorff ve sayılabilir baz koşulları topolojik manifold tanımındaki koşullardır (bkz. topolojik manifold tanımı, <a href="02-topolojik-manifoldlar.html#tanim-2-2">Tanım 2.2</a>).</p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-b7d9190faaef.svg" width="390" height="249" alt="" loading="lazy"></p></div>
+<p><strong>Not.</strong> <span class="math">\varphi_\beta\circ\varphi_\alpha^{-1}:W_\alpha\subseteq\R^n\to\R^n</span>. Buradaki düzgünlük bilinen analizdeki düzgünlüktür (her mertebeden türev vardır).</p>
+<p>• <span class="math">\varphi_\alpha</span> <strong>yerel koordinatları</strong> verir: <span class="math">x\in U_\alpha</span> için  <span class="math">\varphi_\alpha(x)=(x_1,\dots,x_n)\in\R^n</span>, <span class="math">x</span> noktasının yerel koordinatlarıdır.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-c3445792bb83.svg" width="446" height="96" alt="" loading="lazy"></p></div>
+<p>• <span class="math">M</span> bağlantılı ise <span class="math">n</span> iyi tanımlıdır ve <span class="math">n=\dim M</span> dir.</p>
+<div class="box definition" id="tanim-4-2"><p><span class="box-head">Tanım 4.2</span> <span class="box-title">(Düzgün dönüşüm)</span>.  <span class="math">M_1,M_2</span> düzgün manifoldlar olsun. <span class="math">(U_\alpha,\varphi_\alpha)</span>, <span class="math">x</span> çevresinde ve <span class="math">(V_\beta,\psi_\beta)</span>, <span class="math">f(x)</span> çevresinde birer harita olmak üzere</p>
+<div class="math display">\psi_\beta\circ f\circ\varphi_\alpha^{-1}</div>
+<p>dönüşümü <span class="math">\varphi_\alpha(x)</span> noktasında düzgünse <span class="math">f:M_1\to M_2</span> dönüşümüne <strong><span class="math">x\in M_1</span> noktasında düzgündür</strong> denir. (Tanım <strong>iyi tanımlıdır</strong>: geçiş dönüşümleri düzgün olduğundan seçilen haritalara bağlı değildir.)</p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-910c77e17dbb.svg" width="431" height="161" alt="" loading="lazy"></p></div>
+<div class="box example" id="ornek-4-3"><p><span class="box-head">Örnek 4.3</span> <span class="box-title">(Çember)</span>.  <span class="math">M=S^1=\{(x,y)\in\R^2\mid x^2+y^2=1\}</span>.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-c2444124c38a.svg" width="183" height="151" alt="" loading="lazy"></p></div>
+<div class="math display">\begin{aligned}U_1&amp;=\{(x,y)\in S^1\mid y&gt;0\}, &amp; \varphi_1(x,y)&amp;=x,\\
+U_2&amp;=\{(x,y)\in S^1\mid y&lt;0\}, &amp; \varphi_2(x,y)&amp;=x,\\
+U_3&amp;=\{(x,y)\in S^1\mid x&gt;0\}, &amp; \varphi_3(x,y)&amp;=y,\\
+U_4&amp;=\{(x,y)\in S^1\mid x&lt;0\}, &amp; \varphi_4(x,y)&amp;=y .\end{aligned}</div>
+<p><span class="math">\varphi_1:U_1\to\varphi_1(U_1)=(-1,1)\subseteq\R</span> bir homeomorfizmdir (diğerleri de aynı). <span class="math">\varphi_i\circ\varphi_j^{-1}</span> düzgündür; o hâlde <span class="math">S^1</span> bir <strong>1-manifolddur</strong>.</p>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Örneğin <span class="math">\varphi_3\circ\varphi_1^{-1}(x)=\varphi_3\big(x,\sqrt{1-x^2}\big)=\sqrt{1-x^2}</span>,  <span class="math">x\in(0,1)</span>; bu aralıkta <span class="math">C^\infty</span>'dur.</p></div></div>
+<p><strong>Sekiz eğrisi ve çift koni neden manifold değildir?</strong> (bağlantılı bileşenler)</p>
+<p>• <strong>Sekiz eğrisi:</strong> <span class="math">x</span> kesişim noktasının bir komşuluğu <span class="math">f</span> ile <span class="math">\R</span>'nin bir aralığına homeomorf olsun. <span class="math">x</span> noktasını çıkararak <span class="math">f</span>'yi kısıtlayalım: <span class="math">x</span>'siz komşuluğun <strong>4 bağlantılı bileşeni</strong>, <span class="math">f(x)</span>'siz aralığın ise yalnızca <strong>2 bağlantılı bileşeni</strong> vardır. Homeomorfizm bileşen sayısını korur; çelişki.</p>
+<p>• <strong>Çift koni:</strong> tepe noktasının bir komşuluğu <span class="math">\R^2</span>'deki bir diske homeomorf değildir: tepe çıkarılınca <strong>2 bağlantılı bileşen</strong> kalır, bir noktası çıkarılmış diskin ise <strong>1 bağlantılı bileşeni</strong> vardır.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-9410db0e59f8.svg" width="479" height="84" alt="" loading="lazy"></p></div>
+<p>• <strong>Düzgün manifoldların çarpımı düzgün manifolddur.</strong> <span class="math">M_1^n\times M_2^m</span>, <span class="math">(n+m)</span>-boyutlu bir düzgün manifolddur. <span class="math">\{(U_\alpha,\varphi_\alpha)\}</span> ve <span class="math">\{(V_\beta,\psi_\beta)\}</span> atlasları ile haritalar</p>
+<div class="math display">(\varphi_\alpha,\psi_\beta):U_\alpha\times V_\beta\to\R^{n+m},\qquad (\varphi_\alpha,\psi_\beta)(x,y)=\big(\varphi_\alpha(x),\psi_\beta(y)\big)\in\R^{n+m}.</div>
+<p>şeklindedir.</p>
+<p>• <strong><span class="math">n</span>-küre:</strong> <span class="math">S^n=\{(x_1,\dots,x_{n+1})\in\R^{n+1}\mid x_1^2+\dots+x_{n+1}^2=1\}</span>;  <span class="math">S^1\subseteq\R^2</span>, <span class="math">S^2\subseteq\R^3</span>.</p>
+<p>• <strong><span class="math">n</span>-torus:</strong> <span class="math">T^n=\underbrace{S^1\times\dots\times S^1}_{n}</span>, <span class="math">n</span>-boyutlu bir manifolddur. <span class="math">n=1</span>: çember; <span class="math">n=2</span>: torus (simit).</p>
+<p><span class="math">S^1\times S^1</span>: karenin karşılıklı kenarları özdeşleştirilir <span class="math">\leadsto</span> silindir <span class="math">\leadsto</span> simit (torus).</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-63174ea5c847.svg" width="329" height="95" alt="" loading="lazy"></p></div>
+  </main>
+  <nav class="pager"><a class="prev" href="03-harita-ve-atlas.html"><span>← Önceki</span>Harita ve Atlas</a><a class="next" href="05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span>Sonraki →</span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

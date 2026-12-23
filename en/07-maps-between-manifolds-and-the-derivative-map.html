@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Maps between Manifolds and the Derivative Map · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li class="current"><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Maps between Manifolds and the Derivative Map</div>
+    <div class="topbar-links"><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">7</span> Maps between Manifolds and the Derivative Map</h1>
+<div class="box definition" id="tanim-7-1"><p><span class="box-head">Definition 7.1</span> <span class="box-title">(Differentiable map)</span>.  Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds of dimension <span class="math">m</span> and <span class="math">n</span>. Let <span class="math">F:M\to N</span> be a function, <span class="math">U</span> an open neighbourhood of <span class="math">p\in M</span> and <span class="math">V</span> an open neighbourhood of <span class="math">F(p)\in N</span> with <span class="math">F(U)\subset V</span>. Then there are homeomorphisms</p>
+<div class="math display">\psi:U\subset M\to\E^m\qquad\text{and}\qquad\varphi:V\subset N\to\E^n .</div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-165f06de1def.svg" width="436" height="188" alt="" loading="lazy"></p></div>
+<p>If the functions <span class="math">g_i=u_i\circ G:\psi(U)\to\R</span> are differentiable, then <span class="math">G</span> is called <strong>differentiable</strong>. On the coordinate neighbourhood <span class="math">(\varphi,V)</span> the local coordinate system <span class="math">\{y_1,\dots,y_n\}</span> consists of functions <span class="math">y_i:V\to\R</span>. If <span class="math">G</span>, or equivalently the functions</p>
+<div class="math display">f_i=y_i\circ F:U\subset M\to\R</div>
+<p>are differentiable, then <span class="math">F</span> is called <strong>differentiable</strong>; in this case <span class="math">F</span> is a (differentiable) map. The functions <span class="math">f_i</span> are called the <strong>coordinate functions</strong> of <span class="math">F</span>.</p></div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  In this section the charts are taken in the direction <span class="math">\psi:U\subset M\to\E^m</span> (in the previous sections they went from <span class="math">\E^n</span> to <span class="math">M</span>). This is only a difference in notation.</p></div>
+<div class="box definition" id="tanim-7-2"><p><span class="box-head">Definition 7.2</span> <span class="box-title">(Derivative map)</span>.  Let <span class="math">M</span> and <span class="math">N</span> be two differentiable manifolds and <span class="math">F:M\to N</span> a map. The map <span class="math">\at{F_*}{p}</span> defined for every <span class="math">v_p\in T_pM</span> by</p>
+<div class="math display">\boxed{\,F_*(v_p)[g]=v_p[g\circ F]\,},\qquad g\in\Cinf(N,\R)</div>
+<p>is called the <strong>derivative map</strong> of <span class="math">F</span> at the point <span class="math">p</span>. It has the form</p>
+<div class="math display">\at{F_*}{p}:T_pM\to T_{F(p)}N .</div></div>
+<div class="box theorem" id="teorem-7-3"><p><span class="box-head">Theorem 7.3</span>.  The derivative map of <span class="math">F:M\to N</span> is linear.</p></div>
+<div class="box proof"><p><em class="box-head">Proof.</em>  <span class="math">\at{F_*}{p}:T_pM\to T_{F(p)}N</span>, <span class="math">\vec v_p\mapsto\at{F_*}{p}(\vec v_p)</span>.  For all <span class="math">\vec v_p,\vec w_p\in T_pM</span>, <span class="math">a,b\in\R</span> and <span class="math">g\in\Cinf(N,\R)</span></p>
+<div class="math display">\begin{aligned}F_*(a\vec v_p+b\vec w_p)[g]&amp;=(a\vec v_p+b\vec w_p)[g\circ F]\\
+&amp;=a\,\vec v_p[g\circ F]+b\,\vec w_p[g\circ F]\\
+&amp;=a\,F_*(\vec v_p)[g]+b\,F_*(\vec w_p)[g]\\
+&amp;=\big(aF_*(\vec v_p)+bF_*(\vec w_p)\big)[g].\end{aligned}</div>
+<p>This is true for every <span class="math">g</span>, so <span class="math">F_*(a\vec v_p+b\vec w_p)=aF_*(\vec v_p)+bF_*(\vec w_p)</span>. <span class="math">\Rightarrow F_*</span> is linear. <span class="qed">∎</span></p></div>
+<div class="box remark"><p><span class="box-head">Remark</span>.  Let <span class="math">U</span> be an open neighbourhood of <span class="math">p\in M</span> with the local coordinate system <span class="math">\{x_1,\dots,x_m\}</span>. For every <span class="math">f\in\Cinf(M,\R)</span> we define</p>
+<div class="math display">\at{\pdd{x_i}}{p}[f]=\at{\pd{f}{x_i}}{p},\qquad 1\le i\le m .</div>
+<p>Then the set</p>
+<div class="math display">\Psi=\Big\{\at{\pdd{x_1}}{p},\at{\pdd{x_2}}{p},\dots,\at{\pdd{x_m}}{p}\Big\}</div>
+<p>is a <strong>basis</strong> of <span class="math">T_pM</span>. In the same way, if <span class="math">\{y_1,\dots,y_n\}</span> is the local coordinate system on an open neighbourhood <span class="math">V</span> of the point <span class="math">F(p)\in N</span>, then the set</p>
+<div class="math display">\Phi=\Big\{\at{\pdd{y_1}}{F(p)},\dots,\at{\pdd{y_n}}{F(p)}\Big\}</div>
+<p>is a basis of the space <span class="math">T_{F(p)}N</span>.</p></div>
+<p><span class="star">⊛</span> <strong>Let us find the matrix of the linear map <span class="math">\at{F_*}{p}</span> with respect to the bases <span class="math">\Psi</span> and <span class="math">\Phi</span>.</strong></p>
+<div class="math display">F_*\Big(\at{\pdd{x_i}}{p}\Big)=\sum_{j=1}^{n}a_{ij}\at{\pdd{y_j}}{F(p)}\qquad
+\left(\begin{aligned}&amp;F:M\to N\\[-2pt]&amp;y_j:V\to\R\\[-2pt]&amp;f_j=y_j\circ F:U\to\R\end{aligned}\right)</div>
+<p>Using the germ of the coordinate function <span class="math">y_j</span> at <span class="math">F(p)</span></p>
+<div class="math display">\begin{aligned}F_*\Big(\at{\pdd{x_i}}{p}\Big)[y_j]&amp;=\at{\pdd{x_i}}{p}[y_j\circ F]=\at{\pdd{x_i}}{p}[f_j]=\at{\pd{f_j}{x_i}}{p}\qquad(*)
+\qquad 1\le i\le m,\ 1\le j\le n .\end{aligned}</div>
+<p>On the other hand,</p>
+<div class="math display">\Big(\sum_{k=1}^{n}a_{ik}\at{\pdd{y_k}}{F(p)}\Big)[y_j]=\sum_{k=1}^{n}a_{ik}\underbrace{\at{\pd{y_j}{y_k}}{F(p)}}_{\delta_{jk}}=a_{ij}.\qquad(**)</div>
+<p>From <span class="math">(*)</span> and <span class="math">(**)</span> we get <span class="math">a_{ij}=\at{\pd{f_j}{x_i}}{p}</span>. That is,</p>
+<div class="math display">\boxed{\,F_*\Big(\at{\pdd{x_i}}{p}\Big)=\sum_{j=1}^{n}\at{\pd{f_j}{x_i}}{p}\,\at{\pdd{y_j}}{F(p)}\,}</div>
+<p>and the matrix with respect to the bases <span class="math">\Psi</span> and <span class="math">\Phi</span> is</p>
+<div class="math display">J(F,p)=\begin{bmatrix}
+\at{\pd{f_1}{x_1}}{p}&amp;\at{\pd{f_1}{x_2}}{p}&amp;\cdots&amp;\at{\pd{f_1}{x_m}}{p}\\
+\vdots&amp;\vdots&amp;&amp;\vdots\\
+\at{\pd{f_n}{x_1}}{p}&amp;\at{\pd{f_n}{x_2}}{p}&amp;\cdots&amp;\at{\pd{f_n}{x_m}}{p}\end{bmatrix}_{n\times m} .</div>
+<p>This matrix is called the <strong>Jacobian matrix</strong> of <span class="math">F</span> and is denoted by <span class="math">J(F,p)</span>.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="06-differentiable-structure-on-a-manifold.html"><span>← Previous</span>Differentiable Structure on a Manifold</a><a class="next" href="08-immersion-embedding-and-submersion.html"><span>Next →</span>Immersion, Embedding and Submersion</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Vektör Alanları, Dual Uzay ve 1-Formlar · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li class="current"><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Vektör Alanları, Dual Uzay ve 1-Formlar</div>
+    <div class="topbar-links"><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">10</span> Vektör Alanları, Dual Uzay ve 1-Formlar</h1>
+<div class="box definition" id="tanim-10-1"><p><span class="box-head">Tanım 10.1</span> <span class="box-title">(Vektör alanı)</span>.  <span class="math">M</span> bir manifold, <span class="math">T_pM</span> manifoldun <span class="math">p</span> noktasındaki tanjant uzayı olsun. Bu durumda her <span class="math">p\in M</span> noktasına <span class="math">T_pM</span> uzayında bir tanjant vektör karşılık getiren <span class="math">X</span> diferansiyellenebilir dönüşümüne <strong>vektör alanı</strong> denir. Böylece <span class="math">M</span> manifoldu üzerinde bir vektör alanı</p>
+<div class="math display">X:M\to TM=\bigsqcup_{p\in M}T_pM,\qquad \pi\circ X=\mathrm{id}_M</div>
+<p>bir diferansiyellenebilir dönüşümdür. Burada vektör alanının diferansiyellenebilir olması, <span class="math">\forall f\in\Cinf(M,\R)</span> için</p>
+<div class="math display">X[f]:M\to\R,\qquad p\mapsto(X[f])(p)=X_p[f]</div>
+<p>ile tanımlı <span class="math">X[f]</span> fonksiyonunun her mertebeden diferansiyellenebilir olmasıdır.</p></div>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>Vektör alanları, tanjant vektörlerinin topluluğudur.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Bir vektör alanı, manifoldun bir <span class="math">p</span> noktasında bir tanjant vektör verir.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Vektör alanlarının kümesi <span class="math">\vf</span> ile gösterilir.</p></div></li></ul>
+<div class="box example" id="ornek-10-2"><p><span class="box-head">Örnek 10.2</span>.  <span class="math">\R^3</span>'te herhangi bir vektör alanını <span class="math">M</span> yüzeyine kısıtlayarak yüzey üzerinde (yüzey boyunca) bir vektör alanı elde ederiz.</p>
+<div class="math display">V:\R^3\to\bigcup_{p\in\R^3}T_p\R^3,\qquad V=xz^2\pdd x+xyz\pdd y+y^2\pdd z\in\chi(\R^3)</div>
+<p>vektör alanı <span class="math">\R^3</span> uzayında bir vektör alanıdır. <span class="math">M=\{(x,y,z)\in\R^3:x^2+y^2=1\}</span> silindir yüzeyine kısıtlanırsa</p>
+<div class="math display">V|_M:M\to\bigcup_{p\in M}T_p(\R^3),\qquad V|_M=xz^2\pdd x+xyz\pdd y+y^2\pdd z\in\chi_M(\R^3)</div>
+<p>biçiminde yazılır. Yani <span class="math">p</span> noktalarını <span class="math">\R^3</span> uzayından almak yerine <span class="math">M</span> yüzeyinden alırız.</p></div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  <span class="math">V|_M</span>'nin değerleri <span class="math">T_p\R^3</span>'tedir, silindire <em>teğet</em> olmak zorunda değildir. Silindirin normali <span class="math">N=(x,y,0)</span> için <span class="math">\ip{V}{N}=x^2z^2+xy^2z</span> genelde sıfır değildir.</p></div>
+<div class="box definition" id="tanim-10-3"><p><span class="box-head">Tanım 10.3</span> <span class="box-title">(Dual uzay, kotanjant vektör)</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold ve <span class="math">p\in M</span> olsun. <span class="math">T_pM</span> vektör uzayının dualini <span class="math">T_p^*M</span> ile gösterelim. Böylece <span class="math">\omega_p\in T_p^*M</span> olması demek</p>
+<div class="math display">\omega_p:T_pM\to\R\quad\text{lineer dönüşümdür.}</div>
+<p><span class="math">T_pM</span> uzayının bir <span class="math">\{E_{1p},E_{2p},\dots,E_{np}\}</span> bazı verildiğinde <span class="math">T_p^*M</span> uzayının</p>
+<div class="math display">\omega_{ip}(E_{jp})=\delta_{ij}=\begin{cases}1,&amp;i=j\\0,&amp;i\neq j\end{cases}</div>
+<p>şartını sağlayan bir tek <span class="math">\{\omega_{1p},\omega_{2p},\dots,\omega_{np}\}</span> bazı vardır. Böylece</p>
+<div class="math display">\omega_p=\sum_{i=1}^{n}\omega_p(E_{ip})\,\omega_{ip}</div>
+<p>şeklindedir. <span class="math">T_p^*M</span> uzayının elemanlarına <strong>dual vektör (kotanjant vektör)</strong> denir.</p></div>
+<p>Dual vektörlerin uzayı olan <span class="math">T_p^*M</span>, fonksiyonlardaki toplama ve skalerle çarpma işlemlerine göre bir vektör uzayı yapısına sahiptir. Bu uzaya <strong>kotanjant uzay</strong> veya <strong>dual uzay</strong> denir.</p>
+<p>Eğer <span class="math">x_1,x_2,\dots,x_n</span> manifoldun yerel koordinat fonksiyonları ise <span class="math">\{dx_1,dx_2,\dots,dx_n\}</span> kümesi de <span class="math">\Big\{\pdd{x_1},\pdd{x_2},\dots,\pdd{x_n}\Big\}</span> bazına karşılık gelen <strong>dual bazdır</strong>.</p>
+<p><span class="math">M</span> manifoldunun her bir <span class="math">p</span> noktasına bir dual vektör (kotanjant vektör) karşılık getiren dönüşüme <strong>dual vektör alanı</strong>, <strong>kotanjant vektör alanı</strong> veya <strong>1-form</strong> denir.</p>
+<div class="box example" id="ornek-10-4"><p><span class="box-head">Örnek 10.4</span>.  <span class="math">\E^n</span>'de <span class="math">\{x_1,\dots,x_n\}</span> koordinat sistemi verilsin.</p>
+<div class="math display">\at{dx_i}{p}:T_p(\E^n)\to\R,\qquad X_p\mapsto\at{dx_i}{p}[X_p]=X_p[x_i]</div>
+<p>dönüşümü lineer olduğundan bir kotanjant vektördür.</p>
+<div class="math display">dx_i:\chi(\E^n)\to\Cinf(\E^n,\R),\qquad X\mapsto dx_i(X)=X[x_i]</div>
+<p>lineer dönüşüm olur. Böylece <span class="math">dx_i</span> bir <strong>1-formdur</strong>.</p></div>
+<div class="box example" id="ornek-10-5"><p><span class="box-head">Örnek 10.5</span> <span class="box-title">(Dual baz bulma)</span>.  <span class="math">\{e_1,e_2,e_3\}</span> kümesi <span class="math">\R^3</span>'ün standart bazı olmak üzere bu bazın dual bazını bulunuz.</p></div>
+<div class="box solution-text"><p><span class="box-head">Çözüm</span>.  <span class="math">f:\R^3\to\R</span> dönüşümünün lineer olması için <span class="math">f=ax+by+cz</span> şeklinde olmalıdır.</p>
+<div class="math display">f_1=a_{11}x+a_{12}y+a_{13}z,\qquad f_2=a_{21}x+a_{22}y+a_{23}z,\qquad f_3=a_{31}x+a_{32}y+a_{33}z</div>
+<p>alalım. <span class="math">\{f_1,f_2,f_3\}</span>, <span class="math">\{e_1,e_2,e_3\}</span> bazının dual bazı olsun:  <span class="math">f_i(e_j)=\begin{cases}1,&amp;i=j\\0,&amp;i\neq j\end{cases}</span></p>
+<p>• <span class="math">f_1(e_1)=1</span>, <span class="math">f_2(e_1)=0</span>, <span class="math">f_3(e_1)=0</span>:</p>
+<div class="math display">\begin{aligned}a_{11}\cdot1+a_{12}\cdot0+a_{13}\cdot0&amp;=1\Rightarrow a_{11}=1\\ a_{21}\cdot1+a_{22}\cdot0+a_{23}\cdot0&amp;=0\Rightarrow a_{21}=0\\ a_{31}\cdot1+a_{32}\cdot0+a_{33}\cdot0&amp;=0\Rightarrow a_{31}=0\end{aligned}</div>
+<p>• <span class="math">f_1(e_2)=0</span>, <span class="math">f_2(e_2)=1</span>, <span class="math">f_3(e_2)=0</span>:</p>
+<div class="math display">\begin{aligned}a_{11}\cdot0+a_{12}\cdot1+a_{13}\cdot0&amp;=0\Rightarrow a_{12}=0\\ a_{21}\cdot0+a_{22}\cdot1+a_{23}\cdot0&amp;=1\Rightarrow a_{22}=1\\ a_{31}\cdot0+a_{32}\cdot1+a_{33}\cdot0&amp;=0\Rightarrow a_{32}=0\end{aligned}</div>
+<p>• <span class="math">f_1(e_3)=0</span>, <span class="math">f_2(e_3)=0</span>, <span class="math">f_3(e_3)=1</span>:</p>
+<div class="math display">\begin{aligned}a_{11}\cdot0+a_{12}\cdot0+a_{13}\cdot1&amp;=0\Rightarrow a_{13}=0\\ a_{21}\cdot0+a_{22}\cdot0+a_{23}\cdot1&amp;=0\Rightarrow a_{23}=0\\ a_{31}\cdot0+a_{32}\cdot0+a_{33}\cdot1&amp;=1\Rightarrow a_{33}=1\end{aligned}</div>
+<p>O hâlde <span class="math">f_1=x</span>, <span class="math">f_2=y</span>, <span class="math">f_3=z</span> <span class="math">\Rightarrow</span> <span class="math">\{f_1,f_2,f_3\}=\{x,y,z\}</span> <strong>dual bazdır</strong>.</p></div>
+<p><span class="math">*</span> Bildiğimiz bir tensör: determinant fonksiyonu.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="09-tanjant-vektor-ve-tanjant-uzay.html"><span>← Önceki</span>Tanjant Vektör ve Tanjant Uzay</a><a class="next" href="11-tensorler.html"><span>Sonraki →</span>Tensörler</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

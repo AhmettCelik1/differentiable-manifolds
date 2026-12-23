@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Harita ve Atlas · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li class="current"><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Harita ve Atlas</div>
+    <div class="topbar-links"><a href="../en/03-charts-and-atlases.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">3</span> Harita ve Atlas</h1>
+<div class="box definition" id="tanim-3-1"><p><span class="box-head">Tanım 3.1</span> <span class="box-title">(Harita)</span>.  <span class="math">M</span> bir <span class="math">n</span>-boyutlu topolojik manifold ve <span class="math">W\subset M</span>, <span class="math">\E^n</span>'in bir açık alt kümesine homeomorf olan bir açık küme olsun. O hâlde</p>
+<div class="math display">\psi:U\subset\E^n\to W\subset M\qquad(\psi(U)=W)</div>
+<p>homeomorfizmi vardır. <span class="math">(\psi,W)</span> ikilisine <span class="math">M</span> üzerinde bir <strong>koordinat komşuluğu</strong> veya <strong>harita</strong> denir.</p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-4c25758347df.svg" width="317" height="136" alt="" loading="lazy"></p></div>
+<p>Burada <span class="math">u_i:U\to\R</span> fonksiyonları <span class="math">U</span> üzerinde <strong><span class="math">i</span>. Öklid koordinat fonksiyonlarıdır</strong>; yani <span class="math">\forall P=(p_1,p_2,\dots,p_n)\in U</span> için <span class="math">u_i(P)=p_i</span> dir. <span class="math">x_i=u_i\circ\psi^{-1}:W\to\R</span> fonksiyonlarına <span class="math">W</span>'nin <strong><span class="math">i</span>. koordinat fonksiyonu</strong> denir. Elde edilen <span class="math">(x_1,x_2,\dots,x_n)</span> <span class="math">n</span>-lisine <span class="math">W</span> üzerindeki <strong>lokal koordinat sistemi</strong> denir. <span class="math">\forall Q\in W</span> için</p>
+<div class="math display">\psi^{-1}(Q)=(x_1(Q),\dots,x_n(Q))</div>
+<p>dir.</p>
+<div class="box definition" id="tanim-3-2"><p><span class="box-head">Tanım 3.2</span> <span class="box-title">(Atlas)</span>.  <span class="math">M</span> bir <span class="math">n</span>-boyutlu topolojik manifold ve <span class="math">M</span>'nin bu türden açık kümelerden oluşan bir açık örtüsü <span class="math">\{W_\alpha\}_{\alpha\in I}</span> olsun. Bu durumda</p>
+<div class="math display">\psi_\alpha:U_\alpha\subset\E^n\to W_\alpha\subset M</div>
+<p>homeomorfizmleri vardır. Elde edilen <span class="math">\{(\psi_\alpha,W_\alpha)\}_{\alpha\in I}</span> haritalar koleksiyonuna <span class="math">M</span> üzerinde bir <strong>koordinat komşuluğu sistemi</strong> veya <strong>atlas</strong> denir.</p></div>
+<div class="box example" id="ornek-3-3"><p><span class="box-head">Örnek 3.3</span>.  <span class="math">S^2</span> birim küresinin bir atlasını bulunuz.</p>
+<div class="math display">S^2=\{(x,y,z)\in\E^3\mid x^2+y^2+z^2=1\}</div>
+<div class="math display">\begin{aligned}W_1&amp;=\{(x,y,z)\in S^2\mid z&gt;0\}, &amp; W_2&amp;=\{(x,y,z)\in S^2\mid z&lt;0\},\\
+W_3&amp;=\{(x,y,z)\in S^2\mid y&gt;0\}, &amp; W_4&amp;=\{(x,y,z)\in S^2\mid y&lt;0\},\\
+W_5&amp;=\{(x,y,z)\in S^2\mid x&gt;0\}, &amp; W_6&amp;=\{(x,y,z)\in S^2\mid x&lt;0\}\end{aligned}</div>
+<p><span class="math">W_i</span> kümeleri <span class="math">S^2</span> üzerinde birer açık küme olup <span class="math">S^2=\bigcup_{i=1}^{6}W_i</span> yazılabileceğinden <span class="math">\{W_i\}_{i\in I}</span> (<span class="math">I=\{1,2,\dots,6\}</span>) ailesi <span class="math">S^2</span> için bir açık örtüdür.</p>
+<div class="math display">D=\{(u,v)\in\E^2\mid u^2+v^2&lt;1\}</div>
+<p>kümesi <span class="math">\E^2</span>'de bir açık kümedir.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-61c12924c187.svg" width="165" height="147" alt="" loading="lazy"></p></div>
+<div class="math display">\psi_1:D\subset\E^2\to W_1\subset S^2,\qquad (u,v)\mapsto\psi_1(u,v)=\big(u,\,v,\,\sqrt{1-u^2-v^2}\big)</div>
+<p>dönüşümü bir homeomorfizmdir. Burada <span class="math">\psi_1^{-1}(x,y,z)=(x,y)</span> dir. O hâlde <span class="math">(\psi_1,W_1)</span>, <span class="math">S^2</span> üzerinde bir haritadır.</p>
+<div class="math display">\psi_2:D\subset\E^2\to W_2\subset S^2,\qquad (u,v)\mapsto\psi_2(u,v)=\big(u,\,v,\,-\sqrt{1-u^2-v^2}\big)</div>
+<p>homeomorfizm olduğundan <span class="math">(\psi_2,W_2)</span> bir haritadır.</p>
+<div class="math display">\psi_3:D\subset\E^2\to W_3\subset S^2,\qquad (u,v)\mapsto\psi_3(u,v)=\big(u,\,\sqrt{1-u^2-v^2},\,v\big)</div>
+<p>homeomorfizm olduğundan <span class="math">(\psi_3,W_3)</span> bir haritadır. Benzer şekilde <span class="math">\psi_4,\psi_5,\psi_6</span> homeomorfizmleri bulunarak <span class="math">S^2</span> üzerinde <span class="math">\{(\psi_i,W_i)\}_{i\in I}</span> <strong>atlası</strong> elde edilir.</p>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Kalan üç harita: <span class="math">\psi_4(u,v)=(u,-\sqrt{1-u^2-v^2},v)</span>,  <span class="math">\psi_5(u,v)=(\sqrt{1-u^2-v^2},u,v)</span>,  <span class="math">\psi_6(u,v)=(-\sqrt{1-u^2-v^2},u,v)</span>.</p></div></div>
+  </main>
+  <nav class="pager"><a class="prev" href="02-topolojik-manifoldlar.html"><span>← Önceki</span>Topolojik Manifoldlar</a><a class="next" href="04-ek-notlar-duzgun-smooth-manifoldlar.html"><span>Sonraki →</span>Ek Notlar: Düzgün (Smooth) Manifoldlar</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

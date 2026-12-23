@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Vector Fields, the Dual Space and 1-Forms · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li class="current"><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Vector Fields, the Dual Space and 1-Forms</div>
+    <div class="topbar-links"><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">10</span> Vector Fields, the Dual Space and 1-Forms</h1>
+<div class="box definition" id="tanim-10-1"><p><span class="box-head">Definition 10.1</span> <span class="box-title">(Vector field)</span>.  Let <span class="math">M</span> be a manifold and <span class="math">T_pM</span> its tangent space at the point <span class="math">p</span>. A differentiable map <span class="math">X</span> that assigns to every point <span class="math">p\in M</span> a tangent vector in <span class="math">T_pM</span> is called a <strong>vector field</strong>. So a vector field on the manifold <span class="math">M</span> is a differentiable map</p>
+<div class="math display">X:M\to TM=\bigsqcup_{p\in M}T_pM,\qquad \pi\circ X=\mathrm{id}_M .</div>
+<p>The vector field is differentiable if for every <span class="math">f\in\Cinf(M,\R)</span> the function <span class="math">X[f]</span> defined by</p>
+<div class="math display">X[f]:M\to\R,\qquad p\mapsto(X[f])(p)=X_p[f]</div>
+<p>is differentiable of every order.</p></div>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>A vector field is a collection of tangent vectors.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>A vector field gives a tangent vector at each point <span class="math">p</span> of the manifold.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>The set of vector fields is denoted by <span class="math">\vf</span>.</p></div></li></ul>
+<div class="box example" id="ornek-10-2"><p><span class="box-head">Example 10.2</span>.  If we restrict any vector field of <span class="math">\R^3</span> to a surface <span class="math">M</span>, we get a vector field along the surface.</p>
+<div class="math display">V:\R^3\to\bigcup_{p\in\R^3}T_p\R^3,\qquad V=xz^2\pdd x+xyz\pdd y+y^2\pdd z\in\chi(\R^3)</div>
+<p>is a vector field on the space <span class="math">\R^3</span>. If we restrict it to the cylinder <span class="math">M=\{(x,y,z)\in\R^3:x^2+y^2=1\}</span>, we write</p>
+<div class="math display">V|_M:M\to\bigcup_{p\in M}T_p(\R^3),\qquad V|_M=xz^2\pdd x+xyz\pdd y+y^2\pdd z\in\chi_M(\R^3) .</div>
+<p>That is, we take the points <span class="math">p</span> from the surface <span class="math">M</span> instead of the space <span class="math">\R^3</span>.</p></div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  The values of <span class="math">V|_M</span> are in <span class="math">T_p\R^3</span>; they do not have to be <em>tangent</em> to the cylinder. For the normal <span class="math">N=(x,y,0)</span> of the cylinder, <span class="math">\ip{V}{N}=x^2z^2+xy^2z</span> is not zero in general.</p></div>
+<div class="box definition" id="tanim-10-3"><p><span class="box-head">Definition 10.3</span> <span class="box-title">(Dual space, cotangent vector)</span>.  Let <span class="math">M</span> be a differentiable manifold and <span class="math">p\in M</span>. We denote the dual of the vector space <span class="math">T_pM</span> by <span class="math">T_p^*M</span>. So <span class="math">\omega_p\in T_p^*M</span> means that</p>
+<div class="math display">\omega_p:T_pM\to\R\quad\text{is a linear map.}</div>
+<p>If a basis <span class="math">\{E_{1p},E_{2p},\dots,E_{np}\}</span> of the space <span class="math">T_pM</span> is given, then the space <span class="math">T_p^*M</span> has a unique basis <span class="math">\{\omega_{1p},\omega_{2p},\dots,\omega_{np}\}</span> with</p>
+<div class="math display">\omega_{ip}(E_{jp})=\delta_{ij}=\begin{cases}1,&amp;i=j\\0,&amp;i\neq j.\end{cases}</div>
+<p>Then</p>
+<div class="math display">\omega_p=\sum_{i=1}^{n}\omega_p(E_{ip})\,\omega_{ip} .</div>
+<p>The elements of <span class="math">T_p^*M</span> are called <strong>dual vectors (cotangent vectors)</strong>.</p></div>
+<p>The space <span class="math">T_p^*M</span> of dual vectors is a vector space with addition and scalar multiplication of functions. This space is called the <strong>cotangent space</strong> or the <strong>dual space</strong>.</p>
+<p>Let <span class="math">x_1,x_2,\dots,x_n</span> be the local coordinate functions of <span class="math">M</span>. Then the set <span class="math">\{dx_1,dx_2,\dots,dx_n\}</span> is the <strong>dual basis</strong> of the basis <span class="math">\Big\{\pdd{x_1},\pdd{x_2},\dots,\pdd{x_n}\Big\}</span>.</p>
+<p>A map that assigns a dual vector (cotangent vector) to every point <span class="math">p</span> of the manifold <span class="math">M</span> is called a <strong>dual vector field</strong>, a <strong>cotangent vector field</strong> or a <strong>1-form</strong>.</p>
+<div class="box example" id="ornek-10-4"><p><span class="box-head">Example 10.4</span>.  Let the coordinate system <span class="math">\{x_1,\dots,x_n\}</span> be given on <span class="math">\E^n</span>. The map</p>
+<div class="math display">\at{dx_i}{p}:T_p(\E^n)\to\R,\qquad X_p\mapsto\at{dx_i}{p}[X_p]=X_p[x_i]</div>
+<p>is linear, so it is a cotangent vector. The map</p>
+<div class="math display">dx_i:\chi(\E^n)\to\Cinf(\E^n,\R),\qquad X\mapsto dx_i(X)=X[x_i]</div>
+<p>is linear. So <span class="math">dx_i</span> is a <strong>1-form</strong>.</p></div>
+<div class="box example" id="ornek-10-5"><p><span class="box-head">Example 10.5</span> <span class="box-title">(Finding the dual basis)</span>.  Let <span class="math">\{e_1,e_2,e_3\}</span> be the standard basis of <span class="math">\R^3</span>. Find the dual basis of this basis.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  For the map <span class="math">f:\R^3\to\R</span> to be linear, it must have the form <span class="math">f=ax+by+cz</span>. Take</p>
+<div class="math display">f_1=a_{11}x+a_{12}y+a_{13}z,\qquad f_2=a_{21}x+a_{22}y+a_{23}z,\qquad f_3=a_{31}x+a_{32}y+a_{33}z .</div>
+<p>Let <span class="math">\{f_1,f_2,f_3\}</span> be the dual basis of the basis <span class="math">\{e_1,e_2,e_3\}</span>:  <span class="math">f_i(e_j)=\begin{cases}1,&amp;i=j\\0,&amp;i\neq j\end{cases}</span></p>
+<p>• <span class="math">f_1(e_1)=1</span>, <span class="math">f_2(e_1)=0</span>, <span class="math">f_3(e_1)=0</span>:</p>
+<div class="math display">\begin{aligned}a_{11}\cdot1+a_{12}\cdot0+a_{13}\cdot0&amp;=1\Rightarrow a_{11}=1\\ a_{21}\cdot1+a_{22}\cdot0+a_{23}\cdot0&amp;=0\Rightarrow a_{21}=0\\ a_{31}\cdot1+a_{32}\cdot0+a_{33}\cdot0&amp;=0\Rightarrow a_{31}=0\end{aligned}</div>
+<p>• <span class="math">f_1(e_2)=0</span>, <span class="math">f_2(e_2)=1</span>, <span class="math">f_3(e_2)=0</span>:</p>
+<div class="math display">\begin{aligned}a_{11}\cdot0+a_{12}\cdot1+a_{13}\cdot0&amp;=0\Rightarrow a_{12}=0\\ a_{21}\cdot0+a_{22}\cdot1+a_{23}\cdot0&amp;=1\Rightarrow a_{22}=1\\ a_{31}\cdot0+a_{32}\cdot1+a_{33}\cdot0&amp;=0\Rightarrow a_{32}=0\end{aligned}</div>
+<p>• <span class="math">f_1(e_3)=0</span>, <span class="math">f_2(e_3)=0</span>, <span class="math">f_3(e_3)=1</span>:</p>
+<div class="math display">\begin{aligned}a_{11}\cdot0+a_{12}\cdot0+a_{13}\cdot1&amp;=0\Rightarrow a_{13}=0\\ a_{21}\cdot0+a_{22}\cdot0+a_{23}\cdot1&amp;=0\Rightarrow a_{23}=0\\ a_{31}\cdot0+a_{32}\cdot0+a_{33}\cdot1&amp;=1\Rightarrow a_{33}=1\end{aligned}</div>
+<p>So <span class="math">f_1=x</span>, <span class="math">f_2=y</span>, <span class="math">f_3=z</span> <span class="math">\Rightarrow</span> <span class="math">\{f_1,f_2,f_3\}=\{x,y,z\}</span> is the <strong>dual basis</strong>.</p></div>
+<p><span class="math">*</span> A tensor that we already know: the determinant function.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="09-tangent-vectors-and-the-tangent-space.html"><span>← Previous</span>Tangent Vectors and the Tangent Space</a><a class="next" href="11-tensors.html"><span>Next →</span>Tensors</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

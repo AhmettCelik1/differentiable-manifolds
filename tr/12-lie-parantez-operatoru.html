@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Lie Parantez Operatörü · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li class="current"><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Lie Parantez Operatörü</div>
+    <div class="topbar-links"><a href="../en/12-the-lie-bracket-operator.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">12</span> Lie Parantez Operatörü</h1>
+<div class="box definition" id="tanim-12-1"><p><span class="box-head">Tanım 12.1</span> <span class="box-title">(Lie parantez operatörü)</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold, <span class="math">M</span> manifoldunda bir <span class="math">U</span> açık kümesi üzerinde vektör alanları <span class="math">X,Y</span> olmak üzere <span class="math">f\in\Cinf(U,\R)</span> fonksiyonu için</p>
+<div class="math display">[\,,\,]:\vf\times\vf\to\vf,\qquad (X,Y)\mapsto[X,Y],\qquad \boxed{\,[X,Y](f)=X[Y[f]]-Y[X[f]]\,}</div>
+<p>ile tanımlanan dönüşüme <span class="math">X</span> ve <span class="math">Y</span> vektör alanlarının <strong>Lie (parantez) operatörü</strong> denir.</p></div>
+<div class="box example" id="ornek-12-2"><p><span class="box-head">Örnek 12.2</span>.  <span class="math">x,y,z</span>, <span class="math">\E^3</span> Öklidyen uzayının koordinatlarını göstersin. <span class="math">u=z\pdd z</span>, <span class="math">v=x\pdd z</span> için <span class="math">[u,v](f)=?</span></p></div>
+<div class="box solution-text"><p><span class="box-head">Çözüm</span>.</p>
+<div class="math display">\begin{aligned}[u,v](f)&amp;=u[v[f]]-v[u[f]]
+=z\pdd z\Big[x\,\pd fz\Big]-x\pdd z\Big[z\,\pd fz\Big]\\
+&amp;=z\Big(\underbrace{\pd xz}_{0}\cdot\pd fz+x\,\frac{\partial^2f}{\partial z^2}\Big)-x\Big(\underbrace{\pd zz}_{1}\cdot\pd fz+z\,\frac{\partial^2f}{\partial z^2}\Big)\end{aligned}</div>
+<p><span class="math">\pd xz=0</span>; çünkü <span class="math">x</span> ve <span class="math">z</span> bağımsız koordinatlardır. (Bunu soruda <span class="math">x,y,z</span>'nin Öklidyen uzayın koordinatları olarak verilmesinden anlıyoruz.)</p>
+<div class="math display">\begin{aligned}&amp;=z\Big(x\,\frac{\partial^2f}{\partial z^2}\Big)-x\Big(\pd fz+z\,\frac{\partial^2f}{\partial z^2}\Big)
+=xz\,\frac{\partial^2f}{\partial z^2}-x\,\pd fz-xz\,\frac{\partial^2f}{\partial z^2}\\
+[u,v](f)&amp;=-x\,\pd fz\end{aligned}</div>
+<p><span class="math">v=x\pdd z\Rightarrow v[f]=x\pd fz</span> olduğundan <span class="math">[u,v](f)=-v[f]</span>, yani <span class="math">\boxed{[u,v]=-v}</span> dir.</p></div>
+<div class="box example" id="ornek-12-3"><p><span class="box-head">Örnek 12.3</span>.  <span class="math">u=x\pdd x+y\pdd z</span>, <span class="math">v=y\pdd y</span> ve <span class="math">f:\R^3\to\R</span>, <span class="math">(x,y,z)\mapsto f(x,y,z)=xy</span> ise <span class="math">[u,v](f)=?</span></p></div>
+<div class="box solution-text"><p><span class="box-head">Çözüm</span>.</p>
+<div class="math display">\begin{aligned}[u,v](f)&amp;=u[v[f]]-v[u[f]]
+=\Big(x\pdd x+y\pdd z\Big)\Big(y\pd fy\Big)-\Big(y\pdd y\Big)\Big(x\pd fx+y\pd fz\Big)\\
+&amp;=x\pdd x\Big(y\pd fy\Big)+y\pdd z\Big(y\pd fy\Big)-y\pdd y\Big(x\pd fx\Big)-y\pdd y\Big(y\pd fz\Big)\end{aligned}</div>
+<p><span class="math">f=xy</span> için <span class="math">\pd fx=y</span>, <span class="math">\pd fy=x</span>, <span class="math">\pd fz=0</span> dır:</p>
+<div class="math display">\begin{aligned}[u,v](f)&amp;=x\pdd x(y\cdot x)+y\pdd z(y\cdot x)-y\pdd y(x\cdot y)-y\pdd y(y\cdot0)\\
+&amp;=xy+0-yx-0=xy-xy=0 .\end{aligned}</div></div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Kontrol: genel olarak <span class="math">[u,v]=-y\pdd z</span> dir; <span class="math">f=xy</span>, <span class="math">z</span>'ye bağlı olmadığından <span class="math">[u,v](f)=0</span> çıkar.</p></div>
+<div class="box theorem" id="lemma-12-4"><p><span class="box-head">Lemma 12.4</span> <span class="box-title">(Lie parantezinin özellikleri)</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold, <span class="math">M</span> manifoldunda bir <span class="math">U</span> açık kümesi üzerinde vektör alanları <span class="math">X,Y,Z</span>; <span class="math">f,g\in\Cinf(M,\R)</span> ve <span class="math">\lambda\in\R</span> için Lie parantez operatörünün özellikleri:</p>
+<ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">i)</span><div class="item-body"><p><span class="math">[X,Y](f+g)=[X,Y](f)+[X,Y](g)</span></p></div></li><li><span class="item-label">ii)</span><div class="item-body"><p><span class="math">[X,Y](\lambda f)=\lambda\,[X,Y](f)</span></p></div></li><li><span class="item-label">iii)</span><div class="item-body"><p><span class="math">[X,Y](f\cdot g)=[X,Y](f)\,g+f\,[X,Y](g)</span></p></div></li><li><span class="item-label">iv)</span><div class="item-body"><p><span class="math">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</span> <span class="hfill"></span>(<strong>Jacobi özdeşliği</strong>)</p></div></li></ul></div>
+<div class="box proof"><p><em class="box-head">İspat.</em>  <strong>i)</strong></p>
+<div class="math display">\begin{aligned}[X,Y](f+g)&amp;=X[Y[f+g]]-Y[X[f+g]]\\
+&amp;=X\big[Y[f]+Y[g]\big]-Y\big[X[f]+X[g]\big]\\
+&amp;=X[Y[f]]+X[Y[g]]-Y[X[f]]-Y[X[g]]\\
+&amp;=\big(X[Y[f]]-Y[X[f]]\big)+\big(X[Y[g]]-Y[X[g]]\big)\\
+&amp;=[X,Y](f)+[X,Y](g)\end{aligned}</div>
+<p><strong>iv)</strong> <span class="math">[A,B](f)=A(B(f))-B(A(f))</span> olduğundan</p>
+<div class="math display">\begin{aligned}[X,[Y,Z]](f)&amp;=X\big[[Y,Z](f)\big]-[Y,Z]\big[X[f]\big],\qquad [Y,Z](f)=Y[Z[f]]-Z[Y[f]]\\
+X\big[[Y,Z](f)\big]&amp;=X\big[Y[Z[f]]-Z[Y[f]]\big]=X[Y[Z[f]]]-X[Z[Y[f]]]\end{aligned}</div>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Devamı: kısaca <span class="math">XYZ</span> ile <span class="math">X[Y[Z[f]]]</span>'yi gösterelim.</p>
+<div class="math display">\begin{aligned}[X,[Y,Z]]&amp;=XYZ-XZY-YZX+ZYX\\
+-[Y,[X,Z]]&amp;=-YXZ+YZX+XZY-ZXY\\
+[Z,[X,Y]]&amp;=ZXY-ZYX-XYZ+YXZ\end{aligned}</div>
+<p>Taraf tarafa toplanınca bütün terimler ikişer ikişer sadeleşir ve toplam <span class="math">0</span> olur.</p></div>
+<p><strong>ii), iii) ödev.</strong></p>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  ii) <span class="math">[X,Y](\lambda f)=X[\lambda Y[f]]-Y[\lambda X[f]]=\lambda\big(X[Y[f]]-Y[X[f]]\big)=\lambda[X,Y](f)</span>.<br> iii) <span class="math">X[Y[fg]]=X\big[Y[f]g+fY[g]\big]=X[Y[f]]g+Y[f]X[g]+X[f]Y[g]+fX[Y[g]]</span>. <span class="math">X</span> ve <span class="math">Y</span>'nin yerini değiştirip çıkarınca ortadaki terimler sadeleşir: <span class="math">[X,Y](fg)=[X,Y](f)\,g+f\,[X,Y](g)</span>.</p></div>
+<p><span class="qed">∎</span></p></div>
+<div class="box theorem" id="lemma-12-5"><p><span class="box-head">Lemma 12.5</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold olsun. Bu durumda <span class="math">X,Y\in\vf</span> ve <span class="math">f,g\in\Cinf(M,\R)</span> için</p>
+<div class="math display">[fX,gY]=(f\cdot g)[X,Y]+\big(f\,X[g]\big)Y-\big(g\,Y[f]\big)X .</div></div>
+<p>İspat ödev.</p>
+<div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Ödevin çözümü: <span class="math">\forall h\in\Cinf(M,\R)</span> için</p>
+<div class="math display">\begin{aligned}[fX,gY](h)&amp;=fX\big[g\,Y[h]\big]-gY\big[f\,X[h]\big]\\
+&amp;=f\big(X[g]\,Y[h]+g\,X[Y[h]]\big)-g\big(Y[f]\,X[h]+f\,Y[X[h]]\big)\\
+&amp;=fg\big(X[Y[h]]-Y[X[h]]\big)+f\,X[g]\,Y[h]-g\,Y[f]\,X[h]. \qquad\square\end{aligned}</div></div>
+  </main>
+  <nav class="pager"><a class="prev" href="11-tensorler.html"><span>← Önceki</span>Tensörler</a><a class="next" href="13-tekrar-notlari-i.html"><span>Sonraki →</span>Tekrar Notları (I)</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

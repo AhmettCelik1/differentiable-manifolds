@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. The Lie Bracket Operator · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li class="current"><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> The Lie Bracket Operator</div>
+    <div class="topbar-links"><a href="../tr/12-lie-parantez-operatoru.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">12</span> The Lie Bracket Operator</h1>
+<div class="box definition" id="tanim-12-1"><p><span class="box-head">Definition 12.1</span> <span class="box-title">(Lie bracket operator)</span>.  Let <span class="math">M</span> be a differentiable manifold and <span class="math">X,Y</span> vector fields on an open set <span class="math">U</span> of <span class="math">M</span>. The map defined for <span class="math">f\in\Cinf(U,\R)</span> by</p>
+<div class="math display">[\,,\,]:\vf\times\vf\to\vf,\qquad (X,Y)\mapsto[X,Y],\qquad \boxed{\,[X,Y](f)=X[Y[f]]-Y[X[f]]\,}</div>
+<p>is called the <strong>Lie (bracket) operator</strong> of the vector fields <span class="math">X</span> and <span class="math">Y</span>.</p></div>
+<div class="box example" id="ornek-12-2"><p><span class="box-head">Example 12.2</span>.  Let <span class="math">x,y,z</span> be the coordinates of the Euclidean space <span class="math">\E^3</span>. For <span class="math">u=z\pdd z</span>, <span class="math">v=x\pdd z</span>, what is <span class="math">[u,v](f)</span>?</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.</p>
+<div class="math display">\begin{aligned}[u,v](f)&amp;=u[v[f]]-v[u[f]]
+=z\pdd z\Big[x\,\pd fz\Big]-x\pdd z\Big[z\,\pd fz\Big]\\
+&amp;=z\Big(\underbrace{\pd xz}_{0}\cdot\pd fz+x\,\frac{\partial^2f}{\partial z^2}\Big)-x\Big(\underbrace{\pd zz}_{1}\cdot\pd fz+z\,\frac{\partial^2f}{\partial z^2}\Big)\end{aligned}</div>
+<p><span class="math">\pd xz=0</span>, because <span class="math">x</span> and <span class="math">z</span> are independent coordinates. (We know this because the question says that <span class="math">x,y,z</span> are the coordinates of the Euclidean space.)</p>
+<div class="math display">\begin{aligned}&amp;=z\Big(x\,\frac{\partial^2f}{\partial z^2}\Big)-x\Big(\pd fz+z\,\frac{\partial^2f}{\partial z^2}\Big)
+=xz\,\frac{\partial^2f}{\partial z^2}-x\,\pd fz-xz\,\frac{\partial^2f}{\partial z^2}\\
+[u,v](f)&amp;=-x\,\pd fz\end{aligned}</div>
+<p>Since <span class="math">v=x\pdd z\Rightarrow v[f]=x\pd fz</span>, we have <span class="math">[u,v](f)=-v[f]</span>, that is, <span class="math">\boxed{[u,v]=-v}</span>.</p></div>
+<div class="box example" id="ornek-12-3"><p><span class="box-head">Example 12.3</span>.  Let <span class="math">u=x\pdd x+y\pdd z</span>, <span class="math">v=y\pdd y</span> and <span class="math">f:\R^3\to\R</span>, <span class="math">(x,y,z)\mapsto f(x,y,z)=xy</span>. What is <span class="math">[u,v](f)</span>?</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.</p>
+<div class="math display">\begin{aligned}[u,v](f)&amp;=u[v[f]]-v[u[f]]
+=\Big(x\pdd x+y\pdd z\Big)\Big(y\pd fy\Big)-\Big(y\pdd y\Big)\Big(x\pd fx+y\pd fz\Big)\\
+&amp;=x\pdd x\Big(y\pd fy\Big)+y\pdd z\Big(y\pd fy\Big)-y\pdd y\Big(x\pd fx\Big)-y\pdd y\Big(y\pd fz\Big)\end{aligned}</div>
+<p>For <span class="math">f=xy</span> we have <span class="math">\pd fx=y</span>, <span class="math">\pd fy=x</span>, <span class="math">\pd fz=0</span>:</p>
+<div class="math display">\begin{aligned}[u,v](f)&amp;=x\pdd x(y\cdot x)+y\pdd z(y\cdot x)-y\pdd y(x\cdot y)-y\pdd y(y\cdot0)\\
+&amp;=xy+0-yx-0=xy-xy=0 .\end{aligned}</div></div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  Check: in general <span class="math">[u,v]=-y\pdd z</span>; since <span class="math">f=xy</span> does not depend on <span class="math">z</span>, we get <span class="math">[u,v](f)=0</span>.</p></div>
+<div class="box theorem" id="lemma-12-4"><p><span class="box-head">Lemma 12.4</span> <span class="box-title">(Properties of the Lie bracket)</span>.  Let <span class="math">M</span> be a differentiable manifold and <span class="math">X,Y,Z</span> vector fields on an open set <span class="math">U</span> of <span class="math">M</span>. For <span class="math">f,g\in\Cinf(M,\R)</span> and <span class="math">\lambda\in\R</span> the Lie bracket operator has the following properties:</p>
+<ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">i)</span><div class="item-body"><p><span class="math">[X,Y](f+g)=[X,Y](f)+[X,Y](g)</span></p></div></li><li><span class="item-label">ii)</span><div class="item-body"><p><span class="math">[X,Y](\lambda f)=\lambda\,[X,Y](f)</span></p></div></li><li><span class="item-label">iii)</span><div class="item-body"><p><span class="math">[X,Y](f\cdot g)=[X,Y](f)\,g+f\,[X,Y](g)</span></p></div></li><li><span class="item-label">iv)</span><div class="item-body"><p><span class="math">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</span> <span class="hfill"></span>(<strong>Jacobi identity</strong>)</p></div></li></ul></div>
+<div class="box proof"><p><em class="box-head">Proof.</em>  <strong>i)</strong></p>
+<div class="math display">\begin{aligned}[X,Y](f+g)&amp;=X[Y[f+g]]-Y[X[f+g]]\\
+&amp;=X\big[Y[f]+Y[g]\big]-Y\big[X[f]+X[g]\big]\\
+&amp;=X[Y[f]]+X[Y[g]]-Y[X[f]]-Y[X[g]]\\
+&amp;=\big(X[Y[f]]-Y[X[f]]\big)+\big(X[Y[g]]-Y[X[g]]\big)\\
+&amp;=[X,Y](f)+[X,Y](g)\end{aligned}</div>
+<p><strong>iv)</strong> Since <span class="math">[A,B](f)=A(B(f))-B(A(f))</span>,</p>
+<div class="math display">\begin{aligned}[X,[Y,Z]](f)&amp;=X\big[[Y,Z](f)\big]-[Y,Z]\big[X[f]\big],\qquad [Y,Z](f)=Y[Z[f]]-Z[Y[f]]\\
+X\big[[Y,Z](f)\big]&amp;=X\big[Y[Z[f]]-Z[Y[f]]\big]=X[Y[Z[f]]]-X[Z[Y[f]]]\end{aligned}</div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  Continuation: we write <span class="math">XYZ</span> for <span class="math">X[Y[Z[f]]]</span>.</p>
+<div class="math display">\begin{aligned}[X,[Y,Z]]&amp;=XYZ-XZY-YZX+ZYX\\
+-[Y,[X,Z]]&amp;=-YXZ+YZX+XZY-ZXY\\
+[Z,[X,Y]]&amp;=ZXY-ZYX-XYZ+YXZ\end{aligned}</div>
+<p>If we add these three lines, all terms cancel in pairs and the sum is <span class="math">0</span>.</p></div>
+<p><strong>ii), iii) homework.</strong></p>
+<div class="box added"><p><span class="box-head">[Added note]</span>  ii) <span class="math">[X,Y](\lambda f)=X[\lambda Y[f]]-Y[\lambda X[f]]=\lambda\big(X[Y[f]]-Y[X[f]]\big)=\lambda[X,Y](f)</span>.<br> iii) <span class="math">X[Y[fg]]=X\big[Y[f]g+fY[g]\big]=X[Y[f]]g+Y[f]X[g]+X[f]Y[g]+fX[Y[g]]</span>. If we exchange <span class="math">X</span> and <span class="math">Y</span> and subtract, the terms in the middle cancel: <span class="math">[X,Y](fg)=[X,Y](f)\,g+f\,[X,Y](g)</span>.</p></div>
+<p><span class="qed">∎</span></p></div>
+<div class="box theorem" id="lemma-12-5"><p><span class="box-head">Lemma 12.5</span>.  Let <span class="math">M</span> be a differentiable manifold. Then for <span class="math">X,Y\in\vf</span> and <span class="math">f,g\in\Cinf(M,\R)</span></p>
+<div class="math display">[fX,gY]=(f\cdot g)[X,Y]+\big(f\,X[g]\big)Y-\big(g\,Y[f]\big)X .</div></div>
+<p>The proof is homework.</p>
+<div class="box added"><p><span class="box-head">[Added note]</span>  Solution of the homework: for every <span class="math">h\in\Cinf(M,\R)</span></p>
+<div class="math display">\begin{aligned}[fX,gY](h)&amp;=fX\big[g\,Y[h]\big]-gY\big[f\,X[h]\big]\\
+&amp;=f\big(X[g]\,Y[h]+g\,X[Y[h]]\big)-g\big(Y[f]\,X[h]+f\,Y[X[h]]\big)\\
+&amp;=fg\big(X[Y[h]]-Y[X[h]]\big)+f\,X[g]\,Y[h]-g\,Y[f]\,X[h]. \qquad\square\end{aligned}</div></div>
+  </main>
+  <nav class="pager"><a class="prev" href="11-tensors.html"><span>← Previous</span>Tensors</a><a class="next" href="13-review-notes-i.html"><span>Next →</span>Review Notes (I)</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

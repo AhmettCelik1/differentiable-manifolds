@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Topolojik Manifoldlar · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li class="current"><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Topolojik Manifoldlar</div>
+    <div class="topbar-links"><a href="../en/02-topological-manifolds.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">2</span> Topolojik Manifoldlar</h1>
+<div class="box definition" id="tanim-2-1"><p><span class="box-head">Tanım 2.1</span> <span class="box-title">(Hausdorff uzayı)</span>.  <span class="math">X</span> bir topolojik uzay olsun. <span class="math">X</span>'in <span class="math">p</span> ve <span class="math">q</span> gibi iki farklı noktası için, <span class="math">p</span> ve <span class="math">q</span> noktalarını içine alan <span class="math">A_p</span> ve <span class="math">A_q</span> açık kümeleri <span class="math">A_p\cap A_q=\emptyset</span> olacak şekilde bulunabiliyorsa <span class="math">X</span> topolojik uzayına bir <strong>Hausdorff uzayı</strong> denir.</p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-07e6053a8b99.svg" width="230" height="116" alt="" loading="lazy"></p></div>
+<p><span class="math">*</span> <strong>Her metrik uzay Hausdorff uzayıdır.</strong></p>
+<div class="box definition" id="tanim-2-2"><p><span class="box-head">Tanım 2.2</span> <span class="box-title">(Topolojik manifold)</span>.  <span class="math">M</span> bir topolojik uzay olsun. <span class="math">M</span> için aşağıdaki önermeler doğru ise <span class="math">M</span>'ye bir <strong>topolojik <span class="math">n</span>-manifold</strong> (<span class="math">n</span>-boyutlu topolojik manifold) denir.</p>
+<ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">(M1)</span><div class="item-body"><p><span class="math">M</span> bir Hausdorff uzayıdır.</p></div></li><li><span class="item-label">(M2)</span><div class="item-body"><p><span class="math">M</span>'nin her noktasının, <span class="math">\E^n</span>'e veya <span class="math">\E^n</span>'in bir açık alt kümesine homeomorf olan bir açık komşuluğu vardır.</p></div></li><li><span class="item-label">(M3)</span><div class="item-body"><p><span class="math">M</span>, sayılabilir çoklukta (bu türden) açık kümeyle örtülebilir.</p></div></li></ul></div>
+<p><strong><span class="math">\Rightarrow</span> <span class="math">\E^n</span> bir topolojik manifolddur.</strong> Gerçekten,</p>
+<ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">(M1)</span><div class="item-body"><p><span class="math">(\E^n,d)</span> metrik uzaydır; her metrik uzay Hausdorff uzayıdır. O hâlde <span class="math">\E^n</span> bir Hausdorff uzayıdır.</p></div></li><li><span class="item-label">(M2)</span><div class="item-body"><p><span class="math">i:\E^n\to\E^n</span> özdeşlik dönüşümü bir homeomorfizm olduğundan <span class="math">\E^n</span> kendisine homeomorftur.</p></div></li><li><span class="item-label">(M3)</span><div class="item-body"><p><span class="math">\E^n</span>'in kendisi de açık olduğundan <span class="math">\E^n</span> tek bir açıkla bile örtülebilir.</p></div></li></ul>
+<p>Bir noktası çıkarılmış <span class="math">S^1</span> çemberi doğruya, bir noktası çıkarılmış <span class="math">S^2</span> küresi düzleme homeomorftur:</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-9ea4dd509052.svg" width="575" height="76" alt="" loading="lazy"></p></div>
+<div class="box example" id="ornek-2-3"><p><span class="box-head">Örnek 2.3</span>.  <span class="math">y=x^2</span> parabolünün <span class="math">x</span>-eksenine homeomorf olduğunu gösterelim.</p>
+<div class="math display">X=\{(x,y)\mid y=x^2\}\subset\E^2,\qquad Y=\{(x,0)\mid x\in\R\}\subset\E^2</div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-29dbce1c6de5.svg" width="205" height="152" alt="" loading="lazy"></p></div>
+<div class="math display">f:X\to Y,\qquad P\mapsto f(P)=P',\qquad f(x,y)=f(x,x^2)=(x,0).</div>
+<p><span class="math">f</span> fonksiyonu süreklidir, birebir ve örtendir, tersi vardır: <span class="math">f^{-1}(x,0)=(x,x^2)</span>; tersi de süreklidir. Bu yüzden <span class="math">f</span> bir homeomorfizmdir. Dolayısıyla <span class="math">X</span> ve <span class="math">Y</span> uzayları homeomorftur.</p></div>
+<div class="box example" id="ornek-2-4"><p><span class="box-head">Örnek 2.4</span> <span class="box-title">(Stereografik izdüşüm)</span>.  Bir noktası çıkarılmış <strong>küre</strong> düzleme homeomorftur. (Homeomorfizm, topolojik olarak denk demektir.)</p>
+<p><span class="math">\E^2</span> düzlemi olarak <span class="math">xOy</span> düzlemini, <span class="math">S^2</span> küresi olarak <span class="math">x^2+y^2+(z-1)^2=1</span> küresini alalım ve bu birim kürenin stereografik izdüşümünü çıkaralım.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-56a6c6696c82.svg" width="369" height="161" alt="" loading="lazy"></p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-e2c9d1be92e0.svg" width="270" height="172" alt="" loading="lazy"></p></div>
+<p><span class="math">r</span>, <span class="math">P</span> noktasının <span class="math">z</span>-eksenine olan uzaklığı; <span class="math">R</span> ise <span class="math">P'</span> noktasının <span class="math">z</span>-eksenine olan uzaklığıdır. Üçgenlerin benzerliğinden Benzerlik hesabında <span class="math">R&gt;0</span> olsun.</p>
+<div class="math display">\frac{2-p_3}{2}=\frac rR\ \Longrightarrow\ p_3=2-\frac{2r}{R}\qquad(*)</div>
+<p><span class="math">(0,0,2)</span> ve <span class="math">(a,b,0)</span> noktalarından geçen doğrunun parametrik denklemi</p>
+<div class="math display">x=0+at,\qquad y=0+bt,\qquad z=2-2t</div>
+<p>olup <span class="math">P</span> noktası bu doğrunun üzerinde olduğundan doğrunun denklemini sağlar; yani</p>
+<div class="math display">p_1=at,\qquad p_2=bt,\qquad p_3=2-2t\qquad(**)</div>
+<p>yazılır. <span class="math">(*)</span> ve <span class="math">(**)</span>'dan</p>
+<div class="math display">2-2t=2-\frac{2r}{R}\ \Longrightarrow\ \boxed{\,t=\frac{2-p_3}{2}\,}</div>
+<p>elde edilir. Güney kutbunda <span class="math">R=0</span> ve doğrudan <span class="math">t=1</span> bulunur. Buradan <span class="math">a=\dfrac{p_1}{t}=\dfrac{2p_1}{2-p_3}</span> ve <span class="math">b=\dfrac{p_2}{t}=\dfrac{2p_2}{2-p_3}</span> bulunur. Böylece</p>
+<div class="math display">f:S^2\setminus\{(0,0,2)\}\subset\E^3\to\E^2,\qquad (p_1,p_2,p_3)\mapsto f(p_1,p_2,p_3)=\Big(\frac{2p_1}{2-p_3},\frac{2p_2}{2-p_3}\Big)</div>
+<p><strong>stereografik izdüşümü</strong> elde edilir. <span class="math">p_3\neq2</span> olduğundan <span class="math">f</span> dönüşümü süreklidir. Şimdi <span class="math">f^{-1}</span> fonksiyonunu bulalım:</p>
+<div class="math display">f^{-1}:\E^2\to S^2\setminus\{(0,0,2)\},\qquad (a,b)\mapsto f^{-1}(a,b)=(p_1,p_2,p_3).</div>
+<p><span class="math">(p_1,p_2,p_3)</span> küre üzerinde olduğundan</p>
+<div class="math display">\begin{aligned}p_1^2+p_2^2+(p_3-1)^2=1\ &amp;\overset{(**)}{\Longrightarrow}\ a^2t^2+b^2t^2+(1-2t)^2=1\\
+&amp;\Longrightarrow\ a^2t^2+b^2t^2+1-4t+4t^2=1\\
+&amp;\Longrightarrow\ (a^2+b^2+4)\,t^2-4t=0 .\end{aligned}</div>
+<p><span class="math">t\neq0</span> (<span class="math">t=0</span>, çıkarılan <span class="math">(0,0,2)</span> noktasını verir) olduğundan <span class="math">t=\dfrac{4}{a^2+b^2+4}</span> bulunur. Bu ifade <span class="math">(**)</span>'da yerine yazılırsa</p>
+<div class="math display">f^{-1}(a,b)=\Big(\frac{4a}{a^2+b^2+4},\ \frac{4b}{a^2+b^2+4},\ \frac{2a^2+2b^2}{a^2+b^2+4}\Big)</div>
+<p>bulunur. <span class="math">\Rightarrow f^{-1}</span> süreklidir. <span class="math">\Rightarrow f</span> bir homeomorfizmdir.</p></div>
+<div class="box example" id="ornek-2-5"><p><span class="box-head">Örnek 2.5</span>.</p>
+<div class="math display">x:\E^2\to\E^3,\qquad (u,v)\mapsto x(u,v)=(u^2,u^3,v)</div>
+<p>dönüşümü veriliyor. <span class="math">x(\E^2)=M</span> kümesi <span class="math">\E^3</span>'te bir topolojik manifold mudur?  (<em>Ek soru:</em> diferansiyellenebilir manifold mudur?)</p></div>
+<div class="box solution-text"><p><span class="box-head">Çözüm</span>.  <span class="math">M</span>'nin bir topolojik manifold olması için <span class="math">x</span>'in <span class="math">\E^2</span>'den <span class="math">M</span>'ye bir homeomorfizm olması yeterlidir (<span class="math">x:\E^2\to M\subset\E^3</span>).</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><strong>Süreklilik:</strong> <span class="math">x</span>'in koordinat fonksiyonları polinom olduğundan <span class="math">x</span> süreklidir.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>Birebirlik:</strong> <span class="math">x(u_1,v_1)=x(u_2,v_2)</span> olsun. <span class="math">(u_1^2,u_1^3,v_1)=(u_2^2,u_2^3,v_2)</span>, yani   <span class="math">u_1^2=u_2^2</span>, <span class="math">u_1^3=u_2^3</span>, <span class="math">v_1=v_2</span>. Buradan <span class="math">u_1=u_2</span> ve <span class="math">v_1=v_2</span> dir.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>Örtenlik:</strong> <span class="math">x:\E^2\to M</span> örtendir. <span class="math">\forall(x,y,z)\in M</span> için <span class="math">x(u,v)=(x,y,z)</span> olacak şekilde <span class="math">(u,v)\in\E^2</span> var mı?</p>
+<div class="math display">(u^2,u^3,v)=(x,y,z)\ \Longrightarrow\ x=u^2,\quad y=u^3,\quad v=z\ \Longrightarrow\ u=\sqrt[3]{y},\quad v=z .</div></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>Tersin sürekliliği:</strong> <span class="math">x^{-1}(x,y,z)=(\sqrt[3]{y},\,z)</span> elde edilir; <span class="math">x^{-1}</span> süreklidir.</p></div></li></ul>
+<p><span class="math">x</span> sürekli, <span class="math">x^{-1}</span> de sürekli olduğundan <span class="math">x</span> bir homeomorfizmdir. <span class="math">M</span>, <span class="math">\E^2</span>'ye homeomorf olduğundan <strong>2-boyutlu topolojik bir manifolddur.</strong></p></div>
+  </main>
+  <nav class="pager"><a class="prev" href="01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span>← Önceki</span>Topolojik Uzaylar ve Metrik Uzaylar</a><a class="next" href="03-harita-ve-atlas.html"><span>Sonraki →</span>Harita ve Atlas</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

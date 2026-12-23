@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Review Notes (II) · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li class="current"><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a><ul class="toc-sub"><li><a href="#s17-1"><span class="secnum">17.1</span> Topological manifold</a></li><li><a href="#s17-2"><span class="secnum">17.2</span> Differentiable structure</a></li><li><a href="#s17-3"><span class="secnum">17.3</span> Definitions and their meanings</a></li><li><a href="#s17-4"><span class="secnum">17.4</span> Derivative map, immersion, submersion</a></li><li><a href="#s17-5"><span class="secnum">17.5</span> Tangent vector, tangent space, vector field</a></li><li><a href="#s17-6"><span class="secnum">17.6</span> Dual space and 1-forms</a></li><li><a href="#s17-7"><span class="secnum">17.7</span> Tensors</a></li><li><a href="#s17-8"><span class="secnum">17.8</span> Affine connection (introduction), Lie bracket, Lie derivative</a></li></ul></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Review Notes (II)</div>
+    <div class="topbar-links"><a href="../tr/17-tekrar-notlari-ii.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">17</span> Review Notes (II)</h1>
+<h2 id="s17-1"><span class="secnum">17.1</span> Topological manifold</h2>
+<p><strong>Definition.</strong> Let <span class="math">X</span> and <span class="math">Y</span> be topological spaces. If the map <span class="math">f:X\to Y</span> is</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>one-to-one</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>onto</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>continuous</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>with a continuous inverse,</p></div></li></ul>
+<p>then <span class="math">f</span> is called a <strong>homeomorphism</strong> from <span class="math">X</span> to <span class="math">Y</span>.</p>
+<p><strong>Definition.</strong> Let <span class="math">X</span> be a topological space. If for any two different points <span class="math">p</span> and <span class="math">q</span> of <span class="math">X</span> there are open sets <span class="math">A_p</span> and <span class="math">A_q</span> containing <span class="math">p</span> and <span class="math">q</span> with <span class="math">A_p\cap A_q=\emptyset</span>, then <span class="math">X</span> is called a <strong>Hausdorff space</strong>.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-66ab8f89c3f7.svg" width="194" height="99" alt="" loading="lazy"></p></div>
+<p>Every metric space is a Hausdorff space.</p>
+<p><strong>Definition.</strong> Let <span class="math">M</span> be a topological space. If the following statements are true for <span class="math">M</span>, then <span class="math">M</span> is called a <strong>topological <span class="math">n</span>-manifold</strong> (<span class="math">n</span>-dimensional topological manifold):</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> is a Hausdorff space.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Every point of <span class="math">M</span> has an open neighbourhood that is homeomorphic to <span class="math">\E^n</span> or to an open subset of <span class="math">\E^n</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> can be covered by countably many open sets (of this kind).</p></div></li></ul>
+<p><span class="math">*</span> <span class="math">\E^n</span> is an <span class="math">n</span>-dimensional topological manifold.</p>
+<div class="box example" id="ornek-17-1"><p><span class="box-head">Example 17.1</span>.  Let the map <span class="math">x:\E^2\to\E^3</span>, <span class="math">(u,v)\mapsto x(u,v)=(u^2,u^3,v)</span> be given. Is the set <span class="math">x(\E^2)=M</span> a topological manifold in <span class="math">\E^3</span>?</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  For a topological manifold:</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> must be Hausdorff. (Metric spaces are Hausdorff; <span class="math">M\subset\E^3</span>.)</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> must be (locally) homeomorphic to <span class="math">\E^2</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> must have a countable basis. (This holds because <span class="math">M</span> is a subspace of <span class="math">\E^3</span>.)</p></div></li></ul>
+<p>Homeomorphism: one-to-one, onto, continuous, with a continuous inverse.</p>
+<p><span class="math">*</span> All polynomials are continuous, so <span class="math">x</span> is continuous.</p>
+<p><span class="math">*</span> <strong>One-to-one:</strong> Let <span class="math">x(u_1,v_1)=x(u_2,v_2)</span>.</p>
+<div class="math display">(u_1^2,u_1^3,v_1)=(u_2^2,u_2^3,v_2)\ \Rightarrow\ v_1=v_2,\quad u_1^3=u_2^3\Rightarrow u_1=u_2</div>
+<p>That is, <span class="math">(u_1,v_1)=(u_2,v_2)</span>; <span class="math">x</span> is one-to-one.</p>
+<p><span class="math">*</span> <span class="math">x:\E^2\to M\subset\E^3</span> is onto (because <span class="math">M</span> is defined as the image).</p>
+<p><span class="math">*</span> <strong>Inverse map:</strong> <span class="math">(x,y,z)=x(u,v)=(u^2,u^3,v)</span>. Here <span class="math">y=u^3\Rightarrow u=\sqrt[3]{y}</span>,  <span class="math">z=v</span>.</p>
+<div class="math display">x^{-1}(x,y,z)=(\sqrt[3]{y},\,z)</div>
+<div class="math display">x^{-1}(x(u,v))=x^{-1}(u^2,u^3,v)=(\sqrt[3]{u^3},v)=(u,v)</div>
+<p><span class="math">x^{-1}</span> is continuous. So <span class="math">x:\E^2\to M</span> is a homeomorphism and <span class="math">M=x(\E^2)</span> is a topological manifold.</p>
+<p>In short: <span class="math">x(u,v)=(u^2,u^3,v)</span>,</p>
+<div class="math display">(u,v)\xrightarrow{\ x\ }(x,y,z),\qquad x=u^2,\ y=u^3,\ z=v .</div>
+<p>The inverse map must find the original pair <span class="math">(u,v)</span> from the point <span class="math">(x,y,z)</span>:</p>
+<div class="math display">(x,y,z)\xrightarrow{\ x^{-1}\ }(u,v).</div></div>
+<h2 id="s17-2"><span class="secnum">17.2</span> Differentiable structure</h2>
+<p><strong>Definition.</strong> Let <span class="math">M</span> be an <span class="math">n</span>-dimensional topological manifold and <span class="math">\mathcal A=\{(U_\alpha,\psi_\alpha)\}_{\alpha\in I}</span> an atlas on <span class="math">M</span>. If for every two charts whose images intersect the transition map</p>
+<div class="math display">\psi_\beta^{-1}\circ\psi_\alpha:\ \psi_\alpha^{-1}(W_\alpha\cap W_\beta)\longrightarrow\psi_\beta^{-1}(W_\alpha\cap W_\beta),\qquad W_\alpha=\psi_\alpha(U_\alpha)</div>
+<p>is <span class="math">C^\infty</span>, then this atlas forms a <strong>differentiable structure</strong> on <span class="math">M</span>.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-4554e5af317f.svg" width="386" height="283" alt="" loading="lazy"></p></div>
+<p>The manifold <span class="math">M</span> is at the top, and there are two different coordinate planes at the bottom. The figure shows two overlapping charts of the atlas.</p>
+<p>The same point <span class="math">p</span> has the coordinates <span class="math">q_\alpha</span> on the left and <span class="math">q_\beta</span> on the right. To go from left to right, we first go up to the surface with <span class="math">\psi_\alpha</span> and then go down to the other coordinate plane with <span class="math">\psi_\beta^{-1}</span>:</p>
+<div class="math display">q_\alpha\xrightarrow{\ \psi_\alpha\ }p\xrightarrow{\ \psi_\beta^{-1}\ }q_\beta .</div>
+<p>Condition for differentiability: this change of coordinates, that is, <span class="math">\psi_\beta^{-1}\circ\psi_\alpha</span>, must be <span class="math">C^\infty</span> on all overlaps.</p>
+<div class="math display">\left.\begin{array}{l}n\text{-dimensional topological manifold}\\ \text{Transitions are diffeomorphisms}\end{array}\right\}\ \text{Differentiable manifold}</div>
+<div class="box example" id="ornek-17-2"><p><span class="box-head">Example 17.2</span>.  On <span class="math">M=\{(x,y,z)\in\R^3: z=x^2+y^2\}</span> let the maps</p>
+<div class="math display">\psi_1(u,v)=(u,v,u^2+v^2),\qquad \psi_2(s,t)=(s+t,\,s-t,\,2s^2+2t^2)</div>
+<p>be given. Show that these charts form a differentiable structure on <span class="math">M</span>.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  <span class="math">M</span> is the paraboloid whose coordinates satisfy <span class="math">z=x^2+y^2</span>. When the first two coordinates <span class="math">x,y</span> are chosen, the third one is determined: <span class="math">(x,y,z)=(x,y,x^2+y^2)</span>.</p>
+<p><span class="math">\bullet</span> <strong>Show that the first map is a homeomorphism.</strong> <span class="math">\psi_1:\R^2\to M</span>, <span class="math">\psi_1(u,v)=(u,v,u^2+v^2)</span>.</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><em>Its image is in <span class="math">M</span>:</em> <span class="math">x=u</span>, <span class="math">y=v</span>, <span class="math">z=u^2+v^2</span> <span class="math">\Rightarrow</span> <span class="math">z=x^2+y^2</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><em>It is one-to-one:</em> Let <span class="math">\psi_1(u_1,v_1)=\psi_1(u_2,v_2)</span>.</p>
+<div class="math display">(u_1,v_1,u_1^2+v_1^2)=(u_2,v_2,u_2^2+v_2^2)\ \Rightarrow\ u_1=u_2,\ v_1=v_2 \quad(\text{and }u_1^2+v_1^2=u_2^2+v_2^2).</div></div></li><li><span class="item-label">•</span><div class="item-body"><p><em>It is onto:</em> for any <span class="math">(x,y,z)\in M\subset\R^3</span> take <span class="math">(x,y)\in\R^2</span>; then <span class="math">\psi_1(x,y)=(x,y,x^2+y^2)=(x,y,z)</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><em>It and its inverse are continuous:</em> the map itself is a polynomial, so it is continuous. <span class="math">(x,y,z)=(u,v,u^2+v^2)</span>, <span class="math">u=x</span>, <span class="math">v=y</span>;</p>
+<div class="math display">\psi_1^{-1}(x,y,z)=(x,y),\quad\text{so the inverse is continuous.}</div></div></li></ul>
+<p>Hence <span class="math">\psi_1</span> is a homeomorphism.</p>
+<p><span class="math">\bullet</span> <strong>Show that the second map is a homeomorphism.</strong> <span class="math">\psi_2:\R^2\to M</span>, <span class="math">\psi_2(s,t)=(s+t,s-t,2s^2+2t^2)</span>.</p>
+<div class="math display">x=s+t,\quad y=s-t,\quad z=2s^2+2t^2</div>
+<div class="math display">x^2+y^2=s^2+2st+t^2+s^2-2st+t^2=2s^2+2t^2=z</div>
+<p>Its image is in <span class="math">M</span>.</p>
+<p><span class="math">\bullet</span> <strong>Find its inverse.</strong> <span class="math">x=s+t</span>, <span class="math">y=s-t</span>:</p>
+<div class="math display">x+y=2s\Rightarrow s=\frac{x+y}2,\qquad x-y=2t\Rightarrow t=\frac{x-y}2</div>
+<div class="math display">\psi_2^{-1}(x,y,z)=\Big(\frac{x+y}2,\ \frac{x-y}2\Big)</div>
+<p>The inverse is continuous, and the map itself is continuous. If <span class="math">\psi_2(s_1,t_1)=\psi_2(s_2,t_2)</span>, then <span class="math">s_1=s_2</span>, <span class="math">t_1=t_2</span> (from the formula above); so it is one-to-one, and it is onto. <span class="math">\psi_2</span> is also a homeomorphism.</p>
+<p><span class="math">\bullet</span> <strong>Show that the atlas covers <span class="math">M</span>.</strong> The image of each of the two charts is the whole of <span class="math">M</span>:</p>
+<div class="math display">W_1=\psi_1(\R^2)=M,\qquad W_2=\psi_2(\R^2)=M,\qquad W_1\cup W_2=M</div>
+<p><span class="math">\mathcal A=\{(\R^2,\psi_1),(\R^2,\psi_2)\}</span> is an atlas. Two different charts can cover the same region; they differ in the coordinates that they give to the points.</p>
+<p><span class="math">\bullet</span> <strong>Compute the first change of coordinates.</strong></p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-cc87b796279b.svg" width="397" height="207" alt="" loading="lazy"></p></div>
+<p><span class="math">\psi_2^{-1}\circ\psi_1:\R^2\to\R^2</span>,</p>
+<div class="math display">\psi_1(u,v)=(u,v,u^2+v^2),\qquad \psi_2(s,t)=(s+t,s-t,2s^2+2t^2)</div>
+<div class="math display">\psi_1^{-1}(u,v,u^2+v^2)=(u,v),\qquad \psi_2^{-1}(x,y,z)=\Big(\frac{x+y}2,\frac{x-y}2\Big)</div>
+<div class="math display">(\psi_2^{-1}\circ\psi_1)(u,v)=\psi_2^{-1}(u,v,u^2+v^2)=\Big(\frac{u+v}2,\ \frac{u-v}2\Big)</div>
+<p>The components are polynomials of degree one. So the transition map is <span class="math">C^\infty</span>.</p>
+<p><span class="math">\bullet</span> <strong>Compute the change of coordinates in the other direction.</strong></p>
+<div class="math display">(\psi_1^{-1}\circ\psi_2)(s,t)=\psi_1^{-1}(s+t,\,s-t,\,2s^2+2t^2)=(s+t,\ s-t)</div>
+<p>The components are polynomials, so this map is also <span class="math">C^\infty</span>.</p>
+<p><strong>Conclusion:</strong> <span class="math">M</span> is a topological manifold. The given charts cover <span class="math">M</span>, and all changes of coordinates are <span class="math">C^\infty</span>. Hence the atlas forms a differentiable structure. With the structure determined by this atlas, <span class="math">M</span> is a two-dimensional differentiable manifold.</p></div>
+<h2 id="s17-3"><span class="secnum">17.3</span> Definitions and their meanings</h2>
+<p><strong>Definition (Topological manifold).</strong> Let <span class="math">M</span> be a topological space. <span class="math">M</span> is called an <span class="math">n</span>-dimensional topological manifold if it satisfies the following conditions:</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> is Hausdorff.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> has a countable basis.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Every point has an open neighbourhood that is homeomorphic to an open subset of <span class="math">\R^n</span>.</p></div></li></ul>
+<p><em>Meaning:</em> Near every point, <span class="math">M</span> looks like <span class="math">\R^n</span>. For example, a small piece of a circle behaves like an open interval; its dimension is 1.</p>
+<p><strong>Definition (Chart).</strong> Let <span class="math">U\subseteq\R^n</span> and <span class="math">W\subseteq M</span> be open sets. If <span class="math">\psi:U\to W</span> is a homeomorphism, then the pair <span class="math">(U,\psi)</span> is called a <strong>chart</strong>. That is, <span class="math">\psi</span> is one-to-one, onto, continuous, and has a continuous inverse.</p>
+<p><em>Meaning:</em> A chart matches coordinates with the points in a region of the manifold:</p>
+<div class="math display">(u_1,u_2,\dots,u_n)\xrightarrow{\ \psi\ }p .</div>
+<p><strong>Definition (Atlas).</strong> A family of charts that covers the whole of <span class="math">M</span> is called an atlas, <span class="math">\mathcal A=\{(U_\alpha,\psi_\alpha)\}_{\alpha\in I}</span>. With <span class="math">W_\alpha=\psi_\alpha(U_\alpha)</span> the condition</p>
+<div class="math display">M=\bigcup_{\alpha\in I}W_\alpha</div>
+<p>must hold.</p>
+<p><em>Meaning:</em> When we join the regions covered by the charts, no point of the manifold is left out.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-bd5e867e3815.svg" width="397" height="267" alt="" loading="lazy"></p></div>
+<p><strong>Definition (Submanifold).</strong> A submanifold is a manifold that lies in another manifold and is compatible with the differentiable structure of that manifold. For example, the sphere</p>
+<div class="math display">S^2=\{(x,y,z)\in\R^3: x^2+y^2+z^2=1\}</div>
+<p>is a two-dimensional submanifold of <span class="math">\R^3</span>.</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">\E^2</span> is a submanifold of <span class="math">\E^3</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">S^1</span> is a submanifold of <span class="math">\E^2</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">S^2</span> is a submanifold of <span class="math">\E^3</span>.</p></div></li></ul>
+<p><strong>Definition (Map between manifolds).</strong> Let <span class="math">M</span> be an <span class="math">m</span>-dimensional and <span class="math">N</span> an <span class="math">n</span>-dimensional differentiable manifold. The function <span class="math">F:M\to N</span> sends the point <span class="math">p\in M</span> to the point <span class="math">F(p)\in N</span>.</p>
+<p><strong>Coordinate representation.</strong> Choose open neighbourhoods <span class="math">U\subseteq M</span> of <span class="math">p</span> and <span class="math">V\subseteq N</span> of <span class="math">F(p)</span> with <span class="math">F(U)\subseteq V</span>. Let</p>
+<div class="math display">\psi:U\to\psi(U)\subseteq\R^m,\qquad \varphi:V\to\varphi(V)\subseteq\R^n</div>
+<p>be the coordinate charts. The representation of <span class="math">F</span> in these coordinates is defined by</p>
+<div class="math display">G=\varphi\circ F\circ\psi^{-1},\qquad G:\psi(U)\to\varphi(V)</div>
+<p>that is,</p>
+<div class="math display">a\xrightarrow{\ \psi^{-1}\ }p\xrightarrow{\ F\ }F(p)\xrightarrow{\ \varphi\ }\varphi(F(p)) .</div>
+<p>If <span class="math">F:M\to N</span> is one-to-one and onto, and both <span class="math">F</span> and <span class="math">F^{-1}</span> are differentiable, then <span class="math">F</span> is called a <strong>diffeomorphism</strong>.</p>
+<p><strong>Difference from the change of charts</strong> <span class="math">\Rightarrow</span></p>
+<div class="center"><div class="table-wrap"><table class="tex-table"><tr><td style="text-align:center"><span class="math">\varphi\circ\psi^{-1}</span></td><td style="text-align:center"><span class="math">\varphi\circ F\circ\psi^{-1}</span></td></tr><tr><td style="text-align:center">change of coordinates on the same manifold</td><td style="text-align:center">a map between manifolds in coordinates</td></tr></table></div></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-0a33d66bb7a7.svg" width="441" height="202" alt="" loading="lazy"></p></div>
+<h2 id="s17-4"><span class="secnum">17.4</span> Derivative map, immersion, submersion</h2>
+<p><strong>Definition.</strong> Let <span class="math">M</span> be an <span class="math">m</span>-dimensional and <span class="math">N</span> an <span class="math">n</span>-dimensional differentiable manifold and let <span class="math">F:M\to N</span> be differentiable. The <strong>derivative map</strong> is</p>
+<div class="math display">F_*|_p:T_pM\longrightarrow T_{F(p)}N .</div>
+<p><span class="math">F</span> moves points, and <span class="math">F_*|_p</span> moves tangent vectors. The derivative map is linear:</p>
+<div class="math display">F_*|_p(av_p+bw_p)=a\,F_*|_p(v_p)+b\,F_*|_p(w_p) .</div>
+<p>If <span class="math">x_1,\dots,x_m</span> are coordinates on <span class="math">M</span>, then  <span class="math">T_pM=\Span\Big\{\at{\pdd{x_1}}{p},\dots,\at{\pdd{x_m}}{p}\Big\}</span>.</p>
+<p>If <span class="math">y_1,\dots,y_n</span> are coordinates on <span class="math">N</span>, then  <span class="math">T_{F(p)}N=\Span\Big\{\at{\pdd{y_1}}{F(p)},\dots,\at{\pdd{y_n}}{F(p)}\Big\}</span>.</p>
+<p><strong>Images of the basis vectors.</strong> With <span class="math">f_j=y_j\circ F</span>,</p>
+<div class="math display">F_*|_p\Big(\at{\pdd{x_i}}{p}\Big)=\sum_{j=1}^{n}\pd{f_j}{x_i}(p)\ \at{\pdd{y_j}}{F(p)} .</div>
+<p><strong>Jacobian matrix.</strong> The matrix of the derivative map with respect to these bases is</p>
+<div class="math display">J(F,p)=\left[\begin{array}{ccc}\dfrac{\partial f_1}{\partial x_1}&amp;\cdots&amp;\dfrac{\partial f_1}{\partial x_m}\\ \vdots&amp;&amp;\vdots\\
+\dfrac{\partial f_n}{\partial x_1}&amp;\cdots&amp;\dfrac{\partial f_n}{\partial x_m}\end{array}\right]_{n\times m}\quad(\text{at the point }p) .</div>
+<p><strong>Definition (Immersion).</strong> Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds and <span class="math">F:M\to N</span> a (differentiable) map. If the map <span class="math">F_*|_p</span> is one-to-one at every point <span class="math">p\in M</span>, then <span class="math">F</span> is called an <strong>immersion</strong>. <span class="math">F</span> moves points, and the derivative map moves tangent vectors:</p>
+<div class="math display">F:p\to F(p),\qquad F_*|_p:T_pM\to T_{F(p)}N .</div>
+<p><span class="math">F_*|_p</span> is linear, and its matrix with respect to the coordinate bases is the <span class="math">n\times m</span> Jacobian matrix.</p>
+<p><em>Equivalent condition:</em> <span class="math">\rank J(F,p)=m</span> for every <span class="math">p\in M</span>.</p>
+<p><em>Meaning:</em> No tangent vector different from zero is sent to zero by the derivative map:</p>
+<div class="math display">F_*|_p(v_p)=0\ \Longrightarrow\ v_p=0 .</div>
+<p>Therefore we need <span class="math">m\le n</span>.</p>
+<p><strong>Attention:</strong> <span class="math">F_*|_p</span> must be one-to-one; <span class="math">F</span> itself does not have to be one-to-one.</p>
+<p><strong>Checking an immersion for curves.</strong> For <span class="math">F:\R\to\R^n</span> the dimension of the source is 1. So</p>
+<div class="math display">F\ \text{is an immersion}\iff F'(t)\neq0\quad\text{(for every $t$).}</div>
+<p>Example: <span class="math">F(t)=(t,t^2)</span>,  <span class="math">F'(t)=(1,2t)\neq(0,0)</span>. So <span class="math">F</span> is an immersion.</p>
+<p><span class="math">H(t)=(t^2,t^3)</span>,  <span class="math">H'(t)=(2t,3t^2)</span>,  <span class="math">H'(0)=(0,0)</span>. So <span class="math">H</span> is not an immersion at <span class="math">0</span>.</p>
+<p><strong>Notation:</strong> <span class="math">F_*</span> is the derivative map;  <span class="math">F_*|_p</span> means that this derivative is computed at the point <span class="math">p</span>.</p>
+<p><strong>Embedding.</strong> If <span class="math">F</span> is an immersion and <span class="math">F:M\to F(M)</span> is a homeomorphism with respect to the subspace topology of the image, then <span class="math">F</span> is called an <strong>embedding</strong>. That is, in addition to the immersion condition, there is a one-to-one and topologically compatible correspondence between <span class="math">M</span> and its image.</p>
+<p><strong>Codimension.</strong> For an immersion, this is the difference between the dimensions of the target and the source:</p>
+<div class="math display">\codim F=n-m .</div>
+<p>For example, the codimension of <span class="math">S^1</span> in <span class="math">\R^2</span> is <span class="math">2-1=1</span>.</p>
+<p><strong>Submersion.</strong> If <span class="math">F_*|_p</span> is onto for every <span class="math">p\in M</span>, then <span class="math">F</span> is called a <strong>submersion</strong>:</p>
+<div class="math display">\rank J(F,p)=n\quad\text{(for every $p\in M$).}</div>
+<p><em>Meaning:</em> Every tangent vector of the target is the image of at least one tangent vector of the source. Therefore we need <span class="math">m\ge n</span>.</p>
+<p><strong>Fibre.</strong> The set of all points that are sent to a point <span class="math">q\in N</span> is called a fibre:</p>
+<div class="math display">F^{-1}(\{q\})=\{p\in M: F(p)=q\} .</div>
+<p>The dimension of a non-empty fibre of a submersion is <span class="math">m-n</span>.</p>
+<p>For example, for <span class="math">F:\R^3\to\R^2</span>, <span class="math">F(x,y,z)=(x,y)</span>:</p>
+<div class="math display">F^{-1}(\{(a,b)\})=\{(a,b,z): z\in\R\} .</div>
+<p>This fibre is a line, and its dimension is <span class="math">3-2=1</span>.</p>
+<p><span class="math">*</span> <strong>Method:</strong> compute the Jacobian matrix <span class="math">\to</span> look at the points where the rank changes <span class="math">\to</span> compare the rank:</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>for an immersion, with the dimension of the source (<span class="math">m</span>),</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>for a submersion, with the dimension of the target (<span class="math">n</span>).</p></div></li></ul>
+<p><strong>Example: What does immersion mean?</strong> Let a differentiable map <span class="math">F:U\subseteq\R^m\to\R^n</span> be given. The derivative map at a point <span class="math">p</span> is denoted by <span class="math">dF_p:\R^m\to\R^n</span>. The matrix of this linear map in standard coordinates is the Jacobian matrix. For <span class="math">F</span> to be an immersion, <span class="math">dF_p</span> must be one-to-one at every point. In terms of matrices,</p>
+<div class="math display">\rank J_F(p)=m .</div>
+<p>Here <span class="math">m</span> is the dimension of the domain. For example, for <span class="math">F:\R^2\to\R^3</span> the immersion condition is <span class="math">\rank J_F=2</span>.</p>
+<p><em>Geometric meaning:</em> Independent directions in the input stay independent under the derivative map.</p>
+<div class="box example" id="ornek-17-3"><p><span class="box-head">Example 17.3</span>.  Show that the map <span class="math">F:\R\to\R^3</span>, <span class="math">F(t)=(\cos(2\pi t),\sin(2\pi t),t)</span> is an immersion. Find the dimension and the codimension of the helix.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  <span class="math">m=1</span>; we need <span class="math">\rank J_F(t)=1</span>.</p>
+<div class="math display">J_F=\begin{bmatrix}-\sin(2\pi t)\cdot2\pi\\ \cos(2\pi t)\cdot2\pi\\ 1\end{bmatrix}</div>
+<p>The last component is 1, so the column is not zero for any <span class="math">t</span>: <span class="math">\dim\R=1=\rank(J_F)</span>. Hence <span class="math">F</span> is an immersion.</p>
+<p>The helix is a curve and has one independent parameter: <span class="math">\dim(\text{helix})=1</span>. The ambient space is <span class="math">\R^3</span>, so</p>
+<div class="math display">\codim(\text{helix})=3-1=2 .</div></div>
+<div class="box example" id="ornek-17-4"><p><span class="box-head">Example 17.4</span>.  Show that the map</p>
+<div class="math display">F(\theta,\phi)=(\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta)</div>
+<p>defined on <span class="math">U=\{(\theta,\phi): 0&lt;\theta&lt;\pi,\ 0&lt;\phi&lt;2\pi\}</span> is an immersion.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  <span class="math">\bullet</span> <strong>The image is on the sphere:</strong> <span class="math">x=\sin\theta\cos\phi</span>, <span class="math">y=\sin\theta\sin\phi</span>, <span class="math">z=\cos\theta</span>.</p>
+<div class="math display">\begin{aligned}x^2+y^2+z^2&amp;=\sin^2\theta\cos^2\phi+\sin^2\theta\sin^2\phi+\cos^2\theta\\
+&amp;=\sin^2\theta(\underbrace{\cos^2\phi+\sin^2\phi}_{1})+\cos^2\theta=\sin^2\theta+\cos^2\theta=1\end{aligned}</div>
+<p>Hence the image is on the unit sphere.</p>
+<p><span class="math">\bullet</span> <strong>Jacobian matrix:</strong> <span class="math">J(F)\in\R^{n\times m}=\R^{3\times2}</span>,</p>
+<div class="math display">J(F)=\begin{bmatrix}\cos\theta\cos\phi&amp;-\sin\theta\sin\phi\\ \cos\theta\sin\phi&amp;\sin\theta\cos\phi\\ -\sin\theta&amp;0\end{bmatrix}_{3\times2}</div>
+<div class="math display">\text{derivative with respect to }\theta:\begin{bmatrix}\cos\theta\cos\phi\\ \cos\theta\sin\phi\\ -\sin\theta\end{bmatrix},\qquad
+\text{derivative with respect to }\phi:\begin{bmatrix}-\sin\theta\sin\phi\\ \sin\theta\cos\phi\\ 0\end{bmatrix}</div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  Why is the rank 2? Since <span class="math">0&lt;\theta&lt;\pi</span>, we have <span class="math">\sin\theta\neq0</span>. The second column is not zero (its length is <span class="math">\sin\theta</span>) and its third component is <span class="math">0</span>; the third component of the first column is <span class="math">-\sin\theta\neq0</span>. So the columns cannot be multiples of each other; they are linearly independent.</p></div>
+<p>Since <span class="math">\rank(J(F))=2=m</span>, <span class="math">F</span> is an immersion. <span class="math">\codim=n-m=3-2=1</span>,  <span class="math">\dim=2</span>.</p></div>
+<p><span class="math">\bullet</span> <strong>What does submersion mean?</strong> The map <span class="math">F:U\subseteq\R^m\to\R^n</span> is a submersion if its derivative map is onto at every point. In terms of matrices: <span class="math">\rank J_F=n</span>. Here <span class="math">n</span> is the dimension of the target space.</p>
+<p><strong>Difference between the two definitions:</strong></p>
+<div class="center"><div class="table-wrap"><table class="tex-table line-below"><tr class="line-above"><td style="text-align:left">Concept</td><td style="text-align:left">Condition on the derivative map</td><td style="text-align:left">Condition on the rank</td></tr><tr class="line-above"><td style="text-align:left">Immersion</td><td style="text-align:left">One-to-one</td><td style="text-align:left">Dimension of the domain (<span class="math">m</span>)</td></tr><tr><td style="text-align:left">Submersion</td><td style="text-align:left">Onto</td><td style="text-align:left">Dimension of the target space (<span class="math">n</span>)</td></tr></table></div></div>
+<div class="box example" id="ornek-17-5"><p><span class="box-head">Example 17.5</span>.  Show that the map <span class="math">F:\R^4\to\R^2</span>,  <span class="math">F(x_1,x_2,x_3,x_4)=\frac1{\sqrt2}(x_1+x_3,\ x_2+x_4)</span> is a submersion. Find the kernel of the derivative map.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  <span class="math">m=4</span>, <span class="math">n=2</span>,  <span class="math">J(F)\in\R^{2\times4}</span>.  Since <span class="math">F_1=\dfrac{x_1+x_3}{\sqrt2}</span>,  <span class="math">F_2=\dfrac{x_2+x_4}{\sqrt2}</span>,</p>
+<div class="math display">J(F)=\begin{bmatrix}\frac1{\sqrt2}&amp;0&amp;\frac1{\sqrt2}&amp;0\\[3pt] 0&amp;\frac1{\sqrt2}&amp;0&amp;\frac1{\sqrt2}\end{bmatrix}_{2\times4}</div>
+<p><span class="math">\rank J(F)=2=n</span>;  <span class="math">F</span> is a submersion.</p>
+<div class="box added"><p><span class="box-head">[Added note]</span>  The kernel: <span class="math">J(F)v=0</span> gives <span class="math">v_1+v_3=0</span> and <span class="math">v_2+v_4=0</span>, that is, <span class="math">v_3=-v_1</span>, <span class="math">v_4=-v_2</span>:</p>
+<div class="math display">\cek F_*=\{(v_1,v_2,-v_1,-v_2)\}=\Span\{(1,0,-1,0),(0,1,0,-1)\},\qquad \boy\cek F_*=4-2=2 .</div></div></div>
+<p><strong>Immersion:</strong> It does not lose independent tangent directions of the input.<br> <strong>Submersion:</strong> It can produce all tangent directions of the target.</p>
+<h2 id="s17-5"><span class="secnum">17.5</span> Tangent vector, tangent space, vector field</h2>
+<p><span class="math">\bullet</span> <strong>Tangent vector.</strong> Take a curve on the manifold with <span class="math">\alpha(0)=p</span>. The velocity vector <span class="math">\alpha'(0)</span> of the curve at <span class="math">p</span> is a tangent vector:</p>
+<div class="math display">\alpha'(0)[f]=\at{\frac{d}{dt}f(\alpha(t))}{t=0} .</div>
+<p><span class="math">\bullet</span> <strong>Expression of a tangent vector.</strong> If the curve in coordinates is <span class="math">\alpha(t)\leftrightarrow(x_1(t),\dots,x_n(t))</span>, then</p>
+<div class="math display">\alpha'(0)=\sum_{i=1}^{n}x_i'(0)\at{\pdd{x_i}}{p} .</div>
+<p>Here <span class="math">x_i'(0)</span> is a component of the velocity, and  <span class="math">\at{\pdd{x_i}}{p}</span> is the basis vector in the coordinate direction.</p>
+<p>For example, if  <span class="math">v_p=2\at{\pdd x}{p}+3\at{\pdd y}{p}</span>, then <span class="math">v_p[f]=2f_x(p)+3f_y(p)</span>.</p>
+<p>Tangent vectors act on functions like a derivative. They are linear and satisfy the Leibniz rule:</p>
+<div class="math display">\begin{aligned}v_p[af+bg]&amp;=a\,v_p[f]+b\,v_p[g]\\
+v_p[fg]&amp;=v_p[f]\,g(p)+f(p)\,v_p[g]\end{aligned}</div>
+<p><span class="math">\bullet</span> <strong>Tangent space.</strong> All tangent vectors at the same point <span class="math">p</span> form the tangent space <span class="math">T_pM</span>.</p>
+<div class="math display">*\quad T_pM=\Span\Big\{\at{\pdd{x_1}}{p},\dots,\at{\pdd{x_n}}{p}\Big\},\qquad \dim T_pM=\dim M=n .</div>
+<p>A tangent vector is one velocity; the tangent space contains all possible velocities at that point.</p>
+<p><span class="math">\bullet</span> <strong>Tangent vectors on a surface.</strong> A regular surface is given by a map <span class="math">r(u,v)=\linebreak[3](x(u,v),y(u,v),z(u,v))</span>. The tangent vectors in the directions of the two parameters are</p>
+<div class="math display">r_u=\pd ru,\qquad r_v=\pd rv .</div>
+<p>If <span class="math">\alpha(t)=r(u(t),v(t))</span> is a curve on the surface, then</p>
+<div class="math display">\alpha'(t)=u'(t)\,r_u+v'(t)\,r_v .</div>
+<p>At the point <span class="math">p=r(u_0,v_0)</span></p>
+<div class="math display">T_pM=\Span\{r_u(u_0,v_0),\ r_v(u_0,v_0)\} .</div>
+<div class="box example" id="ornek-17-6"><p><span class="box-head">Example 17.6</span>.  Consider the curve <span class="math">\alpha(t)=\varphi(t,t^2)</span> on the surface given by the parametrization <span class="math">\varphi(u,v)=(u,v,u^2+v^2)</span>. Find the velocity vector of the curve and write it in terms of the tangent vectors <span class="math">\varphi_u,\varphi_v</span> of the surface.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  <strong>Write the curve explicitly:</strong> <span class="math">\alpha(t)=\varphi(t,t^2)</span>,  <span class="math">u=t</span>, <span class="math">v=t^2</span>, <span class="math">v^2=t^4</span>:</p>
+<div class="math display">\alpha(t)=(t,\ t^2,\ t^2+t^4)</div>
+<p><strong>Find the velocity vector by differentiating:</strong></p>
+<div class="math display">\alpha'(t)=(1,\ 2t,\ 2t+4t^3)</div>
+<p><strong>Compute the parameter tangent vectors of the surface:</strong> <span class="math">\varphi(u,v)=(u,v,u^2+v^2)</span>,</p>
+<div class="math display">\begin{aligned}\varphi_u(u,v)&amp;=(1,0,2u), &amp; \varphi_v(u,v)&amp;=(0,1,2v),\\
+\varphi_u(t,t^2)&amp;=(1,0,2t), &amp; \varphi_v(t,t^2)&amp;=(0,1,2t^2).\end{aligned}</div>
+<p>Since <span class="math">u'(t)=1</span>,  <span class="math">v'(t)=2t</span>,</p>
+<div class="math display">\alpha'(t)=u'(t)\,\varphi_u(t,t^2)+v'(t)\,\varphi_v(t,t^2)\ \Longrightarrow\ \boxed{\,\alpha'(t)=\varphi_u(t,t^2)+2t\,\varphi_v(t,t^2)\,}</div>
+<div class="box added"><p><span class="box-head">[Added note]</span> Check: <span class="math">(1,0,2t)+2t(0,1,2t^2)=(1,2t,2t+4t^3)</span>. ✓</p></div></div>
+<p><span class="math">*</span>  <span class="math">r(u,v)=(x(u,v),y(u,v),z(u,v))</span>,  <span class="math">r_u=\pd ru</span>,  <span class="math">r_v=\pd rv</span>,  <span class="math">T_pM=\Span\{r_u(u_0,v_0),r_v(u_0,v_0)\}</span>,</p>
+<div class="math display">\alpha(t)=r(u(t),v(t)),\qquad \alpha'(t)=u'(t)\,r_u+v'(t)\,r_v .</div>
+<p><strong>Recall:</strong> If <span class="math">\vec v_p\in T_pM</span>, then <span class="math">\vec v_p\in\Span\{\varphi_u(q),\varphi_v(q)\}</span>, that is, <span class="math">\vec v_p=a\,\varphi_u+b\,\varphi_v</span>.</p>
+<div class="box example" id="ornek-17-7"><p><span class="box-head">Example 17.7</span> <span class="box-title">(Qualifying exam question)</span>.  For the surface <span class="math">M</span> given by the parametrization <span class="math">\varphi(u,v)=(u,v,u^2+v^2)</span>:</p>
+<ul class="tex-list numbers" style="--label:2.1em"><li><span class="item-label">a)</span><div class="item-body"><p>Show that the vector <span class="math">v_p=(5,-2,2)</span> at the point <span class="math">p=\varphi(1,2)</span> is tangent to the surface.</p></div></li><li><span class="item-label">b)</span><div class="item-body"><p>Find the equation of the tangent plane at the point <span class="math">p</span>.</p></div></li><li><span class="item-label">c)</span><div class="item-body"><p>Find <span class="math">k</span> if <span class="math">w_p=(3,k-2,k)\in T_pM</span>.</p></div></li></ul></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  <strong>a)</strong> <span class="math">p=\varphi(1,2)=(1,2,5)</span> and <span class="math">v_p=(5,-2,2)</span>;  <span class="math">v_p\overset{?}{\in}T_pM</span>.  <span class="math">(u,v)=(1,2)</span>.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-a92ad21674df.svg" width="305" height="82" alt="" loading="lazy"></p></div>
+<div class="math display">\begin{aligned}\varphi_u(u,v)&amp;=(1,0,2u), &amp; \varphi_u(1,2)&amp;=(1,0,2)\\
+\varphi_v(u,v)&amp;=(0,1,2v), &amp; \varphi_v(1,2)&amp;=(0,1,4)\end{aligned}</div>
+<p>Hence all tangent vectors have the form <span class="math">a\varphi_u+b\varphi_v=a(1,0,2)+b(0,1,4)</span>:</p>
+<div class="math display">\boxed{\,T_pM=\{(a,\ b,\ 2a+4b): a,b\in\R\}\,}</div>
+<p>Is <span class="math">v_p=(5,-2,2)</span> tangent?  <span class="math">(5,-2,2)=(a,b,2a+4b)</span> <span class="math">\Rightarrow</span> <span class="math">a=5</span>, <span class="math">b=-2</span>,  <span class="math">2=10-8=2</span> ✓. It is tangent.</p>
+<p><strong>b)</strong> The tangent plane passes through the point <span class="math">p=(1,2,5)</span>. Since <span class="math">T_pM=\Span\{\varphi_u(q),\varphi_v(q)\}</span>, the components <span class="math">(x,y,z)</span> of the tangent <strong>vectors</strong> satisfy the equation</p>
+<div class="math display">\begin{vmatrix}x&amp;y&amp;z\\1&amp;0&amp;2\\0&amp;1&amp;4\end{vmatrix}=0\ \Rightarrow\ x\cdot(-2)-y\cdot4+z\cdot1=0\ \Rightarrow\ -2x-4y+z=0 .</div>
+<p>For a general point of the tangent plane through the point <span class="math">p</span>, we write <span class="math">(x-1,y-2,z-5)</span> instead of <span class="math">(x,y,z)</span>:</p>
+<div class="math display">-2(x-1)-4(y-2)+(z-5)=0\ \Rightarrow\ \boxed{\,-2x-4y+z+5=0\,}</div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-e8508879e5a3.svg" width="343" height="127" alt="" loading="lazy"></p></div>
+<p><strong>c)</strong> <span class="math">w_p=(3,k-2,k)</span> must satisfy the equation <span class="math">-2x-4y+z=0</span>:</p>
+<div class="math display">-6-4(k-2)+k=0\ \Rightarrow\ -6-4k+8+k=0\ \Rightarrow\ -3k=-2\ \Rightarrow\ \boxed{\,k=\tfrac23\,}</div></div>
+<p><span class="math">\bullet</span> A <strong>vector field</strong> assigns to every point <span class="math">p</span> of the manifold a tangent vector at that point:  <span class="math">V(p)=V_p\in T_pM</span>.</p>
+<p>In coordinates  <span class="math">V=\sum_{i=1}^{n}v^i\,\pdd{x_i}</span>.  Here the <span class="math">v^i</span> are smooth functions that depend on the point.</p>
+<p>For example, the field <span class="math">V=x\pdd x+y\pdd y</span> assigns the vector <span class="math">(1,2)</span> to the point <span class="math">(1,2)</span> and the vector <span class="math">(3,4)</span> to the point <span class="math">(3,4)</span>.</p>
+<p><span class="math">*</span> <strong>A tangent vector belongs to a single point; a vector field gives a vector at every point.</strong></p>
+<p><strong>Action on a function:</strong></p>
+<div class="math display">V[f]=\sum_{i=1}^{n}v^i\pd f{x_i}</div>
+<p>If the field is smooth, then for a smooth <span class="math">f</span> the function <span class="math">V[f]</span> is also smooth.</p>
+<div class="box example" id="ornek-17-8"><p><span class="box-head">Example 17.8</span>.  Let the field <span class="math">V=xz^2\pdd x+xyz\pdd y+y^2\pdd z</span> be defined on <span class="math">\R^3</span>. Cylinder <span class="math">M=\{(x,y,z): x^2+y^2=1\}</span>. For the restriction, evaluate the field only at the points <span class="math">p\in M</span>:</p>
+<div class="math display">(V|_M)_p=(xz^2,\ xyz,\ y^2),\qquad p=(x,y,z)\in M .</div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  The normal of the cylinder is <span class="math">(x,y,0)</span>, and <span class="math">(x,y,0)\cdot V_p=x^2z^2+xy^2z</span> is not zero in general (for example it is <span class="math">1</span> at <span class="math">(1,0,1)</span>). So <span class="math">V|_M</span> is a vector field <em>along</em> <span class="math">M</span>; since it is not tangent to <span class="math">M</span>, it is not a vector field on the manifold <span class="math">M</span>.</p></div></div>
+<h2 id="s17-6"><span class="secnum">17.6</span> Dual space and 1-forms</h2>
+<p><strong>Dual vector (cotangent vector):</strong> a linear map that takes a tangent vector and gives a real number:</p>
+<div class="math display">\omega_p:T_pM\to\R .</div>
+<p>The space of these maps is called the <strong>cotangent space</strong> and is denoted by <span class="math">T_p^*M</span>.</p>
+<p><strong>Dual basis:</strong> If <span class="math">\{E_1,\dots,E_n\}</span> is a basis of <span class="math">T_pM</span>, then the dual basis <span class="math">\{\omega_1,\dots,\omega_n\}</span> satisfies</p>
+<div class="math display">\omega_i[E_j]=\delta_{ij}=\begin{cases}1,&amp;i=j\\0,&amp;i\neq j.\end{cases}</div>
+<p>Every cotangent vector is written in terms of the dual basis as</p>
+<div class="math display">\omega_p=\sum_i\omega_p[E_i]\,\omega_i .</div>
+<p><strong>1-form:</strong> an assignment of a cotangent vector <span class="math">\omega_p\in T_p^*M</span> to every point <span class="math">p</span> of the manifold in a smooth way. <strong>Local expression:</strong></p>
+<div class="math display">\omega=\sum a_i(x)\,dx_i,\qquad\text{where the $a_i$ are smooth functions.}</div>
+<div class="box example" id="ornek-17-9"><p><span class="box-head">Example 17.9</span>.  Let <span class="math">\{e_1,e_2,e_3\}</span> be the standard basis of <span class="math">\R^3</span>. Find the dual basis of this basis.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  For the map <span class="math">f:\R^3\to\R</span> to be linear, we need <span class="math">f=ax+by+cz</span>.</p>
+<div class="math display">\begin{aligned}f_1&amp;=a_{11}x+a_{12}y+a_{13}z\\ f_2&amp;=a_{21}x+a_{22}y+a_{23}z\\ f_3&amp;=a_{31}x+a_{32}y+a_{33}z\end{aligned}\qquad\qquad
+\begin{aligned}e_1&amp;=(1,0,0)\\ e_2&amp;=(0,1,0)\\ e_3&amp;=(0,0,1)\end{aligned}</div>
+<p>For <span class="math">f_1</span> we have <span class="math">f_1(e_1)=1</span>, <span class="math">f_1(e_2)=0</span>, <span class="math">f_1(e_3)=0</span>:</p>
+<div class="math display">\begin{aligned}a_{11}\cdot1+a_{12}\cdot0+a_{13}\cdot0&amp;=1\ \Rightarrow\ a_{11}=1\\
+a_{11}\cdot0+a_{12}\cdot1+a_{13}\cdot0&amp;=0\ \Rightarrow\ a_{12}=0\\
+a_{11}\cdot0+a_{12}\cdot0+a_{13}\cdot1&amp;=0\ \Rightarrow\ a_{13}=0\end{aligned}</div>
+<p>The others are found in the same way:  <span class="math">f_1=x</span>,  <span class="math">f_2=y</span>,  <span class="math">f_3=z</span>.  <span class="math">\{f_1,f_2,f_3\}=\{x,y,z\}</span> is the dual basis.</p></div>
+<p><span class="math">*</span> The dual basis is a basis of the cotangent space. A cotangent vector is a linear function that takes a tangent vector and gives a real number. The cotangent space <span class="math">T_p^*M</span> is the vector space of all these functions. <strong>The dual basis is not a basis of the real numbers that are produced; it is a basis of the space of these linear functions.</strong></p>
+<div class="math display">f_1[(a,b)]=a,\quad f_2[(a,b)]=b,\qquad g[(a,b)]=Aa+Bb\ \Rightarrow\ g=Af_1+Bf_2</div>
+<p><span class="math">\{f_1,f_2\}</span> is the dual basis.</p>
+<h2 id="s17-7"><span class="secnum">17.7</span> Tensors</h2>
+<p><strong>The basic condition for a tensor: linearity in each input separately.</strong> A cotangent vector <span class="math">\omega:V\to\R</span> takes one vector. A tensor can take more than one vector:</p>
+<div class="math display">T:V_1\times V_2\times\cdots\times V_r\to\R .</div>
+<p>If it is linear in each input separately, it is <strong>multilinear</strong>.</p>
+<p><span class="math">*</span> A tensor is a function that takes vectors or cotangent vectors as inputs, gives a real number, and is linear in each input separately.</p>
+<p><em>If it takes one vector:</em> <span class="math">\alpha(v)=2v_1+3v_2</span>. This is a cotangent vector that we already know. It is also a covariant tensor of order one.</p>
+<p><em>If it takes two vectors:</em> <span class="math">T(v,w)=v_1w_1+v_2w_2</span>.  For <span class="math">v=(1,2)</span>, <span class="math">w=(3,4)</span> we get <span class="math">T(v,w)=1\cdot3+2\cdot4=11</span>.</p>
+<p><em>Cotangent vector:</em> takes one vector and gives a number.  <em>Covariant tensor:</em> takes one or more vectors and gives a number. The basic condition: it must be linear in each input separately.</p>
+<p>Let us see that <span class="math">T(av+bu,w)=a\,T(v,w)+b\,T(u,w)</span> (<span class="math">T(v,w)=v_1w_1+v_2w_2</span>):</p>
+<div class="math display">v=\begin{bmatrix}v_1\\v_2\end{bmatrix},\quad u=\begin{bmatrix}u_1\\u_2\end{bmatrix},\quad w=\begin{bmatrix}w_1\\w_2\end{bmatrix},\qquad
+av+bu=a\begin{bmatrix}v_1\\v_2\end{bmatrix}+b\begin{bmatrix}u_1\\u_2\end{bmatrix}=\begin{bmatrix}av_1+bu_1\\av_2+bu_2\end{bmatrix}</div>
+<div class="math display">\begin{aligned}T\left(\begin{bmatrix}av_1+bu_1\\av_2+bu_2\end{bmatrix},\begin{bmatrix}w_1\\w_2\end{bmatrix}\right)&amp;=(av_1+bu_1)w_1+(av_2+bu_2)w_2\\
+&amp;=(av_1w_1+av_2w_2)+(bu_1w_1+bu_2w_2)\\
+&amp;=a\,T(v,w)+b\,T(u,w)\end{aligned}</div>
+<p><strong>Multilinear function.</strong> Think of a function that takes more than one vector: <span class="math">L:V_1\times V_2\times V_3\times\cdots\times V_r\to\R</span>. If it is linear in each input separately while the other inputs are fixed, it is called an <strong><span class="math">r</span>-linear function</strong>. For example, with two inputs the following two conditions must hold:</p>
+<div class="math display">\begin{aligned}L(au+bv,w)&amp;=a\,L(u,w)+b\,L(v,w)\\
+L(u,av+bw)&amp;=a\,L(u,v)+b\,L(u,w)\end{aligned}</div>
+<p>A function with one input is called linear, with two inputs bilinear, and with <span class="math">r</span> inputs <span class="math">r</span>-linear.</p>
+<p><strong>Tensors and the tensor space.</strong> <span class="math">r</span>-linear functions of the form <span class="math">L:V_1\times V_2\times\cdots\times V_r\to\R</span> are called <strong>tensors of order <span class="math">r</span></strong>. All these functions form a vector space:</p>
+<div class="math display">L(V_1,V_2,\dots,V_r;\R)\cong V_1^*\otimes\cdots\otimes V_r^* .</div>
+<p>Here</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">V_i^*</span> is the dual space of <span class="math">V_i</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">\otimes</span> is the symbol of the tensor product.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">r</span> is the number of inputs, not the dimension of the spaces.</p></div></li></ul>
+<p>Addition and scalar multiplication of tensors are done as for functions:</p>
+<div class="math display">(T+S)(v,w)=T(v,w)+S(v,w),\qquad (aT)(v,w)=a\,T(v,w) .</div>
+<p><strong>Covariant tensor.</strong> A multilinear function that takes vectors as inputs:</p>
+<div class="math display">T:\underbrace{V\times\cdots\times V}_{r\text{ times}}\to\R,\qquad\text{its space: }\ T^r(V^*)=\underbrace{V^*\otimes\cdots\otimes V^*}_{r\text{ times}} .</div>
+<p><em>Examples.</em> A cotangent vector <span class="math">\alpha:V\to\R</span> is linear, so it is a covariant tensor of order one. The inner product <span class="math">T(v,w)=\langle v,w\rangle</span> is bilinear, so it is a covariant tensor of order two.</p>
+<p><strong>Contravariant tensor.</strong> A multilinear function that takes cotangent vectors as inputs:</p>
+<div class="math display">T:\underbrace{V^*\times\cdots\times V^*}_{s\text{ times}}\to\R,\qquad\text{its space: }\ T_s(V)=\underbrace{V\otimes\cdots\otimes V}_{s\text{ times}} .</div>
+<p><strong>Why is a vector a contravariant tensor?</strong> A vector <span class="math">v\in V</span> can evaluate a given cotangent vector <span class="math">\alpha\in V^*</span> as follows:</p>
+<div class="math display">v(\alpha):=\alpha(v),\qquad\text{so } v:V^*\to\R .</div>
+<p>Therefore vectors are contravariant tensors of order one.</p>
+<p><strong>Mixed tensors and the notation for the type.</strong> A mixed tensor is a multilinear function that takes both vectors and cotangent vectors:</p>
+<div class="math display">T:V\times\cdots\times V\times V^*\times\cdots\times V^*\to\R .</div>
+<p><strong>Tensor product.</strong> From two tensors it makes a new tensor with more inputs. In the simplest case let <span class="math">\alpha,\beta\in V^*</span>:</p>
+<div class="math display">(\alpha\otimes\beta)(v,w)=\alpha(v)\,\beta(w) .</div>
+<p>Example: if <span class="math">\alpha(x,y)=x</span>, <span class="math">\beta(x,y)=y</span>, <span class="math">v=(1,2)</span>, <span class="math">w=(3,4)</span>, then</p>
+<div class="math display">(\alpha\otimes\beta)(v,w)=\alpha(1,2)\,\beta(3,4)=1\cdot4=4 .</div>
+<p>The tensor product is also distributive:</p>
+<div class="math display">[(F_1+F_2)\otimes G](v,w)=[F_1\otimes G+F_2\otimes G](v,w)</div>
+<p><strong>Basis and dimension of the tensor space.</strong> If <span class="math">\{e_1,\dots,e_m\}</span> is a basis of <span class="math">V_1</span> and <span class="math">\{f_1,\dots,f_n\}</span> a basis of <span class="math">V_2</span>, then</p>
+<div class="math display">\dim(V_1\otimes V_2)=\dim V_1\cdot\dim V_2=m\cdot n,\qquad \text{basis of }V_1\otimes V_2:\ \{e_i\otimes f_j\mid1\le i\le m,\ 1\le j\le n\} .</div>
+<p>For <span class="math">m=n=2</span>: <span class="math">\{e_1\otimes f_1,\ e_1\otimes f_2,\ e_2\otimes f_1,\ e_2\otimes f_2\}</span>.</p>
+<h2 id="s17-8"><span class="secnum">17.8</span> Affine connection (introduction), Lie bracket, Lie derivative</h2>
+<p><strong>Affine connection on a manifold.</strong> An affine connection is a structure that defines the derivative of one vector field in the direction of another vector field on a manifold. The expression <span class="math">\n_XY</span> is the <strong>covariant derivative</strong> of the vector field <span class="math">Y</span> in the direction of <span class="math">X</span>. The result is again a vector field.</p>
+<p><strong>Applying a vector field to a function.</strong> <span class="math">X[f]</span> is the derivative of the function <span class="math">f</span> in the direction of <span class="math">X</span>. For example,</p>
+<div class="math display">X=x\pdd x+y\pdd z\ \Rightarrow\ X[f]=x\pd fx+y\pd fz .</div>
+<p><strong>Lie bracket.</strong> Let <span class="math">X,Y</span> be smooth vector fields. The vector field defined for every smooth function <span class="math">f</span> by</p>
+<div class="math display">[X,Y][f]=X[Y[f]]-Y[X[f]]</div>
+<p>is called the Lie bracket.</p>
+<div class="box example" id="ornek-17-10"><p><span class="box-head">Example 17.10</span>.  Let <span class="math">U=z\pdd z</span>,  <span class="math">V=x\pdd z</span> be vector fields. Find <span class="math">[U,V]</span>.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.</p>
+<div class="math display">\begin{aligned}[U,V][f]&amp;=U[V[f]]-V[U[f]]=U\Big[x\pd fz\Big]-V\Big[z\pd fz\Big]\\
+&amp;=z\pdd z\Big(x\pd fz\Big)-x\pdd z\Big(z\pd fz\Big)\\
+&amp;=z\Big(0\cdot\pd fz+x\frac{\partial^2f}{\partial z^2}\Big)-x\Big(1\cdot\pd fz+z\frac{\partial^2f}{\partial z^2}\Big)\\
+&amp;=zx\frac{\partial^2f}{\partial z^2}-x\pd fz-xz\frac{\partial^2f}{\partial z^2}=-x\pd fz=-V[f]\end{aligned}</div>
+<p>This is true for every <span class="math">f</span>, so <span class="math">[U,V]=-x\pdd z=-V</span>.</p></div>
+<p><strong>Basic properties</strong></p>
+<p><em>Antisymmetry:</em>  <span class="math">[X,Y]=-[Y,X]</span>,  <span class="math">[X,X]=0</span>.</p>
+<p><em>Linearity when applied to functions</em> (<span class="math">a,b\in\R</span>):</p>
+<div class="math display">[X,Y][af+bg]=a\,[X,Y][f]+b\,[X,Y][g]</div>
+<p><em>Product rule:</em></p>
+<div class="math display">[X,Y][fg]=[X,Y][f]\,g+f\,[X,Y][g]</div>
+<p><em>Jacobi identity:</em></p>
+<div class="math display">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</div>
+<div class="box example" id="ornek-17-11"><p><span class="box-head">Example 17.11</span>.  Let <span class="math">U=x\pdd x+y\pdd z</span>,  <span class="math">V=y\pdd y</span> and <span class="math">f:\R^3\to\R</span>, <span class="math">(x,y,z)\mapsto f(x,y,z)=xy</span>. What is <span class="math">[U,V][f]</span>?</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.</p>
+<div class="math display">\begin{aligned}[U,V][f]&amp;=U[V[f]]-V[U[f]]\\
+&amp;=U\Big[y\pd fy\Big]-V\Big[x\pd fx+y\pd fz\Big]\\
+&amp;=U\Big[y\,\pd{(xy)}y\Big]-V\Big[x\,\pd{(xy)}x+y\,\pd{(xy)}z\Big]\\
+&amp;=U[y\cdot x]-V[xy+0]\\
+&amp;=x\,\pd{(xy)}x+y\,\pd{(xy)}z-\Big(y\,\pd{(xy)}y\Big)\\
+&amp;=xy+0-xy=0\end{aligned}</div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  This result is only for <span class="math">f=xy</span>; it does not mean that <span class="math">[U,V]=0</span>. In general <span class="math">[U,V]=-y\pdd z</span>, and since <span class="math">f=xy</span> does not depend on <span class="math">z</span>, we get <span class="math">[U,V][f]=0</span>.</p></div></div>
+<p><strong>Is the Lie bracket a tensor?</strong><span id="l-s-parantez"></span> The Lie bracket is not a tensor. For an operation on a manifold to be a tensor, it must be linear in its vector field inputs also with smooth functions as coefficients:</p>
+<div class="math display">T(fX,Y)=f\,T(X,Y) .</div>
+<p>But for the Lie bracket</p>
+<div class="math display">[fX,Y]=f[X,Y]-Y[f]\,X .</div>
+<p>The term <span class="math">-Y[f]X</span> is not zero in general. Hence <span class="math">[fX,Y]\neq f[X,Y]</span>.</p>
+<div class="box example" id="ornek-17-12"><p><span class="box-head">Example 17.12</span>.  <span class="math">X=Y=\pdd x</span>,  <span class="math">f=x</span>.</p>
+<div class="math display">\begin{aligned}[X,Y][f]&amp;=X[Y[f]]-Y[X[f]]=X\Big[\pd xx\Big]-Y\Big[\pd xx\Big]=X[1]-Y[1]=\pd{1}x-\pd{1}x=0-0=0\end{aligned}</div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  To complete the example: since <span class="math">[X,Y]=0</span>, we have <span class="math">f[X,Y]=0</span>. But <span class="math">[fX,Y]=f[X,Y]-Y[f]X=0-1\cdot\pdd x=-\pdd x\neq0</span>. So <span class="math">[fX,Y]\neq f[X,Y]</span>; the Lie bracket is not a tensor.</p></div></div>
+  </main>
+  <nav class="pager"><a class="prev" href="16-1-parameter-groups-of-transformations-and-the-li.html"><span>← Previous</span>1-Parameter Groups of Transformations and the Lie Derivative</a><a class="next" href="18-lie-derivative-affine-connection-torsion-and-cur.html"><span>Next →</span>Lie Derivative, Affine Connection, Torsion and Curvature</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

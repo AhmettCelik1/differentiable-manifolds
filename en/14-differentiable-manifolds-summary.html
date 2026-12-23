@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Differentiable Manifolds (Summary) · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li class="current"><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Differentiable Manifolds (Summary)</div>
+    <div class="topbar-links"><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">14</span> Differentiable Manifolds (Summary)</h1>
+<p>A chart gives coordinates to a region. An atlas is a collection of charts that covers the whole manifold.</p>
+<p><span class="math">*</span> <strong>Find an atlas of the unit sphere <span class="math">S^2</span>.</strong> (We cover the sphere with a collection of charts.)</p>
+<div class="math display">S^2=\{(x,y,z)\in\E^3\mid x^2+y^2+z^2=1\}</div>
+<div class="math display">\begin{aligned}W_1&amp;=\{(x,y,z)\in S^2\mid z&gt;0\}, &amp; W_2&amp;=\{(x,y,z)\in S^2\mid z&lt;0\},\\
+W_3&amp;=\{(x,y,z)\in S^2\mid y&gt;0\}, &amp; W_4&amp;=\{(x,y,z)\in S^2\mid y&lt;0\},\\
+W_5&amp;=\{(x,y,z)\in S^2\mid x&gt;0\}, &amp; W_6&amp;=\{(x,y,z)\in S^2\mid x&lt;0\}\end{aligned}</div>
+<p>These sets are open in <span class="math">S^2</span> and <span class="math">S^2=\bigcup_{i=1}^{6}W_i</span>, so the family <span class="math">\{W_i\}_{i\in I}</span> (<span class="math">I=\{1,\dots,6\}</span>) is an open cover of <span class="math">S^2</span>.</p>
+<div class="box added"><p><span class="box-head">[Added note]</span>  The charts <span class="math">\psi_1,\dots,\psi_6</span> on these sets are given in Example <a href="03-charts-and-atlases.html#ornek-3-3">3.3</a>.</p></div>
+<p><strong>Differentiable manifold:</strong> a topological manifold with an atlas whose changes of coordinates between charts are differentiable.</p>
+<p><strong>Conditions:</strong></p>
+<ul class="tex-list numbers" style="--label:2.1em"><li><span class="item-label">1.</span><div class="item-body"><p><strong>It is a topological manifold:</strong> <span class="math">M</span> is Hausdorff, has a countable basis and is locally homeomorphic to <span class="math">\R^n</span>.</p></div></li><li><span class="item-label">2.</span><div class="item-body"><p><strong>The charts cover the whole manifold:</strong> <span class="math">\psi_\alpha:U_\alpha\subseteq\R^n\to W_\alpha\subseteq M</span>,  <span class="math">M=\bigcup_\alpha W_\alpha</span>; every <span class="math">\psi_\alpha</span> is a   homeomorphism.</p></div></li><li><span class="item-label">3.</span><div class="item-body"><p><strong>The transition maps are differentiable.</strong></p></div></li></ul>
+  </main>
+  <nav class="pager"><a class="prev" href="13-review-notes-i.html"><span>← Previous</span>Review Notes (I)</a><a class="next" href="15-the-lie-bracket-local-expression-and-related-vec.html"><span>Next →</span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

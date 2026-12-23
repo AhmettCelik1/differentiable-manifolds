@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Manifold Üzerinde Diferansiyellenebilir Yapı · Diferansiyellenebilir Manifoldlar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">İçindekiler</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li class="current"><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Sınav hazırlık</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Ders Notları <span class="sep">/</span> Manifold Üzerinde Diferansiyellenebilir Yapı</div>
+    <div class="topbar-links"><a href="../en/06-differentiable-structure-on-a-manifold.html" hreflang="en">English</a>
+      <a href="../notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">6</span> Manifold Üzerinde Diferansiyellenebilir Yapı</h1>
+<p><span class="math">M</span> bir <span class="math">n</span>-boyutlu topolojik manifold ve <span class="math">p\in M</span> noktasının iki açık koordinat komşuluğu <span class="math">W_\alpha</span> ve <span class="math">W_\beta</span> olsun (<span class="math">W_\alpha\cap W_\beta\neq\emptyset</span>).</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-5864babca52e.svg" width="457" height="259" alt="" loading="lazy"></p></div>
+<p>Homeomorfizmler açık kümeleri açık kümelere dönüştürdüğünden <span class="math">\psi_\alpha^{-1}(W_\alpha\cap W_\beta)</span> ve <span class="math">\psi_\beta^{-1}(W_\alpha\cap W_\beta)</span> kümeleri birer açık kümedir. İki homeomorfizmin bileşkesi de homeomorfizm olduğundan</p>
+<div class="math display">\phi_{\alpha\beta}=\psi_\beta^{-1}\circ\psi_\alpha:\psi_\alpha^{-1}(W_\alpha\cap W_\beta)\to\psi_\beta^{-1}(W_\alpha\cap W_\beta),\qquad \phi_{\beta\alpha}=\psi_\alpha^{-1}\circ\psi_\beta</div>
+<p>da birer homeomorfizmdir. Eğer <span class="math">\phi_{\alpha\beta}</span> ve <span class="math">\phi_{\beta\alpha}</span>'nın koordinat fonksiyonları diferansiyellenebilir ise bu fonksiyonlara <strong>diferansiyellenebilir fonksiyonlar</strong> denir.</p>
+<div class="box definition" id="tanim-6-1"><p><span class="box-head">Tanım 6.1</span> <span class="box-title">(Diferansiyellenebilir yapı ve manifold)</span>.  <span class="math">M</span> manifoldu üzerinde bir <span class="math">S=\{W_\alpha\}_{\alpha\in I}</span> açık örtüsü ve <span class="math">\{(\psi_\alpha,W_\alpha)\}_{\alpha\in I}</span> atlası verilsin. Eğer <span class="math">W_\alpha\cap W_\beta\neq\emptyset</span> olacak şekilde <span class="math">\forall\alpha,\beta\in I</span> için elde edilen <span class="math">\phi_{\alpha\beta}</span> ve <span class="math">\phi_{\beta\alpha}</span> dönüşümleri diferansiyellenebilir oluyorsa atlasa <span class="math">M</span> üzerinde bir <strong>diferansiyellenebilir yapı</strong> denir. Üzerinde diferansiyellenebilir bir yapı olan manifolda <strong>diferansiyellenebilir manifold</strong> denir.</p></div>
+<div class="box example" id="ornek-6-2"><p><span class="box-head">Örnek 6.2</span> <span class="box-title">(Silindir)</span>.  Silindirin iki haritadan oluşan bir atlasını bularak diferansiyellenebilir manifold olduğunu gösteriniz.</p>
+<div class="math display">M=\{(x,y,z)\in\E^3\mid x^2+y^2=1\}</div></div>
+<div class="box solution-text"><p><span class="box-head">Çözüm</span>.  <span class="math">M</span>'nin <span class="math">\E^2</span>'nin açıklarına homeomorf parçalarını bulmalıyız.</p>
+<div class="math display">U_1=\{(u,v)\in\E^2\mid -\pi&lt;u&lt;\pi,\ v\in\R\}</div>
+<p>açık kümesini ele alalım ve</p>
+<div class="math display">\psi_1:U_1\subset\E^2\to M\subset\E^3,\qquad (u,v)\mapsto\psi_1(u,v)=(\cos u,\sin u,v)</div>
+<p>dönüşümünü tanımlayalım. <span class="math">W_1=\psi_1(U_1)</span> diyelim.</p>
+<ul class="tex-list numbers" style="--label:1.5em"><li><span class="item-label">①</span><div class="item-body"><p><strong><span class="math">\psi_1</span> süreklidir</strong>; çünkü koordinat fonksiyonları <span class="math">\cos u</span>, <span class="math">\sin u</span>, <span class="math">v</span> süreklidir.</p></div></li><li><span class="item-label">②</span><div class="item-body"><p><strong><span class="math">\psi_1</span> birebirdir.</strong> <span class="math">\psi_1(u_1,v_1)=\psi_1(u_2,v_2)</span> iken <span class="math">u_1=u_2</span>, <span class="math">v_1=v_2</span> olmalıdır. <span class="math">\psi_1(u_1,v_1)=\psi_1(u_2,v_2)</span> olsun:</p>
+<div class="math display">(\cos u_1,\sin u_1,v_1)=(\cos u_2,\sin u_2,v_2)\ \Longrightarrow\ \cos u_1=\cos u_2,\ \sin u_1=\sin u_2,\ v_1=v_2 .</div>
+<p><span class="math">-\pi&lt;u&lt;\pi</span> aralığında hem kosinüsü hem sinüsü eşit olan tek açı vardır; o hâlde <span class="math">u_1=u_2</span>, <span class="math">v_1=v_2</span> dir.</p></div></li><li><span class="item-label">③</span><div class="item-body"><p><strong><span class="math">\psi_1:U_1\to\psi_1(U_1)\subset M</span> örtendir.</strong> <span class="math">\forall(x,y,z)\in\psi_1(U_1)</span> için <span class="math">\psi_1(u,v)=(x,y,z)</span> olacak şekilde <span class="math">\exists(u,v)\in U_1</span> vardır:</p>
+<div class="math display">(\cos u,\sin u,v)=(x,y,z)\ \Longrightarrow\ x=\cos u,\quad y=\sin u,\quad v=z .</div>
+<p><span class="math">x&gt;0</span> için <span class="math">u=\arctan\frac yx</span> dir. Bütün <span class="math">-\pi&lt;u&lt;\pi</span> aralığında geçerli ifade <span class="math">\tan\frac u2=\frac{\sin u}{1+\cos u}</span> eşitliğinden</p>
+<div class="math display">(u,v)=\Big(2\arctan\frac{y}{1+x},\ z\Big)\in U_1</div>
+<p>bulunur (<span class="math">W_1</span>'de <span class="math">x\neq-1</span> dir).</p></div></li><li><span class="item-label">④</span><div class="item-body"><p><strong><span class="math">\psi_1</span> 1–1 ve örtendir; tersi de vardır.</strong> Örtenlikten faydalanarak</p>
+<div class="math display">\psi_1^{-1}(x,y,z)=(u,v)=\Big(2\arctan\frac{y}{1+x},\ z\Big)</div>
+<p>bulunur; <span class="math">\psi_1^{-1}</span> de süreklidir.</p></div></li></ul>
+<p><span class="math">\Rightarrow\psi_1</span> dönüşümü bir homeomorfizmdir. <span class="math">\Rightarrow(\psi_1,W_1)</span> ikilisi bir haritadır.</p>
+<p>Benzer şekilde</p>
+<div class="math display">U_2=\{(u,v)\in\E^2\mid 0&lt;u&lt;2\pi,\ v\in\R\}</div>
+<p>açık kümesini ele alalım ve</p>
+<div class="math display">\psi_2:U_2\subset\E^2\to M\subset\E^3,\qquad (u,v)\mapsto\psi_2(u,v)=(\cos u,\sin u,v)</div>
+<p>dönüşümünü tanımlayalım; <span class="math">W_2=\psi_2(U_2)</span>. Benzer şekilde <span class="math">\psi_2</span> bir homeomorfizmdir <span class="math">\Rightarrow(\psi_2,W_2)</span> ikilisi bir haritadır. <span class="math">W_1</span>, silindirin <span class="math">x=-1</span> doğrusu dışındaki, <span class="math">W_2</span> ise <span class="math">x=1</span> doğrusu dışındaki bütün noktalarını içerdiğinden <span class="math">W_1\cup W_2=M</span> dir. O hâlde</p>
+<div class="math display">\{(\psi_i,W_i)\}_{i\in I},\qquad I=\{1,2\}</div>
+<p>kümesi silindir için bir <strong>atlastır</strong>.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-b6df2895f2b5.svg" width="547" height="172" alt="" loading="lazy"></p></div>
+<div class="math display">\phi_{12}=\psi_2^{-1}\circ\psi_1,\qquad \phi_{21}=\psi_1^{-1}\circ\psi_2</div>
+<p><span class="math">W=W_1\cap W_2</span> diyelim (<span class="math">W</span>, <span class="math">x=\pm1</span> doğruları çıkarılmış silindirdir).</p>
+<div class="math display">\phi_{12}:\psi_1^{-1}(W)\to\psi_2^{-1}(W)</div>
+<p><span class="math">\forall(u,v)\in\psi_1^{-1}(W)</span> için</p>
+<div class="math display">\begin{aligned} \phi_{12}(u,v)&amp;=(\psi_2^{-1}\circ\psi_1)(u,v)\\&amp;=\psi_2^{-1}(\cos u,\sin u,v)\\&amp;=
+\begin{cases}(u,v),&amp;0&lt;u&lt;\pi\\(u+2\pi,v),&amp;-\pi&lt;u&lt;0\end{cases}\end{aligned}</div>
+<p>Bu fonksiyonun koordinat fonksiyonları diferansiyellenebilir olduğundan <span class="math">\phi_{12}</span> dönüşümü diferansiyellenebilirdir.</p>
+<div class="math display">\phi_{21}:\psi_2^{-1}(W)\to\psi_1^{-1}(W)</div>
+<p><span class="math">\forall(u,v)\in\psi_2^{-1}(W)</span> için</p>
+<div class="math display">\begin{aligned} \phi_{21}(u,v)&amp;=(\psi_1^{-1}\circ\psi_2)(u,v)\\&amp;=\psi_1^{-1}(\cos u,\sin u,v)\\&amp;=
+\begin{cases}(u,v),&amp;0&lt;u&lt;\pi\\(u-2\pi,v),&amp;\pi&lt;u&lt;2\pi\end{cases}\end{aligned}</div>
+<p>Bu fonksiyonun koordinat fonksiyonları diferansiyellenebilir olduğundan <span class="math">\phi_{21}</span> dönüşümü de diferansiyellenebilirdir.</p>
+<p>Böylece <span class="math">\{(\psi_i,W_i)\}_{i\in I}</span>, <span class="math">I=\{1,2\}</span> atlası bir diferansiyellenebilir yapıdır. Bu nedenle <strong>silindir bir diferansiyellenebilir manifolddur.</strong></p></div>
+<div class="box definition" id="tanim-6-3"><p><span class="box-head">Tanım 6.3</span> <span class="box-title">(Alt manifold)</span>.  <span class="math">M</span>, <span class="math">k</span>-boyutlu ve <span class="math">\overline M</span>, <span class="math">n</span>-boyutlu birer manifold olsun (<span class="math">k\le n</span>, <span class="math">M\subset\overline M</span>). <span class="math">\forall p\in M</span> noktası için <span class="math">\overline M</span> manifoldunda bir <span class="math">\overline U</span> koordinat komşuluğu var ve</p>
+<div class="math display">U=\overline U\cap M=\{Q\in\overline U\mid \overline x_{k+1}(Q)=\dots=\overline x_n(Q)=0\}</div>
+<p>oluyorsa <span class="math">M</span>'ye <span class="math">\overline M</span>'nin bir <strong>alt manifoldu</strong> denir. Burada <span class="math">\{\overline x_1,\dots,\overline x_n\}</span>, <span class="math">\overline U</span>'da bir koordinat sistemi ve <span class="math">\{x_1=\overline x_1|_U,\dots,x_k=\overline x_k|_U\}</span>, <span class="math">U</span>'da bir koordinat sistemidir.</p></div>
+<p><span class="math">*</span> <span class="math">\E^2</span>, <span class="math">\E^3</span>'ün alt manifoldudur.   <span class="math">*</span> <span class="math">S^1</span>, <span class="math">\E^2</span>'nin alt manifoldudur.   <span class="math">*</span> <span class="math">S^2</span>, <span class="math">\E^3</span>'ün alt manifoldudur.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span>← Önceki</span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</a><a class="next" href="07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span>Sonraki →</span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</a></nav>
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>

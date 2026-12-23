@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Lie Derivative, Affine Connection, Torsion and Curvature · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li class="current"><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a><ul class="toc-sub"><li><a href="#s18-1"><span class="secnum">18.1</span> Lie derivative</a></li><li><a href="#s18-2"><span class="secnum">18.2</span> Affine connection and covariant derivative</a></li><li><a href="#s18-3"><span class="secnum">18.3</span> Torsion and curvature</a></li><li><a href="#s18-4"><span class="secnum">18.4</span> Bianchi identities</a></li></ul></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Lie Derivative, Affine Connection, Torsion and Curvature</div>
+    <div class="topbar-links"><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">18</span> Lie Derivative, Affine Connection, Torsion and Curvature</h1>
+<h2 id="s18-1"><span class="secnum">18.1</span> Lie derivative</h2>
+<div class="box theorem" id="onerme-18-1"><p><span class="box-head">Proposition 18.1</span>.  Let <span class="math">X\in\vf</span>. The Lie derivative <span class="math">\Lie_X</span> with respect to the vector field <span class="math">X</span> is:</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>for a function:  <span class="math">\Lie_Xf=X[f]</span>,  <span class="math">f\in\Cinf(M,\R)</span>,</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>for a vector field:  <span class="math">\Lie_XY=[X,Y]</span>,  <span class="math">Y\in\vf</span>.</p></div></li></ul></div>
+<div class="box theorem" id="onerme-18-2"><p><span class="box-head">Proposition 18.2</span>.  Let <span class="math">M</span> be a manifold and let <span class="math">\Lie_X</span> and <span class="math">\Lie_Y</span> be the Lie derivatives with respect to the vector fields <span class="math">X</span> and <span class="math">Y</span>. Then</p>
+<div class="math display">*\quad\boxed{\,\Lie_{[X,Y]}=[\Lie_X,\Lie_Y]\,}.</div></div>
+<div class="box proof"><p><em class="box-head">Proof.</em>  <span class="math">[\Lie_X,\Lie_Y]</span> means <span class="math">\Lie_X\Lie_Y-\Lie_Y\Lie_X</span>.</p>
+<p><strong>1. On functions:</strong> For <span class="math">f\in\Cinf(M,\R)</span></p>
+<div class="math display">\begin{aligned}[\Lie_X,\Lie_Y]f&amp;=\Lie_X(\Lie_Yf)-\Lie_Y(\Lie_Xf)\\
+&amp;=X[Y[f]]-Y[X[f]]=[X,Y][f]=\Lie_{[X,Y]}f\end{aligned}</div>
+<p><strong>2. On vector fields:</strong> For <span class="math">Z\in\vf</span></p>
+<div class="math display">\begin{aligned}[\Lie_X,\Lie_Y]Z&amp;=\Lie_X(\Lie_YZ)-\Lie_Y(\Lie_XZ)\\
+&amp;=[X,[Y,Z]]-[Y,[X,Z]]\end{aligned}</div>
+<p>Jacobi identity: <span class="math">[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0</span>.  Since <span class="math">[Y,[Z,X]]=-[Y,[X,Z]]</span>,</p>
+<div class="math display">[X,[Y,Z]]-[Y,[X,Z]]=-[Z,[X,Y]]=[[X,Y],Z]=\Lie_{[X,Y]}Z .</div>
+<p>The equality holds in both cases. <span class="qed">∎</span></p></div>
+<div class="box remark"><p><span class="box-head">Remark</span>.  Let <span class="math">\omega</span> be an <span class="math">r</span>-form and <span class="math">K</span> a tensor field of type <span class="math">(r,1)</span> on a manifold <span class="math">M</span>. The Lie derivatives of these tensors are defined by</p>
+<div class="math display">(\Lie_X\omega)(X_1,\dots,X_r)=X\big(\omega(X_1,\dots,X_r)\big)-\sum_{i=1}^{r}\omega(X_1,\dots,[X,X_i],\dots,X_r)</div>
+<p>and</p>
+<div class="math display">(\Lie_XK)(X_1,\dots,X_r)=[X,K(X_1,\dots,X_r)]-\sum_{i=1}^{r}K(X_1,\dots,[X,X_i],\dots,X_r) .</div>
+<p>Here <span class="math">X,X_1,X_2,\dots,X_r\in\vf</span>.</p></div>
+<div class="box remark"><p><span class="box-head">Remark</span>.  In particular, for a (covariant) tensor field <span class="math">g</span> of type <span class="math">(2,0)</span></p>
+<div class="math display">(\Lie_Xg)(Y,Z)=X\,g(Y,Z)-g([X,Y],Z)-g(Y,[X,Z]) .</div>
+<p>If <span class="math">T</span> is a linear transformation (<span class="math">(1,1)</span> tensor field) on the manifold <span class="math">M</span>, then</p>
+<div class="math display">(\Lie_XT)(Y)=[X,TY]-T[X,Y],\qquad X,Y\in\vf .</div></div>
+<h2 id="s18-2"><span class="secnum">18.2</span> Affine connection and covariant derivative</h2>
+<div class="box definition" id="tanim-18-3"><p><span class="box-head">Definition 18.3</span> <span class="box-title">(Affine connection)</span>.  Let <span class="math">M</span> be a manifold and <span class="math">\vf</span> the set of vector fields on it. The map</p>
+<div class="math display">\n:\vf\times\vf\to\vf,\qquad(X,Y)\mapsto\n_XY</div>
+<p>is called an <strong>affine</strong> or <strong>linear connection</strong> if for <span class="math">X,Y,Z\in\vf</span> and <span class="math">f\in\Cinf(M,\R)</span> it satisfies</p>
+<ul class="tex-list numbers" style="--label:1.5em"><li><span class="item-label">①</span><div class="item-body"><p><span class="math">\n_{X+Y}Z=\n_XZ+\n_YZ</span></p></div></li><li><span class="item-label">②</span><div class="item-body"><p><span class="math">\n_X(Y+Z)=\n_XY+\n_XZ</span></p></div></li><li><span class="item-label">③</span><div class="item-body"><p><span class="math">\n_{fX}Y=f\,\n_XY</span></p></div></li><li><span class="item-label">④</span><div class="item-body"><p><span class="math">\n_X(fY)=X[f]\,Y+f\,\n_XY</span>  <span class="math">*</span></p></div></li></ul>
+<p>The vector field <span class="math">\n_XY</span> is called the <strong>covariant derivative</strong> of the vector field <span class="math">Y</span> along the vector field <span class="math">X</span>.</p></div>
+<div class="box example" id="ornek-18-4"><p><span class="box-head">Example 18.4</span>.  Let <span class="math">(x_1,x_2,\dots,x_n)</span> be the Cartesian coordinate system of the Euclidean space <span class="math">\E^n</span>. Let</p>
+<div class="math display">X=\sum_{i=1}^{n}f^i\pdd{x_i}\quad\text{and}\quad Y=\sum_{j=1}^{n}g^j\pdd{x_j}</div>
+<p>be two vector fields on <span class="math">\E^n</span>. Here <span class="math">f^i</span> and <span class="math">g^j</span> are the components of the vector fields with respect to the given Cartesian coordinates. If we consider the map defined by</p>
+<div class="math display">\n_XY=\sum_{i=1}^{n}X[g^i]\,\pdd{x_i}=\sum_{i,j=1}^{n}f^j\,\pd{g^i}{x_j}\,\pdd{x_i} ,</div>
+<p>then <span class="math">\n</span> satisfies the conditions in the definition of an affine connection. So <span class="math">\n</span> is an affine connection on <span class="math">\E^n</span>. This connection is the <strong>standard connection</strong> of the Euclidean space.</p>
+<div class="box added"><p><span class="box-head">[Added note]</span>  The Lie bracket is <em>not</em> an affine connection: since <span class="math">[fX,Y]=f[X,Y]-Y[f]X</span>, it does not satisfy condition ③ (see <a href="17-review-notes-ii.html#l-s-parantez">Section 17</a>).</p></div></div>
+<p><strong>Covariant derivative of tensor fields.</strong> Let <span class="math">M</span> be a manifold, <span class="math">\n</span> an affine connection on it, <span class="math">Y</span> a vector field on it and <span class="math">X_p</span> a tangent vector at the point <span class="math">p\in M</span>. The value of the vector field <span class="math">\n_XY</span> at the point <span class="math">p</span> is defined by <span class="math">\n_{X_p}Y</span>. Here <span class="math">X</span> is a differentiable vector field whose value at the point <span class="math">p</span> is <span class="math">X_p</span>.</p>
+<p>On the other hand, the covariant derivatives of a covariant tensor field <span class="math">K_1</span> of order <span class="math">r</span> and of a tensor field <span class="math">K_2</span> of type <span class="math">(r,1)</span> are defined by</p>
+<div class="math display">(\n_XK_1)(X_1,X_2,\dots,X_r)=X\big(K_1(X_1,\dots,X_r)\big)-\sum_{i=1}^{r}K_1(X_1,\dots,\n_XX_i,\dots,X_r)</div>
+<p>and</p>
+<div class="math display">(\n_XK_2)(X_1,\dots,X_r)=\n_X\big(K_2(X_1,\dots,X_r)\big)-\sum_{i=1}^{r}K_2(X_1,\dots,\n_XX_i,\dots,X_r) .</div>
+<p>The covariant derivative <span class="math">\n_X</span> preserves the covariant order of tensor fields. The tensor field <span class="math">\n K</span>, which is of type <span class="math">(r+1,0)</span> or <span class="math">(r+1,1)</span>, is defined by</p>
+<div class="math display">(\n K)(X_1,\dots,X_r,X)=(\n_XK)(X_1,\dots,X_r) .</div>
+<p><strong>If <span class="math">\n K=0</span>, the tensor field is called parallel.</strong></p>
+<h2 id="s18-3"><span class="secnum">18.3</span> Torsion and curvature</h2>
+<div class="box definition" id="tanim-18-5"><p><span class="box-head">Definition 18.5</span> <span class="box-title">(Torsion and curvature tensor)</span>.  Let <span class="math">M</span> be a manifold and <span class="math">\n</span> a linear connection on it. The tensor fields <span class="math">T</span> and <span class="math">R</span> defined by</p>
+<div class="math display">\begin{aligned}T&amp;:\vf\times\vf\to\vf, &amp; (X,Y)&amp;\mapsto T(X,Y)=\n_XY-\n_YX-[X,Y]\end{aligned}</div>
+<p>and</p>
+<div class="math display">\begin{aligned}R&amp;:\vf\times\vf\times\vf\to\vf, &amp; (X,Y,Z)&amp;\mapsto R(X,Y)Z,\\ &amp;&amp;R(X,Y)Z&amp;=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z\end{aligned}</div>
+<p>(<span class="math">R(X,Y,Z)=R(X,Y)Z</span>) are called the <strong>torsion tensor</strong> and the <strong>curvature tensor</strong> of the linear connection <span class="math">\n</span>.</p></div>
+<p><span class="star">⊛</span> <span class="math">T</span> is a tensor field of type <span class="math">(2,1)</span>;  <span class="math">R</span> is a tensor field of type <span class="math">(3,1)</span>.</p>
+<p><span class="star">⊛</span> If <span class="math">T=0</span>, the linear connection <span class="math">\n</span> is called a <strong>torsion-free</strong> connection.</p>
+<p><span class="star">⊛</span> If <span class="math">R=0</span>, the manifold <span class="math">M</span> is called <strong>flat</strong>.</p>
+<div class="box theorem" id="lemma-18-6"><p><span class="box-head">Lemma 18.6</span>.  Let <span class="math">M</span> be a manifold, <span class="math">\n</span> a connection on it and <span class="math">T</span> the torsion tensor field of <span class="math">\n</span>. Then for <span class="math">X,Y\in\vf</span></p>
+<div class="math display">T(X,Y)=-T(Y,X)</div>
+<p>and the value of the torsion tensor field at the point <span class="math">p</span> of <span class="math">M</span> depends only on the values <span class="math">X_p</span> and <span class="math">Y_p</span> of the vector fields <span class="math">X</span> and <span class="math">Y</span> at the point <span class="math">p</span>.</p></div>
+<div class="box theorem" id="lemma-18-7"><p><span class="box-head">Lemma 18.7</span>.  Let <span class="math">M</span> be a manifold, <span class="math">\n</span> a connection on it and <span class="math">R</span> the curvature tensor field of <span class="math">\n</span>. Then for <span class="math">X,Y,Z\in\vf</span></p>
+<div class="math display">R(X,Y)Z=-R(Y,X)Z .</div>
+<p>The value of the curvature tensor field at the point <span class="math">p</span> of <span class="math">M</span> depends only on the values <span class="math">X_p,Y_p,Z_p</span> of the vector fields <span class="math">X,Y,Z</span> at the point <span class="math">p</span>.</p></div>
+<div class="box example" id="ornek-18-8"><p><span class="box-head">Example 18.8</span> <span class="box-title">(<span class="math">\E^n</span> is torsion-free)</span>.  Let <span class="math">\E^n</span> be the Euclidean space and <span class="math">U</span> an open set in it. Choose vector fields <span class="math">X</span> and <span class="math">Y</span> on <span class="math">U</span>:</p>
+<div class="math display">X=\sum_{i=1}^{n}\lambda_i\pdd{x_i}\quad\text{and}\quad Y=\sum_{j=1}^{n}\mu_j\pdd{x_j} .</div>
+<p>Here <span class="math">\lambda_1,\dots,\lambda_n</span> and <span class="math">\mu_1,\dots,\mu_n</span> are the components of the vector fields <span class="math">X</span> and <span class="math">Y</span> with respect to the Cartesian coordinates <span class="math">(x_1,\dots,x_n)</span> of <span class="math">\E^n</span>. Then</p>
+<div class="math display">\begin{aligned}\n_XY&amp;=\sum_{j=1}^{n}X[\mu_j]\pdd{x_j}=\sum_{i,j=1}^{n}\lambda_i\,\pd{\mu_j}{x_i}\,\pdd{x_j}\\
+\n_YX&amp;=\sum_{i=1}^{n}Y[\lambda_i]\pdd{x_i}=\sum_{i,j=1}^{n}\mu_j\,\pd{\lambda_i}{x_j}\,\pdd{x_i}\\
+\n_XY-\n_YX&amp;=\sum_{i,j=1}^{n}\Big\{\lambda_i\,\pd{\mu_j}{x_i}\,\pdd{x_j}-\mu_j\,\pd{\lambda_i}{x_j}\,\pdd{x_i}\Big\}=[X,Y]\end{aligned}</div>
+<div class="math display">T(X,Y)=\n_XY-\n_YX-[X,Y]=[X,Y]-[X,Y]=0 .</div>
+<p>So the standard connection on <span class="math">\E^n</span> is <strong>torsion-free</strong>.</p></div>
+<p><strong>Curvature: <span class="math">\E^n</span> is flat.</strong> Let <span class="math">\n</span> be an affine connection on <span class="math">M</span>. For <span class="math">X,Y,Z\in\vf</span></p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>torsion tensor field:  <span class="math">T(X,Y)=\n_XY-\n_YX-[X,Y]</span></p></div></li><li><span class="item-label">•</span><div class="item-body"><p>curvature tensor field:  <span class="math">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z</span></p></div></li><li><span class="item-label">•</span><div class="item-body"><p>If <span class="math">T=0</span>, <span class="math">\n</span> is called <strong>torsion-free</strong>; if <span class="math">R=0</span>, <span class="math">\n</span> is called <strong>flat</strong>.</p></div></li></ul>
+<div class="box example" id="ornek-18-9"><p><span class="box-head">Example 18.9</span>.  Let <span class="math">\E^n</span> be the Euclidean space and <span class="math">U</span> an open set in it. For <span class="math">X,Y\in\chi(U)</span> we have</p>
+<div class="math display">X=\sum_{i=1}^{n}\lambda_i\pdd{x_i},\qquad Y=\sum_{j=1}^{n}\mu_j\pdd{x_j} .</div>
+<p>Let <span class="math">\n</span> be the standard connection on <span class="math">\E^n</span> and <span class="math">Z=\sum_{k=1}^{n}\gamma_k\pdd{x_k}</span>. Then</p>
+<div class="math display">\begin{aligned}\n_X\n_YZ-\n_Y\n_XZ&amp;=(\n_X\n_Y-\n_Y\n_X)\Big(\sum_{k=1}^{n}\gamma_k\pdd{x_k}\Big)\\
+&amp;=\sum_{k=1}^{n}\big(X[Y[\gamma_k]]-Y[X[\gamma_k]]\big)\pdd{x_k}\\
+&amp;=\sum_{k=1}^{n}[X,Y][\gamma_k]\,\pdd{x_k}=\n_{[X,Y]}Z\end{aligned}</div>
+<div class="math display">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z=0\ \Rightarrow\ R=0\quad(\text{on }\E^n) .</div>
+<p>This shows that the standard connection on <span class="math">\E^n</span> is <strong>flat</strong>. <span class="hfill"></span>(For functions: <span class="math">\n_Xf=X[f]</span>.)</p></div>
+<p><strong>Question:</strong> Show that <span class="math">\E^n</span> is torsion-free and flat.  (Solution: the two examples above.)</p>
+<h2 id="s18-4"><span class="secnum">18.4</span> Bianchi identities</h2>
+<div class="box theorem" id="teorem-18-10"><p><span class="box-head">Theorem 18.10</span> <span class="box-title">(First Bianchi identity)</span>.  Let <span class="math">M</span> be a manifold, <span class="math">\n</span> a torsion-free connection on it and <span class="math">R</span> the curvature tensor field of <span class="math">\n</span>. Then</p>
+<div class="math display">\boxed{\,R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0\,}.</div></div>
+<p><strong>Question:</strong> State and prove the Bianchi identity.</p>
+<div class="box proof"><p><em class="box-head">Proof.</em>  For <span class="math">X,Y,Z\in\vf</span></p>
+<div class="math display">\begin{aligned}&amp;R(X,Y)Z+R(Y,Z)X+R(Z,X)Y\\
+&amp;\quad=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z\\
+&amp;\qquad+\n_Y\n_ZX-\n_Z\n_YX-\n_{[Y,Z]}X\\
+&amp;\qquad+\n_Z\n_XY-\n_X\n_ZY-\n_{[Z,X]}Y\\
+&amp;\quad=\n_X(\underbrace{\n_YZ-\n_ZY}_{[Y,Z]})+\n_Y(\underbrace{\n_ZX-\n_XZ}_{[Z,X]})+\n_Z(\underbrace{\n_XY-\n_YX}_{[X,Y]})\\
+&amp;\qquad-\n_{[X,Y]}Z-\n_{[Y,Z]}X-\n_{[Z,X]}Y\end{aligned}</div>
+<p>(Since <span class="math">\n</span> is a torsion-free connection, <span class="math">\n_YZ-\n_ZY=[Y,Z]</span>, because <span class="math">T(X,Y)=\n_XY-\n_YX-[X,Y]=0</span>.)</p>
+<div class="math display">\begin{aligned}&amp;\quad=\n_X[Y,Z]+\n_Y[Z,X]+\n_Z[X,Y]-\n_{[X,Y]}Z-\n_{[Y,Z]}X-\n_{[Z,X]}Y\\
+&amp;\quad=\big(\n_X[Y,Z]-\n_{[Y,Z]}X\big)+\big(\n_Y[Z,X]-\n_{[Z,X]}Y\big)+\big(\n_Z[X,Y]-\n_{[X,Y]}Z\big)\\
+&amp;\quad=[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]\qquad(\n\text{ is torsion-free})\\
+&amp;\quad=0\qquad\text{(Jacobi identity)}\end{aligned}</div>
+<div class="math display">\Rightarrow\ R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0 .</div>
+<p><span class="qed">∎</span></p></div>
+<div class="box theorem" id="teorem-18-11"><p><span class="box-head">Theorem 18.11</span> <span class="box-title">(Second Bianchi identity)</span>.  Let <span class="math">M</span> be a manifold, <span class="math">\n</span> a torsion-free connection on it and <span class="math">R</span> the curvature tensor field of <span class="math">\n</span>. Then for <span class="math">X,Y,Z\in\vf</span></p>
+<div class="math display">\boxed{\,(\n_XR)(Y,Z)+(\n_YR)(Z,X)+(\n_ZR)(X,Y)=0\,}.</div></div>
+<div class="box proof"><p><em class="box-head">Proof.</em>  For <span class="math">V\in\vf</span> we use the equation</p>
+<div class="math display">(\n_XK_2)(X_1,X_2,\dots,X_r)=\n_XK_2(X_1,X_2,\dots,X_r)-\sum_{i=1}^{r}K_2(X_1,\dots,\n_XX_i,\dots,X_r)</div>
+<p>(<span class="math">R:\vf\times\vf\times\vf\to\vf</span>, <span class="math">(X,Y,Z)\mapsto R(X,Y,Z)=R(X,Y)Z</span>):</p>
+<div class="math display">\begin{aligned}&amp;(\n_XR)(Y,Z,V)+(\n_YR)(Z,X,V)+(\n_ZR)(X,Y,V)\\
+&amp;\ =\n_XR(Y,Z)V-R(\n_XY,Z)V-R(Y,\n_XZ)V-R(Y,Z)\n_XV\\
+&amp;\quad+\n_YR(Z,X)V-R(\n_YZ,X)V-R(Z,\n_YX)V-R(Z,X)\n_YV\\
+&amp;\quad+\n_ZR(X,Y)V-R(\n_ZX,Y)V-R(X,\n_ZY)V-R(X,Y)\n_ZV\end{aligned}</div>
+<p>Since <span class="math">\n</span> is torsion-free,</p>
+<div class="math display">\begin{aligned}&amp;\ =\n_XR(Y,Z)V+\n_YR(Z,X)V+\n_ZR(X,Y)V\\
+&amp;\quad-R(Y,Z)\n_XV-R(Z,X)\n_YV-R(X,Y)\n_ZV\\
+&amp;\quad-R([X,Y],Z)V+R(Y,[Z,X])V-R([Y,Z],X)V\end{aligned}</div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  Intermediate step: we use <span class="math">R(U,W)=-R(W,U)</span> and add the terms in pairs; for example, <span class="math">-R(\n_XY,Z)V-R(Z,\n_YX)V=-R(\n_XY-\n_YX,Z)V=-R([X,Y],Z)V</span>.</p></div>
+<p>If we apply the definition <span class="math">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z</span> in this equation, we get</p>
+<div class="math display">\begin{aligned}&amp;(\n_XR)(Y,Z,V)+(\n_YR)(Z,X,V)+(\n_ZR)(X,Y,V)\\
+&amp;\ =\n_X\n_Y\n_ZV-\n_X\n_Z\n_YV\\
+&amp;\quad-\n_X\n_{[Y,Z]}V\\
+&amp;\quad+\n_Y\n_Z\n_XV-\n_Y\n_X\n_ZV-\n_Y\n_{[Z,X]}V\\
+&amp;\quad+\n_Z\n_X\n_YV-\n_Z\n_Y\n_XV-\n_Z\n_{[X,Y]}V\\
+&amp;\quad-\n_Y\n_Z\n_XV+\n_Z\n_Y\n_XV+\n_{[Y,Z]}\n_XV\\
+&amp;\quad-\n_Z\n_X\n_YV+\n_X\n_Z\n_YV+\n_{[Z,X]}\n_YV\\
+&amp;\quad-\n_X\n_Y\n_ZV+\n_Y\n_X\n_ZV+\n_{[X,Y]}\n_ZV\\
+&amp;\quad-\n_{[X,Y]}\n_ZV+\n_Z\n_{[X,Y]}V+\n_{[[X,Y],Z]}V\\
+&amp;\quad+\n_Y\n_{[Z,X]}V-\n_{[Z,X]}\n_YV-\n_{[Y,[Z,X]]}V\\
+&amp;\quad-\n_{[Y,Z]}\n_XV+\n_X\n_{[Y,Z]}V+\n_{[[Y,Z],X]}V\end{aligned}</div>
+<p>After cancelling, only</p>
+<div class="math display">\n_{[[X,Y],Z]}V-\n_{[Y,[Z,X]]}V+\n_{[[Y,Z],X]}V=-\n_{[Z,[X,Y]]+[Y,[Z,X]]+[X,[Y,Z]]}V</div>
+<p>remains. The sum in the subscript is <span class="math">0</span> by the Jacobi identity. So</p>
+<div class="math display">(\n_XR)(Y,Z,V)+(\n_YR)(Z,X,V)+(\n_ZR)(X,Y,V)=0 .</div>
+<p>This is true for every <span class="math">V</span>, so the proof is complete. <span class="qed">∎</span></p></div>
+<p><strong>Bianchi identities with torsion.</strong> If <span class="math">\n</span> is not torsion-free, the Bianchi identities above take the following forms.</p>
+<div class="box theorem" id="lemma-18-12"><p><span class="box-head">Lemma 18.12</span>.  Let <span class="math">M</span> be a manifold, <span class="math">\n</span> an affine connection on it, and <span class="math">T</span> and <span class="math">R</span> the torsion and curvature tensor fields of <span class="math">\n</span>. Then</p>
+<div class="math display">\mathfrak S\{R(X,Y)Z\}=\mathfrak S\{T(T(X,Y),Z)+(\n_XT)(Y,Z)\}</div>
+<p>and</p>
+<div class="math display">\mathfrak S\{(\n_XR)(Y,Z)+R(T(X,Y),Z)\}=0 .</div>
+<p>Here <span class="math">\mathfrak S</span> denotes the cyclic sum over the vector fields <span class="math">X,Y,Z</span>:</p>
+<div class="math display">\mathfrak S\{R(X,Y)Z\}=R(X,Y)Z+R(Y,Z)X+R(Z,X)Y .</div></div>
+<p>If we take <span class="math">T=0</span>, this lemma gives the first and second Bianchi identities above.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="17-review-notes-ii.html"><span>← Previous</span>Review Notes (II)</a><span></span></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Topological Manifolds · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li class="current"><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Topological Manifolds</div>
+    <div class="topbar-links"><a href="../tr/02-topolojik-manifoldlar.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">2</span> Topological Manifolds</h1>
+<div class="box definition" id="tanim-2-1"><p><span class="box-head">Definition 2.1</span> <span class="box-title">(Hausdorff space)</span>.  Let <span class="math">X</span> be a topological space. If for any two different points <span class="math">p</span> and <span class="math">q</span> of <span class="math">X</span> there are open sets <span class="math">A_p</span> and <span class="math">A_q</span> containing <span class="math">p</span> and <span class="math">q</span> with <span class="math">A_p\cap A_q=\emptyset</span>, then <span class="math">X</span> is called a <strong>Hausdorff space</strong>.</p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-32d08d2c6a3f.svg" width="230" height="116" alt="" loading="lazy"></p></div>
+<p><span class="math">*</span> <strong>Every metric space is a Hausdorff space.</strong></p>
+<div class="box definition" id="tanim-2-2"><p><span class="box-head">Definition 2.2</span> <span class="box-title">(Topological manifold)</span>.  Let <span class="math">M</span> be a topological space. If the following statements are true for <span class="math">M</span>, then <span class="math">M</span> is called a <strong>topological <span class="math">n</span>-manifold</strong> (<span class="math">n</span>-dimensional topological manifold).</p>
+<ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">(M1)</span><div class="item-body"><p><span class="math">M</span> is a Hausdorff space.</p></div></li><li><span class="item-label">(M2)</span><div class="item-body"><p>Every point of <span class="math">M</span> has an open neighbourhood that is homeomorphic to <span class="math">\E^n</span> or to an open subset of <span class="math">\E^n</span>.</p></div></li><li><span class="item-label">(M3)</span><div class="item-body"><p><span class="math">M</span> can be covered by countably many open sets (of this kind).</p></div></li></ul></div>
+<p><strong><span class="math">\Rightarrow</span> <span class="math">\E^n</span> is a topological manifold.</strong> Indeed,</p>
+<ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">(M1)</span><div class="item-body"><p><span class="math">(\E^n,d)</span> is a metric space, and every metric space is a Hausdorff space. So <span class="math">\E^n</span> is a Hausdorff space.</p></div></li><li><span class="item-label">(M2)</span><div class="item-body"><p>The identity map <span class="math">i:\E^n\to\E^n</span> is a homeomorphism, so <span class="math">\E^n</span> is homeomorphic to itself.</p></div></li><li><span class="item-label">(M3)</span><div class="item-body"><p><span class="math">\E^n</span> itself is open, so <span class="math">\E^n</span> can be covered even by a single open set.</p></div></li></ul>
+<p>The circle <span class="math">S^1</span> without one point is homeomorphic to a line, and the sphere <span class="math">S^2</span> without one point is homeomorphic to a plane:</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-82632305c9fb.svg" width="575" height="78" alt="" loading="lazy"></p></div>
+<div class="box example" id="ornek-2-3"><p><span class="box-head">Example 2.3</span>.  Let us show that the parabola <span class="math">y=x^2</span> is homeomorphic to the <span class="math">x</span>-axis.</p>
+<div class="math display">X=\{(x,y)\mid y=x^2\}\subset\E^2,\qquad Y=\{(x,0)\mid x\in\R\}\subset\E^2</div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-c9b68025aa42.svg" width="205" height="152" alt="" loading="lazy"></p></div>
+<div class="math display">f:X\to Y,\qquad P\mapsto f(P)=P',\qquad f(x,y)=f(x,x^2)=(x,0).</div>
+<p>The function <span class="math">f</span> is continuous, one-to-one and onto, and it has the inverse <span class="math">f^{-1}(x,0)=(x,x^2)</span>, which is also continuous. So <span class="math">f</span> is a homeomorphism. Hence the spaces <span class="math">X</span> and <span class="math">Y</span> are homeomorphic.</p></div>
+<div class="box example" id="ornek-2-4"><p><span class="box-head">Example 2.4</span> <span class="box-title">(Stereographic projection)</span>.  A <strong>sphere</strong> without one point is homeomorphic to the plane. (A homeomorphism means topological equivalence.)</p>
+<p>Take the <span class="math">xOy</span> plane as the plane <span class="math">\E^2</span> and the sphere <span class="math">x^2+y^2+(z-1)^2=1</span> as <span class="math">S^2</span>. Let us derive the stereographic projection of this unit sphere.</p>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-b52e56da2a59.svg" width="369" height="161" alt="" loading="lazy"></p></div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-988ebc3b61ee.svg" width="270" height="172" alt="" loading="lazy"></p></div>
+<p>Here <span class="math">r</span> is the distance of <span class="math">P</span> from the <span class="math">z</span>-axis and <span class="math">R</span> is the distance of <span class="math">P'</span> from the <span class="math">z</span>-axis. By similar triangles Assume <span class="math">R&gt;0</span> for the similar-triangle derivation.</p>
+<div class="math display">\frac{2-p_3}{2}=\frac rR\ \Longrightarrow\ p_3=2-\frac{2r}{R}\qquad(*)</div>
+<p>The parametric equation of the line through <span class="math">(0,0,2)</span> and <span class="math">(a,b,0)</span> is</p>
+<div class="math display">x=0+at,\qquad y=0+bt,\qquad z=2-2t .</div>
+<p>The point <span class="math">P</span> lies on this line, so it satisfies the equation; that is,</p>
+<div class="math display">p_1=at,\qquad p_2=bt,\qquad p_3=2-2t.\qquad(**)</div>
+<p>From <span class="math">(*)</span> and <span class="math">(**)</span> we obtain</p>
+<div class="math display">2-2t=2-\frac{2r}{R}\ \Longrightarrow\ \boxed{\,t=\frac{2-p_3}{2}\,}.</div>
+<p>At the south pole <span class="math">R=0</span>, the line is the vertical axis, and <span class="math">t=1</span>. Hence <span class="math">a=\dfrac{p_1}{t}=\dfrac{2p_1}{2-p_3}</span> and <span class="math">b=\dfrac{p_2}{t}=\dfrac{2p_2}{2-p_3}</span>. So we get the <strong>stereographic projection</strong></p>
+<div class="math display">f:S^2\setminus\{(0,0,2)\}\subset\E^3\to\E^2,\qquad (p_1,p_2,p_3)\mapsto f(p_1,p_2,p_3)=\Big(\frac{2p_1}{2-p_3},\frac{2p_2}{2-p_3}\Big).</div>
+<p>Since <span class="math">p_3\neq2</span>, the map <span class="math">f</span> is continuous. Now let us find <span class="math">f^{-1}</span>:</p>
+<div class="math display">f^{-1}:\E^2\to S^2\setminus\{(0,0,2)\},\qquad (a,b)\mapsto f^{-1}(a,b)=(p_1,p_2,p_3).</div>
+<p>Since <span class="math">(p_1,p_2,p_3)</span> is on the sphere,</p>
+<div class="math display">\begin{aligned}p_1^2+p_2^2+(p_3-1)^2=1\ &amp;\overset{(**)}{\Longrightarrow}\ a^2t^2+b^2t^2+(1-2t)^2=1\\
+&amp;\Longrightarrow\ a^2t^2+b^2t^2+1-4t+4t^2=1\\
+&amp;\Longrightarrow\ (a^2+b^2+4)\,t^2-4t=0 .\end{aligned}</div>
+<p>Since <span class="math">t\neq0</span> (<span class="math">t=0</span> gives the removed point <span class="math">(0,0,2)</span>), we get <span class="math">t=\dfrac{4}{a^2+b^2+4}</span>. Substituting this in <span class="math">(**)</span> gives</p>
+<div class="math display">f^{-1}(a,b)=\Big(\frac{4a}{a^2+b^2+4},\ \frac{4b}{a^2+b^2+4},\ \frac{2a^2+2b^2}{a^2+b^2+4}\Big).</div>
+<p><span class="math">\Rightarrow f^{-1}</span> is continuous. <span class="math">\Rightarrow f</span> is a homeomorphism.</p></div>
+<div class="box example" id="ornek-2-5"><p><span class="box-head">Example 2.5</span>.  Let the map</p>
+<div class="math display">x:\E^2\to\E^3,\qquad (u,v)\mapsto x(u,v)=(u^2,u^3,v)</div>
+<p>be given. Is the set <span class="math">x(\E^2)=M</span> a topological manifold in <span class="math">\E^3</span>?  (<em>Extra question:</em> is it a differentiable manifold?)</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  For <span class="math">M</span> to be a topological manifold it is enough that <span class="math">x</span> is a homeomorphism from <span class="math">\E^2</span> to <span class="math">M</span> (<span class="math">x:\E^2\to M\subset\E^3</span>).</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><strong>Continuity:</strong> The coordinate functions of <span class="math">x</span> are polynomials, so <span class="math">x</span> is continuous.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>One-to-one:</strong> Let <span class="math">x(u_1,v_1)=x(u_2,v_2)</span>. Then <span class="math">(u_1^2,u_1^3,v_1)=(u_2^2,u_2^3,v_2)</span>, that is,   <span class="math">u_1^2=u_2^2</span>, <span class="math">u_1^3=u_2^3</span>, <span class="math">v_1=v_2</span>. Hence <span class="math">u_1=u_2</span> and <span class="math">v_1=v_2</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>Onto:</strong> <span class="math">x:\E^2\to M</span> is onto. For every <span class="math">(x,y,z)\in M</span>, is there <span class="math">(u,v)\in\E^2</span> with <span class="math">x(u,v)=(x,y,z)</span>?</p>
+<div class="math display">(u^2,u^3,v)=(x,y,z)\ \Longrightarrow\ x=u^2,\quad y=u^3,\quad v=z\ \Longrightarrow\ u=\sqrt[3]{y},\quad v=z .</div></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>Continuity of the inverse:</strong> We get <span class="math">x^{-1}(x,y,z)=(\sqrt[3]{y},\,z)</span>, and <span class="math">x^{-1}</span> is continuous.</p></div></li></ul>
+<p>Since <span class="math">x</span> and <span class="math">x^{-1}</span> are both continuous, <span class="math">x</span> is a homeomorphism. <span class="math">M</span> is homeomorphic to <span class="math">\E^2</span>, so it is a <strong>2-dimensional topological manifold.</strong></p></div>
+  </main>
+  <nav class="pager"><a class="prev" href="01-topological-spaces-and-metric-spaces.html"><span>← Previous</span>Topological Spaces and Metric Spaces</a><a class="next" href="03-charts-and-atlases.html"><span>Next →</span>Charts and Atlases</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

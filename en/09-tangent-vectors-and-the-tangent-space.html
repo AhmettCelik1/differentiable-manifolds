@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Tangent Vectors and the Tangent Space · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li class="current"><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> Tangent Vectors and the Tangent Space</div>
+    <div class="topbar-links"><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">9</span> Tangent Vectors and the Tangent Space</h1>
+<div class="box definition" id="tanim-9-1"><p><span class="box-head">Definition 9.1</span> <span class="box-title">(Tangent vector of a curve)</span>.  Let <span class="math">M</span> be a differentiable manifold and <span class="math">\alpha:(-\varepsilon,\varepsilon)\to M</span> a differentiable curve with <span class="math">\alpha(0)=p</span>. Let <span class="math">D</span> be the set of functions that are differentiable at the point <span class="math">p</span>. The function <span class="math">\alpha'(0)</span> defined on <span class="math">D</span> by</p>
+<div class="math display">\alpha'(0)f=\at{\frac{d\,(f\circ\alpha)}{dt}}{t=0},\qquad f\in D</div>
+<p>is called the <strong>tangent vector</strong> of the curve <span class="math">\alpha</span> at <span class="math">t=0</span>. A <strong>tangent vector</strong> of the manifold at a point <span class="math">p</span> is the tangent vector at <span class="math">t=0</span> of a curve <span class="math">\alpha</span> with <span class="math">\alpha(0)=p</span>.</p></div>
+<p>Choose a coordinate system <span class="math">(\phi,U)</span> on <span class="math">M</span>. In this coordinate system the function <span class="math">f</span> and the curve <span class="math">\alpha</span> can be written as</p>
+<div class="math display">(\phi\circ\alpha)(t)=(x_1(t),x_2(t),\dots,x_n(t))\quad\text{and}\quad (f\circ\phi^{-1})(q)=f(x_1,x_2,\dots,x_n),\ q\in V=\phi(U) .</div>
+<p>Restricting <span class="math">f</span> to the curve <span class="math">\alpha</span> gives</p>
+<div class="math display">\begin{aligned}\alpha'(0)f&amp;=\at{\frac{d}{dt}(f\circ\alpha)}{t=0}=\at{\frac{d}{dt}f(x_1(t),x_2(t),\dots,x_n(t))}{t=0}
+=\sum_{i=1}^{n}x_i'(0)\,\at{\pd{f}{x_i}}{p}\\
+&amp;=\Big(\sum_{i=1}^{n}x_i'(0)\at{\pdd{x_i}}{p}\Big)f .\end{aligned}</div>
+<p>This is true for every <span class="math">f</span>, so</p>
+<div class="math display">\boxed{\,\alpha'(0)=\sum_{i=1}^{n}x_i'(0)\at{\pdd{x_i}}{p}\,}\qquad(*)\qquad\text{(depends on the derivatives of the coordinates)}</div>
+<p>Equation <span class="math">(*)</span> shows that the tangent vector of the curve <span class="math">\alpha</span> at the point <span class="math">p</span> depends only on the derivative of the curve in this coordinate system.</p>
+<p>The set of tangent vectors of the manifold <span class="math">M</span> at the point <span class="math">p</span> is denoted by <span class="math">T_pM</span>. With addition and scalar multiplication of functions, this set becomes a vector space. This space is called the <strong>tangent space</strong> of the manifold at the point <span class="math">p</span>.</p>
+<p>Using the properties of the directional derivative, a tangent vector of the manifold at a point <span class="math">p</span> can also be defined in the following way.</p>
+<div class="box definition" id="tanim-9-2"><p><span class="box-head">Definition 9.2</span> <span class="box-title">(Tangent vector – algebraic definition)</span>.  Let <span class="math">M</span> be a manifold and <span class="math">\Cinf(M,\R)</span> the set of differentiable functions on it. A map <span class="math">v_p:\Cinf(M,\R)\to\R</span> that satisfies, for all <span class="math">f,g\in\Cinf(M,\R)</span> and <span class="math">a,b\in\R</span>,</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">i)</span><div class="item-body"><p><span class="math">v_p[af+bg]=a\,v_p[f]+b\,v_p[g]</span> <span class="hfill"></span>(linearity)</p></div></li><li><span class="item-label">ii)</span><div class="item-body"><p><span class="math">v_p[f\cdot g]=v_p[f]\,g(p)+f(p)\,v_p[g]</span> <span class="hfill"></span>(Leibniz rule)</p></div></li></ul>
+<p>is called a <strong>tangent vector</strong> of the manifold <span class="math">M</span> at the point <span class="math">p</span>.</p></div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  Proof of i) and ii) for <span class="math">\alpha'(0)</span>:  i) <span class="math">\frac{d}{dt}\big((af+bg)\circ\alpha\big)|_{0}=a\frac{d}{dt}(f\circ\alpha)|_0+b\frac{d}{dt}(g\circ\alpha)|_0</span>.  ii) <span class="math">\frac{d}{dt}\big((f\circ\alpha)(g\circ\alpha)\big)|_0=\alpha'(0)f\cdot g(p)+f(p)\cdot\alpha'(0)g</span> (derivative of a product).</p></div>
+<div class="box remark"><p><span class="box-head">Remark</span>.  The tangent space of the manifold at a point <span class="math">p</span> is isomorphic to a Euclidean space, so the dimension of the tangent space is equal to the dimension of the manifold.</p></div>
+<div class="box example" id="ornek-9-3"><p><span class="box-head">Example 9.3</span> <span class="box-title">(Tangent space of a surface)</span>.  Let <span class="math">r=r(u,v)=(x(u,v),y(u,v),z(u,v))</span> be a regular surface in <span class="math">\R^3</span>. This surface is a manifold of dimension 2. Consider a curve <span class="math">r(t)=r(u(t),v(t))</span> on the surface. The tangent vectors along the curve are</p>
+<div class="math display">r'(t)=\pd{r(u,v)}{u}\cdot\frac{du}{dt}+\pd{r(u,v)}{v}\cdot\frac{dv}{dt}=r_u\,u'+r_v\,v' .</div>
+<p>Here <span class="math">r_u=(x_u,y_u,z_u)</span> and <span class="math">r_v=(x_v,y_v,z_v)</span>. The surface is regular, so these vectors are linearly independent. So every vector tangent to the surface is a linear combination of the vectors <span class="math">r_u,r_v</span>.</p>
+<p>In other words, the set of all vectors tangent to the surface at a point <span class="math">p</span> is a 2-dimensional subspace with basis <span class="math">r_u</span> and <span class="math">r_v</span>. This subspace is called the <strong>tangent plane (tangent space)</strong> of the surface at the point <span class="math">p</span>.</p></div>
+<div class="box example" id="ornek-9-4"><p><span class="box-head">Example 9.4</span>.  Let <span class="math">M</span> be the regular surface given by the parametrization <span class="math">\varphi(u,v)=(u,v,u^2+v^2)</span>. Find the velocity vector field of the curve <span class="math">\alpha(t)=\varphi(t,t^2)</span> on <span class="math">M</span>. Write this vector field in terms of the velocity vectors of the parameter curves of the surface along the curve.</p></div>
+<div class="box solution-text"><p><span class="box-head">Solution</span>.  Since <span class="math">\alpha(t)=\varphi(t,t^2)=(t,\,t^2,\,t^2+t^4)</span>, we get</p>
+<div class="math display">\alpha'(t)=(1,\,2t,\,2t+4t^3) .</div>
+<p>On the other hand, the velocity vectors of the parameter curves of the surface are <span class="math">\varphi_u(u,v)=(1,0,2u)</span> and <span class="math">\varphi_v(u,v)=(0,1,2v)</span>, and along the curve (<span class="math">u=t</span>, <span class="math">v=t^2</span>) we get</p>
+<div class="math display">\varphi_u(t,t^2)=(1,0,2t),\qquad \varphi_v(t,t^2)=(0,1,2t^2) .</div>
+<p>Now</p>
+<div class="math display">\begin{aligned}\alpha'(t)=(1,2t,2t+4t^3)&amp;=1\cdot(1,0,2t)+2t\cdot(0,1,2t^2)\\
+&amp;=1\cdot\varphi_u+2t\cdot\varphi_v=u'(t)\,\varphi_u+v'(t)\,\varphi_v .\end{aligned}</div></div>
+<div class="box example" id="ornek-9-5"><p><span class="box-head">Example 9.5</span> <span class="box-title">(Qualifying exam question)</span>.  Let <span class="math">M</span> be the regular surface given by the parametrization <span class="math">\varphi(u,v)=(u,v,u^2+v^2)</span>.</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p>Show that the vector <span class="math">\vec v_P=(5,-2,2)</span> at the point <span class="math">P=\varphi(1,2)</span> is a tangent vector of the surface.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p>Find the equation of the tangent space <span class="math">T_PM</span> (tangent plane).</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p>If <span class="math">\vec u_P=(3,k-2,k)\in T_PM</span>, then <span class="math">k=?</span></p></div></li></ul></div>
+<p><strong>Solution (a).</strong> For <span class="math">\vec v_P\in T_PM</span> we need <span class="math">\vec v_P\in\Span\{\varphi_u(1,2),\varphi_v(1,2)\}</span>.</p>
+<div class="math display">\varphi_u(u,v)=(1,0,2u),\qquad \varphi_v(u,v)=(0,1,2v)</div>
+<p>At the point <span class="math">P=\varphi(1,2)=(1,2,5)</span>, that is, for <span class="math">(u,v)=(1,2)</span>,</p>
+<div class="math display">\varphi_u(1,2)=(1,0,2),\qquad \varphi_v(1,2)=(0,1,4).</div>
+<p>So for <span class="math">a,b\in\R</span></p>
+<div class="math display">\begin{aligned}\vec v_P&amp;=a\,\varphi_u(1,2)+b\,\varphi_v(1,2)\\
+(5,-2,2)&amp;=a(1,0,2)+b(0,1,4)=(a,\,b,\,2a+4b)\end{aligned}</div>
+<p>Here <span class="math">a=5</span>, <span class="math">b=-2</span>, and the equation <span class="math">2a+4b=10-8=2</span> holds, so <span class="math">\vec v_P\in T_PM</span>. The vector <span class="math">\vec v_P=(5,-2,2)</span> is a tangent vector of the surface <span class="math">M</span> at the point <span class="math">P</span>.</p>
+<p><strong>Solution (b).</strong> Since <span class="math">T_PM=\Span\{\varphi_u(1,2),\varphi_v(1,2)\}=\Span\{(1,0,2),(0,1,4)\}</span>, the equation (cross product)</p>
+<div class="math display">\begin{vmatrix}x&amp;y&amp;z\\1&amp;0&amp;2\\0&amp;1&amp;4\end{vmatrix}=x(-2)-y(4)+z(1)=-2x-4y+z=0</div>
+<p>gives</p>
+<div class="math display">\boxed{\,T_PM=\{\vec v_P=(x,y,z):-2x-4y+z=0\}\,}.</div>
+<div class="center"><p><img class="figure" src="../assets/figures/fig-aeedad48038a.svg" width="409" height="111" alt="" loading="lazy"></p></div>
+<p><strong>Solution (c).</strong> Since <span class="math">\vec u_P=(3,k-2,k)\in T_PM</span>, it satisfies the equation <span class="math">-2x-4y+z=0</span>:</p>
+<div class="math display">-2(3)-4(k-2)+k=0\ \Longrightarrow\ -6-4k+8+k=0\ \Longrightarrow\ 2-3k=0\ \Longrightarrow\ \boxed{k=\tfrac23}.</div>
+<p><span class="math">*</span> <strong>How do we construct a tangent vector on a surface?</strong> (If there is a parametrization, of course): compute <span class="math">\varphi_u,\varphi_v</span>; every vector of the form <span class="math">a\varphi_u+b\varphi_v</span> is tangent to the surface.</p>
+  </main>
+  <nav class="pager"><a class="prev" href="08-immersion-embedding-and-submersion.html"><span>← Previous</span>Immersion, Embedding and Submersion</a><a class="next" href="10-vector-fields-the-dual-space-and-1-forms.html"><span>Next →</span>Vector Fields, the Dual Space and 1-Forms</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>

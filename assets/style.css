@@ -1,0 +1,182 @@
+/* ============================================================
+   style.css  --  Plain academic layout:
+   grey sidebar with the contents, a narrow text column,
+   thin framed boxes for definitions, theorems and examples.
+   ============================================================ */
+
+@font-face { font-family: "Lato"; font-weight: 400; font-display: swap; src: url(fonts/lato-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; font-display: swap; src: url(fonts/lato-Bold.woff2) format("woff2"); }
+
+:root {
+  --ink: #222; --muted: #5f6368; --line: #dcdcdc; --panel: #f6f6f6; --link: #2e63b8;
+  --def: #2e63b8; --thm: #7a4fb4; --ex: #4a8a5c; --rem: #b8860b; --added: #2e7d32;
+  --sidebar: 17.5rem;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; scroll-padding-top: 4rem; }
+body { margin: 0; font-family: "Lato", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+       line-height: 1.6; background: #fff; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- sidebar ---------- */
+.sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: var(--sidebar); overflow-y: auto;
+           background: var(--panel); border-right: 1px solid var(--line); padding: 1.2rem 0 2rem; font-size: .86rem; }
+.brand { display: block; padding: 0 1.2rem .9rem; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand-code { display: block; font-size: .75rem; letter-spacing: .08em; color: var(--muted); }
+.brand-title { display: block; font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+.brand-sub { display: block; color: var(--muted); }
+.search { padding: 0 1.2rem .6rem; position: relative; }
+.search input { width: 100%; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px;
+                font: inherit; background: #fff; }
+#search-results { display: none; margin-top: .4rem; background: #fff; border: 1px solid var(--line);
+                  border-radius: 4px; max-height: 60vh; overflow-y: auto; }
+#search-results.open { display: block; }
+#search-results a { display: block; padding: .45rem .6rem; border-bottom: 1px solid #eee; color: var(--ink); }
+#search-results a:hover { background: #eef3fb; text-decoration: none; }
+#search-results b { display: block; color: var(--link); font-weight: 700; }
+#search-results small { color: var(--muted); }
+#search-results p { margin: .4rem .6rem; color: var(--muted); }
+.toc-caption { margin: 1rem 1.2rem .3rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+               text-transform: uppercase; color: var(--muted); }
+.toc, .toc-sub { list-style: none; margin: 0; padding: 0; }
+.toc > li > a { display: flex; gap: .45rem; padding: .28rem 1.2rem; color: var(--ink); }
+.toc > li > a:hover { background: #e9e9e9; text-decoration: none; }
+.toc > li.current > a { background: #fff; border-left: 3px solid var(--link); padding-left: calc(1.2rem - 3px); font-weight: 700; }
+.toc .secnum { flex: none; color: var(--muted); min-width: 1.4rem; font-weight: 400; }
+.toc-sub a { display: block; padding: .18rem 1.2rem .18rem 3.05rem; color: var(--muted); font-size: .82rem; }
+.toc-sub .secnum { min-width: 0; margin-right: .25rem; }
+.toc.exams > li > a { font-weight: 400; }
+
+/* ---------- page ---------- */
+.page { margin-left: var(--sidebar); min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem;
+          padding: .65rem 2rem; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); font-size: .88rem; }
+.crumbs { flex: 1; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumbs .sep { margin: 0 .3rem; color: #aaa; }
+.topbar-links { display: flex; gap: 1rem; white-space: nowrap; }
+.menu-button { display: none; border: 1px solid var(--line); background: #fff; border-radius: 4px;
+               padding: .25rem .6rem; font: inherit; cursor: pointer; }
+.content { width: 100%; max-width: 50rem; padding: 1.5rem 2rem 2rem; flex: 1; }
+.footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; padding: .8rem 2rem; }
+.footer p { margin: 0; max-width: 50rem; }
+
+h1 { font-size: 1.75rem; line-height: 1.25; margin: .4rem 0 1.2rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 .8rem; padding-bottom: .25rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.08rem; margin: 1.6rem 0 .6rem; }
+h1 .secnum, h2 .secnum { color: var(--muted); font-weight: 400; margin-right: .35rem; }
+p { margin: .65rem 0; }
+
+/* ---------- math and figures ---------- */
+.math.display { display: block; margin: .8rem 0; overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }
+.katex { font-size: 1.08em; }
+.katex-display { margin: 0; }
+.center { text-align: center; margin: .9rem 0; }
+.center .math.display { text-align: center; }
+img.figure { max-width: 100%; height: auto; vertical-align: middle; margin: .3rem .4rem; }
+.table-wrap { overflow-x: auto; }
+.tex-table { border-collapse: collapse; margin: .6rem auto; }
+.tex-table td { padding: .3rem .8rem; }
+.tex-table tr.line-above td { border-top: 1px solid #777; }
+.tex-table.line-below tr:last-child td { border-bottom: 1px solid #777; }
+
+/* ---------- lists (labels as in the PDF) ---------- */
+.tex-list { list-style: none; margin: .5rem 0; padding: 0; }
+.tex-list > li { position: relative; padding-left: var(--label); margin: .3rem 0; }
+.tex-list > li > .item-label { position: absolute; left: 0; width: calc(var(--label) - .5em); text-align: right; }
+.item-body > p:first-child { margin-top: 0; }
+.item-body > p:last-child { margin-bottom: 0; }
+.hfill { display: inline-block; width: 1.5em; }
+.star { color: var(--muted); }
+
+/* ---------- boxes ---------- */
+.box { margin: 1.1rem 0; padding: .55rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--line);
+       border-radius: 3px; }
+.box > p:first-child { margin-top: .2rem; }
+.box > p:last-child { margin-bottom: .2rem; }
+.box-head { font-weight: 700; }
+.box-title { font-weight: 700; }
+.box.definition { border-left-color: var(--def); background: #f7f9fd; }
+.box.theorem { border-left-color: var(--thm); background: #faf8fd; }
+.box.example { border-left-color: var(--ex); }
+.box.remark { border-left-color: var(--rem); }
+.box.solution-text { border: 0; padding: 0 0 0 1rem; border-left: 2px solid #e2e2e2; border-radius: 0; }
+.box.proof { border: 0; padding: 0; margin: .6rem 0; }
+.box.proof .box-head { font-weight: 400; font-style: italic; }
+.qed { float: right; color: var(--muted); }
+.box.added { border: 0; border-left: 3px solid var(--added); background: #f3f9f3; color: #1f5a23; font-size: .94rem; }
+.box.added .box-head { font-weight: 700; }
+.added-mark { color: var(--added); font-weight: 700; }
+.box .box { margin: .8rem 0; }
+.box.tip { border-left-color: #0e7c86; background: #f2fafa; }
+.box.summary { border-left-color: var(--def); background: #f7f9fd; }
+
+/* ---------- exam pages ---------- */
+.box.problem { border-left-color: #c0504d; padding-bottom: .4rem; }
+.problem-head { margin: .2rem 0 .3rem; }
+.badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: .05rem .45rem; border-radius: 3px;
+         vertical-align: .1em; margin-left: .2rem; border: 1px solid; }
+.level-kolay { color: #2e7d32; border-color: #9ccc9f; }
+.level-orta { color: #a06000; border-color: #e5c27a; }
+.level-zor { color: #b3261e; border-color: #e7a19c; }
+.src-vize { color: #fff; background: #b3261e; border-color: #b3261e; }
+.src-hoca { color: #fff; background: #7a4fb4; border-color: #7a4fb4; }
+.src-tahmin { color: var(--muted); border-color: #ccc; }
+details.solution { margin: .5rem 0 .2rem; }
+details.solution > summary { cursor: pointer; color: var(--link); font-weight: 700; font-size: .92rem; width: max-content; }
+details.solution > .box-body { border-top: 1px dashed var(--line); margin-top: .4rem; padding-top: .2rem; }
+.sol-head { margin-bottom: .2rem; }
+
+/* ---------- home page ---------- */
+.home-title { font-size: 2.1rem; margin-bottom: .2rem; }
+.home-sub { color: var(--muted); margin-top: 0; }
+.button { display: inline-block; padding: .4rem .9rem; border: 1px solid var(--link); border-radius: 4px;
+          margin: .2rem .4rem .2rem 0; font-size: .9rem; }
+.button:hover { background: var(--link); color: #fff; text-decoration: none; }
+.home-toc { list-style: none; padding: 0; columns: 2; column-gap: 2rem; }
+.home-toc li { break-inside: avoid; padding: .2rem 0; }
+.home-toc a { display: flex; gap: .3rem; }
+.home-toc .secnum { flex: none; min-width: 1.6rem; color: var(--muted); }
+.exam-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.exam-panel { border: 1px solid var(--line); border-top: 4px solid #c0504d; border-radius: 3px; padding: .3rem 1rem .6rem; }
+.exam-panel h3 { margin: .7rem 0 .3rem; }
+.exam-topics { color: var(--muted); font-size: .88rem; }
+.exam-links { font-size: .9rem; }
+
+/* ---------- previous / next ---------- */
+.pager { display: flex; justify-content: space-between; gap: 1rem; max-width: 50rem; padding: 0 2rem 2rem; }
+.pager a { display: block; max-width: 48%; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); }
+.pager a:hover { border-color: var(--link); text-decoration: none; }
+.pager a span { display: block; font-size: .78rem; color: var(--muted); }
+.pager .next { text-align: right; margin-left: auto; }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 1000px) {
+  .sidebar { transform: translateX(-100%); transition: transform .2s; z-index: 20; box-shadow: 0 0 20px rgba(0,0,0,.15); }
+  body.nav-open .sidebar { transform: none; }
+  .page { margin-left: 0; }
+  .menu-button { display: inline-block; }
+}
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .topbar { padding: .5rem .8rem; gap: .6rem; }
+  .menu-button span, .crumbs { display: none; }
+  .topbar-links { margin-left: auto; }
+  .content { padding: 1rem .9rem 1.5rem; }
+  .pager { padding: 0 .9rem 1.5rem; }
+  .footer { padding: .8rem .9rem; }
+  .home-toc { columns: 1; }
+  .exam-panels { grid-template-columns: 1fr; }
+  .box { padding: .5rem .7rem; }
+  .tex-list > li { padding-left: max(var(--label), 1.6em); }
+  .math.display .katex { font-size: 1em; }   /* long formulas fit better on a phone */
+}
+
+/* ---------- printing: all solutions open, no navigation ---------- */
+@media print {
+  .sidebar, .topbar, .pager { display: none; }
+  .page { margin-left: 0; }
+  details.solution > summary { display: none; }
+  .box { break-inside: avoid; }
+}

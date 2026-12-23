@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. The Lie Bracket: Local Expression and φ-Related Vector Fields · Differentiable Manifolds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-en.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Differentiable Manifolds</span><span class="brand-sub">Lecture Notes</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Search the notes…" autocomplete="off"
+    data-root="../" data-empty="No results"><div id="search-results"></div></div>
+  <p class="toc-caption">Contents</p>
+  <ul class="toc"><li><a href="../en/01-topological-spaces-and-metric-spaces.html"><span class="secnum">1</span><span>Topological Spaces and Metric Spaces</span></a></li><li><a href="../en/02-topological-manifolds.html"><span class="secnum">2</span><span>Topological Manifolds</span></a></li><li><a href="../en/03-charts-and-atlases.html"><span class="secnum">3</span><span>Charts and Atlases</span></a></li><li><a href="../en/04-additional-notes-smooth-manifolds.html"><span class="secnum">4</span><span>Additional Notes: Smooth Manifolds</span></a></li><li><a href="../en/05-additional-notes-derivatives-on-the-lie-group-so.html"><span class="secnum">5</span><span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></span></a></li><li><a href="../en/06-differentiable-structure-on-a-manifold.html"><span class="secnum">6</span><span>Differentiable Structure on a Manifold</span></a></li><li><a href="../en/07-maps-between-manifolds-and-the-derivative-map.html"><span class="secnum">7</span><span>Maps between Manifolds and the Derivative Map</span></a></li><li><a href="../en/08-immersion-embedding-and-submersion.html"><span class="secnum">8</span><span>Immersion, Embedding and Submersion</span></a></li><li><a href="../en/09-tangent-vectors-and-the-tangent-space.html"><span class="secnum">9</span><span>Tangent Vectors and the Tangent Space</span></a></li><li><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html"><span class="secnum">10</span><span>Vector Fields, the Dual Space and 1-Forms</span></a></li><li><a href="../en/11-tensors.html"><span class="secnum">11</span><span>Tensors</span></a></li><li><a href="../en/12-the-lie-bracket-operator.html"><span class="secnum">12</span><span>The Lie Bracket Operator</span></a></li><li><a href="../en/13-review-notes-i.html"><span class="secnum">13</span><span>Review Notes (I)</span></a></li><li><a href="../en/14-differentiable-manifolds-summary.html"><span class="secnum">14</span><span>Differentiable Manifolds (Summary)</span></a></li><li class="current"><a href="../en/15-the-lie-bracket-local-expression-and-related-vec.html"><span class="secnum">15</span><span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</span></a></li><li><a href="../en/16-1-parameter-groups-of-transformations-and-the-li.html"><span class="secnum">16</span><span>1-Parameter Groups of Transformations and the Lie Derivative</span></a></li><li><a href="../en/17-review-notes-ii.html"><span class="secnum">17</span><span>Review Notes (II)</span></a></li><li><a href="../en/18-lie-derivative-affine-connection-torsion-and-cur.html"><span class="secnum">18</span><span>Lie Derivative, Affine Connection, Torsion and Curvature</span></a></li></ul>
+  <p class="toc-caption">Exam preparation</p>
+  <ul class="toc exams"><li><a href="../en/midterm.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../en/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> Lecture Notes <span class="sep">/</span> The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</div>
+    <div class="topbar-links"><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html" hreflang="tr">Türkçe</a>
+      <a href="../notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf">PDF</a></div>
+  </header>
+  <main class="content">
+<h1><span class="secnum">15</span> The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</h1>
+<p><span class="math">*</span> The following lemma gives the expression of the Lie bracket operator in local coordinates.</p>
+<div class="box theorem" id="lemma-15-1"><p><span class="box-head">Lemma 15.1</span>.  Let <span class="math">M</span> be an <span class="math">n</span>-dimensional manifold and <span class="math">X,Y</span> vector fields on an open set <span class="math">U</span> of <span class="math">M</span>. With the local coordinate system <span class="math">(x_1,x_2,\dots,x_n)</span> on <span class="math">U</span> and</p>
+<div class="math display">X=\sum_{i=1}^{n}u^i\pdd{x_i},\qquad Y=\sum_{j=1}^{n}v^j\pdd{x_j}</div>
+<p>we have</p>
+<div class="math display">\boxed{\,[X,Y]=\sum_{i=1}^{n}\sum_{j=1}^{n}\Big(u^j\,\pd{v^i}{x_j}-v^j\,\pd{u^i}{x_j}\Big)\pdd{x_i}\,}.</div></div>
+<div class="box added"><p><span class="box-head">[Added note]</span>  Why: if we expand <span class="math">[X,Y](f)=\sum_{i,j}u^j\pdd{x_j}\Big(v^i\pd f{x_i}\Big)-\sum_{i,j}v^j\pdd{x_j}\Big(u^i\pd f{x_i}\Big)</span>, the second-order derivatives cancel (because <span class="math">\frac{\partial^2f}{\partial x_j\partial x_i}</span> is symmetric) and the expression above remains.</p></div>
+<p><strong><span class="math">\phi</span>-related vector fields.</strong> Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds and <span class="math">\phi:M\to N</span> a differentiable map. If <span class="math">X\in\chi(M)</span> and <span class="math">\widetilde X\in\chi(N)</span> satisfy</p>
+<div class="math display">\phi_*(X)=\widetilde X\qquad\big(\text{that is, }\forall p\in M:\ \phi_*(X_p)=\widetilde X_{\phi(p)}\big) ,</div>
+<p>then <span class="math">X</span> and <span class="math">\widetilde X</span> are called <strong><span class="math">\phi</span>-related vector fields</strong>. The following lemma shows the relation between <span class="math">\phi</span>-related vector fields and the Lie bracket.</p>
+<div class="box theorem" id="lemma-15-2"><p><span class="box-head">Lemma 15.2</span>.  Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds, <span class="math">\phi:M\to N</span> a differentiable map, <span class="math">X,Y\in\chi(M)</span> and <span class="math">\widetilde X,\widetilde Y\in\chi(N)</span>. If <span class="math">X</span> and <span class="math">\widetilde X</span> are <span class="math">\phi</span>-related and <span class="math">Y</span> and <span class="math">\widetilde Y</span> are <span class="math">\phi</span>-related, then <span class="math">[X,Y]</span> and <span class="math">[\widetilde X,\widetilde Y]</span> are also <span class="math">\phi</span>-related.</p></div>
+<div class="box proof"><p><em class="box-head">Proof.</em>  Since <span class="math">X</span> and <span class="math">\widetilde X</span> are <span class="math">\phi</span>-related, for <span class="math">g\in\Cinf(N,\R)</span> (<span class="math">g:N\to\R</span>) the definition of the derivative map gives</p>
+<div class="math display">\widetilde X(g)\circ\phi=\phi_*(X)g=X(g\circ\phi)\qquad(*)</div>
+<p>(the same is true for <span class="math">Y</span>). Hence</p>
+<div class="math display">\begin{aligned}\big([\widetilde X,\widetilde Y]g\big)\circ\phi&amp;=\widetilde X\big(\widetilde Y(g)\big)\circ\phi-\widetilde Y\big(\widetilde X(g)\big)\circ\phi\\
+&amp;\overset{(*)}{=}X\big(\widetilde Y(g)\circ\phi\big)-Y\big(\widetilde X(g)\circ\phi\big)\\
+&amp;\overset{(*)}{=}X\big(Y(g\circ\phi)\big)-Y\big(X(g\circ\phi)\big)\\
+&amp;=(XY-YX)(g\circ\phi)=[X,Y](g\circ\phi)\\
+&amp;=\phi_*([X,Y])(g)\end{aligned}</div>
+<p>This is true for every <span class="math">g</span>, so <span class="math">[\widetilde X,\widetilde Y]</span> and <span class="math">[X,Y]</span> are <span class="math">\phi</span>-related. <span class="qed">∎</span></p></div>
+  </main>
+  <nav class="pager"><a class="prev" href="14-differentiable-manifolds-summary.html"><span>← Previous</span>Differentiable Manifolds (Summary)</a><a class="next" href="16-1-parameter-groups-of-transformations-and-the-li.html"><span>Next →</span>1-Parameter Groups of Transformations and the Lie Derivative</a></nav>
+  <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
+</div>
+</body>
+</html>
