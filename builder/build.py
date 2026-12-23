@@ -30,7 +30,7 @@ BUILDER = SITE / 'builder'
 ASSETS = SITE / 'assets'
 # Added to the links of the style and the scripts (?v=...): it changes when they change,
 # so browsers load the new files at once instead of an old copy from their cache.
-VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js'))).hexdigest()[:8]
+VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js', 'layers.js'))).hexdigest()[:8]
 FIGURES = ASSETS / 'figures'
 
 NOTES = {
@@ -50,6 +50,8 @@ TEXT = {
         'added': 'The green <span class="added-mark">[Added note]</span> parts were added by the compiler.',
         'download_en': 'Lecture notes (PDF, English)', 'download_tr': 'Ders notları (PDF, Türkçe)',
         'intro': 'MAT5109 · Yıldız Technical University, Mathematics · Fall 2026',
+        'layers': 'One surface in seven layers',
+        'layers_intro': 'Choose a layer to see what each part of the course adds to the same surface. Drag the picture to turn it.',
         'open': 'Open', 'exam_intro': {'midterm': 'Topic summaries, the question types of the midterm and predicted questions with step-by-step solutions.',
                        'final': 'Topic summaries, the questions flagged by the professor and predicted questions with step-by-step solutions.'},
     },
@@ -62,6 +64,8 @@ TEXT = {
         'added': 'Yeşil <span class="added-mark">[Ek açıklama]</span> kısımlarını derleyen eklemiştir.',
         'download_en': 'Lecture notes (PDF, English)', 'download_tr': 'Ders notları (PDF, Türkçe)',
         'intro': 'MAT5109 · Yıldız Teknik Üniversitesi, Matematik · 2026 Güz',
+        'layers': 'Aynı yüzeyde yedi katman',
+        'layers_intro': 'Dersin her kısmının aynı yüzeye ne eklediğini görmek için bir katman seçin. Resmi sürükleyerek döndürebilirsiniz.',
         'open': 'Aç', 'exam_intro': {'midterm': 'Konu özetleri, vizede çıkan soru tipleri ve adım adım çözümlü tahmini sorular.',
                        'final': 'Konu özetleri, hocanın işaret ettiği sorular ve adım adım çözümlü tahmini sorular.'},
     },
@@ -256,9 +260,10 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
 </nav>'''
 
 
-def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None):
+def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None, layers=False):
     t = TEXT[lang]
     crumb_html = ' <span class="sep">/</span> '.join(crumbs)
+    layers_script = f'\n<script defer src="{root}assets/layers.js?v={VERSION}"></script>' if layers else ''
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -271,7 +276,7 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None)
 <script defer src="{root}assets/katex/katex.min.js"></script>
 <script defer src="{root}assets/search-{lang}.js?v={VERSION}"></script>
 <script defer src="{root}assets/site.js?v={VERSION}"></script>
-<script defer src="{root}assets/torus.js?v={VERSION}"></script>
+<script defer src="{root}assets/torus.js?v={VERSION}"></script>{layers_script}
 </head>
 <body>
 {side}
@@ -305,6 +310,10 @@ def home_body(lang, root, notes, exam_info):
     folder = f'{root}{lang}/'
     rows = ''.join(f'<li><a href="{folder}{p["file"]}"><span class="secnum">{p["number"]}</span><span>{p["title"]}</span></a></li>'
                    for p in notes)
+    # pages opened by the seven layers of the figure: point set, topology, charts, tangent plane,
+    # vector field, flow, parallel transport
+    by_number = {int(p['number']): f'{folder}{p["file"]}' for p in notes}
+    layer_links = json.dumps([by_number[n] for n in (1, 1, 3, 9, 10, 16, 18)])
     panels = []
     for e in EXAM_PAGES:
         info = exam_info[e['key']]
@@ -326,6 +335,9 @@ def home_body(lang, root, notes, exam_info):
 </div>
 <div class="hero-art" aria-hidden="true"></div>
 </section>
+<h2>{t["layers"]}</h2>
+<p>{t["layers_intro"]}</p>
+<div class="demo" data-demo="whole" data-links='{layer_links}'></div>
 <h2>{t["contents"]}</h2>
 <ol class="home-toc">{rows}</ol>
 <h2 id="exams">{t["exams"]}</h2>
@@ -410,7 +422,7 @@ def main():
         root = '' if lang == 'en' else '../'
         home = frame(lang, root, f'{t["course"]} · {t["notes"]}', [t['home']],
                      home_body(lang, root, notes, EXAM_TOPICS[lang]), sidebar(lang, root, notes, None, []),
-                     'tr/index.html' if lang == 'en' else '../index.html')
+                     'tr/index.html' if lang == 'en' else '../index.html', layers=True)
         (SITE / ('index.html' if lang == 'en' else 'tr/index.html')).write_text(home)
         (ASSETS / f'search-{lang}.js').write_text(search_index(lang, search))
 
@@ -422,7 +434,7 @@ def main():
     for f in FIGURES.glob('*.svg'):
         if f.name not in used:
             f.unlink()
-    for name in ('style.css', 'site.js', 'torus.js'):
+    for name in ('style.css', 'site.js', 'torus.js', 'layers.js'):
         shutil.copyfile(BUILDER / name, ASSETS / name)
     print('pages:', len(built['en'][0]), 'sections per language, figures:', len(used))
     if unknown:

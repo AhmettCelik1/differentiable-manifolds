@@ -18,7 +18,7 @@ Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web site
 | `index.html`, `en/`, `tr/` | The pages: one page per section of the notes, and the exam pages (`en/midterm.html`, `en/final.html`, `tr/vize.html`, `tr/final.html`). |
 | `assets/` | Style, script, search index, KaTeX, fonts and the figures (`assets/figures/*.svg`). |
 | `notes/` | The PDFs: lecture notes and the two exam preparation booklets. |
-| `builder/` | The program that writes the pages from the LaTeX sources. |
+| `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). |
 | `archive/interactive-textbook/` | The old interactive textbook, kept for later. It is not linked from the site. |
 
 The pages are generated, so do not edit them by hand. The LaTeX sources live outside this repository, in the course folder (`lecture_notes/digital_notebook/` and `exam_preparation/review_pages/`).
