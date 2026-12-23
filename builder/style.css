@@ -136,7 +136,7 @@ details.solution > .box-body { border-top: 1px dashed var(--line); margin-top: .
 .hero-art::before { content: ""; position: absolute; inset: 6% 4%; z-index: -1; border-radius: 50%;
                     background: linear-gradient(120deg, #9558b2, #4063d8); filter: blur(50px); opacity: .28; }
 .hero-art svg { display: block; width: 100%; max-width: 420px; height: auto; margin: auto; }
-.hero-art canvas { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+.hero-art canvas { position: absolute; }
 .home-title { font-size: 2.1rem; margin-bottom: .2rem; }
 .home-sub { color: var(--muted); margin-top: 0; }
 .button { display: inline-block; padding: .4rem .9rem; border: 1px solid var(--link); border-radius: 4px;

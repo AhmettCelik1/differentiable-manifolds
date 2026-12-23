@@ -58,6 +58,9 @@
   function flow(host) {
     host.innerHTML = torusSvg(false, WIDE_BOX) + '<canvas aria-hidden="true"></canvas>';
     var canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d'), box = WIDE_BOX;
+    // the canvas lies exactly on the picture; set here so it also holds with an old style sheet
+    host.style.position = 'relative';
+    canvas.style.position = 'absolute';
     var bend = function (c, u) { return c + 0.35 * Math.sin(2 * u); };   // the integral curves v = c + 0.35 sin(2u)
     var field = function (u, v) {                                          // unit vector in the direction of X
       var t = tangents(u, v);
@@ -81,7 +84,9 @@
       var w = host.querySelector('svg').getBoundingClientRect().width, k = Math.min(window.devicePixelRatio || 1, 2), h = w * box[3] / box[2];
       if (!w) return;
       if (canvas.width !== Math.round(w * k)) { canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); }
+      var pic = host.querySelector('svg').getBoundingClientRect(), frame = host.getBoundingClientRect();
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      canvas.style.left = (pic.left - frame.left) + 'px'; canvas.style.top = (pic.top - frame.top) + 'px';
       ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); scale = w / box[2];
       // the vector field: arrows fade out where the surface turns away from us
       for (var j = 0; j < 9; j++) for (var i = 0; i < 13; i++) {
@@ -122,7 +127,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var logo = torusSvg(true, LOGO_BOX);
     var slot = document.querySelector('.brand-logo');
-    if (slot) slot.innerHTML = logo;
+    if (slot) { slot.innerHTML = logo; slot.firstChild.style.width = '92px'; slot.firstChild.style.height = 'auto'; }
     var icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = 'data:image/svg+xml,' + encodeURIComponent(logo);
     var hero = document.querySelector('.hero-art');

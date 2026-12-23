@@ -28,6 +28,9 @@ SITE = Path(__file__).resolve().parents[1]
 PROJECT = SITE.parent
 BUILDER = SITE / 'builder'
 ASSETS = SITE / 'assets'
+# Added to the links of the style and the scripts (?v=...): it changes when they change,
+# so browsers load the new files at once instead of an old copy from their cache.
+VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js'))).hexdigest()[:8]
 FIGURES = ASSETS / 'figures'
 
 NOTES = {
@@ -264,11 +267,11 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None)
 <title>{html.escape(title)}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{root}assets/katex/katex.min.css">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={VERSION}">
 <script defer src="{root}assets/katex/katex.min.js"></script>
-<script defer src="{root}assets/search-{lang}.js"></script>
-<script defer src="{root}assets/site.js"></script>
-<script defer src="{root}assets/torus.js"></script>
+<script defer src="{root}assets/search-{lang}.js?v={VERSION}"></script>
+<script defer src="{root}assets/site.js?v={VERSION}"></script>
+<script defer src="{root}assets/torus.js?v={VERSION}"></script>
 </head>
 <body>
 {side}
