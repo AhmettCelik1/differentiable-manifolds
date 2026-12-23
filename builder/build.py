@@ -291,6 +291,8 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>/* theme before the first paint: the saved choice, else the setting of the computer */
+try {{ var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }} catch (e) {{}}</script>
 <link rel="stylesheet" href="{root}assets/katex/katex.min.css">
 <link rel="stylesheet" href="{root}assets/style.css?v={VERSION}">
 <script defer src="{root}assets/katex/katex.min.js"></script>
@@ -306,6 +308,7 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None,
     <div class="crumbs">{crumb_html}</div>
     <div class="topbar-links">{downloads}
       <a class="github" href="https://github.com/AhmettCelik1/differentiable-manifolds" target="_blank" rel="noopener" title="GitHub">{GITHUB_ICON}<span class="word">GitHub</span></a>
+      <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages">{switch}</div></div>
   </header>
   <main class="content">

@@ -1,4 +1,5 @@
-// site.js  --  draws the formulas (KaTeX), opens the menu on small screens and searches the notes.
+// site.js  --  draws the formulas (KaTeX), opens the menu on small screens, searches the notes
+// and switches between the light and the dark theme.
 (function () {
   'use strict';
 
@@ -79,9 +80,36 @@
     });
   }
 
+  // light / dark theme; the choice is kept in the browser (same key as the first version of the site)
+  var ICONS = {
+    moon: 'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
+    sun: 'M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0'
+  };
+  function theme() {
+    var button = document.getElementById('theme');
+    if (!button) return;
+    var tr = document.documentElement.lang === 'tr';
+    function show() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" '
+        + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICONS[dark ? 'sun' : 'moon'] + '"/></svg>';
+      button.title = dark ? (tr ? 'Açık temaya geç' : 'Use light mode') : (tr ? 'Koyu temaya geç' : 'Use dark mode');
+      button.setAttribute('aria-label', button.title);
+    }
+    show();
+    button.addEventListener('click', function () {
+      var dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      try { localStorage.setItem('dm-theme', dark ? 'dark' : 'light'); } catch (e) { /* private browsing */ }
+      show();
+      document.dispatchEvent(new Event('themechange'));      // the seven-layer figure reads its colours again
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     drawMath();
     menu();
     search();
+    theme();
   });
 })();

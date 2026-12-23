@@ -704,6 +704,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!hosts.length || !window.katex) return;
   readColors();
   hosts.forEach(h => live.push(new Demo(h, DEMOS.whole)));
+  document.addEventListener('themechange', () => { readColors(); live.forEach(d => { d.dirty = true; }); });
   let last = performance.now();
   const tick = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; live.forEach(d => d.frame(dt)); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
