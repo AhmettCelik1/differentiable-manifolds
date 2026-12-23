@@ -44,7 +44,7 @@ TEXT = {
     'en': {
         'course': 'Differentiable Manifolds', 'notes': 'Lecture Notes', 'home': 'Home',
         'search': 'Search the notes…', 'contents': 'Contents', 'exams': 'Exam preparation',
-        'other': 'Türkçe', 'pdf': 'PDF', 'prev': 'Previous', 'next': 'Next', 'menu': 'Menu',
+        'notes_short': 'Lecture Notes', 'prev': 'Previous', 'next': 'Next', 'menu': 'Menu',
         'no_results': 'No results',
         'credit': 'Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.',
         'added': 'The green <span class="added-mark">[Added note]</span> parts were added by the compiler.',
@@ -58,7 +58,7 @@ TEXT = {
     'tr': {
         'course': 'Diferansiyellenebilir Manifoldlar', 'notes': 'Ders Notları', 'home': 'Ana sayfa',
         'search': 'Notlarda ara…', 'contents': 'İçindekiler', 'exams': 'Sınav hazırlık',
-        'other': 'English', 'pdf': 'PDF', 'prev': 'Önceki', 'next': 'Sonraki', 'menu': 'Menü',
+        'notes_short': 'Ders Notları', 'prev': 'Önceki', 'next': 'Sonraki', 'menu': 'Menü',
         'no_results': 'Sonuç yok',
         'credit': 'Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA\'nın ders notlarından, izniyle derlenmiştir.',
         'added': 'Yeşil <span class="added-mark">[Ek açıklama]</span> kısımlarını derleyen eklemiştir.',
@@ -74,16 +74,24 @@ TEXT = {
 # The two exam panels: same titles in both languages, as asked
 EXAM_PAGES = [
     {'key': 'midterm', 'file': {'en': 'midterm.html', 'tr': 'vize.html'},
-     'title': 'Vize 1 Hazırlık | Midterm Exam Preparation',
+     'title': 'Vize 1 Hazırlık | Midterm Exam Preparation', 'short': {'en': 'Midterm Preparation', 'tr': 'Vize 1 Hazırlık'},
      'pdf': {'en': 'notes/midterm-exam-preparation/Midterm_Exam_Preparation.pdf',
              'tr': 'notes/midterm-exam-preparation/Vize1_Hazirlik.pdf'}},
     {'key': 'final', 'file': {'en': 'final.html', 'tr': 'final.html'},
-     'title': 'Final Hazırlık | Final Exam Preparation',
+     'title': 'Final Hazırlık | Final Exam Preparation', 'short': {'en': 'Final Preparation', 'tr': 'Final Hazırlık'},
      'pdf': {'en': 'notes/final-exam-preparation/Final_Exam_Preparation.pdf',
              'tr': 'notes/final-exam-preparation/Final_Hazirlik.pdf'}},
 ]
 
 CURRENT = ' class="current"'
+DOWNLOAD_ICON = ('<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" '
+                 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg>')
+GITHUB_ICON = ('<svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 '
+               '2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52'
+               '-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15'
+               '-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12'
+               '.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 '
+               '16 8c0-4.42-3.58-8-8-8z"/></svg>')
 TURKISH_ASCII = str.maketrans('çğıöşüÇĞİÖŞÜ', 'cgiosuCGIOSU')
 
 
@@ -261,7 +269,19 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
 
 
 def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None, layers=False):
+    """pdf: the two PDFs of this page and their name, e.g. ({'en': ..., 'tr': ...}, 'Final Hazırlık');
+    by default the lecture notes."""
     t = TEXT[lang]
+    files, name = pdf or (PDF, t['notes_short'])
+    # top bar as in the first version of the site: two download links, GitHub, EN | TR
+    downloads = ''.join(
+        f'<a class="pdf" href="{root}{files[k]}" download title="{name} · {k.upper()} (PDF)">{DOWNLOAD_ICON}'
+        f'<span class="long">{name} · {k.upper()}</span><span class="short">PDF {k.upper()}</span></a>'
+        for k in ('en', 'tr'))
+    switch = ''
+    for k, word in (('en', 'English'), ('tr', 'Türkçe')):
+        here = ' aria-current="page"' if k == lang else ''
+        switch += f'<a href="{"#" if k == lang else other_href}" hreflang="{k}" lang="{k}" title="{word}"{here}>{k.upper()}</a>'
     crumb_html = ' <span class="sep">/</span> '.join(crumbs)
     layers_script = f'\n<script defer src="{root}assets/layers.js?v={VERSION}"></script>' if layers else ''
     return f'''<!DOCTYPE html>
@@ -284,8 +304,9 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None,
   <header class="topbar">
     <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>{t["menu"]}</span></button>
     <div class="crumbs">{crumb_html}</div>
-    <div class="topbar-links"><a href="{other_href}" hreflang="{"tr" if lang == "en" else "en"}">{t["other"]}</a>
-      <a href="{root}{pdf or PDF[lang]}">{t["pdf"]}</a></div>
+    <div class="topbar-links">{downloads}
+      <a class="github" href="https://github.com/AhmettCelik1/differentiable-manifolds" target="_blank" rel="noopener" title="GitHub">{GITHUB_ICON}<span class="word">GitHub</span></a>
+      <div class="languages">{switch}</div></div>
   </header>
   <main class="content">
 {body}
@@ -415,7 +436,7 @@ def main():
             crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title']]
             page = frame(lang, '../', f'{e["title"]} · {t["course"]}', crumbs, content,
                          sidebar(lang, '../', notes, None, headings, e['key']),
-                         f'../{other}/{e["file"][other]}', pdf=e['pdf'][lang])
+                         f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))
             (SITE / lang / e['file'][lang]).write_text(page)
             search.append((e['title'], f'{lang}/{e["file"][lang]}', body))
         # home page: English at the top of the site, Turkish in tr/
