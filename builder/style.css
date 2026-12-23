@@ -15,12 +15,10 @@
   --bg: #fff; --main: #2e63b8; --on-main: #fff; --result: #e9f0fb;
   --sea: #a9c8f0; --deep: #24508f; --land: #ffd28a;
   --blue: #165ec4; --orange: #be5007; --magenta: #be205a; --green: #1b7f4b; --violet: #8a46a8;
-  /* light tints of boxes, badges and lines */
+  /* light tints of boxes and lines */
   --topbar-bg: rgba(255,255,255,.96); --sep: #aaa; --soft: #eee; --hover: #e9e9e9; --hover-blue: #eef3fb; --rule: #777;
   --def-bg: #f7f9fd; --thm-bg: #faf8fd; --added-bg: #f3f9f3; --added-ink: #1f5a23; --sol-line: #e2e2e2;
   --tip: #0e7c86; --tip-bg: #f2fafa; --problem: #c0504d;
-  --kolay: #2e7d32; --kolay-line: #9ccc9f; --orta: #a06000; --orta-line: #e5c27a; --zor: #b3261e; --zor-line: #e7a19c;
-  --vize: #b3261e; --hoca: #7a4fb4; --tahmin-line: #ccc; --badge-ink: #fff;
 }
 /* dark theme: the moon button in the top bar (colours as in the first version of the site) */
 :root[data-theme=dark] {
@@ -33,8 +31,6 @@
   --topbar-bg: rgba(31,36,36,.96); --sep: #7d8a8a; --soft: #3a4444; --hover: #323b3b; --hover-blue: #2c3a4d; --rule: #9aa6a6;
   --def-bg: #232c35; --thm-bg: #2a2633; --added-bg: #22302a; --added-ink: #b9e8c8; --sol-line: #4a5656;
   --tip: #5cc6cf; --tip-bg: #1f3233; --problem: #ff8a80;
-  --kolay: #74dba2; --kolay-line: #3d6b4f; --orta: #ffc061; --orta-line: #6b5a32; --zor: #ff8a80; --zor-line: #7a3f3a;
-  --vize: #c4453c; --hoca: #8a5cc4; --tahmin-line: #5a6666; --badge-ink: #fff;
 }
 /* the TikZ figures are black lines on a transparent ground: turn them light in the dark theme */
 :root[data-theme=dark] img.figure { filter: invert(1) hue-rotate(180deg); }
@@ -147,21 +143,27 @@ img.figure { max-width: 100%; height: auto; vertical-align: middle; margin: .3re
 .box.tip { border-left-color: var(--tip); background: var(--tip-bg); }
 .box.summary { border-left-color: var(--def); background: var(--def-bg); }
 
-/* ---------- exam pages ---------- */
+/* ---------- exercise pages ---------- */
 .box.problem { border-left-color: var(--problem); padding-bottom: .4rem; }
 .problem-head { margin: .2rem 0 .3rem; }
-.badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: .05rem .45rem; border-radius: 3px;
-         vertical-align: .1em; margin-left: .2rem; border: 1px solid; }
-.level-kolay { color: var(--kolay); border-color: var(--kolay-line); }
-.level-orta { color: var(--orta); border-color: var(--orta-line); }
-.level-zor { color: var(--zor); border-color: var(--zor-line); }
-.src-vize { color: var(--badge-ink); background: var(--vize); border-color: var(--vize); }
-.src-hoca { color: var(--badge-ink); background: var(--hoca); border-color: var(--hoca); }
-.src-tahmin { color: var(--muted); border-color: var(--tahmin-line); }
+.level { float: right; margin-left: .6rem; color: var(--muted); font-size: .8rem; font-weight: 400; }
 details.solution { margin: .5rem 0 .2rem; }
 details.solution > summary { cursor: pointer; color: var(--link); font-weight: 700; font-size: .92rem; width: max-content; }
 details.solution > .box-body { border-top: 1px dashed var(--line); margin-top: .4rem; padding-top: .2rem; }
 .sol-head { margin-bottom: .2rem; }
+
+/* ---------- project page: pictures, animations, key results ---------- */
+figure.picture { margin: 1.2rem 0; text-align: center; }
+figure.picture img { max-width: 100%; height: auto; }
+figure.picture figcaption { margin-top: .3rem; color: var(--muted); font-size: .88rem; }
+figure.picture.animation img { border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+:root[data-theme=dark] figure.picture img { filter: invert(1) hue-rotate(180deg); }
+.box.result { border-left-color: var(--main); background: var(--result); }
+/* looping animations of the notes (builder/figures.js); a click pauses them */
+figure.anim { margin: 1.4rem 0; }
+figure.anim canvas { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px;
+                     background: var(--bg); cursor: pointer; }
+figure.anim figcaption { margin-top: .35rem; color: var(--muted); font-size: .88rem; text-align: center; }
 
 /* ---------- home page ---------- */
 .brand-logo { display: block; width: 92px; height: 80px; margin-bottom: .4rem; }
@@ -271,3 +273,4 @@ body:has(.demo.expanded) { overflow: hidden; }
   details.solution > summary { display: none; }
   .box { break-inside: avoid; }
 }
+.exam-panel.project { border-top-color: var(--main); }

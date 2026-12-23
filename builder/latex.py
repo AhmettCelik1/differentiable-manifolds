@@ -17,13 +17,11 @@ WORDS = {
            'nott': 'Not', 'soru': 'Soru', 'cozum': 'Çözüm', 'proof': 'İspat', 'ek': 'Ek açıklama',
            'section': 'Bölüm', 'problem': 'Soru', 'solution': 'Çözüm', 'ipucu': 'İpucu', 'ozet': 'Özet',
            'kolay': 'Kolay', 'orta': 'Orta', 'zor': 'Zor',
-           'vize': 'Vizede çıkan soru tipi', 'hoca': 'Hocanın işaret ettiği soru', 'tahmin': 'Tahmini soru',
            'show': 'Çözümü göster'},
     'en': {'tanim': 'Definition', 'lemma': 'Lemma', 'teorem': 'Theorem', 'onerme': 'Proposition', 'ornek': 'Example',
            'nott': 'Remark', 'soru': 'Question', 'cozum': 'Solution', 'proof': 'Proof', 'ek': 'Added note',
            'section': 'Section', 'problem': 'Question', 'solution': 'Solution', 'ipucu': 'Tip', 'ozet': 'Summary',
            'kolay': 'Easy', 'orta': 'Medium', 'zor': 'Hard',
-           'vize': 'Midterm question type', 'hoca': 'Flagged by the professor', 'tahmin': 'Predicted question',
            'show': 'Show the solution'},
 }
 
@@ -35,7 +33,7 @@ MATH_ENVS = ['align*', 'align', 'equation*', 'equation', 'gather*']
 IGNORED = {'small', 'scriptsize', 'footnotesize', 'large', 'Large', 'normalsize', 'bfseries', 'itshape',
            'centering', 'noindent', 'medskip', 'smallskip', 'bigskip', 'newpage', 'clearpage', 'nobreak',
            'linebreak', 'allowbreak', 'raggedright', 'normalfont', 'upshape', 'mdseries'}
-IGNORED_WITH_ARG = {'vspace', 'vspace*', 'color', 'hspace*', 'phantomsection', 'addcontentsline'}
+IGNORED_WITH_ARG = {'vspace', 'vspace*', 'color', 'hspace*', 'phantomsection', 'addcontentsline', 'pagetitle'}
 SYMBOLS = {'yildiz': '<span class="star">⊛</span>\u00a0', 'textbullet': '•', 'checkmark': '✓', 'S': '§',
            'quad': '\u2003', 'qquad': '\u2003\u2003', 'ldots': '…', 'dots': '…', 'LaTeX': 'LaTeX',
            'hfill': '<span class="hfill"></span>', 'ss': 'ß', 'textendash': '–', 'textemdash': '—'}
@@ -141,6 +139,8 @@ class Converter:
         self.env_stack = []                # [kind, number, anchor] of the open numbered boxes
         self.list_depth = {'itemize': 0, 'enumerate': 0}
         self.headings = []                 # (anchor, html) of the subsections of the page
+        self.sub_tag = 'h2'                 # \subsection: h2 in the notes, h3 below the h2 sections of a single page
+        self.images = []                   # \\image{name}: picture files (build.py puts their address in)
 
     # ------------------------------------------------------------------ cutting out
     def cut_figures(self, text):
@@ -370,6 +370,22 @@ class Converter:
         if name == 'FIG':
             arg, i = self.argument(text, i)
             return False, '\x05FIG%s\x06' % arg, i
+        if name == 'image':                         # \image[caption]{file}: a picture or an animation
+            caption, i = self.optional(text, i)
+            arg, i = self.argument(text, i)
+            self.images.append(arg.strip())
+            css = ' animation' if arg.strip().endswith('.gif') else ''
+            cap = f'<figcaption>{self.inline(caption)}</figcaption>' if caption else ''
+            return True, [('block', f'<figure class="picture{css}">\x0eIMG{len(self.images) - 1}\x0f{cap}</figure>')], i
+        if name == 'animasyon':                     # \animasyon[caption]{name}: an animation of figures.js
+            caption, i = self.optional(text, i)    # (the command is empty in the PDF of the notes)
+            arg, i = self.argument(text, i)
+            if caption and caption.startswith('{') and caption.endswith('}'):
+                caption = caption[1:-1]             # [{...}]: braces keep a ] of the caption from LaTeX
+            cap = f'<figcaption>{self.inline(caption)}</figcaption>' if caption else ''
+            word = 'Animasyon' if self.lang == 'tr' else 'Animation'
+            return True, [('block', f'<figure class="anim" data-anim="{html.escape(arg.strip())}">'
+                                    f'<canvas role="img" aria-label="{word}"></canvas>{cap}</figure>')], i
         if name == 'label':
             arg, i = self.argument(text, i)
             return False, self.label(arg), i
@@ -412,7 +428,7 @@ class Converter:
             label = ''
         inner = self.inline(title)
         self.headings.append((anchor, label + inner))
-        tag = 'h2' if name.startswith('subsection') else 'h1'
+        tag = self.sub_tag if name.startswith('subsection') else 'h1'
         return ('block', f'<{tag} id="{anchor}">{label}{inner}</{tag}>')
 
     def label(self, key):
@@ -434,6 +450,12 @@ class Converter:
             return [('block', '<div class="center">' + self.blocks(body) + '</div>')]
         if env == 'tabular':
             return [('block', self.table(body))]
+        if env == 'sekil':                          # \begin{sekil}[caption] TikZ \end{sekil}
+            caption, k = self.optional(body, 0)
+            cap = f'<figcaption>{self.inline(caption)}</figcaption>' if caption else ''
+            return [('block', '<figure class="picture">' + self.inline(body[k:]) + cap + '</figure>')]
+        if env == 'sonuc':                          # the key result of a step, without a heading
+            return [('block', '<div class="box result">' + self.blocks(body) + '</div>')]
         if env == 'quote':
             return [('block', '<div class="quote">' + self.blocks(body) + '</div>')]
         self.unknown.add('env:' + env)
@@ -443,11 +465,10 @@ class Converter:
         words = self.words
         title, body_start = self.optional(body, 0)
         extra = []
-        if env == 'problem':                    # \begin{problem}{level}{source}[title]
+        if env == 'problem':                    # \begin{problem}{level}[title]
             level, k = self.argument(body, 0)
-            source, k = self.argument(body, k)
             title, body_start = self.optional(body, k)
-            extra = [level.strip(), source.strip()]
+            extra = [level.strip()]
         body = body[body_start:]
         if env in NUMBERED:
             self.counter += 1
@@ -477,11 +498,10 @@ class Converter:
         if env == 'ek':
             head_html = f'<span class="box-head">[{head}]</span>'
         if env == 'problem':
-            level, source = extra
+            level = extra[0]
             head_html = (f'<span class="box-head">{head}</span>'
                          + (f' <span class="box-title">{self.inline(title)}</span>' if title else '')
-                         + f' <span class="badge level-{level}">{words[level]}</span>'
-                         + f' <span class="badge src-{source}">{words[source]}</span>')
+                         + f' <span class="level level-{level}">{words[level]}</span>')
             return (f'<div class="box problem" id="{anchor}"><div class="problem-head">{head_html}</div>'
                     f'{self.paragraphs(parts)}</div>')
         if env == 'proof':
@@ -540,8 +560,20 @@ class Converter:
             if not row:
                 continue
             cells = split_top(row, '&')
-            tds = ''.join(f'<td style="text-align:{align[j] if j < len(align) else "left"}">'
-                          f'{self.inline(c.strip())}</td>' for j, c in enumerate(cells))
+            tds, column = '', 0
+            for c in cells:
+                c, span = c.strip(), 1
+                if c.startswith('\\multicolumn'):          # \multicolumn{n}{c}{text}
+                    n, k = self.argument(c, len('\\multicolumn'))
+                    side, k = self.argument(c, k)
+                    c, _ = self.argument(c, k)
+                    span = int(n)
+                    style = {'l': 'left', 'r': 'right'}.get(side.strip('|'), 'center')
+                else:
+                    style = align[column] if column < len(align) else 'left'
+                attr = f' colspan="{span}"' if span > 1 else ''
+                tds += f'<td{attr} style="text-align:{style}">{self.inline(c)}</td>'
+                column += span
             row_class = ' class="line-above"' if line_above else ''
             rows_html.append(f'<tr{row_class}>{tds}</tr>')
             line_above = False

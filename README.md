@@ -1,27 +1,28 @@
 # MAT5109 — Differentiable Manifolds / Diferansiyellenebilir Manifoldlar
 
-Lecture notes for differentiable manifolds as a website, in English and Turkish, with two exam preparation pages.
+Lecture notes for differentiable manifolds as a website, in English and Turkish, with two exercise pages and the course project.
 
-Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web sitesi olarak; iki sınav hazırlık sayfası ile birlikte.
+Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web sitesi olarak; iki alıştırma sayfası ve ders projesi ile birlikte.
 
 | | English | Türkçe |
 |---|---|---|
 | Website · Web sitesi | [Open](https://ahmettcelik1.github.io/differentiable-manifolds/) | [Aç](https://ahmettcelik1.github.io/differentiable-manifolds/tr/index.html) |
 | Lecture notes · Ders notları (PDF) | [PDF](notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf) | [PDF](notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf) |
-| Midterm exam preparation · Vize 1 hazırlık | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/midterm.html) · [PDF](notes/midterm-exam-preparation/Midterm_Exam_Preparation.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/vize.html) · [PDF](notes/midterm-exam-preparation/Vize1_Hazirlik.pdf) |
-| Final exam preparation · Final hazırlık | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/final.html) · [PDF](notes/final-exam-preparation/Final_Exam_Preparation.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/final.html) · [PDF](notes/final-exam-preparation/Final_Hazirlik.pdf) |
+| Midterm exercises · Vize alıştırmaları | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/midterm.html) · [PDF](notes/midterm-exercises/Midterm_Exercises.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/vize.html) · [PDF](notes/midterm-exercises/Vize_Alistirmalari.pdf) |
+| Final exercises · Final alıştırmaları | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/final.html) · [PDF](notes/final-exercises/Final_Exercises.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/final.html) · [PDF](notes/final-exercises/Final_Alistirmalari.pdf) |
+| Course project · Ders projesi | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/project.html) · [Slides](notes/course-project/Course_Project_Slides.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/proje.html) · [Sunum](notes/course-project/Ders_Projesi_Sunum.pdf) |
 
 ## Folders
 
 | Folder | Content |
 |---|---|
-| `index.html`, `en/`, `tr/` | The pages: one page per section of the notes, and the exam pages (`en/midterm.html`, `en/final.html`, `tr/vize.html`, `tr/final.html`). |
-| `assets/` | Style, script, search index, KaTeX, fonts and the figures (`assets/figures/*.svg`). |
-| `notes/` | The PDFs: lecture notes and the two exam preparation booklets. |
-| `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). |
+| `index.html`, `en/`, `tr/` | The pages: one page per section of the notes, the exercise pages (`en/midterm.html`, `en/final.html`, `tr/vize.html`, `tr/final.html`) and the project page (`en/project.html`, `tr/proje.html`). |
+| `assets/` | Style, script, search index, KaTeX, fonts the figures (`assets/figures/*.svg`) and the images and GIFs of the project page (`assets/project/`). |
+| `notes/` | The PDFs: lecture notes, the two exercise booklets and the project slides, each in both languages. |
+| `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). `figures.js` draws the five small looping animations of the notes (marked `\animasyon[caption]{name}` in the LaTeX; empty in the PDF). |
 | `archive/interactive-textbook/` | The old interactive textbook, kept for later. It is not linked from the site. |
 
-The pages are generated, so do not edit them by hand. The LaTeX sources live outside this repository, in the course folder (`lecture_notes/digital_notebook/` and `exam_preparation/review_pages/`).
+The pages are generated, so do not edit them by hand. The LaTeX sources live outside this repository, in the course folder (`lecture_notes/digital_notebook/`, `exam_preparation/review_pages/` and `course_project/web/`).
 
 ## Building
 

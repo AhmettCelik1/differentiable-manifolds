@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=a252d22b">
+<link rel="stylesheet" href="../assets/style.css?v=b2a69962">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=a252d22b"></script>
-<script defer src="../assets/site.js?v=a252d22b"></script>
-<script defer src="../assets/torus.js?v=a252d22b"></script>
+<script defer src="../assets/search-tr.js?v=b2a69962"></script>
+<script defer src="../assets/site.js?v=b2a69962"></script>
+<script defer src="../assets/torus.js?v=b2a69962"></script>
+<script defer src="../assets/figures.js?v=b2a69962"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -22,8 +23,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
     data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
   <p class="toc-caption">İçindekiler</p>
   <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li class="current"><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html"><span class="secnum">4</span><span>Ek Notlar: Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span class="secnum">5</span><span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/13-tekrar-notlari-i.html"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
-  <p class="toc-caption">Sınav hazırlık</p>
-  <ul class="toc exams"><li><a href="../tr/vize.html">Vize 1 Hazırlık | Midterm Exam Preparation</a></li><li><a href="../tr/final.html">Final Hazırlık | Final Exam Preparation</a></li></ul>
+  <p class="toc-caption">Alıştırmalar ve proje</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize Alıştırmaları — Midterm Exercises</a></li><li><a href="../tr/final.html">Final Alıştırmaları — Final Exercises</a></li><li><a href="../tr/proje.html">Ders Projesi — Course Project</a></li></ul>
 </nav>
 <div class="page">
   <header class="topbar">
@@ -40,6 +41,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p><strong>Örnek: çember.</strong> Her <span class="math">x</span> noktasının çevresinde çemberin küçük bir yayı <span class="math">\cong(\,\cdot\!\longleftrightarrow\!\cdot\,)\subseteq\R^1</span> dir. O hâlde çember 1-boyutlu bir manifolddur (<strong>1-manifold</strong>). Çember <em>yerel olarak</em> <span class="math">\simeq\R</span> dir, fakat <em>bütün olarak</em> (global) <span class="math">S^1\not\cong\R</span> dir.</p>
 <p><strong>Örnek: sekiz eğrisi.</strong> Sekiz eğrisi kesişim noktasının çevresinde <span class="math">\times</span> gibi görünür ve <span class="math">\times\not\cong\R</span> dir. Bu noktada yerel olarak Öklidyen olmadığından manifold <strong>değildir</strong>.</p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-fe94653fd479.svg" width="464" height="69" alt="" loading="lazy"></p></div>
+<figure class="anim" data-anim="sekiz"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Küçük bir disk eğri boyunca kayar; sağda diskin içi büyütülmüştür. Kesişim noktası dışında disk eğriden bir yay keser (<span class="math">\cong</span> açık aralık). Kesişim noktasında dört kollu bir <span class="math">\times</span> görülür ve <span class="math">\times\not\cong\R</span>.</figcaption></figure>
 <p>• <strong>2 boyut:</strong> Kürede <span class="math">x</span> noktasının çevresindeki küçük bir parça <span class="math">\R^2</span>'deki açık bir diske homeomorftur; o hâlde <span class="math">S^2</span> bir 2-manifolddur.</p>
 <p>• <strong>Çift koni:</strong> çift koninin sıradan bir <span class="math">y</span> noktasının çevresinde <span class="math">\R^2</span>'deki gibi bir disk vardır; fakat <span class="math">x</span> tepe noktasının komşuluğu <span class="math">\not\cong\R^2</span> dir. <strong>(Çift) koni bir manifold değildir.</strong></p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-89a64e3b5bde.svg" width="478" height="76" alt="" loading="lazy"></p></div>

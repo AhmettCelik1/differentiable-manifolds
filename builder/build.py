@@ -2,12 +2,15 @@
 build.py  --  Builds the website from the LaTeX sources.
 
   lecture notes:   ../../lecture_notes/digital_notebook/{english,turkish}/
-  exam review:     ../../exam_preparation/review_pages/{en,tr}/{midterm,final}.tex
+  exercises:       ../../exam_preparation/review_pages/{en,tr}/{midterm,final}.tex
+  course project:  ../../course_project/web/{en,tr}/project.tex  (+ figures in ../../course_project/sekiller,
+                   copies with English/Turkish words in web/sekiller_{en,tr}, animations in web/gifler/{en,tr})
 
 Output (inside the website folder):
   index.html            English home page          tr/index.html     Turkish home page
   en/NN-*.html          one page per section       tr/NN-*.html
   en/midterm.html, en/final.html                   tr/vize.html, tr/final.html
+  en/project.html                                  tr/proje.html
   assets/               style, script, KaTeX, fonts, figures (SVG), search index
 
 Run:  python3 builder/build.py          (needs pdflatex and pdftocairo for the figures)
@@ -30,7 +33,7 @@ BUILDER = SITE / 'builder'
 ASSETS = SITE / 'assets'
 # Added to the links of the style and the scripts (?v=...): it changes when they change,
 # so browsers load the new files at once instead of an old copy from their cache.
-VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js', 'layers.js'))).hexdigest()[:8]
+VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js'))).hexdigest()[:8]
 FIGURES = ASSETS / 'figures'
 
 NOTES = {
@@ -38,12 +41,13 @@ NOTES = {
     'tr': (PROJECT / 'lecture_notes/digital_notebook/turkish', 'Diferansiyellenebilir_Manifoldlar_Ders_Notlari'),
 }
 EXAMS = PROJECT / 'exam_preparation/review_pages'
+COURSE_PROJECT = PROJECT / 'course_project'
 PDF = {lang: f'notes/lecture_notes/{name}.pdf' for lang, (_, name) in NOTES.items()}
 
 TEXT = {
     'en': {
         'course': 'Differentiable Manifolds', 'notes': 'Lecture Notes', 'home': 'Home',
-        'search': 'Search the notes…', 'contents': 'Contents', 'exams': 'Exam preparation',
+        'search': 'Search the notes…', 'contents': 'Contents', 'exams': 'Exercises and project',
         'notes_short': 'Lecture Notes', 'prev': 'Previous', 'next': 'Next', 'menu': 'Menu',
         'no_results': 'No results',
         'credit': 'Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.',
@@ -52,12 +56,14 @@ TEXT = {
         'intro': 'MAT5109 · Yıldız Technical University, Mathematics · Fall 2026',
         'layers': 'One surface in seven layers',
         'layers_intro': 'Choose a layer to see what each part of the course adds to the same surface. Drag the picture to turn it.',
-        'open': 'Open', 'exam_intro': {'midterm': 'Topic summaries, the question types of the midterm and predicted questions with step-by-step solutions.',
-                       'final': 'Topic summaries, the questions flagged by the professor and predicted questions with step-by-step solutions.'},
+        'questions': 'questions with step-by-step solutions',
+        'project_intro': 'Euler angles against the manifold SO(3): chart, atlas, gimbal lock, the exponential map '
+                         'and trajectory optimization, with animations.',
+        'slides': 'Slides',
     },
     'tr': {
         'course': 'Diferansiyellenebilir Manifoldlar', 'notes': 'Ders Notları', 'home': 'Ana sayfa',
-        'search': 'Notlarda ara…', 'contents': 'İçindekiler', 'exams': 'Sınav hazırlık',
+        'search': 'Notlarda ara…', 'contents': 'İçindekiler', 'exams': 'Alıştırmalar ve proje',
         'notes_short': 'Ders Notları', 'prev': 'Önceki', 'next': 'Sonraki', 'menu': 'Menü',
         'no_results': 'Sonuç yok',
         'credit': 'Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA\'nın ders notlarından, izniyle derlenmiştir.',
@@ -66,22 +72,38 @@ TEXT = {
         'intro': 'MAT5109 · Yıldız Teknik Üniversitesi, Matematik · 2026 Güz',
         'layers': 'Aynı yüzeyde yedi katman',
         'layers_intro': 'Dersin her kısmının aynı yüzeye ne eklediğini görmek için bir katman seçin. Resmi sürükleyerek döndürebilirsiniz.',
-        'open': 'Aç', 'exam_intro': {'midterm': 'Konu özetleri, vizede çıkan soru tipleri ve adım adım çözümlü tahmini sorular.',
-                       'final': 'Konu özetleri, hocanın işaret ettiği sorular ve adım adım çözümlü tahmini sorular.'},
+        'questions': 'soru, adım adım çözümlü',
+        'project_intro': 'Euler açıları ile SO(3) manifoldunun karşılaştırması: harita, atlas, gimbal lock, '
+                         'üstel dönüşüm ve yörünge optimizasyonu, animasyonlarla.',
+        'slides': 'Sunum',
     },
 }
 
-# The two exam panels: same titles in both languages, as asked
+# The two exercise pages: same titles in both languages, as asked
 EXAM_PAGES = [
     {'key': 'midterm', 'file': {'en': 'midterm.html', 'tr': 'vize.html'},
-     'title': 'Vize 1 Hazırlık | Midterm Exam Preparation', 'short': {'en': 'Midterm Preparation', 'tr': 'Vize 1 Hazırlık'},
-     'pdf': {'en': 'notes/midterm-exam-preparation/Midterm_Exam_Preparation.pdf',
-             'tr': 'notes/midterm-exam-preparation/Vize1_Hazirlik.pdf'}},
+     'title': 'Vize Alıştırmaları — Midterm Exercises', 'short': {'en': 'Midterm Exercises', 'tr': 'Vize Alıştırmaları'},
+     'pdf': {'en': 'notes/midterm-exercises/Midterm_Exercises.pdf',
+             'tr': 'notes/midterm-exercises/Vize_Alistirmalari.pdf'}},
     {'key': 'final', 'file': {'en': 'final.html', 'tr': 'final.html'},
-     'title': 'Final Hazırlık | Final Exam Preparation', 'short': {'en': 'Final Preparation', 'tr': 'Final Hazırlık'},
-     'pdf': {'en': 'notes/final-exam-preparation/Final_Exam_Preparation.pdf',
-             'tr': 'notes/final-exam-preparation/Final_Hazirlik.pdf'}},
+     'title': 'Final Alıştırmaları — Final Exercises', 'short': {'en': 'Final Exercises', 'tr': 'Final Alıştırmaları'},
+     'pdf': {'en': 'notes/final-exercises/Final_Exercises.pdf',
+             'tr': 'notes/final-exercises/Final_Alistirmalari.pdf'}},
 ]
+# The course project: one page per language, written from the slides (course_project/sunum)
+PROJECT_PAGE = {
+    'key': 'project', 'file': {'en': 'project.html', 'tr': 'proje.html'},
+    'title': 'Ders Projesi — Course Project', 'short': {'en': 'Project slides', 'tr': 'Proje sunumu'},
+    'heading': {'en': 'Robot Attitude Trajectory Optimization on a Manifold',
+                'tr': 'Manifold Üzerinde Robot Yönelim Yörüngesi Optimizasyonu'},
+    'pdf': {'en': 'notes/course-project/Course_Project_Slides.pdf',
+            'tr': 'notes/course-project/Ders_Projesi_Sunum.pdf'},
+}
+PROJECT_ASSETS = ASSETS / 'project'
+# colours and short commands of the slides, for compiling their TikZ pictures alone
+PROJECT_TIKZ = (r'\definecolor{mavi}{RGB}{51,51,179}\definecolor{gri}{RGB}{110,110,110}'
+                r'\definecolor{turuncu}{RGB}{200,75,20}\colorlet{vurgu}{red!75!black}' '\n'
+                r'\providecommand{\SO}{\mathrm{SO}(3)}\providecommand{\hatm}[1]{[#1]_{\times}}' '\n')
 
 CURRENT = ' class="current"'
 DOWNLOAD_ICON = ('<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" '
@@ -156,14 +178,16 @@ def build_notes(lang, figures):
     return pages, conv
 
 
-def build_exam(lang, key, figures):
+def build_exam(lang, key, figures, file=None, page=None):
+    """An exercise page (or, with file and page, the project page): one h2 per \\section."""
     conv = Converter(lang, figures)
-    file = EXAMS / lang / f'{key}.tex'
+    file = file or EXAMS / lang / f'{key}.tex'
     text = strip_comments(file.read_text())
     text = text.split('\\begin{document}', 1)[-1].split('\\end{document}')[0]
     text = conv.cut_math(conv.cut_figures(text))
     head, sections = split_sections(text)
-    conv.page = [p for p in EXAM_PAGES if p['key'] == key][0]['file'][lang]
+    conv.page = page or [p for p in EXAM_PAGES if p['key'] == key][0]['file'][lang]
+    conv.sub_tag = 'h3'
     out, headings = [conv.blocks(head)], []
     for number, (title, body) in enumerate(sections, 1):
         conv.section, conv.counter, conv.subsection, conv.headings = number, 0, 0, []
@@ -187,9 +211,9 @@ def figure_header(lang):
             + '\n'.join(macros) + '\n')
 
 
-def make_figures(lang, sources):
+def make_figures(lang, sources, extra=''):
     """Compiles the TikZ pictures that have no SVG yet. Returns the file name of every picture."""
-    header = figure_header(lang)
+    header = figure_header(lang) + extra
     names = ['fig-' + hashlib.sha1((header + s).encode()).hexdigest()[:12] + '.svg' for s in sources]
     missing = [k for k, n in enumerate(names) if not (FIGURES / n).exists()]
     if missing:
@@ -217,6 +241,40 @@ def figure_html(name, root):
 
 def put_figures(text, names, root):
     return re.sub('\x05FIG(\\d+)\x06', lambda m: figure_html(names[int(m[1])], root), text)
+
+
+def project_image(lang, name):
+    """\\image{name} of the project page -> (file in assets/project/<lang>/, width, height in px).
+    name.gif: an animation from course_project/web/gifler/<lang>/ (copied).
+    name:     a figure of the slides, course_project/sekiller/name.pdf, or its copy with the words
+              of the page language in web/sekiller_<lang>/ (turned into SVG)."""
+    out = PROJECT_ASSETS / lang
+    out.mkdir(parents=True, exist_ok=True)
+    if name.endswith('.gif'):
+        source = COURSE_PROJECT / 'web/gifler' / lang / name
+        target = out / name
+        if not target.exists() or target.read_bytes() != source.read_bytes():
+            shutil.copyfile(source, target)
+        data = source.read_bytes()
+        width, height = int.from_bytes(data[6:8], 'little'), int.from_bytes(data[8:10], 'little')
+        return name, width, height
+    source = COURSE_PROJECT / f'web/sekiller_{lang}' / f'{name}.pdf'
+    if not source.exists():
+        source = COURSE_PROJECT / 'sekiller' / f'{name}.pdf'
+    target = out / f'{name}.svg'
+    if not target.exists() or target.stat().st_mtime < source.stat().st_mtime:
+        subprocess.run(['pdftocairo', '-svg', str(source), str(target)], check=True)
+    head = target.read_text(errors='replace')[:600]
+    w, h = (float(re.search(f'{a}="([\\d.]+)', head)[1]) for a in ('width', 'height'))
+    return target.name, round(w * 1.6), round(h * 1.6)
+
+
+def put_images(text, lang, names, root):
+    def img(m):
+        file, width, height = project_image(lang, names[int(m[1])])
+        return (f'<img src="{root}assets/project/{lang}/{file}" width="{width}" height="{height}" '
+                f'alt="" loading="lazy">')
+    return re.sub('\x0eIMG(\\d+)\x0f', img, text)
 
 
 def put_references(text, labels, here_prefix='', notes=None, notes_lang='en'):
@@ -248,7 +306,7 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
         items.append(f'<li{CURRENT if here else ""}><a href="{folder}{p["file"]}">'
                      f'<span class="secnum">{p["number"]}</span><span>{p["title"]}</span></a>{sub}</li>')
     exams = []
-    for e in EXAM_PAGES:
+    for e in EXAM_PAGES + [PROJECT_PAGE]:
         here = e['key'] == exam_current
         sub = ''
         if here and headings:
@@ -284,6 +342,8 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None,
         switch += f'<a href="{"#" if k == lang else other_href}" hreflang="{k}" lang="{k}" title="{word}"{here}>{k.upper()}</a>'
     crumb_html = ' <span class="sep">/</span> '.join(crumbs)
     layers_script = f'\n<script defer src="{root}assets/layers.js?v={VERSION}"></script>' if layers else ''
+    if '<figure class="anim"' in body:               # looping animations of the notes
+        layers_script += f'\n<script defer src="{root}assets/figures.js?v={VERSION}"></script>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -329,7 +389,7 @@ def pager_html(lang, prev, nxt):
     return f'<nav class="pager">{left}{right}</nav>'
 
 
-def home_body(lang, root, notes, exam_info):
+def home_body(lang, root, notes, exam_info, counts):
     t = TEXT[lang]
     folder = f'{root}{lang}/'
     rows = ''.join(f'<li><a href="{folder}{p["file"]}"><span class="secnum">{p["number"]}</span><span>{p["title"]}</span></a></li>'
@@ -339,11 +399,13 @@ def home_body(lang, root, notes, exam_info):
     by_number = {int(p['number']): f'{folder}{p["file"]}' for p in notes}
     layer_links = json.dumps([by_number[n] for n in (1, 1, 3, 9, 10, 16, 18)])
     panels = []
-    for e in EXAM_PAGES:
-        info = exam_info[e['key']]
+    for e in EXAM_PAGES + [PROJECT_PAGE]:
+        if e['key'] == 'project':
+            info = t['project_intro']
+        else:
+            info = f'{exam_info[e["key"]]}. {counts[e["key"]]} {t["questions"]}.'
         panels.append(f'''<section class="exam-panel">
   <h3>{e["title"]}</h3>
-  <p>{t["exam_intro"][e["key"]]}</p>
   <p class="exam-topics">{info}</p>
   <p class="exam-links"><a class="button" href="{root}tr/{e["file"]["tr"]}">Türkçe</a>
      <a class="button" href="{root}en/{e["file"]["en"]}">English</a>
@@ -406,13 +468,18 @@ def main():
             if source.exists():
                 exams[e['key']] = build_exam(lang, e['key'], figures)
         names = make_figures(lang, figures)
+        # the project page: its TikZ pictures need the colours of the slides
+        project_figures = []
+        project = build_exam(lang, 'project', project_figures, COURSE_PROJECT / 'web' / lang / 'project.tex',
+                             PROJECT_PAGE['file'][lang])
+        project_names = make_figures(lang, project_figures, PROJECT_TIKZ)
         labels = dict(conv.labels)
-        unknown |= conv.unknown | {u for x in exams.values() for u in x[2].unknown}
-        built[lang] = (notes, exams, names, labels)
+        unknown |= conv.unknown | project[2].unknown | {u for x in exams.values() for u in x[2].unknown}
+        built[lang] = (notes, exams, names, labels, project, project_names)
 
     assert len(built['en'][0]) == len(built['tr'][0]), 'the two editions must have the same sections'
     for lang in ('en', 'tr'):
-        notes, exams, names, labels = built[lang]
+        notes, exams, names, labels, project, project_names = built[lang]
         other = 'tr' if lang == 'en' else 'en'
         other_notes = built[other][0]
         t = TEXT[lang]
@@ -442,10 +509,22 @@ def main():
                          f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))
             (SITE / lang / e['file'][lang]).write_text(page)
             search.append((e['title'], f'{lang}/{e["file"][lang]}', body))
+        # the course project
+        e = PROJECT_PAGE
+        body, headings, pconv = project
+        body = put_images(put_figures(body, project_names, '../'), lang, pconv.images, '../')
+        body = put_references(body, {**labels, **pconv.labels}, notes=notes, notes_lang=lang)
+        crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title']]
+        page = frame(lang, '../', f'{e["title"]} · {t["course"]}', crumbs, f'<h1>{e["heading"][lang]}</h1>\n{body}',
+                     sidebar(lang, '../', notes, None, headings, e['key']),
+                     f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))
+        (SITE / lang / e['file'][lang]).write_text(page)
+        search.append((e['title'], f'{lang}/{e["file"][lang]}', body))
         # home page: English at the top of the site, Turkish in tr/
         root = '' if lang == 'en' else '../'
         home = frame(lang, root, f'{t["course"]} · {t["notes"]}', [t['home']],
-                     home_body(lang, root, notes, EXAM_TOPICS[lang]), sidebar(lang, root, notes, None, []),
+                     home_body(lang, root, notes, EXAM_TOPICS[lang], {k: v[2].problem_counter for k, v in exams.items()}),
+                     sidebar(lang, root, notes, None, []),
                      'tr/index.html' if lang == 'en' else '../index.html', layers=True)
         (SITE / ('index.html' if lang == 'en' else 'tr/index.html')).write_text(home)
         (ASSETS / f'search-{lang}.js').write_text(search_index(lang, search))
@@ -454,11 +533,11 @@ def main():
     (SITE / 'Diferansiyellenebilir_Manifoldlar.html').write_text(redirect('tr/index.html'))
     (SITE / 'Differentiable_Manifolds.html').write_text(redirect('index.html'))
     # remove pictures that are no longer used
-    used = set(built['en'][2]) | set(built['tr'][2])
+    used = set(built['en'][2]) | set(built['tr'][2]) | set(built['en'][5]) | set(built['tr'][5])
     for f in FIGURES.glob('*.svg'):
         if f.name not in used:
             f.unlink()
-    for name in ('style.css', 'site.js', 'torus.js', 'layers.js'):
+    for name in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js'):
         shutil.copyfile(BUILDER / name, ASSETS / name)
     print('pages:', len(built['en'][0]), 'sections per language, figures:', len(used))
     if unknown:
