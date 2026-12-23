@@ -129,6 +129,14 @@ details.solution > .box-body { border-top: 1px dashed var(--line); margin-top: .
 .sol-head { margin-bottom: .2rem; }
 
 /* ---------- home page ---------- */
+.brand-logo { display: block; width: 92px; height: 80px; margin-bottom: .4rem; }
+.brand-logo svg { display: block; width: 100%; height: auto; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
+.hero-art { position: relative; }
+.hero-art::before { content: ""; position: absolute; inset: 6% 4%; z-index: -1; border-radius: 50%;
+                    background: linear-gradient(120deg, #9558b2, #4063d8); filter: blur(50px); opacity: .28; }
+.hero-art svg { display: block; width: 100%; max-width: 420px; height: auto; margin: auto; }
+.hero-art canvas { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
 .home-title { font-size: 2.1rem; margin-bottom: .2rem; }
 .home-sub { color: var(--muted); margin-top: 0; }
 .button { display: inline-block; padding: .4rem .9rem; border: 1px solid var(--link); border-radius: 4px;
@@ -168,6 +176,9 @@ details.solution > .box-body { border-top: 1px dashed var(--line); margin-top: .
   .footer { padding: .8rem .9rem; }
   .home-toc { columns: 1; }
   .exam-panels { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; gap: .5rem; }
+  .hero-art { order: -1; }
+  .hero-art svg { max-width: 240px; }
   .box { padding: .5rem .7rem; }
   .tex-list > li { padding-left: max(var(--label), 1.6em); }
   .math.display .katex { font-size: 1em; }   /* long formulas fit better on a phone */
@@ -175,6 +186,7 @@ details.solution > .box-body { border-top: 1px dashed var(--line); margin-top: .
 
 /* ---------- printing: all solutions open, no navigation ---------- */
 @media print {
+  .hero-art, .brand-logo { display: none; }
   .sidebar, .topbar, .pager { display: none; }
   .page { margin-left: 0; }
   details.solution > summary { display: none; }

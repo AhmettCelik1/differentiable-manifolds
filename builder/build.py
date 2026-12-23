@@ -242,7 +242,7 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
                      f'{e["title"]}</a>{sub}</li>')
     home = f'{root}index.html' if lang == 'en' else f'{root}tr/index.html'
     return f'''<nav class="sidebar" id="sidebar" aria-label="{t["contents"]}">
-  <a class="brand" href="{home}"><span class="brand-code">MAT5109</span>
+  <a class="brand" href="{home}"><span class="brand-logo" aria-hidden="true"></span><span class="brand-code">MAT5109</span>
     <span class="brand-title">{t["course"]}</span><span class="brand-sub">{t["notes"]}</span></a>
   <div class="search"><input type="search" id="search" placeholder="{t["search"]}" autocomplete="off"
     data-root="{root}" data-empty="{t["no_results"]}"><div id="search-results"></div></div>
@@ -268,6 +268,7 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None)
 <script defer src="{root}assets/katex/katex.min.js"></script>
 <script defer src="{root}assets/search-{lang}.js"></script>
 <script defer src="{root}assets/site.js"></script>
+<script defer src="{root}assets/torus.js"></script>
 </head>
 <body>
 {side}
@@ -312,11 +313,16 @@ def home_body(lang, root, notes, exam_info):
      <a class="button" href="{root}en/{e["file"]["en"]}">English</a>
      <a href="{root}{e["pdf"]["tr"]}">PDF (TR)</a> · <a href="{root}{e["pdf"]["en"]}">PDF (EN)</a></p>
 </section>''')
-    return f'''<h1 class="home-title">{t["course"]}</h1>
+    return f'''<section class="hero">
+<div class="hero-text">
+<h1 class="home-title">{t["course"]}</h1>
 <p class="home-sub">{t["notes"]} · {t["intro"]}</p>
 <p>{t["credit"]} {t["added"]}</p>
 <p class="downloads"><a class="button" href="{root}{PDF["tr"]}">{t["download_tr"]}</a>
   <a class="button" href="{root}{PDF["en"]}">{t["download_en"]}</a></p>
+</div>
+<div class="hero-art" aria-hidden="true"></div>
+</section>
 <h2>{t["contents"]}</h2>
 <ol class="home-toc">{rows}</ol>
 <h2 id="exams">{t["exams"]}</h2>
@@ -413,7 +419,7 @@ def main():
     for f in FIGURES.glob('*.svg'):
         if f.name not in used:
             f.unlink()
-    for name in ('style.css', 'site.js'):
+    for name in ('style.css', 'site.js', 'torus.js'):
         shutil.copyfile(BUILDER / name, ASSETS / name)
     print('pages:', len(built['en'][0]), 'sections per language, figures:', len(used))
     if unknown:
