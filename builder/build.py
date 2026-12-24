@@ -344,7 +344,7 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None,
     crumb_html = ' <span class="sep">/</span> '.join(crumbs)
     layers_script = f'\n<script defer src="{root}assets/layers.js?v={VERSION}"></script>' if layers else ''
     if '<figure class="anim"' in body:               # looping animations (notes, exercises, project)
-        if re.search(r'data-anim="(kkt|pertur|manevra)"', body):     # solver output of the project
+        if re.search(r'data-anim="(kkt|pertur|manevra[ABC]?)"', body):     # solver output of the project
             layers_script += f'\n<script defer src="{root}assets/project/project_data.js?v={VERSION}"></script>'
         layers_script += f'\n<script defer src="{root}assets/figures.js?v={VERSION}"></script>'
     return f'''<!DOCTYPE html>

@@ -12,7 +12,7 @@
                turev (derivative map of the polar map), lieakis (bracket of two flows in E^3),
                lietur (Lie derivative), kovaryant (connection of E^2), torsiyon (T = 0 in E^2), bianchi (first Bianchi identity on S^2, extra), geri (pullback of dx, dy), holonomi (parallel transport, extra)
      exercises eyer (saddle chart), sivri (x_u = 0), cember (charts of S^1), teget (k = 2) and some of the above
-     project   kkt, gimbal3d, so3exp, pertur, manevra: numbers from course_project/kod/web_data.py
+     project   kkt, gimbal3d, so3exp, pertur, manevra, manevraA/B/C: numbers from course_project/kod/web_data.py
 
    A click pauses or continues; 3D pictures turn when dragged and have zoom, reset and full screen buttons.
    An animation runs only while it is on the screen, and readers who ask for less motion see one still frame.
@@ -1676,35 +1676,75 @@
   };
 
   // maneuvers A, B, C: the SO(3) and the Euler solutions replayed together (rates applied from the start)
+  // one maneuver: the two solutions side by side (rates of the solver applied from the start), and
+  // below (plot = true) the angles of the Euler plan with the line theta = 90 deg; u in [0, 1] is the time of the play
+  function drawManeuver(pen, D, name, u, top, bottom, plot) {
+    var w = pen.w, h = pen.h, O = [0, 0, 0], M = D.maneuvers[name], play = 0.72;
+    var N = M.SO3.replay.length - 1, x = u < play ? ease(u / play) * N : N, k = Math.min(N - 1, Math.floor(x)), f = x - k;
+    var at = function (rep) { return madd(rep[k], madd(rep[k + 1], rep[k], -1), f); };
+    var deg = function (v) { return v.map(function (a) { return fix(a, 0) + '°'; }).join(TR ? '; ' : ', '); };
+    var done = u >= play;
+    pen.text((TR ? 'Manevra ' : 'Maneuver ') + name + ':  (' + deg(M.start) + ') → (' + deg(M.end) + ')', [w / 2, 20], C.ink, 15, 'center', true, true);
+    pen.text('t = ' + fix(x * D.dt, 2) + ' s', [w / 2, 44], C.muted, 14, 'center', false);
+    var hh = bottom - top;
+    [['SO3', w * 0.25, 'SO(3): Pymanopt'], ['Euler', w * 0.75, 'Euler: CasADi + IPOPT']].forEach(function (p) {
+      var sol = M[p[0]], R = at(sol.replay), cam = pen.camera(-0.55, 0.32, Math.min(w / 6.8, hh / 3.6), p[1], top + hh * 0.5);
+      sphere(pen, cam, O, 0);
+      line3(pen, cam, pts2(function (t) { return [Math.cos(TAU * t), Math.sin(TAU * t), 0]; }, 72), C.muted, 0.8, O, 0.4, 0.12);
+      frame3(pen, cam, M.target, O, 1, true);
+      var trail = sol.replay.slice(0, k + 1).map(function (r) { return col(r, 0); }).concat([col(R, 0)]);
+      line3(pen, cam, trail, C.magenta, 2, O, 0.8, 0.3);
+      airplane(pen, cam, R, O, 0.85);
+      frame3(pen, cam, R, O, 1, false);
+      var err = angleBetween(R, M.target) / DEG, bad = done && sol.miss > 1;
+      pen.text(p[2], [p[1], top + 6], C.ink, 14, 'center', true);
+      pen.text((TR ? 'hedefe uzaklık: ' : 'distance to target: ') + fix(done ? sol.miss : err, 1) + '°', [p[1], bottom - 24], bad ? C.magenta : done ? C.green : C.ink, 14, 'center', true, true);
+      pen.text('J = ' + fix(sol.cost, 2) + ',  ' + sol.iterations + (TR ? ' iterasyon' : ' iterations'), [p[1], bottom - 2], C.muted, 13, 'center', true);
+    });
+    if (!plot) return;
+    // the angles of the Euler plan; roll, pitch, yaw in the colours of the x, y, z axes
+    var narrow = w < 520, A = M.Euler.angles, x0 = narrow ? 44 : 64, x1 = w - 16, y0 = bottom + (narrow ? 52 : 34), y1 = h - 28, lo = 90, hi = 90, j, c;
+    for (j = 0; j < A.length; j++) for (c = 0; c < 3; c++) { lo = Math.min(lo, A[j][c]); hi = Math.max(hi, A[j][c]); }
+    var pad = 0.08 * (hi - lo || 1); lo -= pad; hi += pad;
+    var X = function (n) { return x0 + (x1 - x0) * n / N; }, Y = function (a) { return y1 - (y1 - y0) * (a - lo) / (hi - lo); };
+    pen.text(TR ? 'Euler planının açıları' : 'angles of the Euler plan', [narrow ? 12 : x0, y0 - (narrow ? 32 : 14)], C.ink, 13, 'left', true);
+    pen.line([[x0, y0], [x0, y1], [x1, y1]], C.line, 1);
+    [lo + pad, hi - pad].forEach(function (a) { pen.text(fix(a, 0) + '°', [x0 - 6, Y(a) + 4], C.muted, 12, 'right'); });
+    pen.line([[x0, Y(90)], [x1, Y(90)]], C.muted, 1, [5, 4]);
+    pen.text('θ = 90°', [x0 + 6, Y(90) - 5], C.muted, 12, 'left');
+    if (lo < -pad && hi > pad) { pen.line([[x0, Y(0)], [x1, Y(0)]], C.line, 1, [2, 4]); pen.text('0°', [x0 - 6, Y(0) + 4], C.muted, 12, 'right'); }
+    var colors = [C.magenta, C.green, C.blue], names = ['ϕ', 'θ', 'ψ'];
+    for (c = 0; c < 3; c++) {
+      pen.line(A.map(function (a, n) { return [X(n), Y(a[c])]; }), colors[c], 1.8, null, 0.85);
+      var a = A[k][c] + (A[k + 1][c] - A[k][c]) * f;
+      pen.dot([X(x), Y(a)], colors[c], 3.5);
+      pen.text(names[c] + ' = ' + fix(a, 0) + '°', narrow ? [12 + (w - 24) * c / 3, y0 - 12] : [x0 + 150 + 105 * c, y0 - 14], colors[c], 13, 'left');
+    }
+    pen.line([[X(x), y0], [X(x), y1]], C.ink, 1, [2, 3], 0.6);
+    pen.text('t', [x1 + 2, y1 + 14], C.muted, 12, 'right');
+  }
+
+  // the three maneuvers one after the other (comparison section)
   ANIMS.manevra = {
-    ratio: 0.62, seconds: 27, turn: true, still: 0.97,
+    ratio: 0.62, narrow: 0.95, seconds: 27, turn: true, still: 0.97,
     label: ['A, B, C manevraları: iki çözüm yan yana', 'maneuvers A, B, C: the two solutions side by side'],
     draw: function (pen, s) {
       var D = data(); if (!D) return noData(pen);
-      var w = pen.w, h = pen.h, O = [0, 0, 0], names = ['A', 'B', 'C'];
-      var seg = Math.min(2, Math.floor(s * 3)), u = s * 3 - seg, name = names[seg], M = D.maneuvers[name];
-      var N = M.SO3.replay.length - 1, x = u < 0.62 ? ease(u / 0.62) * N : N, k = Math.min(N - 1, Math.floor(x)), f = x - k;
-      var at = function (rep) { return madd(rep[k], madd(rep[k + 1], rep[k], -1), f); };
-      var deg = function (v) { return v.map(function (a) { return fix(a, 0) + '°'; }).join(TR ? '; ' : ', '); };
-      pen.text((TR ? 'Manevra ' : 'Maneuver ') + name + ':  (' + deg(M.start) + ') → (' + deg(M.end) + ')', [w / 2, 20], C.ink, 15, 'center', true, true);
-      pen.text('t = ' + fix(x * D.dt, 2) + ' s', [w / 2, 44], C.muted, 14, 'center', false);
-      [['SO3', w * 0.25, TR ? 'SO(3): Pymanopt' : 'SO(3): Pymanopt'], ['Euler', w * 0.75, TR ? 'Euler: CasADi + IPOPT' : 'Euler: CasADi + IPOPT']].forEach(function (p) {
-        var sol = M[p[0]], R = at(sol.replay), cam = pen.camera(-0.55, 0.32, Math.min(w / 6.8, h / 3.3), p[1], h * 0.53);
-        sphere(pen, cam, O, 0);
-        line3(pen, cam, pts2(function (t) { return [Math.cos(TAU * t), Math.sin(TAU * t), 0]; }, 72), C.muted, 0.8, O, 0.4, 0.12);
-        frame3(pen, cam, M.target, O, 1, true);
-        var trail = sol.replay.slice(0, k + 1).map(function (r) { return col(r, 0); }).concat([col(R, 0)]);
-        line3(pen, cam, trail, C.magenta, 2, O, 0.8, 0.3);
-        airplane(pen, cam, R, O, 0.85);
-        frame3(pen, cam, R, O, 1, false);
-        var err = angleBetween(R, M.target) / DEG, done = u >= 0.62;
-        pen.text(p[2], [p[1], 70], C.ink, 14, 'center', true);
-        var bad = done && sol.miss > 1;
-        pen.text((TR ? 'hedefe uzaklık: ' : 'distance to target: ') + fix(done ? sol.miss : err, 1) + '°', [p[1], h - 40], bad ? C.magenta : done ? C.green : C.ink, 14, 'center', true, true);
-        pen.text('J = ' + fix(sol.cost, 2) + ',  ' + sol.iterations + (TR ? ' iterasyon' : ' iterations'), [p[1], h - 16], C.muted, 13, 'center', true);
-      });
+      var seg = Math.min(2, Math.floor(s * 3));
+      drawManeuver(pen, D, ['A', 'B', 'C'][seg], (s * 3 - seg) * 0.72 / 0.62 > 1 ? 1 : (s * 3 - seg) * 0.72 / 0.62, 70, pen.h - 16, false);
     }
   };
+  // one maneuver each, under its own section, with the angles of the Euler plan
+  ['A', 'B', 'C'].forEach(function (name) {
+    ANIMS['manevra' + name] = {
+      ratio: 0.84, narrow: 1.35, seconds: 12, turn: true, still: 0.97,
+      label: ['Manevra ' + name + ': iki çözüm ve Euler açıları', 'maneuver ' + name + ': the two solutions and the Euler angles'],
+      draw: function (pen, s) {
+        var D = data(); if (!D) return noData(pen);
+        drawManeuver(pen, D, name, s, 66, pen.h * 0.6, true);
+      }
+    };
+  });
 
   // ------------------------------------------------------------------ mounting
   // A strip above each canvas: pause / play and restart; for a 3D picture also zoom, reset view and
@@ -1819,7 +1859,7 @@
       if (full) { var t = big ? (TR ? 'Tam ekrandan çık' : 'Exit full screen') : (TR ? 'Tam ekran' : 'Full screen'); full.innerHTML = icon(big ? 'shrink' : 'expand'); full.title = t; full.setAttribute('aria-label', t); }
       var w = canvas.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1);
       if (!w) return;                                    // inside a closed solution: sized when it opens
-      item.w = w; item.h = Math.round(w * spec.ratio);
+      item.w = w; item.h = Math.round(w * (w < 520 && spec.narrow ? spec.narrow : spec.ratio));   // narrow: a taller picture on phones
       canvas.style.height = item.h + 'px';
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(item.h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
