@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=b2a69962">
+<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=b2a69962"></script>
-<script defer src="../assets/site.js?v=b2a69962"></script>
-<script defer src="../assets/torus.js?v=b2a69962"></script>
+<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
+<script defer src="../assets/site.js?v=9ddc55af"></script>
+<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/figures.js?v=9ddc55af"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -62,6 +63,7 @@ W_5&amp;=\{(x,y,z)\in S^2\mid x&gt;0\}, &amp; W_6&amp;=\{(x,y,z)\in S^2\mid x&lt
 <div class="math display">\psi_3:D\subset\E^2\to W_3\subset S^2,\qquad (u,v)\mapsto\psi_3(u,v)=\big(u,\,\sqrt{1-u^2-v^2},\,v\big)</div>
 <p>homeomorfizm olduğundan <span class="math">(\psi_3,W_3)</span> bir haritadır. Benzer şekilde <span class="math">\psi_4,\psi_5,\psi_6</span> homeomorfizmleri bulunarak <span class="math">S^2</span> üzerinde <span class="math">\{(\psi_i,W_i)\}_{i\in I}</span> <strong>atlası</strong> elde edilir.</p>
 <div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Kalan üç harita: <span class="math">\psi_4(u,v)=(u,-\sqrt{1-u^2-v^2},v)</span>,  <span class="math">\psi_5(u,v)=(\sqrt{1-u^2-v^2},u,v)</span>,  <span class="math">\psi_6(u,v)=(-\sqrt{1-u^2-v^2},u,v)</span>.</p></div></div>
+<figure class="anim" data-anim="atlas"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Altı harita sırayla eklenir. Her <span class="math">\psi_i</span>, <span class="math">D</span> diskini <span class="math">W_i</span> yarıküresine götürür; <span class="math">\psi_i^{-1}</span> koordinat düzlemine dik izdüşümdür, bu yüzden disk o düzlemden yükselerek gösterilmiştir. Altı yarıküre birlikte <span class="math">S^2</span>'yi örter (<span class="math">W_i</span>'lerin sınırları <span class="math">z=0</span>, <span class="math">y=0</span>, <span class="math">x=0</span> büyük çemberleridir) ve <span class="math">\{(\psi_i,W_i)\}_{i=1,\dots,6}</span> koleksiyonu bir atlastır.</figcaption></figure>
   </main>
   <nav class="pager"><a class="prev" href="02-topolojik-manifoldlar.html"><span>← Önceki</span>Topolojik Manifoldlar</a><a class="next" href="04-ek-notlar-duzgun-smooth-manifoldlar.html"><span>Sonraki →</span>Ek Notlar: Düzgün (Smooth) Manifoldlar</a></nav>
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>

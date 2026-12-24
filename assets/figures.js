@@ -8,6 +8,7 @@
      sekiz     a small disc slides along the figure eight; at the crossing it sees an X
      hiz       alpha(t) = phi(t, t^2) on phi(u,v) = (u, v, u^2+v^2): alpha' = phi_u + 2t phi_v
      akis      the flow phi_t(x,y) = (x e^t, y e^-t) of X = x d/dx - y d/dy
+     atlas     six charts psi_i: D -> W_i (hemispheres) are added one by one; together an atlas of S^2
      parantez  X = d/dx, Y = x d/dy: going t along X, Y, -X, -Y leaves the gap t^2 [X,Y] = t^2 d/dy
 
    A click pauses or continues. An animation runs only while it is on the screen, and readers
@@ -117,6 +118,7 @@
       c.fillText(r.txt, x0 + r.x, p[1] + r.lev * fs * 0.32);
     });
     c.restore();
+    return x0 + width;
   };
   function lerp(a, b, t) { return a + (b - a) * t; }
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
@@ -384,6 +386,122 @@
     }
   };
 
+  // the atlas of S^2 from six hemispheres (Example 3.3): the charts are added one after the other.
+  // psi_i(u, v) = u a + v b + sqrt(1 - u^2 - v^2) n maps the disc D onto W_i; psi_i^-1 is the
+  // projection onto the plane of a and b, so the disc is drawn rising from that plane.
+  ANIMS.atlas = {
+    ratio: 0.56, seconds: 16, still: 0.95,
+    draw: function (pen, s) {
+      var w = pen.w, h = pen.h, k, j, i;
+      var ex = [1, 0, 0], ey = [0, 1, 0], ez = [0, 0, 1];
+      var neg = function (v) { return [-v[0], -v[1], -v[2]]; };
+      var sq = '√(1 − u^2 − v^2)';
+      var charts = [
+        { a: ex, b: ey, n: ez,      set: 'z > 0', f: '(u, v, ' + sq + ')' },
+        { a: ex, b: ey, n: neg(ez), set: 'z < 0', f: '(u, v, −' + sq + ')' },
+        { a: ex, b: ez, n: ey,      set: 'y > 0', f: '(u, ' + sq + ', v)' },
+        { a: ex, b: ez, n: neg(ey), set: 'y < 0', f: '(u, −' + sq + ', v)' },
+        { a: ey, b: ez, n: ex,      set: 'x > 0', f: '(' + sq + ', u, v)' },
+        { a: ey, b: ez, n: neg(ex), set: 'x < 0', f: '(−' + sq + ', u, v)' }
+      ];
+      var colors = [C.blue, C.blue, C.orange, C.orange, C.green, C.green];   // one colour per axis
+      var slot = 0.8 / 6;                              // six charts in 80% of the loop, then the whole atlas
+      var cur = Math.min(5, Math.floor(s / slot)), lift = ease((s - cur * slot) / (slot * 0.45));
+      var done = s >= 0.8;
+      // sphere on the right of the disc; the same view as the figure in the notes (z up, y right, x to the front)
+      var r = Math.min(w * 0.19, h * 0.36);
+      var cx = w * 0.53, cy = h * 0.53, cam = new Camera(-2.25, 0.35, r, cx, cy);
+      var P = function (q) { return cam.p(q); };
+      var point = function (c, u, v, l) {
+        var t = l * Math.sqrt(Math.max(0, 1 - u * u - v * v));
+        return [u * c.a[0] + v * c.b[0] + t * c.n[0], u * c.a[1] + v * c.b[1] + t * c.n[1], u * c.a[2] + v * c.b[2] + t * c.n[2]];
+      };
+      // outline of the sphere and the axes
+      var out = [];
+      for (k = 0; k <= 72; k++) out.push([cx + r * Math.cos(TAU * k / 72), cy + r * Math.sin(TAU * k / 72)]);
+      pen.line(out, C.muted, 1.2, null, 0.6);
+      [[ex, 'x'], [ey, 'y'], [ez, 'z']].forEach(function (A) {
+        var tip = [A[0][0] * 1.6, A[0][1] * 1.6, A[0][2] * 1.6], o = P([0, 0, 0]), T = P(tip);
+        var d = Math.hypot(T[0] - o[0], T[1] - o[1]) || 1;
+        pen.arrow(o, T, C.muted, 1.2, 0.7);
+        pen.text(A[1], [T[0] + 12 * (T[0] - o[0]) / d, T[1] + 12 * (T[1] - o[1]) / d], C.muted, 14, 'center');
+      });
+      // one hemisphere: a polar grid of the disc, lifted by l
+      function hemisphere(c, l, color, strong) {
+        var R = 6, S = 28, quads = [];
+        for (k = 0; k < R; k++) for (j = 0; j < S; j++) {
+          var r0 = k / R, r1 = (k + 1) / R * 0.999, a0 = TAU * j / S, a1 = TAU * (j + 1) / S;
+          var q = [point(c, r0 * Math.cos(a0), r0 * Math.sin(a0), l), point(c, r1 * Math.cos(a0), r1 * Math.sin(a0), l),
+                   point(c, r1 * Math.cos(a1), r1 * Math.sin(a1), l), point(c, r0 * Math.cos(a1), r0 * Math.sin(a1), l)];
+          var m = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, (q[0][2] + q[2][2]) / 2];
+          quads.push({ q: q, d: cam.depth(m) });
+        }
+        quads.sort(function (A, B) { return A.d - B.d; });
+        quads.forEach(function (Q) {
+          var front = Q.d > -0.05;
+          pen.fill(Q.q.map(P), color, strong ? (front ? 0.2 : 0.08) : (front ? 0.08 : 0.03));
+          if (strong) pen.line([P(Q.q[1]), P(Q.q[2])], color, 1, null, front ? 0.7 : 0.2);   // circles r = const
+        });
+        if (strong) for (j = 0; j < 12; j++) {                                                   // radial lines
+          var line = [];
+          for (k = 0; k <= 12; k++) { var rr = k / 12 * 0.999; line.push(point(c, rr * Math.cos(TAU * j / 12), rr * Math.sin(TAU * j / 12), l)); }
+          var front2 = cam.depth(line[8]) > -0.05;
+          pen.line(line.map(P), color, 1, null, front2 ? 0.7 : 0.2);
+        }
+      }
+      var upto = done ? 6 : cur + 1;
+      if (!done) for (i = 0; i <= cur; i++) hemisphere(charts[i], i === cur ? lift : 1, colors[i], i === cur);
+      else {
+        // the whole atlas: S^2 lightly filled, the boundaries of the W_i are the great circles z = 0, y = 0, x = 0
+        pen.fill(out, C.blue, 0.06);
+        [[ex, ey, 0], [ex, ez, 2], [ey, ez, 4]].forEach(function (g) {
+          for (k = 0; k < 72; k++) {
+            var a0 = TAU * k / 72, a1 = TAU * (k + 1) / 72;
+            var A0 = [g[0][0] * Math.cos(a0) + g[1][0] * Math.sin(a0), g[0][1] * Math.cos(a0) + g[1][1] * Math.sin(a0), g[0][2] * Math.cos(a0) + g[1][2] * Math.sin(a0)];
+            var A1 = [g[0][0] * Math.cos(a1) + g[1][0] * Math.sin(a1), g[0][1] * Math.cos(a1) + g[1][1] * Math.sin(a1), g[0][2] * Math.cos(a1) + g[1][2] * Math.sin(a1)];
+            var mid = [(A0[0] + A1[0]) / 2, (A0[1] + A1[1]) / 2, (A0[2] + A1[2]) / 2];
+            pen.line([P(A0), P(A1)], colors[g[2]], 2, null, cam.depth(mid) > 0 ? 0.9 : 0.25);
+          }
+        });
+      }
+      // a label at the pole of every chart added so far
+      for (i = 0; i < upto; i++) {
+        var n = charts[i].n, pole = P([n[0], n[1], n[2]]), back = cam.depth(n) < 0;
+        if (!done && i === cur && lift < 0.6) continue;
+        pen.dot(pole, colors[i], 3, back);
+        pen.text('W_' + (i + 1), [pole[0] + 7, pole[1] - 9], colors[i], done || i === cur ? 16 : 14, 'left', false, true);
+      }
+      // the disc D on the left with the same grid
+      var dx = w * 0.13, dy = h * 0.55, dr = Math.min(w * 0.1, h * 0.24), col = done ? C.muted : colors[cur];
+      for (k = 1; k <= 6; k++) {
+        var ring = [];
+        for (j = 0; j <= 48; j++) ring.push([dx + dr * k / 6 * Math.cos(TAU * j / 48), dy + dr * k / 6 * Math.sin(TAU * j / 48)]);
+        pen.line(ring, col, k === 6 ? 1.6 : 1, k === 6 ? [5, 4] : null, k === 6 ? 1 : 0.5);   // dashed: D is open
+      }
+      for (j = 0; j < 12; j++) pen.line([[dx, dy], [dx + dr * Math.cos(TAU * j / 12), dy + dr * Math.sin(TAU * j / 12)]], col, 1, null, 0.5);
+      pen.fill((function () { var a = []; for (j = 0; j <= 48; j++) a.push([dx + dr * Math.cos(TAU * j / 48), dy + dr * Math.sin(TAU * j / 48)]); return a; })(), col, 0.1);
+      pen.text('u', [dx + dr + 10, dy], C.muted, 14); pen.text('v', [dx, dy - dr - 10], C.muted, 14);
+      pen.text('D ⊂ E^2', [dx, dy + dr + 20], C.ink, 15, 'center');
+      if (!done) {
+        var a0 = dx + dr + 10, a1 = cx - r - 10;
+        if (a1 - a0 > 16) pen.arrow([a0, dy - 8], [a1, dy - 8], colors[cur], 2.2);
+        pen.text('ψ_' + (cur + 1), [(a0 + a1) / 2, dy - 24], colors[cur], 17, 'center');
+        pen.text('W_' + (cur + 1) + ' = {(x, y, z) ∈ S^2 | ' + charts[cur].set + '}', [14, 22], colors[cur], 15, 'left', false, true);
+        pen.text('ψ_' + (cur + 1) + '(u, v) = ' + charts[cur].f, [14, 46], colors[cur], 15, 'left', false, true);
+      } else {
+        pen.text('S^2 = W_1 ∪ W_2 ∪ ⋯ ∪ W_6', [14, 22], C.ink, 15, 'left', false, true);
+        var end = pen.text('{(ψ_i, W_i)}_{i=1,…,6}', [14, 46], C.ink, 15, 'left', false, true);
+        pen.text(TR ? ' bir atlastır.' : ' is an atlas.', [end + 6, 46], C.ink, 15, 'left', true, true);
+      }
+      // the collection on the right grows chart by chart
+      var lx = w - 14, ly = h * 0.2;
+      pen.text(TR ? 'haritalar' : 'charts', [lx, ly], C.muted, 13, 'right', true);
+      for (i = 0; i < upto; i++) {
+        pen.text('(ψ_' + (i + 1) + ', W_' + (i + 1) + ')', [lx, ly + 24 * (i + 1)], colors[i], 15, 'right', false, !done && i === cur);
+      }
+    }
+  };
+
   // ------------------------------------------------------------------ mounting
   var running = [];
 
@@ -392,7 +510,7 @@
     if (!spec) return;
     var canvas = fig.querySelector('canvas');
     var ctx = canvas.getContext('2d');
-    var item = { fig: fig, spec: spec, canvas: canvas, ctx: ctx, phase: 0.3, paused: still, visible: false, w: 0, h: 0 };
+    var item = { fig: fig, spec: spec, canvas: canvas, ctx: ctx, phase: still && spec.still !== undefined ? spec.still : 0.3, paused: still, visible: false, w: 0, h: 0 };
     function size() {
       var w = canvas.clientWidth, dpr = window.devicePixelRatio || 1;
       item.w = w; item.h = Math.round(w * spec.ratio);

@@ -19,7 +19,7 @@ Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web site
 | `index.html`, `en/`, `tr/` | The pages: one page per section of the notes, the exercise pages (`en/midterm.html`, `en/final.html`, `tr/vize.html`, `tr/final.html`) and the project page (`en/project.html`, `tr/proje.html`). |
 | `assets/` | Style, script, search index, KaTeX, fonts the figures (`assets/figures/*.svg`) and the images and GIFs of the project page (`assets/project/`). |
 | `notes/` | The PDFs: lecture notes, the two exercise booklets and the project slides, each in both languages. |
-| `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). `figures.js` draws the five small looping animations of the notes (marked `\animasyon[caption]{name}` in the LaTeX; empty in the PDF). |
+| `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). `figures.js` draws the six small looping animations of the notes (marked `\animasyon[caption]{name}` in the LaTeX; empty in the PDF). |
 | `archive/interactive-textbook/` | The old interactive textbook, kept for later. It is not linked from the site. |
 
 The pages are generated, so do not edit them by hand. The LaTeX sources live outside this repository, in the course folder (`lecture_notes/digital_notebook/`, `exam_preparation/review_pages/` and `course_project/web/`).
