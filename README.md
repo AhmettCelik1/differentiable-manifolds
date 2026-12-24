@@ -35,7 +35,7 @@ Each animation is a canvas with a caption that says what is seen, which concept 
 | Final exercises | `itme`, `akis`, `lietur`, `kovaryant` |
 | Project | `kkt`, `gimbal3d`, `pertur`, `so3exp`, `manevraA`, `manevraB`, `manevraC` (each under its own section, with the angles of the Euler plan), `manevra` (all three, comparison section) (numbers from `course_project/web/veri/project_data.js`, written by `course_project/kod/web_data.py`) |
 
-The search reads the formulas as plain text (`\pdd{x}` becomes ∂/∂x) and opens the box or heading it found. Long sections start with an "On this page" list.
+The search reads the formulas as plain text (`\pdd{x}` becomes ∂/∂x) and opens the box or heading it found. Pages start with an "On this page" list; on wide screens the same list stays at the right of the text and marks the part being read, the text column is centred (about 75 letters a line) and the animations and pictures are a little wider than the text.
 
 ## Building
 

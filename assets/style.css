@@ -68,6 +68,7 @@ details.onpage ol { margin: .5rem 0 .2rem; padding-left: 1.1rem; columns: 2 16re
 details.onpage li { break-inside: avoid; margin: .1rem 0; }
 details.onpage li.h2 { font-weight: 600; margin-top: .4rem; }
 @media print { details.onpage { display: none; } }
+
 #search-results p { margin: .4rem .6rem; color: var(--muted); }
 .toc-caption { margin: 1rem 1.2rem .3rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
                text-transform: uppercase; color: var(--muted); }
@@ -299,3 +300,32 @@ body:has(.demo.expanded) { overflow: hidden; }
   .box { break-inside: avoid; }
 }
 .exam-panel.project { border-top-color: var(--main); }
+
+/* ---------- wide screens: the text in the middle, an "On this page" list at its right ----------
+   The text column stays 50rem (a line of about 75 letters); the whole group is centred in the free space.
+   Animations and pictures that stand alone get 4rem more on each side; the gap of 6rem keeps them off the list. */
+.toc-rail { display: none; }
+@media (min-width: 62.6rem) {
+  .layout, .pager { margin-left: max(0px, calc((100% - 50rem) / 2)); }
+  .footer p { margin-left: max(0px, calc((100% - 46rem) / 2)); }        /* the footer has its own 2rem padding */
+}
+@media (min-width: 97rem) {
+  .layout.with-rail { display: grid; grid-template-columns: minmax(0, 50rem) 15rem; column-gap: 6rem; align-items: start;
+            margin-left: max(0px, calc((100% - 71rem) / 2)); }
+  .layout.with-rail ~ .pager { margin-left: max(0px, calc((100% - 71rem) / 2)); }
+  .layout.with-rail ~ .footer p { margin-left: max(0px, calc((100% - 67rem) / 2)); }
+  .with-rail > .content > figure.anim, .with-rail > .content > figure.picture { margin-left: -4rem; margin-right: -4rem; }
+  .toc-rail { display: block; position: sticky; top: 4.2rem; max-height: calc(100vh - 5.5rem); overflow-y: auto;
+              margin-top: 2.2rem; padding: 0 .3rem 1rem .9rem; border-left: 1px solid var(--line); font-size: .84rem; }
+  .toc-rail > p { margin: 0 0 .5rem; color: var(--muted); font-weight: 700; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+  .toc-rail ol { list-style: none; margin: 0; padding: 0; }
+  .toc-rail li { margin: 0; }
+  .toc-rail li.h2 { margin-top: .55rem; font-weight: 600; }
+  .toc-rail a { display: block; padding: .12rem .45rem; border-left: 2px solid transparent; margin-left: calc(-.9rem - 1px);
+                padding-left: calc(.9rem - 1px); color: var(--muted); line-height: 1.35; }
+  .toc-rail li.h2 a { color: var(--ink); }
+  .toc-rail a:hover { color: var(--link); text-decoration: none; }
+  .toc-rail a.here { color: var(--link); border-left-color: var(--link); }
+  .with-rail details.onpage { display: none; }
+}
+@media print { .toc-rail { display: none; } }

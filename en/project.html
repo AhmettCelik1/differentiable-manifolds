@@ -8,13 +8,13 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/project/project_data.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-en.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/project/project_data.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -36,8 +36,10 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../tr/proje.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1>Robot Attitude Trajectory Optimization on a Manifold</h1>
+<details class="onpage"><summary>On this page (15)</summary><ol><li class="h2"><a href="#k1">1 The problem and the plan</a></li><li class="h2"><a href="#k2">2 Optimization and the KKT conditions</a></li><li><a href="#teorem-2-1">Theorem 2.1 (KKT necessary conditions)</a></li><li><a href="#ornek-2-2">Example 2.2</a></li><li class="h2"><a href="#k3">3 Euler angles</a></li><li class="h2"><a href="#k4">4 SO(3) is a differentiable manifold</a></li><li><a href="#tanim-4-1">Definition 4.1 (Special orthogonal group)</a></li><li class="h2"><a href="#k5">5 Gimbal lock</a></li><li><a href="#tanim-5-1">Definition 5.1 (Gimbal lock)</a></li><li><a href="#ornek-5-2">Example 5.2</a></li><li class="h2"><a href="#k6">6 Motion on SO(3)</a></li><li class="h2"><a href="#k7">7 Trajectory optimization</a></li><li class="h2"><a href="#k8">8 Maneuvers and comparison</a></li><li class="h2"><a href="#k9">9 Conclusions</a></li><li class="h2"><a href="#k10">10 References</a></li></ol></details>
 <p>Ahmet Çelik · Course project for MAT5109 Differentiable Manifolds (Prof. Dr. Fatma KARACA), Yıldız Technical University, Mathematics, Fall 2026.</p>
 <p>The <strong>attitude</strong> of a robot, a satellite or a drone is the position of the axes fixed to the body relative to fixed axes in space. In this project we compute the smoothest motion that turns a body from one attitude to another in two ways: by describing the attitude with three angles in <span class="math">\R^3</span> (Euler angles), and by taking the attitude directly as a point of the manifold <span class="math">\mathrm{SO}(3)</span>. The concepts of the course (chart, atlas, transition map, immersion, tangent space, vector field, integral curve) appear naturally in this comparison.</p>
 <h2 id="k1"><span class="secnum">1</span> The problem and the plan</h2>
@@ -244,6 +246,8 @@ a\ \xrightarrow{\ F\ }\ F(a)\ \xrightarrow{\ Q_j^{\mathsf T}Q_i\ }\ Q_j^{\mathsf
 <h2 id="k10"><span class="secnum">10</span> References</h2>
 <ul class="tex-list numbers" style="--label:2.1em"><li><span class="item-label">1.</span><div class="item-body"><p>Prof. Dr. Fatma KARACA, <em>Differentiable Manifolds</em> lecture notes, Yıldız Technical University.</p></div></li><li><span class="item-label">2.</span><div class="item-body"><p>J. L. Blanco, “A tutorial on SE(3) transformation parameterizations and on-manifold optimization”, Technical report, University of Málaga, 2010 (updated 2022).</p></div></li><li><span class="item-label">3.</span><div class="item-body"><p>E. Eade, “Lie groups for 2D and 3D transformations”, Technical note, 2017.</p></div></li><li><span class="item-label">4.</span><div class="item-body"><p>X. Gao, T. Zhang, <em>Introduction to Visual SLAM: From Theory to Practice</em>, Chapter 3: Lie Group and Lie Algebra, Springer, 2021.</p></div></li><li><span class="item-label">5.</span><div class="item-body"><p>J. A. E. Andersson, J. Gillis, G. Horn, J. B. Rawlings, M. Diehl, “CasADi: a software framework for nonlinear optimization and optimal control”, <em>Math. Prog. Comp.</em> 11, 1–36, 2019.</p></div></li><li><span class="item-label">6.</span><div class="item-body"><p>J. Townsend, N. Koep, S. Weichwald, “Pymanopt: A Python toolbox for optimization on manifolds using automatic differentiation”, <em>JMLR</em> 17(137), 2016.</p></div></li></ul>
   </main>
+  <aside class="toc-rail" aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#k1">1 The problem and the plan</a></li><li class="h2"><a href="#k2">2 Optimization and the KKT conditions</a></li><li><a href="#teorem-2-1">Theorem 2.1 (KKT necessary conditions)</a></li><li><a href="#ornek-2-2">Example 2.2</a></li><li class="h2"><a href="#k3">3 Euler angles</a></li><li class="h2"><a href="#k4">4 SO(3) is a differentiable manifold</a></li><li><a href="#tanim-4-1">Definition 4.1 (Special orthogonal group)</a></li><li class="h2"><a href="#k5">5 Gimbal lock</a></li><li><a href="#tanim-5-1">Definition 5.1 (Gimbal lock)</a></li><li><a href="#ornek-5-2">Example 5.2</a></li><li class="h2"><a href="#k6">6 Motion on SO(3)</a></li><li class="h2"><a href="#k7">7 Trajectory optimization</a></li><li class="h2"><a href="#k8">8 Maneuvers and comparison</a></li><li class="h2"><a href="#k9">9 Conclusions</a></li><li class="h2"><a href="#k10">10 References</a></li></ol></aside>
+  </div>
   
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

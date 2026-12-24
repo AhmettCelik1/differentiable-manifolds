@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -35,6 +35,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/04-additional-notes-smooth-manifolds.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">4</span> Ek Notlar: Düzgün (Smooth) Manifoldlar</h1>
 <p><strong>Yerel Öklidyen yapı.</strong> Topolojik manifold yerel olarak <span class="math">\R^n</span> içinde bir açık kümeye homeomorftur. Düzgün yapı için koordinat geçişleri de düzgün olmalıdır.</p>
@@ -78,6 +79,8 @@ U_4&amp;=\{(x,y)\in S^1\mid x&lt;0\}, &amp; \varphi_4(x,y)&amp;=y .\end{aligned}
 <p><span class="math">S^1\times S^1</span>: karenin karşılıklı kenarları özdeşleştirilir <span class="math">\leadsto</span> silindir <span class="math">\leadsto</span> simit (torus).</p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-63174ea5c847.svg" width="329" height="95" alt="" loading="lazy"></p></div>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li><a href="#tanim-4-1">Tanım 4.1 (Düzgün manifold, atlas)</a></li><li><a href="#tanim-4-2">Tanım 4.2 (Düzgün dönüşüm)</a></li><li><a href="#ornek-4-3">Örnek 4.3 (Çember)</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="03-harita-ve-atlas.html"><span>← Önceki</span>Harita ve Atlas</a><a class="next" href="05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html"><span>Sonraki →</span>Ek Notlar: <span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</a></nav>
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>

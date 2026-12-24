@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -35,8 +35,10 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/final.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1>Final Alıştırmaları — Final Exercises</h1>
+<details class="onpage"><summary>Bu sayfada (29)</summary><ol><li class="h2"><a href="#k1">1 Lie parantezi: yerel ifade ve ϕ-bağlı vektör alanları</a></li><li><a href="#q1">Soru 1 (Yerel ifadenin çıkarılışı)</a></li><li><a href="#q2">Soru 2 (ϕ-bağlı vektör alanları)</a></li><li><a href="#q3">Soru 3 (Lemma: parantez ϕ-bağlılığı korur)</a></li><li class="h2"><a href="#k2">2 1-parametreli dönüşüm grupları ve integral eğrileri</a></li><li><a href="#q4">Soru 4 (Tanımlar: 1-parametreli grup ve Lie türevi)</a></li><li><a href="#q5">Soru 5 (Öteleme grubu)</a></li><li><a href="#q6">Soru 6 (Dönme grubu)</a></li><li><a href="#q7">Soru 7 (Akış ve Lie türevi)</a></li><li><a href="#q8">Soru 8 (Teoremi bir örnekte doğrulama)</a></li><li class="h2"><a href="#k3">3 Lie türevi</a></li><li><a href="#q9">Soru 9 (Lie parantezi ve Lie türevinde işlem)</a></li><li><a href="#q10">Soru 10 (ℒ_([X,Y])=[ℒ_X,ℒ_Y])</a></li><li><a href="#q11">Soru 11 (Bir 1-formun Lie türevi)</a></li><li><a href="#q12">Soru 12 (Dönmeler uzaklığı korur)</a></li><li class="h2"><a href="#k4">4 Afin konneksiyon ve kovaryant türev</a></li><li><a href="#q13">Soru 13 (Afin konneksiyon: özellikler ve kullanım)</a></li><li><a href="#q14">Soru 14 (Standart konneksiyonun şartları)</a></li><li><a href="#q15">Soru 15 (Kovaryant türev ve torsiyon)</a></li><li><a href="#q16">Soru 16 (Koordinat 1-formları paraleldir)</a></li><li class="h2"><a href="#k5">5 Torsiyon ve eğrilik</a></li><li><a href="#q17">Soru 17 (Eⁿ torsiyonsuz ve flattır)</a></li><li><a href="#q18">Soru 18 (Ters simetri)</a></li><li><a href="#q19">Soru 19 (Torsiyon bir tensördür)</a></li><li><a href="#q20">Soru 20 (Eğrilik birinci argümanda fonksiyonlarla lineerdir)</a></li><li class="h2"><a href="#k6">6 Bianchi özdeşlikleri</a></li><li><a href="#q21">Soru 21 (Birinci Bianchi özdeşliği)</a></li><li><a href="#q22">Soru 22 (İkinci Bianchi özdeşliği)</a></li><li><a href="#q23">Soru 23 (Flat uzayda Bianchi)</a></li></ol></details>
 
 <h2 id="k1"><span class="secnum">1</span> Lie parantezi: yerel ifade ve <span class="math">\phi</span>-bağlı vektör alanları</h2>
 <div class="box summary"><p><span class="box-head">Özet</span>.</p>
@@ -208,6 +210,8 @@ i=2:&amp;\quad X[0]-Y[x]=0-\pd{x}{x}=-1 .\end{aligned}</div>
 <div class="box problem" id="q23"><div class="problem-head"><span class="box-head">Soru 23</span> <span class="box-title">Flat uzayda Bianchi</span> <span class="level level-kolay">Kolay</span></div><p><span class="math">\E^n</span>'de standart konneksiyon için iki Bianchi özdeşliği neden kendiliğinden sağlanır?</p>
 <details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><span class="math">\E^n</span>'de standart konneksiyon torsiyonsuz ve flattır (<span class="math">T=0</span>, <span class="math">R=0</span>; ilk soruya bakın). <span class="math">R=0</span> olduğundan <span class="math">R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0</span> ve <span class="math">\n R=0</span> olduğundan <span class="math">\mathfrak S(\n_XR)(Y,Z)=0</span> hemen sağlanır.</p></div></details></div>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li class="h2"><a href="#k1">1 Lie parantezi: yerel ifade ve ϕ-bağlı vektör alanları</a></li><li><a href="#q1">Soru 1 (Yerel ifadenin çıkarılışı)</a></li><li><a href="#q2">Soru 2 (ϕ-bağlı vektör alanları)</a></li><li><a href="#q3">Soru 3 (Lemma: parantez ϕ-bağlılığı korur)</a></li><li class="h2"><a href="#k2">2 1-parametreli dönüşüm grupları ve integral eğrileri</a></li><li><a href="#q4">Soru 4 (Tanımlar: 1-parametreli grup ve Lie türevi)</a></li><li><a href="#q5">Soru 5 (Öteleme grubu)</a></li><li><a href="#q6">Soru 6 (Dönme grubu)</a></li><li><a href="#q7">Soru 7 (Akış ve Lie türevi)</a></li><li><a href="#q8">Soru 8 (Teoremi bir örnekte doğrulama)</a></li><li class="h2"><a href="#k3">3 Lie türevi</a></li><li><a href="#q9">Soru 9 (Lie parantezi ve Lie türevinde işlem)</a></li><li><a href="#q10">Soru 10 (ℒ_([X,Y])=[ℒ_X,ℒ_Y])</a></li><li><a href="#q11">Soru 11 (Bir 1-formun Lie türevi)</a></li><li><a href="#q12">Soru 12 (Dönmeler uzaklığı korur)</a></li><li class="h2"><a href="#k4">4 Afin konneksiyon ve kovaryant türev</a></li><li><a href="#q13">Soru 13 (Afin konneksiyon: özellikler ve kullanım)</a></li><li><a href="#q14">Soru 14 (Standart konneksiyonun şartları)</a></li><li><a href="#q15">Soru 15 (Kovaryant türev ve torsiyon)</a></li><li><a href="#q16">Soru 16 (Koordinat 1-formları paraleldir)</a></li><li class="h2"><a href="#k5">5 Torsiyon ve eğrilik</a></li><li><a href="#q17">Soru 17 (Eⁿ torsiyonsuz ve flattır)</a></li><li><a href="#q18">Soru 18 (Ters simetri)</a></li><li><a href="#q19">Soru 19 (Torsiyon bir tensördür)</a></li><li><a href="#q20">Soru 20 (Eğrilik birinci argümanda fonksiyonlarla lineerdir)</a></li><li class="h2"><a href="#k6">6 Bianchi özdeşlikleri</a></li><li><a href="#q21">Soru 21 (Birinci Bianchi özdeşliği)</a></li><li><a href="#q22">Soru 22 (İkinci Bianchi özdeşliği)</a></li><li><a href="#q23">Soru 23 (Flat uzayda Bianchi)</a></li></ol></aside>
+  </div>
   
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>

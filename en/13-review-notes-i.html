@@ -8,11 +8,11 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
+<script defer src="../assets/search-en.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -34,6 +34,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../tr/13-tekrar-notlari-i.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">13</span> Review Notes (I)</h1>
 <p><strong>Homeomorphism:</strong> Let <span class="math">X</span> and <span class="math">Y</span> be topological spaces. If the map <span class="math">f:X\to Y</span> is</p>
@@ -69,6 +70,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><strong>Continuity:</strong> <span class="math">x(u,v)=(u^2,u^3,v)</span> is a polynomial, so it is continuous.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>One-to-one:</strong> <span class="math">x(u_1,v_1)=x(u_2,v_2)\Rightarrow u_1^3=u_2^3</span>, <span class="math">v_1=v_2\Rightarrow(u_1,v_1)=(u_2,v_2)</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>Onto:</strong> Since <span class="math">M=x(\R^2)</span>, <span class="math">x</span> is onto <span class="math">M</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><strong>Inverse map and its continuity:</strong> <span class="math">(x,y,z)=(u^2,u^3,v)\Rightarrow u=\sqrt[3]{y}</span>, <span class="math">v=z</span>.  <span class="math">x^{-1}(x,y,z)=(\sqrt[3]{y},z)</span> is continuous.</p></div></li></ul>
 <p>So <span class="math">x</span> is a homeomorphism: <span class="math">M\cong\R^2</span>. Hence <span class="math">M</span> is a 2-dimensional topological manifold.</p></div>
   </main>
+  <aside class="toc-rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#ornek-13-1">Example 13.1 (Parabola, step by step)</a></li><li><a href="#ornek-13-2">Example 13.2 (Paraboloid)</a></li><li><a href="#ornek-13-3">Example 13.3</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="12-the-lie-bracket-operator.html"><span>← Previous</span>The Lie Bracket Operator</a><a class="next" href="14-differentiable-manifolds-summary.html"><span>Next →</span>Differentiable Manifolds (Summary)</a></nav>
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

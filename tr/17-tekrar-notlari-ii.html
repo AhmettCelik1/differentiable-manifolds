@@ -8,11 +8,11 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -34,6 +34,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/17-review-notes-ii.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">17</span> Tekrar Notları (II)</h1>
 <details class="onpage"><summary>Bu sayfada (20)</summary><ol><li class="h2"><a href="#s17-1">17.1 Topolojik manifold</a></li><li><a href="#ornek-17-1">Örnek 17.1</a></li><li class="h2"><a href="#s17-2">17.2 Diferansiyellenebilir yapı</a></li><li><a href="#ornek-17-2">Örnek 17.2</a></li><li class="h2"><a href="#s17-3">17.3 Tanımlar ve anlamları</a></li><li class="h2"><a href="#s17-4">17.4 Türev dönüşümü, immersiyon, submersiyon</a></li><li><a href="#ornek-17-3">Örnek 17.3</a></li><li><a href="#ornek-17-4">Örnek 17.4</a></li><li><a href="#ornek-17-5">Örnek 17.5</a></li><li class="h2"><a href="#s17-5">17.5 Teğet vektör, teğet uzay, vektör alanı</a></li><li><a href="#ornek-17-6">Örnek 17.6</a></li><li><a href="#ornek-17-7">Örnek 17.7 (Yeterlilik sorusu)</a></li><li><a href="#ornek-17-8">Örnek 17.8</a></li><li class="h2"><a href="#s17-6">17.6 Dual uzay ve 1-formlar</a></li><li><a href="#ornek-17-9">Örnek 17.9</a></li><li class="h2"><a href="#s17-7">17.7 Tensörler</a></li><li class="h2"><a href="#s17-8">17.8 Afin konneksiyon (giriş), Lie parantezi, Lie türevi</a></li><li><a href="#ornek-17-10">Örnek 17.10</a></li><li><a href="#ornek-17-11">Örnek 17.11</a></li><li><a href="#ornek-17-12">Örnek 17.12</a></li></ol></details>
@@ -370,6 +371,8 @@ L(u,av+bw)&amp;=a\,L(u,v)+b\,L(u,w)\end{aligned}</div>
 <div class="math display">\begin{aligned}[X,Y][f]&amp;=X[Y[f]]-Y[X[f]]=X\Big[\pd xx\Big]-Y\Big[\pd xx\Big]=X[1]-Y[1]=\pd{1}x-\pd{1}x=0-0=0\end{aligned}</div>
 <div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Örneği tamamlarsak: <span class="math">[X,Y]=0</span> olduğundan <span class="math">f[X,Y]=0</span>. Fakat <span class="math">[fX,Y]=f[X,Y]-Y[f]X=0-1\cdot\pdd x=-\pdd x\neq0</span>. Yani <span class="math">[fX,Y]\neq f[X,Y]</span>; Lie parantezi tensör değildir.</p></div></div>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li class="h2"><a href="#s17-1">17.1 Topolojik manifold</a></li><li><a href="#ornek-17-1">Örnek 17.1</a></li><li class="h2"><a href="#s17-2">17.2 Diferansiyellenebilir yapı</a></li><li><a href="#ornek-17-2">Örnek 17.2</a></li><li class="h2"><a href="#s17-3">17.3 Tanımlar ve anlamları</a></li><li class="h2"><a href="#s17-4">17.4 Türev dönüşümü, immersiyon, submersiyon</a></li><li><a href="#ornek-17-3">Örnek 17.3</a></li><li><a href="#ornek-17-4">Örnek 17.4</a></li><li><a href="#ornek-17-5">Örnek 17.5</a></li><li class="h2"><a href="#s17-5">17.5 Teğet vektör, teğet uzay, vektör alanı</a></li><li><a href="#ornek-17-6">Örnek 17.6</a></li><li><a href="#ornek-17-7">Örnek 17.7 (Yeterlilik sorusu)</a></li><li><a href="#ornek-17-8">Örnek 17.8</a></li><li class="h2"><a href="#s17-6">17.6 Dual uzay ve 1-formlar</a></li><li><a href="#ornek-17-9">Örnek 17.9</a></li><li class="h2"><a href="#s17-7">17.7 Tensörler</a></li><li class="h2"><a href="#s17-8">17.8 Afin konneksiyon (giriş), Lie parantezi, Lie türevi</a></li><li><a href="#ornek-17-10">Örnek 17.10</a></li><li><a href="#ornek-17-11">Örnek 17.11</a></li><li><a href="#ornek-17-12">Örnek 17.12</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="16-1-parametreli-donusum-gruplari-ve-lie-turevi.html"><span>← Önceki</span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</a><a class="next" href="18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html"><span>Sonraki →</span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</a></nav>
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>

@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-en.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -35,8 +35,10 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../tr/vize.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1>Vize Alıştırmaları — Midterm Exercises</h1>
+<details class="onpage"><summary>On this page (35)</summary><ol><li class="h2"><a href="#k1">1 Topology, Hausdorff space, topological manifold</a></li><li><a href="#q1">Question 1 (Is it a topological manifold?)</a></li><li><a href="#q2">Question 2 (Definition)</a></li><li><a href="#q3">Question 3 (Every metric space is Hausdorff)</a></li><li><a href="#q4">Question 4 (Graph of a continuous function)</a></li><li class="h2"><a href="#k2">2 Charts, atlases, differentiable structure</a></li><li><a href="#q5">Question 5 (An atlas of the circle with two charts)</a></li><li><a href="#q6">Question 6 (An atlas of the sphere)</a></li><li><a href="#q7">Question 7 (Topological but not smooth)</a></li><li class="h2"><a href="#k3">3 Derivative map, immersion, submersion</a></li><li><a href="#q8">Question 8 (Is it an immersion?)</a></li><li><a href="#q9">Question 9 (A space curve)</a></li><li><a href="#q10">Question 10 (An immersion that is not an embedding)</a></li><li><a href="#q11">Question 11 (Submersion and fibre)</a></li><li><a href="#q12">Question 12 (Computing the derivative map)</a></li><li class="h2"><a href="#k4">4 Tangent vector and tangent space</a></li><li><a href="#q13">Question 13 (Tangent space)</a></li><li><a href="#q14">Question 14 (Curve definition and algebraic definition)</a></li><li><a href="#q15">Question 15 (Constant function)</a></li><li><a href="#q16">Question 16 (Velocity vector of a curve)</a></li><li class="h2"><a href="#k5">5 Vector fields, dual space, 1-forms</a></li><li><a href="#q17">Question 17 (Dual basis)</a></li><li><a href="#q18">Question 18 (Differential and vector field)</a></li><li class="h2"><a href="#k6">6 Tensors</a></li><li><a href="#q19">Question 19 (Properties of the tensor product)</a></li><li><a href="#q20">Question 20 (The tensor product is not commutative)</a></li><li><a href="#q21">Question 21 (The determinant is a tensor)</a></li><li><a href="#q22">Question 22 (Is it a tensor?)</a></li><li class="h2"><a href="#k7">7 The Lie bracket</a></li><li><a href="#q23">Question 23 (Lie bracket; is the bracket a tensor?)</a></li><li><a href="#q24">Question 24 (A simple bracket)</a></li><li><a href="#q25">Question 25 (A bracket in three dimensions)</a></li><li><a href="#q26">Question 26 (The formula for [ fX,gY])</a></li><li><a href="#q27">Question 27 (The Jacobi identity)</a></li><li><a href="#q28">Question 28 (The bracket is a vector field)</a></li></ol></details>
 
 <h2 id="k1"><span class="secnum">1</span> Topology, Hausdorff space, topological manifold</h2>
 <div class="box summary"><p><span class="box-head">Summary</span>.</p>
@@ -220,6 +222,8 @@ i=3:&amp;\quad U[0]-V[y]=-y\pd{y}{y}=-y .\end{aligned}</div>
 <div class="math display">Y[X[fg]]=Y[X[f]]\,g+X[f]\,Y[g]+Y[f]\,X[g]+f\,Y[X[g]] .</div>
 <p>Subtracting, the mixed terms in the middle (<span class="math">Y[f]X[g]</span> and <span class="math">X[f]Y[g]</span>) cancel: <span class="math">[X,Y](fg)=[X,Y](f)\,g+f\,[X,Y](g)</span>. Linearity is clear as well, so <span class="math">[X,Y]</span> is a tangent vector at every point. <span class="hfill"></span><span class="math">\square</span></p></div></details></div>
   </main>
+  <aside class="toc-rail" aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#k1">1 Topology, Hausdorff space, topological manifold</a></li><li><a href="#q1">Question 1 (Is it a topological manifold?)</a></li><li><a href="#q2">Question 2 (Definition)</a></li><li><a href="#q3">Question 3 (Every metric space is Hausdorff)</a></li><li><a href="#q4">Question 4 (Graph of a continuous function)</a></li><li class="h2"><a href="#k2">2 Charts, atlases, differentiable structure</a></li><li><a href="#q5">Question 5 (An atlas of the circle with two charts)</a></li><li><a href="#q6">Question 6 (An atlas of the sphere)</a></li><li><a href="#q7">Question 7 (Topological but not smooth)</a></li><li class="h2"><a href="#k3">3 Derivative map, immersion, submersion</a></li><li><a href="#q8">Question 8 (Is it an immersion?)</a></li><li><a href="#q9">Question 9 (A space curve)</a></li><li><a href="#q10">Question 10 (An immersion that is not an embedding)</a></li><li><a href="#q11">Question 11 (Submersion and fibre)</a></li><li><a href="#q12">Question 12 (Computing the derivative map)</a></li><li class="h2"><a href="#k4">4 Tangent vector and tangent space</a></li><li><a href="#q13">Question 13 (Tangent space)</a></li><li><a href="#q14">Question 14 (Curve definition and algebraic definition)</a></li><li><a href="#q15">Question 15 (Constant function)</a></li><li><a href="#q16">Question 16 (Velocity vector of a curve)</a></li><li class="h2"><a href="#k5">5 Vector fields, dual space, 1-forms</a></li><li><a href="#q17">Question 17 (Dual basis)</a></li><li><a href="#q18">Question 18 (Differential and vector field)</a></li><li class="h2"><a href="#k6">6 Tensors</a></li><li><a href="#q19">Question 19 (Properties of the tensor product)</a></li><li><a href="#q20">Question 20 (The tensor product is not commutative)</a></li><li><a href="#q21">Question 21 (The determinant is a tensor)</a></li><li><a href="#q22">Question 22 (Is it a tensor?)</a></li><li class="h2"><a href="#k7">7 The Lie bracket</a></li><li><a href="#q23">Question 23 (Lie bracket; is the bracket a tensor?)</a></li><li><a href="#q24">Question 24 (A simple bracket)</a></li><li><a href="#q25">Question 25 (A bracket in three dimensions)</a></li><li><a href="#q26">Question 26 (The formula for [ fX,gY])</a></li><li><a href="#q27">Question 27 (The Jacobi identity)</a></li><li><a href="#q28">Question 28 (The bracket is a vector field)</a></li></ol></aside>
+  </div>
   
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

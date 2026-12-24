@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-en.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -35,6 +35,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">6</span> Differentiable Structure on a Manifold</h1>
 <p>Let <span class="math">M</span> be an <span class="math">n</span>-dimensional topological manifold and let <span class="math">W_\alpha</span> and <span class="math">W_\beta</span> be two open coordinate neighbourhoods of a point <span class="math">p\in M</span> (<span class="math">W_\alpha\cap W_\beta\neq\emptyset</span>).</p>
@@ -87,6 +88,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>then <span class="math">M</span> is called a <strong>submanifold</strong> of <span class="math">\overline M</span>. Here <span class="math">\{\overline x_1,\dots,\overline x_n\}</span> is a coordinate system on <span class="math">\overline U</span> and <span class="math">\{x_1=\overline x_1|_U,\dots,x_k=\overline x_k|_U\}</span> is a coordinate system on <span class="math">U</span>.</p></div>
 <p><span class="math">*</span> <span class="math">\E^2</span> is a submanifold of <span class="math">\E^3</span>.   <span class="math">*</span> <span class="math">S^1</span> is a submanifold of <span class="math">\E^2</span>.   <span class="math">*</span> <span class="math">S^2</span> is a submanifold of <span class="math">\E^3</span>.</p>
   </main>
+  <aside class="toc-rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#tanim-6-1">Definition 6.1 (Differentiable structure and manifold)</a></li><li><a href="#ornek-6-2">Example 6.2 (Cylinder)</a></li><li><a href="#tanim-6-3">Definition 6.3 (Submanifold)</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="05-additional-notes-derivatives-on-the-lie-group-so.html"><span>← Previous</span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></a><a class="next" href="07-maps-between-manifolds-and-the-derivative-map.html"><span>Next →</span>Maps between Manifolds and the Derivative Map</a></nav>
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=d8145976">
+<link rel="stylesheet" href="assets/style.css?v=127b404a">
 <script defer src="assets/katex/katex.min.js"></script>
-<script defer src="assets/search-en.js?v=d8145976"></script>
-<script defer src="assets/site.js?v=d8145976"></script>
-<script defer src="assets/torus.js?v=d8145976"></script>
-<script defer src="assets/layers.js?v=d8145976"></script>
+<script defer src="assets/search-en.js?v=127b404a"></script>
+<script defer src="assets/site.js?v=127b404a"></script>
+<script defer src="assets/torus.js?v=127b404a"></script>
+<script defer src="assets/layers.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -35,6 +35,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="tr/index.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout">
   <main class="content">
 <section class="hero">
 <div class="hero-text">
@@ -74,6 +75,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 </section>
 </div>
   </main>
+  
+  </div>
   
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

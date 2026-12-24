@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -35,8 +35,10 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/midterm.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1>Vize Alıştırmaları — Midterm Exercises</h1>
+<details class="onpage"><summary>Bu sayfada (35)</summary><ol><li class="h2"><a href="#k1">1 Topoloji, Hausdorff uzayı, topolojik manifold</a></li><li><a href="#q1">Soru 1 (Topolojik manifold mudur?)</a></li><li><a href="#q2">Soru 2 (Tanım)</a></li><li><a href="#q3">Soru 3 (Her metrik uzay Hausdorff&#x27;tur)</a></li><li><a href="#q4">Soru 4 (Sürekli fonksiyonun grafiği)</a></li><li class="h2"><a href="#k2">2 Harita, atlas, diferansiyellenebilir yapı</a></li><li><a href="#q5">Soru 5 (Çemberin iki haritalı atlası)</a></li><li><a href="#q6">Soru 6 (Kürenin atlası)</a></li><li><a href="#q7">Soru 7 (Topolojik ama düzgün değil)</a></li><li class="h2"><a href="#k3">3 Türev dönüşümü, immersiyon, submersiyon</a></li><li><a href="#q8">Soru 8 (İmmersiyon mudur?)</a></li><li><a href="#q9">Soru 9 (Uzay eğrisi)</a></li><li><a href="#q10">Soru 10 (İmmersiyon ama gömme değil)</a></li><li><a href="#q11">Soru 11 (Submersiyon ve lif)</a></li><li><a href="#q12">Soru 12 (Türev dönüşümünü hesaplama)</a></li><li class="h2"><a href="#k4">4 Tanjant vektör ve tanjant uzay</a></li><li><a href="#q13">Soru 13 (Tanjant uzay)</a></li><li><a href="#q14">Soru 14 (Eğri tanımı ile cebirsel tanım)</a></li><li><a href="#q15">Soru 15 (Sabit fonksiyon)</a></li><li><a href="#q16">Soru 16 (Eğrinin hız vektörü)</a></li><li class="h2"><a href="#k5">5 Vektör alanları, dual uzay, 1-formlar</a></li><li><a href="#q17">Soru 17 (Dual baz)</a></li><li><a href="#q18">Soru 18 (Diferansiyel ve vektör alanı)</a></li><li class="h2"><a href="#k6">6 Tensörler</a></li><li><a href="#q19">Soru 19 (Tensörel çarpımın özellikleri)</a></li><li><a href="#q20">Soru 20 (Tensörel çarpım değişmeli değildir)</a></li><li><a href="#q21">Soru 21 (Determinant bir tensördür)</a></li><li><a href="#q22">Soru 22 (Tensör mü?)</a></li><li class="h2"><a href="#k7">7 Lie parantezi (braket)</a></li><li><a href="#q23">Soru 23 (Lie braketi; braket tensör müdür?)</a></li><li><a href="#q24">Soru 24 (Basit braket)</a></li><li><a href="#q25">Soru 25 (Üç boyutta braket)</a></li><li><a href="#q26">Soru 26 ([ fX,gY] formülü)</a></li><li><a href="#q27">Soru 27 (Jacobi özdeşliği)</a></li><li><a href="#q28">Soru 28 (Braket bir vektör alanıdır)</a></li></ol></details>
 
 <h2 id="k1"><span class="secnum">1</span> Topoloji, Hausdorff uzayı, topolojik manifold</h2>
 <div class="box summary"><p><span class="box-head">Özet</span>.</p>
@@ -220,6 +222,8 @@ i=3:&amp;\quad U[0]-V[y]=-y\pd{y}{y}=-y .\end{aligned}</div>
 <div class="math display">Y[X[fg]]=Y[X[f]]\,g+X[f]\,Y[g]+Y[f]\,X[g]+f\,Y[X[g]] .</div>
 <p>Çıkarınca ortadaki karışık terimler (<span class="math">Y[f]X[g]</span> ve <span class="math">X[f]Y[g]</span>) sadeleşir: <span class="math">[X,Y](fg)=[X,Y](f)\,g+f\,[X,Y](g)</span>. Lineerlik de açık olduğundan <span class="math">[X,Y]</span> her noktada bir tanjant vektördür. <span class="hfill"></span><span class="math">\square</span></p></div></details></div>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li class="h2"><a href="#k1">1 Topoloji, Hausdorff uzayı, topolojik manifold</a></li><li><a href="#q1">Soru 1 (Topolojik manifold mudur?)</a></li><li><a href="#q2">Soru 2 (Tanım)</a></li><li><a href="#q3">Soru 3 (Her metrik uzay Hausdorff&#x27;tur)</a></li><li><a href="#q4">Soru 4 (Sürekli fonksiyonun grafiği)</a></li><li class="h2"><a href="#k2">2 Harita, atlas, diferansiyellenebilir yapı</a></li><li><a href="#q5">Soru 5 (Çemberin iki haritalı atlası)</a></li><li><a href="#q6">Soru 6 (Kürenin atlası)</a></li><li><a href="#q7">Soru 7 (Topolojik ama düzgün değil)</a></li><li class="h2"><a href="#k3">3 Türev dönüşümü, immersiyon, submersiyon</a></li><li><a href="#q8">Soru 8 (İmmersiyon mudur?)</a></li><li><a href="#q9">Soru 9 (Uzay eğrisi)</a></li><li><a href="#q10">Soru 10 (İmmersiyon ama gömme değil)</a></li><li><a href="#q11">Soru 11 (Submersiyon ve lif)</a></li><li><a href="#q12">Soru 12 (Türev dönüşümünü hesaplama)</a></li><li class="h2"><a href="#k4">4 Tanjant vektör ve tanjant uzay</a></li><li><a href="#q13">Soru 13 (Tanjant uzay)</a></li><li><a href="#q14">Soru 14 (Eğri tanımı ile cebirsel tanım)</a></li><li><a href="#q15">Soru 15 (Sabit fonksiyon)</a></li><li><a href="#q16">Soru 16 (Eğrinin hız vektörü)</a></li><li class="h2"><a href="#k5">5 Vektör alanları, dual uzay, 1-formlar</a></li><li><a href="#q17">Soru 17 (Dual baz)</a></li><li><a href="#q18">Soru 18 (Diferansiyel ve vektör alanı)</a></li><li class="h2"><a href="#k6">6 Tensörler</a></li><li><a href="#q19">Soru 19 (Tensörel çarpımın özellikleri)</a></li><li><a href="#q20">Soru 20 (Tensörel çarpım değişmeli değildir)</a></li><li><a href="#q21">Soru 21 (Determinant bir tensördür)</a></li><li><a href="#q22">Soru 22 (Tensör mü?)</a></li><li class="h2"><a href="#k7">7 Lie parantezi (braket)</a></li><li><a href="#q23">Soru 23 (Lie braketi; braket tensör müdür?)</a></li><li><a href="#q24">Soru 24 (Basit braket)</a></li><li><a href="#q25">Soru 25 (Üç boyutta braket)</a></li><li><a href="#q26">Soru 26 ([ fX,gY] formülü)</a></li><li><a href="#q27">Soru 27 (Jacobi özdeşliği)</a></li><li><a href="#q28">Soru 28 (Braket bir vektör alanıdır)</a></li></ol></aside>
+  </div>
   
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>

@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -35,6 +35,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/10-vector-fields-the-dual-space-and-1-forms.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">10</span> Vektör Alanları, Dual Uzay ve 1-Formlar</h1>
 <details class="onpage"><summary>Bu sayfada (5)</summary><ol><li><a href="#tanim-10-1">Tanım 10.1 (Vektör alanı)</a></li><li><a href="#ornek-10-2">Örnek 10.2</a></li><li><a href="#tanim-10-3">Tanım 10.3 (Dual uzay, kotanjant vektör)</a></li><li><a href="#ornek-10-4">Örnek 10.4</a></li><li><a href="#ornek-10-5">Örnek 10.5 (Dual baz bulma)</a></li></ol></details>
@@ -80,6 +81,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>O hâlde <span class="math">f_1=x</span>, <span class="math">f_2=y</span>, <span class="math">f_3=z</span> <span class="math">\Rightarrow</span> <span class="math">\{f_1,f_2,f_3\}=\{x,y,z\}</span> <strong>dual bazdır</strong>.</p></div>
 <p><span class="math">*</span> Bildiğimiz bir tensör: determinant fonksiyonu.</p>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li><a href="#tanim-10-1">Tanım 10.1 (Vektör alanı)</a></li><li><a href="#ornek-10-2">Örnek 10.2</a></li><li><a href="#tanim-10-3">Tanım 10.3 (Dual uzay, kotanjant vektör)</a></li><li><a href="#ornek-10-4">Örnek 10.4</a></li><li><a href="#ornek-10-5">Örnek 10.5 (Dual baz bulma)</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="09-tanjant-vektor-ve-tanjant-uzay.html"><span>← Önceki</span>Tanjant Vektör ve Tanjant Uzay</a><a class="next" href="11-tensorler.html"><span>Sonraki →</span>Tensörler</a></nav>
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>

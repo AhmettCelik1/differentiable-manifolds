@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-en.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -35,6 +35,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">4</span> Additional Notes: Smooth Manifolds</h1>
 <p><strong>Local Euclidean structure.</strong> A topological manifold locally looks like an open subset of <span class="math">\R^n</span>. A smooth structure also requires smooth changes of coordinates.</p>
@@ -77,6 +78,8 @@ U_4&amp;=\{(x,y)\in S^1\mid x&lt;0\}, &amp; \varphi_4(x,y)&amp;=y .\end{aligned}
 <p><span class="math">S^1\times S^1</span>: identify the opposite sides of a square <span class="math">\leadsto</span> cylinder <span class="math">\leadsto</span> donut (torus).</p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-936b06c56504.svg" width="336" height="96" alt="" loading="lazy"></p></div>
   </main>
+  <aside class="toc-rail" aria-label="On this page"><p>On this page</p><ol><li><a href="#tanim-4-1">Definition 4.1 (Smooth manifold, atlas)</a></li><li><a href="#tanim-4-2">Definition 4.2 (Smooth map)</a></li><li><a href="#ornek-4-3">Example 4.3 (Circle)</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="03-charts-and-atlases.html"><span>← Previous</span>Charts and Atlases</a><a class="next" href="05-additional-notes-derivatives-on-the-lie-group-so.html"><span>Next →</span>Additional Notes: Derivatives on the Lie Group <span class="math">SO(3)</span></a></nav>
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

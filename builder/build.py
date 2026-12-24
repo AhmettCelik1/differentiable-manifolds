@@ -330,6 +330,7 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
 def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None, layers=False):
     """pdf: the two PDFs of this page and their name, e.g. ({'en': ..., 'tr': ...}, 'Final Hazırlık');
     by default the lecture notes."""
+    rail = toc_rail(lang, body)                    # the list at the right on wide screens
     t = TEXT[lang]
     files, name = pdf or (PDF, t['notes_short'])
     # top bar as in the first version of the site: two download links, GitHub, EN | TR
@@ -374,9 +375,12 @@ try {{ var t = localStorage.getItem('dm-theme'); document.documentElement.datase
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages">{switch}</div></div>
   </header>
+  <div class="layout{' with-rail' if rail else ''}">
   <main class="content">
 {body}
   </main>
+  {rail}
+  </div>
   {pager}
   <footer class="footer"><p>{t["credit"]}</p></footer>
 </div>
@@ -642,6 +646,18 @@ def search_index(lang, items):
     return f'window.SEARCH_INDEX = {json.dumps(data, ensure_ascii=False, separators=(",", ":"))};\n'
 
 
+def toc_rail(lang, body):
+    """The same list at the right of the text, for wide screens (style.css shows it from 97rem)."""
+    marks = anchors(body)
+    if len(marks) < 2:
+        return ''
+    word = 'Bu sayfada' if lang == 'tr' else 'On this page'
+    heads = set(re.findall(r'<h2 id="([^"]+)">', body))
+    cls = {i: ' class="h2"' for i in heads}
+    items = ''.join(f'<li{cls.get(i, "")}><a href="#{i}">{html.escape(t)}</a></li>' for _, i, t in marks)
+    return f'<aside class="toc-rail" aria-label="{word}"><p>{word}</p><ol>{items}</ol></aside>'
+
+
 def on_this_page(lang, body):
     """A short list of the definitions, theorems, examples and headings of a long page."""
     marks = anchors(body)
@@ -704,7 +720,7 @@ def main():
                 continue
             body, headings, conv = exams[e['key']]
             body = put_references(put_figures(body, names, '../'), {**labels, **conv.labels}, notes=notes, notes_lang=lang)
-            content = f'<h1>{e["title"]}</h1>\n{body}'
+            content = f'<h1>{e["title"]}</h1>\n{on_this_page(lang, body)}{body}'
             crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title']]
             page = frame(lang, '../', f'{e["title"]} · {t["course"]}', crumbs, content,
                          sidebar(lang, '../', notes, None, headings, e['key']),
@@ -717,7 +733,7 @@ def main():
         body = put_images(put_figures(body, project_names, '../'), lang, pconv.images, '../')
         body = put_references(body, {**labels, **pconv.labels}, notes=notes, notes_lang=lang)
         crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title']]
-        page = frame(lang, '../', f'{e["title"]} · {t["course"]}', crumbs, f'<h1>{e["heading"][lang]}</h1>\n{body}',
+        page = frame(lang, '../', f'{e["title"]} · {t["course"]}', crumbs, f'<h1>{e["heading"][lang]}</h1>\n{on_this_page(lang, body)}{body}',
                      sidebar(lang, '../', notes, None, headings, e['key']),
                      f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))
         (SITE / lang / e['file'][lang]).write_text(page)

@@ -8,11 +8,11 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
+<script defer src="../assets/search-en.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -34,6 +34,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout">
   <main class="content">
 <h1><span class="secnum">14</span> Differentiable Manifolds (Summary)</h1>
 <p>A chart gives coordinates to a region. An atlas is a collection of charts that covers the whole manifold.</p>
@@ -48,6 +49,8 @@ W_5&amp;=\{(x,y,z)\in S^2\mid x&gt;0\}, &amp; W_6&amp;=\{(x,y,z)\in S^2\mid x&lt
 <p><strong>Conditions:</strong></p>
 <ul class="tex-list numbers" style="--label:2.1em"><li><span class="item-label">1.</span><div class="item-body"><p><strong>It is a topological manifold:</strong> <span class="math">M</span> is Hausdorff, has a countable basis and is locally homeomorphic to <span class="math">\R^n</span>.</p></div></li><li><span class="item-label">2.</span><div class="item-body"><p><strong>The charts cover the whole manifold:</strong> <span class="math">\psi_\alpha:U_\alpha\subseteq\R^n\to W_\alpha\subseteq M</span>,  <span class="math">M=\bigcup_\alpha W_\alpha</span>; every <span class="math">\psi_\alpha</span> is a   homeomorphism.</p></div></li><li><span class="item-label">3.</span><div class="item-body"><p><strong>The transition maps are differentiable.</strong></p></div></li></ul>
   </main>
+  
+  </div>
   <nav class="pager"><a class="prev" href="13-review-notes-i.html"><span>← Previous</span>Review Notes (I)</a><a class="next" href="15-the-lie-bracket-local-expression-and-related-vec.html"><span>Next →</span>The Lie Bracket: Local Expression and <span class="math">\phi</span>-Related Vector Fields</a></nav>
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

@@ -91,6 +91,30 @@
     });
   }
 
+  // the "On this page" list at the right: the part being read is marked; cheap, on scroll only
+  function onPage() {
+    var rail = document.querySelector('.toc-rail');
+    if (!rail) return;
+    var links = Array.prototype.slice.call(rail.querySelectorAll('a'));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var current = null, waiting = false;
+    function mark() {
+      waiting = false;
+      if (getComputedStyle(rail).display === 'none') return;
+      var k = 0;
+      for (var i = 0; i < targets.length; i++) if (targets[i] && targets[i].getBoundingClientRect().top < 120) k = i;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) k = targets.length - 1;   // the end of the page
+      if (links[k] === current) return;
+      if (current) current.classList.remove('here');
+      current = links[k]; current.classList.add('here');
+      var top = current.offsetTop, h = rail.clientHeight;                 // keep the mark in view inside the list
+      if (top < rail.scrollTop + 40 || top > rail.scrollTop + h - 40) rail.scrollTop = top - h / 3;
+    }
+    window.addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
+
   // light / dark theme; the choice is kept in the browser (same key as the first version of the site)
   var ICONS = {
     moon: 'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
@@ -122,5 +146,6 @@
     menu();
     search();
     theme();
+    onPage();
   });
 })();

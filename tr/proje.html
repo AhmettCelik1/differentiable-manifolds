@@ -8,13 +8,13 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/project/project_data.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/project/project_data.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -36,8 +36,10 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/project.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1>Manifold Üzerinde Robot Yönelim Yörüngesi Optimizasyonu</h1>
+<details class="onpage"><summary>Bu sayfada (15)</summary><ol><li class="h2"><a href="#k1">1 Problem ve yol haritası</a></li><li class="h2"><a href="#k2">2 Optimizasyon ve KKT koşulları</a></li><li><a href="#teorem-2-1">Teorem 2.1 (KKT gerek koşulları)</a></li><li><a href="#ornek-2-2">Örnek 2.2</a></li><li class="h2"><a href="#k3">3 Euler açıları</a></li><li class="h2"><a href="#k4">4 SO(3) bir diferansiyellenebilir manifolddur</a></li><li><a href="#tanim-4-1">Tanım 4.1 (Özel ortogonal grup)</a></li><li class="h2"><a href="#k5">5 Gimbal lock</a></li><li><a href="#tanim-5-1">Tanım 5.1 (Gimbal lock)</a></li><li><a href="#ornek-5-2">Örnek 5.2</a></li><li class="h2"><a href="#k6">6 SO(3) üzerinde hareket</a></li><li class="h2"><a href="#k7">7 Yörünge optimizasyonu</a></li><li class="h2"><a href="#k8">8 Manevralar ve karşılaştırma</a></li><li class="h2"><a href="#k9">9 Sonuçlar</a></li><li class="h2"><a href="#k10">10 Kaynaklar</a></li></ol></details>
 <p>Ahmet Çelik · MAT5109 Diferansiyellenebilir Manifoldlar dersi projesi (Prof. Dr. Fatma KARACA), Yıldız Teknik Üniversitesi, Matematik, 2026 Güz.</p>
 <p>Bir robotun, uydunun ya da insansız hava aracının <strong>yönelimi</strong> (attitude), cisme bağlı eksenlerin sabit eksenlere göre duruşudur. Bu projede bir cismi bir yönelimden başka bir yönelime en yumuşak biçimde döndüren hareketi iki yoldan hesaplıyoruz: yönelimi <span class="math">\R^3</span>'te üç açıyla (Euler açıları) göstererek ve yönelimi doğrudan <span class="math">\mathrm{SO}(3)</span> manifoldunun bir noktası olarak alarak. Dersin kavramları (harita, atlas, geçiş dönüşümü, immersiyon, tanjant uzay, vektör alanı, integral eğrisi) bu karşılaştırmada doğal olarak ortaya çıkar.</p>
 <h2 id="k1"><span class="secnum">1</span> Problem ve yol haritası</h2>
@@ -245,6 +247,8 @@ a\ \xrightarrow{\ F\ }\ F(a)\ \xrightarrow{\ Q_j^{\mathsf T}Q_i\ }\ Q_j^{\mathsf
 <h2 id="k10"><span class="secnum">10</span> Kaynaklar</h2>
 <ul class="tex-list numbers" style="--label:2.1em"><li><span class="item-label">1.</span><div class="item-body"><p>Prof. Dr. Fatma KARACA, <em>Diferansiyellenebilir Manifoldlar</em> ders notları, Yıldız Teknik Üniversitesi.</p></div></li><li><span class="item-label">2.</span><div class="item-body"><p>J. L. Blanco, “A tutorial on SE(3) transformation parameterizations and on-manifold optimization”, Technical report, University of Málaga, 2010 (2022'de güncellendi).</p></div></li><li><span class="item-label">3.</span><div class="item-body"><p>E. Eade, “Lie groups for 2D and 3D transformations”, Technical note, 2017.</p></div></li><li><span class="item-label">4.</span><div class="item-body"><p>X. Gao, T. Zhang, <em>Introduction to Visual SLAM: From Theory to Practice</em>, Chapter 3: Lie Group and Lie Algebra, Springer, 2021.</p></div></li><li><span class="item-label">5.</span><div class="item-body"><p>J. A. E. Andersson, J. Gillis, G. Horn, J. B. Rawlings, M. Diehl, “CasADi: a software framework for nonlinear optimization and optimal control”, <em>Math. Prog. Comp.</em> 11, 1–36, 2019.</p></div></li><li><span class="item-label">6.</span><div class="item-body"><p>J. Townsend, N. Koep, S. Weichwald, “Pymanopt: A Python toolbox for optimization on manifolds using automatic differentiation”, <em>JMLR</em> 17(137), 2016.</p></div></li></ul>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li class="h2"><a href="#k1">1 Problem ve yol haritası</a></li><li class="h2"><a href="#k2">2 Optimizasyon ve KKT koşulları</a></li><li><a href="#teorem-2-1">Teorem 2.1 (KKT gerek koşulları)</a></li><li><a href="#ornek-2-2">Örnek 2.2</a></li><li class="h2"><a href="#k3">3 Euler açıları</a></li><li class="h2"><a href="#k4">4 SO(3) bir diferansiyellenebilir manifolddur</a></li><li><a href="#tanim-4-1">Tanım 4.1 (Özel ortogonal grup)</a></li><li class="h2"><a href="#k5">5 Gimbal lock</a></li><li><a href="#tanim-5-1">Tanım 5.1 (Gimbal lock)</a></li><li><a href="#ornek-5-2">Örnek 5.2</a></li><li class="h2"><a href="#k6">6 SO(3) üzerinde hareket</a></li><li class="h2"><a href="#k7">7 Yörünge optimizasyonu</a></li><li class="h2"><a href="#k8">8 Manevralar ve karşılaştırma</a></li><li class="h2"><a href="#k9">9 Sonuçlar</a></li><li class="h2"><a href="#k10">10 Kaynaklar</a></li></ol></aside>
+  </div>
   
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>

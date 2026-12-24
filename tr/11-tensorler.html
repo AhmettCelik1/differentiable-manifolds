@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -35,6 +35,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/11-tensors.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">11</span> Tensörler</h1>
 <details class="onpage"><summary>Bu sayfada (11)</summary><ol><li><a href="#tanim-11-1">Tanım 11.1 (r-lineer fonksiyon)</a></li><li class="h2"><a href="#s11-x1">Kovaryant Tensörler</a></li><li><a href="#ornek-11-2">Örnek 11.2</a></li><li><a href="#ornek-11-3">Örnek 11.3</a></li><li class="h2"><a href="#s11-x2">Kontravaryant Tensörler</a></li><li><a href="#tanim-11-4">Tanım 11.4 (Kontravaryant tensör)</a></li><li><a href="#ornek-11-5">Örnek 11.5</a></li><li class="h2"><a href="#s11-x3">Karışık Tensörler</a></li><li><a href="#tanim-11-6">Tanım 11.6 (Karışık tensör)</a></li><li><a href="#tanim-11-7">Tanım 11.7 (İki tensörün tensörel çarpımı)</a></li><li><a href="#teorem-11-8">Teorem 11.8 (Tensörel çarpım uzayının bazı)</a></li></ol></details>
@@ -113,6 +114,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">L=\sum_{i,j=1}^{m,n}\lambda_{ij}\,\alpha_i\otimes\beta_j</div>
 <p>elde edilir. Bu nedenle <span class="math">V_1\otimes V_2=\Span\{S\}</span> bulunur. O hâlde <span class="math">S</span>, <span class="math">V_1\otimes V_2</span> tensörel çarpım uzayı için bir bazdır ve <span class="math">\boy(V_1\otimes V_2)=m\cdot n=\boy V_1\cdot\boy V_2</span> dir. <span class="qed">∎</span></p></div>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li><a href="#tanim-11-1">Tanım 11.1 (r-lineer fonksiyon)</a></li><li class="h2"><a href="#s11-x1">Kovaryant Tensörler</a></li><li><a href="#ornek-11-2">Örnek 11.2</a></li><li><a href="#ornek-11-3">Örnek 11.3</a></li><li class="h2"><a href="#s11-x2">Kontravaryant Tensörler</a></li><li><a href="#tanim-11-4">Tanım 11.4 (Kontravaryant tensör)</a></li><li><a href="#ornek-11-5">Örnek 11.5</a></li><li class="h2"><a href="#s11-x3">Karışık Tensörler</a></li><li><a href="#tanim-11-6">Tanım 11.6 (Karışık tensör)</a></li><li><a href="#tanim-11-7">Tanım 11.7 (İki tensörün tensörel çarpımı)</a></li><li><a href="#teorem-11-8">Teorem 11.8 (Tensörel çarpım uzayının bazı)</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span>← Önceki</span>Vektör Alanları, Dual Uzay ve 1-Formlar</a><a class="next" href="12-lie-parantez-operatoru.html"><span>Sonraki →</span>Lie Parantez Operatörü</a></nav>
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>

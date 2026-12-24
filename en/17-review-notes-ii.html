@@ -8,11 +8,11 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
+<script defer src="../assets/search-en.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -34,6 +34,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../tr/17-tekrar-notlari-ii.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">17</span> Review Notes (II)</h1>
 <details class="onpage"><summary>On this page (20)</summary><ol><li class="h2"><a href="#s17-1">17.1 Topological manifold</a></li><li><a href="#ornek-17-1">Example 17.1</a></li><li class="h2"><a href="#s17-2">17.2 Differentiable structure</a></li><li><a href="#ornek-17-2">Example 17.2</a></li><li class="h2"><a href="#s17-3">17.3 Definitions and their meanings</a></li><li class="h2"><a href="#s17-4">17.4 Derivative map, immersion, submersion</a></li><li><a href="#ornek-17-3">Example 17.3</a></li><li><a href="#ornek-17-4">Example 17.4</a></li><li><a href="#ornek-17-5">Example 17.5</a></li><li class="h2"><a href="#s17-5">17.5 Tangent vector, tangent space, vector field</a></li><li><a href="#ornek-17-6">Example 17.6</a></li><li><a href="#ornek-17-7">Example 17.7 (Qualifying exam question)</a></li><li><a href="#ornek-17-8">Example 17.8</a></li><li class="h2"><a href="#s17-6">17.6 Dual space and 1-forms</a></li><li><a href="#ornek-17-9">Example 17.9</a></li><li class="h2"><a href="#s17-7">17.7 Tensors</a></li><li class="h2"><a href="#s17-8">17.8 Affine connection (introduction), Lie bracket, Lie derivative</a></li><li><a href="#ornek-17-10">Example 17.10</a></li><li><a href="#ornek-17-11">Example 17.11</a></li><li><a href="#ornek-17-12">Example 17.12</a></li></ol></details>
@@ -369,6 +370,8 @@ L(u,av+bw)&amp;=a\,L(u,v)+b\,L(u,w)\end{aligned}</div>
 <div class="math display">\begin{aligned}[X,Y][f]&amp;=X[Y[f]]-Y[X[f]]=X\Big[\pd xx\Big]-Y\Big[\pd xx\Big]=X[1]-Y[1]=\pd{1}x-\pd{1}x=0-0=0\end{aligned}</div>
 <div class="box added"><p><span class="box-head">[Added note]</span>  To complete the example: since <span class="math">[X,Y]=0</span>, we have <span class="math">f[X,Y]=0</span>. But <span class="math">[fX,Y]=f[X,Y]-Y[f]X=0-1\cdot\pdd x=-\pdd x\neq0</span>. So <span class="math">[fX,Y]\neq f[X,Y]</span>; the Lie bracket is not a tensor.</p></div></div>
   </main>
+  <aside class="toc-rail" aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#s17-1">17.1 Topological manifold</a></li><li><a href="#ornek-17-1">Example 17.1</a></li><li class="h2"><a href="#s17-2">17.2 Differentiable structure</a></li><li><a href="#ornek-17-2">Example 17.2</a></li><li class="h2"><a href="#s17-3">17.3 Definitions and their meanings</a></li><li class="h2"><a href="#s17-4">17.4 Derivative map, immersion, submersion</a></li><li><a href="#ornek-17-3">Example 17.3</a></li><li><a href="#ornek-17-4">Example 17.4</a></li><li><a href="#ornek-17-5">Example 17.5</a></li><li class="h2"><a href="#s17-5">17.5 Tangent vector, tangent space, vector field</a></li><li><a href="#ornek-17-6">Example 17.6</a></li><li><a href="#ornek-17-7">Example 17.7 (Qualifying exam question)</a></li><li><a href="#ornek-17-8">Example 17.8</a></li><li class="h2"><a href="#s17-6">17.6 Dual space and 1-forms</a></li><li><a href="#ornek-17-9">Example 17.9</a></li><li class="h2"><a href="#s17-7">17.7 Tensors</a></li><li class="h2"><a href="#s17-8">17.8 Affine connection (introduction), Lie bracket, Lie derivative</a></li><li><a href="#ornek-17-10">Example 17.10</a></li><li><a href="#ornek-17-11">Example 17.11</a></li><li><a href="#ornek-17-12">Example 17.12</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="16-1-parameter-groups-of-transformations-and-the-li.html"><span>← Previous</span>1-Parameter Groups of Transformations and the Lie Derivative</a><a class="next" href="18-lie-derivative-affine-connection-torsion-and-cur.html"><span>Next →</span>Lie Derivative, Affine Connection, Torsion and Curvature</a></nav>
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.</p></footer>
 </div>

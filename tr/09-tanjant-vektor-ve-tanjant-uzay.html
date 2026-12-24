@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=d8145976">
+<link rel="stylesheet" href="../assets/style.css?v=127b404a">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=d8145976"></script>
-<script defer src="../assets/site.js?v=d8145976"></script>
-<script defer src="../assets/torus.js?v=d8145976"></script>
-<script defer src="../assets/figures.js?v=d8145976"></script>
+<script defer src="../assets/search-tr.js?v=127b404a"></script>
+<script defer src="../assets/site.js?v=127b404a"></script>
+<script defer src="../assets/torus.js?v=127b404a"></script>
+<script defer src="../assets/figures.js?v=127b404a"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -35,6 +35,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../en/09-tangent-vectors-and-the-tangent-space.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
+  <div class="layout with-rail">
   <main class="content">
 <h1><span class="secnum">9</span> Tanjant Vektör ve Tanjant Uzay</h1>
 <details class="onpage"><summary>Bu sayfada (5)</summary><ol><li><a href="#tanim-9-1">Tanım 9.1 (Eğriye teğet vektör)</a></li><li><a href="#tanim-9-2">Tanım 9.2 (Tanjant vektör – cebirsel tanım)</a></li><li><a href="#ornek-9-3">Örnek 9.3 (Yüzeyin tanjant uzayı)</a></li><li><a href="#ornek-9-4">Örnek 9.4</a></li><li><a href="#ornek-9-5">Örnek 9.5 (Yeterlilik sorusu)</a></li></ol></details>
@@ -91,6 +92,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <figure class="anim" data-anim="teget9"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Mavi: <span class="math">P=(1,2,5)</span> noktasında <span class="math">\varphi_u</span>, <span class="math">\varphi_v</span> ve gerdikleri teğet düzlem; <span class="math">N=\varphi_u\times\varphi_v</span>. <span class="math">k</span> değişirken <span class="math">\vec u_P=(3,k-2,k)</span> vektörünün ucu düzlemin dışına çıkar; kesikli çizgi düzleme uzaklığı, <span class="math">\ip{N}{\vec u_P}=2-3k</span> ise işaretli farkı gösterir. Yalnızca <span class="math">k=\tfrac23</span> için vektör düzlemin içindedir. (Yükseklikler daha okunur olsun diye kısaltılmıştır; bu doğrusal bir değişimdir ve teğetliği bozmaz.)</figcaption></figure>
 <p><span class="math">*</span> <strong>Yüzey üzerinde tanjant vektör nasıl oluşturulur?</strong> (Parametrizasyon varsa tabii): <span class="math">\varphi_u,\varphi_v</span> hesaplanır; <span class="math">a\varphi_u+b\varphi_v</span> şeklindeki her vektör yüzeye teğettir.</p>
   </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li><a href="#tanim-9-1">Tanım 9.1 (Eğriye teğet vektör)</a></li><li><a href="#tanim-9-2">Tanım 9.2 (Tanjant vektör – cebirsel tanım)</a></li><li><a href="#ornek-9-3">Örnek 9.3 (Yüzeyin tanjant uzayı)</a></li><li><a href="#ornek-9-4">Örnek 9.4</a></li><li><a href="#ornek-9-5">Örnek 9.5 (Yeterlilik sorusu)</a></li></ol></aside>
+  </div>
   <nav class="pager"><a class="prev" href="08-immersiyon-gomme-ve-submersiyon.html"><span>← Önceki</span>İmmersiyon, Gömme ve Submersiyon</a><a class="next" href="10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span>Sonraki →</span>Vektör Alanları, Dual Uzay ve 1-Formlar</a></nav>
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>
 </div>
