@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
+<link rel="stylesheet" href="../assets/style.css?v=c02d34a7">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
-<script defer src="../assets/site.js?v=7b5156d0"></script>
-<script defer src="../assets/torus.js?v=7b5156d0"></script>
-<script defer src="../assets/figures.js?v=7b5156d0"></script>
+<script defer src="../assets/search-tr.js?v=c02d34a7"></script>
+<script defer src="../assets/site.js?v=c02d34a7"></script>
+<script defer src="../assets/torus.js?v=c02d34a7"></script>
+<script defer src="../assets/figures.js?v=c02d34a7"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -66,6 +66,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">dx_i:\chi(\E^n)\to\Cinf(\E^n,\R),\qquad X\mapsto dx_i(X)=X[x_i]</div>
 <p>lineer dönüşüm olur. Böylece <span class="math">dx_i</span> bir <strong>1-formdur</strong>.</p></div>
 <figure class="anim" data-anim="form"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">dx</span>'i <span class="math">x=</span> sabit doğrularıyla (mavi), <span class="math">dy</span>'yi <span class="math">y=</span> sabit doğrularıyla (turuncu) düşünelim; doğrular birer birim aralıklıdır. Dönen <span class="math">X_p</span> vektörünün geçtiği doğru sayısı (kalın çizgiler) <span class="math">dx(X_p)=X_p[x]=X^1</span> ve <span class="math">dy(X_p)=X_p[y]=X^2</span> değerleridir. <span class="math">X_p</span> bir doğruya paralel olduğunda o 1-formun değeri <span class="math">0</span> olur; buradan <span class="math">dx_i\big(\pdd{x_j}\big)=\delta_{ij}</span> görülür.</figcaption></figure>
+<figure class="anim" data-anim="geri"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><strong>Ek görsel</strong> (derste geri çekme ayrıca tanımlanmadı; burada türev dönüşümü ve 1-formlarla kurulur). Bir <span class="math">F:M\to N</span> dönüşümü ve <span class="math">N</span> üzerindeki bir <span class="math">\omega</span> 1-formu için <strong>geri çekme (pullback)</strong> <span class="math">(F^*\omega)_p(v_p)=\omega_{F(p)}\big(F_*(v_p)\big)</span> ile tanımlanır; <span class="math">F</span> ileri, <span class="math">F^*</span> geri gider. Kutupsal dönüşüm <span class="math">F(r,\theta)=(r\cos\theta,r\sin\theta)</span> için sağdaki <span class="math">x=</span> sabit doğruları (<span class="math">dx</span>), solda <span class="math">r\cos\theta=</span> sabit eğrilerine çekilir. Bunlar <span class="math">F^*dx=d(x\circ F)=\cos\theta\,dr-r\sin\theta\,d\theta</span> 1-formunun seviye eğrileridir. Yeşil <span class="math">v_p</span> için alttaki iki sayı her an eşittir: <span class="math">(F^*dx)(v_p)=dx\big(F_*(v_p)\big)</span>. Bu, türev dönüşümünün tanımı <span class="math">F_*(v_p)[x]=v_p[x\circ F]</span>'nin ta kendisidir. İkinci yarıda aynısı <span class="math">dy</span> için gösterilir: <span class="math">F^*dy=\sin\theta\,dr+r\cos\theta\,d\theta</span>.</figcaption></figure>
 <div class="box example" id="ornek-10-5"><p><span class="box-head">Örnek 10.5</span> <span class="box-title">(Dual baz bulma)</span>.  <span class="math">\{e_1,e_2,e_3\}</span> kümesi <span class="math">\R^3</span>'ün standart bazı olmak üzere bu bazın dual bazını bulunuz.</p></div>
 <div class="box solution-text"><p><span class="box-head">Çözüm</span>.  <span class="math">f:\R^3\to\R</span> dönüşümünün lineer olması için <span class="math">f=ax+by+cz</span> şeklinde olmalıdır.</p>
 <div class="math display">f_1=a_{11}x+a_{12}y+a_{13}z,\qquad f_2=a_{21}x+a_{22}y+a_{23}z,\qquad f_3=a_{31}x+a_{32}y+a_{33}z</div>

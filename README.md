@@ -30,7 +30,7 @@ Each animation is a canvas with a caption that says what is seen, which concept 
 
 | Where | Animations |
 |---|---|
-| Notes | `yuvar`, `homeo` (1), `hausdorff`, `parabol`, `stereo` (2), `atlas` (3), `sekiz` (4), `adjoint` (5), `silindir` (6), `turev` (7), `kureimm` (8), `hiz`, `teget9` (9), `form` (10), `det` (11), `lieakis` (12), `itme` (15), `parantez`, `lietur`, `akis` (16), `kovaryant`, `torsiyon`, `holonomi` (18) |
+| Notes | `yuvar`, `homeo` (1), `hausdorff`, `parabol`, `stereo` (2), `atlas` (3), `sekiz` (4), `adjoint` (5), `silindir` (6), `turev` (7), `kureimm` (8), `hiz`, `teget9` (9), `form`, `geri` (10), `det` (11), `lieakis` (12), `itme` (15), `parantez`, `lietur`, `akis` (16), `kovaryant`, `torsiyon`, `holonomi`, `bianchi` (18) |
 | Midterm exercises | `eyer`, `hausdorff`, `cember`, `atlas`, `sivri`, `teget`, `det`, `parantez` |
 | Final exercises | `itme`, `akis`, `lietur`, `kovaryant` |
 | Project | `kkt`, `gimbal3d`, `pertur`, `so3exp`, `manevra` (numbers from `course_project/web/veri/project_data.js`, written by `course_project/kod/web_data.py`) |

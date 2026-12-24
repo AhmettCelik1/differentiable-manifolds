@@ -10,7 +10,7 @@
                kureimm (sphere immersion), teget9 (tangent plane, k = 2/3), form (dx, dy),
                det (signed area), adjoint (derivative on SO(3)), itme (phi-related fields),
                turev (derivative map of the polar map), lieakis (bracket of two flows in E^3),
-               lietur (Lie derivative), kovaryant (connection of E^2), torsiyon (T = 0 in E^2), holonomi (parallel transport, extra)
+               lietur (Lie derivative), kovaryant (connection of E^2), torsiyon (T = 0 in E^2), bianchi (first Bianchi identity on S^2, extra), geri (pullback of dx, dy), holonomi (parallel transport, extra)
      exercises eyer (saddle chart), sivri (x_u = 0), cember (charts of S^1), teget (k = 2) and some of the above
      project   kkt, gimbal3d, so3exp, pertur, manevra: numbers from course_project/kod/web_data.py
 
@@ -843,6 +843,112 @@
       row('∇_Y X = ' + point([+nYX[0].toFixed(2), 0]), 130, C.orange);
       row('[X, Y] = ' + point([+br[0].toFixed(2), +br[1].toFixed(2)]), 154, C.green);
       row('T(X, Y) = ∇_X Y − ∇_Y X − [X, Y] = 0', h - 16, C.ink);
+    }
+  };
+
+  // the pullback of a 1-form by the polar map: the lines x = c (the 1-form dx) are pulled back to the
+  // curves r cos(theta) = c (the 1-form F*dx = d(x o F)); (F*dx)(v_p) = dx(F_* v_p). Second half: dy.
+  ANIMS.geri = {
+    ratio: 0.56, seconds: 24, still: 0.2,
+    label: ['bir 1-formun geri çekilmesi (pullback)', 'the pullback of a 1-form'],
+    draw: function (pen, s) {
+      var w = pen.w, h = pen.h, k, PI = Math.PI, second = s >= 0.5, q = second ? s - 0.5 : s;
+      var s1 = Math.min(w * 0.36 / 1.75, h * 0.56 / 1.75), x1 = w * 0.04, y1 = h * 0.74;
+      var L = function (a) { return [x1 + s1 * (a[0] - 0.3), y1 - s1 * a[1]]; };            // (r, theta) plane
+      var s2 = Math.min(w * 0.42 / 2.15, h * 0.8 / 2.15), x2 = w * 0.53, y2 = h * 0.92;
+      var F = function (a) { return [a[0] * Math.cos(a[1]), a[0] * Math.sin(a[1])]; };
+      var R = function (a) { return [x2 + s2 * a[0], y2 - s2 * a[1]]; };                      // (x, y) plane
+      var col = second ? C.orange : C.blue, name = second ? 'dy' : 'dx', coord = second ? 'y' : 'x';
+      // the domain: 0.5 <= r <= 2, 0 <= theta <= pi/2, and its image (a quarter ring)
+      pen.line([L([0.5, 0]), L([2, 0]), L([2, PI / 2]), L([0.5, PI / 2]), L([0.5, 0])], C.line, 1);
+      pen.line(pts2(function (u) { return R(F([2, PI / 2 * u])); }, 40).concat(pts2(function (u) { return R(F([0.5, PI / 2 * (1 - u)])); }, 20), [R([2, 0])]), C.line, 1);
+      pen.text('r', [L([2, 0])[0] + 8, L([2, 0])[1] + 4], C.muted, 15);
+      pen.text('θ', [L([0.5, PI / 2])[0] - 6, L([0.5, PI / 2])[1] - 8], C.muted, 15, 'right');
+      pen.text('x', [R([2.1, 0])[0], R([2.1, 0])[1] - 6], C.muted, 15);
+      pen.text('y', [R([0, 2.1])[0] + 8, R([0, 2.1])[1] + 6], C.muted, 15);
+      // the level lines of the coordinate (= the 1-form) inside the ring, and the same sets on the left
+      var g = function (a) { var f = F(a); return second ? f[1] : f[0]; };                     // x o F or y o F
+      for (k = 1; k <= 7; k++) {
+        var c = 0.25 * k, left = [], right = [];
+        for (var i = 0; i <= 80; i++) {
+          var th = PI / 2 * i / 80, r = c / (second ? Math.sin(th) : Math.cos(th));
+          if (r >= 0.5 && r <= 2 && isFinite(r)) { left.push(L([r, th])); right.push(R(F([r, th]))); }
+          else if (left.length) break;
+        }
+        if (left.length > 1) { pen.line(left, col, 1.4, null, 0.75); pen.line(right, col, 1.4, null, 0.75); }
+      }
+      var mid = [(L([2, 1.2])[0] + R([0.15, 1.6])[0]) / 2, L([2, 1.2])[1]];
+      pen.arrow([mid[0] + 22, mid[1]], [mid[0] - 22, mid[1]], col, 1.6);                         // pulled back: from right to left
+      pen.text('F^*', [mid[0], mid[1] - 10], col, 16, 'center');
+      // a point and a turning vector
+      var p = [1.3 + 0.35 * Math.sin(TAU * 2 * q), 0.8 + 0.3 * Math.cos(TAU * 2 * q)], a = TAU * 4 * q, e = 0.3;
+      var v = [e * Math.cos(a), e * Math.sin(a)], cs = Math.cos(p[1]), sn = Math.sin(p[1]);
+      var Fv = [cs * v[0] - p[0] * sn * v[1], sn * v[0] + p[0] * cs * v[1]], Fp = F(p);
+      pen.arrow(L(p), L([p[0] + v[0], p[1] + v[1]]), C.green, 2.4);
+      pen.arrow(R(Fp), R([Fp[0] + Fv[0], Fp[1] + Fv[1]]), C.green, 2.4);
+      pen.dot(L(p), C.ink, 4); pen.dot(R(Fp), C.ink, 4);
+      pen.text('v_p', L([p[0] + v[0] * 1.4, p[1] + v[1] * 1.4]), C.green, 14, 'center', false, true);
+      pen.text('F_*(v_p)', R([Fp[0] + Fv[0] * 1.5, Fp[1] + Fv[1] * 1.5]), C.green, 14, 'center', false, true);
+      // the two numbers are the same
+      var vr = v[0], vt = v[1], lhs = second ? sn * vr + p[0] * cs * vt : cs * vr - p[0] * sn * vt, rhs = second ? Fv[1] : Fv[0];
+      pen.text(second ? 'F^*dy = d(r sin θ) = sin θ dr + r cos θ dθ' : 'F^*dx = d(r cos θ) = cos θ dr − r sin θ dθ', [14, 22], col, 15, 'left', false, true);
+      pen.text('(F^*' + name + ')(v_p) = ' + fix(lhs, 3), [14, h - 40], C.ink, 15, 'left', false, true);
+      pen.text(name + '(F_*v_p) = ' + fix(rhs, 3), [w - 12, h - 40], C.ink, 15, 'right', false, true);
+      pen.text(TR ? 'eşit: ' + coord + ' = sabit çizgileri ↔ ' + coord + '∘F = sabit eğrileri' : 'equal: lines ' + coord + ' = const ↔ curves ' + coord + '∘F = const',
+               [14, h - 14], C.muted, 13, 'left', true, true);
+    }
+  };
+
+  // the first Bianchi identity on the unit sphere (an extra picture): there R(X, Y)Z = <Y, Z>X - <X, Z>Y.
+  // X, Y, Z turn in the tangent plane T_pS^2; the three terms placed end to end always close a triangle
+  ANIMS.bianchi = {
+    ratio: 0.56, seconds: 24, still: 0.13,
+    label: ['birinci Bianchi özdeşliği: kapanan üçgen', 'the first Bianchi identity: a triangle that closes'],
+    draw: function (pen, s) {
+      var w = pen.w, h = pen.h, k;
+      var dot2 = function (a, b) { return a[0] * b[0] + a[1] * b[1]; };
+      var lin = function (a, A, b, B) { return [a * A[0] + b * B[0], a * A[1] + b * B[1]]; };
+      var Rm = function (A, B, Cv) { return lin(dot2(B, Cv), A, -dot2(A, Cv), B); };         // R(A, B)C on the unit sphere
+      var t = TAU * s;
+      var X = [Math.cos(t), Math.sin(t)].map(function (z) { return z * (1 + 0.15 * Math.sin(2 * t)); });
+      var Y = [Math.cos(-2 * t + 1.9), Math.sin(-2 * t + 1.9)].map(function (z) { return z * 0.95; });
+      var Z = [Math.cos(3 * t + 3.8), Math.sin(3 * t + 3.8)].map(function (z) { return z * (1.05 + 0.15 * Math.cos(t)); });
+      var T1 = Rm(X, Y, Z), T2 = Rm(Y, Z, X), T3 = Rm(Z, X, Y);
+      // left: a small sphere with the tangent plane at p (north pole), then the plane itself with X, Y, Z
+      var cam = pen.camera(0.3, 0.35, Math.min(w, h) * 0.12, w * 0.12, h * 0.5);
+      sphere(pen, cam, [0, 0, 0], 3);
+      var sq = [[-0.8, -0.8, 1], [0.8, -0.8, 1], [0.8, 0.8, 1], [-0.8, 0.8, 1], [-0.8, -0.8, 1]];
+      pen.fill(sq.map(function (v) { return cam.p(v); }), C.blue, 0.12); pen.line(sq.map(function (v) { return cam.p(v); }), C.blue, 1);
+      pen.dot(cam.p([0, 0, 1]), C.ink, 3.5); pen.text('p', [cam.p([0, 0, 1])[0] + 6, cam.p([0, 0, 1])[1] - 6], C.ink, 14);
+      pen.text('T_pS^2', [cam.p([0.8, 0.8, 1])[0] + 4, cam.p([0.8, 0.8, 1])[1] - 4], C.blue, 13);
+      var sa = Math.min(w * 0.11, h * 0.2), ca = [w * 0.37, h * 0.5];
+      var A = function (v) { return [ca[0] + sa * v[0], ca[1] - sa * v[1]]; };
+      pen.line([A([-1.5, 0]), A([1.5, 0])], C.line, 1); pen.line([A([0, -1.5]), A([0, 1.5])], C.line, 1);
+      [[X, 'X', C.magenta], [Y, 'Y', C.violet], [Z, 'Z', C.muted]].forEach(function (b) {
+        pen.arrow(A([0, 0]), A(b[0]), b[2], 2.2);
+        pen.text(b[1], A([b[0][0] * 1.22, b[0][1] * 1.22]), b[2], 15, 'center');
+      });
+      // right: the three terms end to end
+      // the triangle is drawn as large as it fits, centred in the right part
+      var c1 = T1, c2 = [T1[0] + T2[0], T1[1] + T2[1]], xs = [0, c1[0], c2[0]], ys = [0, c1[1], c2[1]];
+      var bw = Math.max.apply(null, xs) - Math.min.apply(null, xs), bh = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+      var sb = Math.min(w * 0.26 / Math.max(bw, 0.8), h * 0.5 / Math.max(bh, 0.8)), o = [0, 0];
+      var mx = (Math.max.apply(null, xs) + Math.min.apply(null, xs)) / 2, my = (Math.max.apply(null, ys) + Math.min.apply(null, ys)) / 2;
+      var cb = [w * 0.78, h * 0.55];
+      var B = function (v) { return [cb[0] + sb * (v[0] - mx), cb[1] - sb * (v[1] - my)]; };
+      var terms = [[T1, 'R(X, Y)Z', C.blue], [T2, 'R(Y, Z)X', C.orange], [T3, 'R(Z, X)Y', C.green]];
+      terms.forEach(function (T) {
+        var next = [o[0] + T[0][0], o[1] + T[0][1]];
+        pen.arrow(B(o), B(next), T[2], 2.6);
+        o = next;
+      });
+      pen.dot(B([0, 0]), C.ink, 4);
+      if (w > 520) pen.text(TR ? 'uç uca eklenir, kapanır' : 'end to end: it closes', [cb[0], h * 0.2], C.muted, 13, 'center', true, true);
+      var sum = [T1[0] + T2[0] + T3[0], T1[1] + T2[1] + T3[1]];
+      for (k = 0; k < 3; k++) pen.text(terms[k][1] + ' = ' + point([+terms[k][0][0].toFixed(2), +terms[k][0][1].toFixed(2)]), [w - 12, 22 + 24 * k], terms[k][2], 14, 'right', false, true);
+      pen.text((TR ? 'toplam = ' : 'sum = ') + point([+sum[0].toFixed(2) || 0, +sum[1].toFixed(2) || 0]), [w - 12, h - 16], C.ink, 15, 'right', true, true);
+      pen.text('R(X, Y)Z = ⟨Y, Z⟩X − ⟨X, Z⟩Y', [14, 22], C.ink, 15, 'left', false, true);
+      pen.text(TR ? '(birim küre, ek görsel)' : '(unit sphere, extra picture)', [14, 46], C.muted, 13, 'left', true, true);
     }
   };
 

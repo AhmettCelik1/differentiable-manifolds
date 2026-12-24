@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
+<link rel="stylesheet" href="../assets/style.css?v=c02d34a7">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
-<script defer src="../assets/site.js?v=7b5156d0"></script>
-<script defer src="../assets/torus.js?v=7b5156d0"></script>
-<script defer src="../assets/figures.js?v=7b5156d0"></script>
+<script defer src="../assets/search-tr.js?v=c02d34a7"></script>
+<script defer src="../assets/site.js?v=c02d34a7"></script>
+<script defer src="../assets/torus.js?v=c02d34a7"></script>
+<script defer src="../assets/figures.js?v=c02d34a7"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -141,6 +141,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 &amp;\quad=0\qquad\text{(Jacobi özdeşliği)}\end{aligned}</div>
 <div class="math display">\Rightarrow\ R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0 .</div>
 <p><span class="qed">∎</span></p></div>
+<figure class="anim" data-anim="bianchi"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><strong>Ek görsel</strong> (derste yoktur). Birim küre üzerindeki Levi-Civita konneksiyonu torsiyonsuzdur ve eğriliği <span class="math">R(X,Y)Z=\langle Y,Z\rangle X-\langle X,Z\rangle Y</span> formülüyle verilir (bu formül derste ispatlanmadı). <span class="math">X</span>, <span class="math">Y</span>, <span class="math">Z</span> kuzey kutbundaki <span class="math">T_pS^2</span> teğet düzleminde farklı hızlarla döner. Sağda <span class="math">R(X,Y)Z</span> (mavi), <span class="math">R(Y,Z)X</span> (turuncu) ve <span class="math">R(Z,X)Y</span> (yeşil) uç uca eklenir: üçgen her an kapanır, yani toplam sıfırdır. Bu örnekte bunun nedeni cebirle de görülür: altı terim ikişer ikişer sadeleşir, örneğin <span class="math">\langle Y,Z\rangle X</span> ile <span class="math">-\langle Z,Y\rangle X</span>. Yukarıdaki ispat ise bunun her torsiyonsuz konneksiyon için doğru olduğunu gösterir.</figcaption></figure>
 <div class="box theorem" id="teorem-18-11"><p><span class="box-head">Teorem 18.11</span> <span class="box-title">(İkinci Bianchi özdeşliği)</span>.  <span class="math">M</span> bir manifold, üzerindeki torsiyonsuz konneksiyon <span class="math">\n</span> ve <span class="math">\n</span> konneksiyonunun eğrilik tensör alanı <span class="math">R</span> olsun. Bu durumda <span class="math">X,Y,Z\in\vf</span> için</p>
 <div class="math display">\boxed{\,(\n_XR)(Y,Z)+(\n_YR)(Z,X)+(\n_ZR)(X,Y)=0\,}</div>
 <p>dır.</p></div>

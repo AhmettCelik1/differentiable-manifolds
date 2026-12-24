@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
+<link rel="stylesheet" href="../assets/style.css?v=c02d34a7">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=7b5156d0"></script>
-<script defer src="../assets/site.js?v=7b5156d0"></script>
-<script defer src="../assets/torus.js?v=7b5156d0"></script>
-<script defer src="../assets/figures.js?v=7b5156d0"></script>
+<script defer src="../assets/search-en.js?v=c02d34a7"></script>
+<script defer src="../assets/site.js?v=c02d34a7"></script>
+<script defer src="../assets/torus.js?v=c02d34a7"></script>
+<script defer src="../assets/figures.js?v=c02d34a7"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -66,6 +66,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">dx_i:\chi(\E^n)\to\Cinf(\E^n,\R),\qquad X\mapsto dx_i(X)=X[x_i]</div>
 <p>is linear. So <span class="math">dx_i</span> is a <strong>1-form</strong>.</p></div>
 <figure class="anim" data-anim="form"><canvas role="img" aria-label="Animation"></canvas><figcaption>Think of <span class="math">dx</span> as the lines <span class="math">x=</span> const (blue) and of <span class="math">dy</span> as the lines <span class="math">y=</span> const (orange), one unit apart. The number of lines the turning vector <span class="math">X_p</span> crosses (thick lines) is <span class="math">dx(X_p)=X_p[x]=X^1</span> and <span class="math">dy(X_p)=X_p[y]=X^2</span>. When <span class="math">X_p</span> is parallel to the lines of a 1-form, its value is <span class="math">0</span>; this is <span class="math">dx_i\big(\pdd{x_j}\big)=\delta_{ij}</span>.</figcaption></figure>
+<figure class="anim" data-anim="geri"><canvas role="img" aria-label="Animation"></canvas><figcaption><strong>Supplementary picture</strong> (the pullback was not defined separately in the lecture; here it is built from the derivative map and 1-forms). For a map <span class="math">F:M\to N</span> and a 1-form <span class="math">\omega</span> on <span class="math">N</span>, the <strong>pullback</strong> is defined by <span class="math">(F^*\omega)_p(v_p)=\omega_{F(p)}\big(F_*(v_p)\big)</span>; <span class="math">F</span> goes forward, <span class="math">F^*</span> goes back. For the polar map <span class="math">F(r,\theta)=(r\cos\theta,r\sin\theta)</span>, the lines <span class="math">x=</span> const on the right (<span class="math">dx</span>) are pulled back to the curves <span class="math">r\cos\theta=</span> const on the left. These are the level curves of the 1-form <span class="math">F^*dx=d(x\circ F)=\cos\theta\,dr-r\sin\theta\,d\theta</span>. For the green <span class="math">v_p</span> the two numbers below are always equal: <span class="math">(F^*dx)(v_p)=dx\big(F_*(v_p)\big)</span>. This is exactly the definition of the derivative map, <span class="math">F_*(v_p)[x]=v_p[x\circ F]</span>. The second half shows the same for <span class="math">dy</span>: <span class="math">F^*dy=\sin\theta\,dr+r\cos\theta\,d\theta</span>.</figcaption></figure>
 <div class="box example" id="ornek-10-5"><p><span class="box-head">Example 10.5</span> <span class="box-title">(Finding the dual basis)</span>.  Let <span class="math">\{e_1,e_2,e_3\}</span> be the standard basis of <span class="math">\R^3</span>. Find the dual basis of this basis.</p></div>
 <div class="box solution-text"><p><span class="box-head">Solution</span>.  For the map <span class="math">f:\R^3\to\R</span> to be linear, it must have the form <span class="math">f=ax+by+cz</span>. Take</p>
 <div class="math display">f_1=a_{11}x+a_{12}y+a_{13}z,\qquad f_2=a_{21}x+a_{22}y+a_{23}z,\qquad f_3=a_{31}x+a_{32}y+a_{33}z .</div>
