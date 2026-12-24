@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -45,7 +46,9 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p><strong><span class="math">\phi</span>-related vector fields.</strong> Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds and <span class="math">\phi:M\to N</span> a differentiable map. If <span class="math">X\in\chi(M)</span> and <span class="math">\widetilde X\in\chi(N)</span> satisfy</p>
 <div class="math display">\phi_*(X)=\widetilde X\qquad\big(\text{that is, }\forall p\in M:\ \phi_*(X_p)=\widetilde X_{\phi(p)}\big) ,</div>
 <p>then <span class="math">X</span> and <span class="math">\widetilde X</span> are called <strong><span class="math">\phi</span>-related vector fields</strong>. The following lemma shows the relation between <span class="math">\phi</span>-related vector fields and the Lie bracket.</p>
-<div class="box theorem" id="lemma-15-2"><p><span class="box-head">Lemma 15.2</span>.  Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds, <span class="math">\phi:M\to N</span> a differentiable map, <span class="math">X,Y\in\chi(M)</span> and <span class="math">\widetilde X,\widetilde Y\in\chi(N)</span>. If <span class="math">X</span> and <span class="math">\widetilde X</span> are <span class="math">\phi</span>-related and <span class="math">Y</span> and <span class="math">\widetilde Y</span> are <span class="math">\phi</span>-related, then <span class="math">[X,Y]</span> and <span class="math">[\widetilde X,\widetilde Y]</span> are also <span class="math">\phi</span>-related.</p></div>
+<div class="box theorem" id="lemma-15-2"><p><span class="box-head">Lemma 15.2</span>.</p>
+<figure class="anim" data-anim="itme"><canvas role="img" aria-label="Animation"></canvas><figcaption>An example: <span class="math">\phi(x,y)=(x,y+x^2)</span>. Left: the field <span class="math">X=\partial_x</span> and one of its integral curves (a horizontal line); right: their images; the grid goes to parabolas and the line to the parabola <span class="math">v=y_0+u^2</span>. At every point <span class="math">\phi_*(X_p)=\partial_u+2u\,\partial_v</span>, so <span class="math">X</span> and <span class="math">\phi_*X=\partial_u+2u\,\partial_v</span> are <span class="math">\phi</span>-related; the velocity of the image curve is exactly this vector.</figcaption></figure>
+<p>Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds, <span class="math">\phi:M\to N</span> a differentiable map, <span class="math">X,Y\in\chi(M)</span> and <span class="math">\widetilde X,\widetilde Y\in\chi(N)</span>. If <span class="math">X</span> and <span class="math">\widetilde X</span> are <span class="math">\phi</span>-related and <span class="math">Y</span> and <span class="math">\widetilde Y</span> are <span class="math">\phi</span>-related, then <span class="math">[X,Y]</span> and <span class="math">[\widetilde X,\widetilde Y]</span> are also <span class="math">\phi</span>-related.</p></div>
 <div class="box proof"><p><em class="box-head">Proof.</em>  Since <span class="math">X</span> and <span class="math">\widetilde X</span> are <span class="math">\phi</span>-related, for <span class="math">g\in\Cinf(N,\R)</span> (<span class="math">g:N\to\R</span>) the definition of the derivative map gives</p>
 <div class="math display">\widetilde X(g)\circ\phi=\phi_*(X)g=X(g\circ\phi)\qquad(*)</div>
 <p>(the same is true for <span class="math">Y</span>). Hence</p>

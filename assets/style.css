@@ -59,6 +59,15 @@ a:hover { text-decoration: underline; }
 #search-results a:hover { background: var(--hover-blue); text-decoration: none; }
 #search-results b { display: block; color: var(--link); font-weight: 700; }
 #search-results small { color: var(--muted); }
+#search-results em { display: block; font-style: normal; font-size: .78rem; color: var(--muted); }
+
+/* "On this page": the boxes and headings of a long chapter */
+details.onpage { margin: 0 0 1.4rem; border: 1px solid var(--line); border-radius: 6px; padding: .45rem .8rem; font-size: .9rem; }
+details.onpage summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+details.onpage ol { margin: .5rem 0 .2rem; padding-left: 1.1rem; columns: 2 16rem; column-gap: 2rem; list-style: none; }
+details.onpage li { break-inside: avoid; margin: .1rem 0; }
+details.onpage li.h2 { font-weight: 600; margin-top: .4rem; }
+@media print { details.onpage { display: none; } }
 #search-results p { margin: .4rem .6rem; color: var(--muted); }
 .toc-caption { margin: 1rem 1.2rem .3rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
                text-transform: uppercase; color: var(--muted); }
@@ -159,11 +168,27 @@ figure.picture figcaption { margin-top: .3rem; color: var(--muted); font-size: .
 figure.picture.animation img { border: 1px solid var(--line); border-radius: 3px; background: #fff; }
 :root[data-theme=dark] figure.picture img { filter: invert(1) hue-rotate(180deg); }
 .box.result { border-left-color: var(--main); background: var(--result); }
-/* looping animations of the notes (builder/figures.js); a click pauses them */
+/* looping animations (builder/figures.js): a strip of tools above the canvas; a click pauses;
+   3D pictures turn when dragged (horizontal drags on a phone, so that the page still scrolls) */
 figure.anim { margin: 1.4rem 0; }
-figure.anim canvas { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px;
+figure.anim canvas { display: block; width: 100%; border: 1px solid var(--line); border-radius: 0 0 4px 4px;
                      background: var(--bg); cursor: pointer; }
-figure.anim figcaption { margin-top: .35rem; color: var(--muted); font-size: .88rem; text-align: center; }
+figure.anim canvas.turn { cursor: grab; touch-action: pan-y; }
+figure.anim canvas.turn:active { cursor: grabbing; }
+figure.anim figcaption { margin-top: .35rem; color: var(--muted); font-size: .88rem; text-align: center; line-height: 1.5; }
+.anim-tools { display: flex; align-items: center; gap: 1px; padding: .15rem .35rem; background: var(--panel);
+              border: 1px solid var(--line); border-bottom: 0; border-radius: 4px 4px 0 0; }
+.anim-tools small { flex: 1; margin-left: .4rem; color: var(--muted); font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.anim-tools output { min-width: 38px; text-align: center; font-size: .72rem; color: var(--muted); }
+.anim-tools .tool { display: inline-grid; place-items: center; padding: 5px; border: 0; border-radius: 5px; background: none;
+                    color: var(--ink); cursor: pointer; }
+.anim-tools .tool:hover { background: var(--result); }
+.anim-tools .tool:focus-visible, figure.anim canvas:focus-visible { outline: 2px solid var(--main); outline-offset: 1px; }
+figure.anim:fullscreen { margin: 0; padding: 1.2rem; background: var(--bg); display: flex; flex-direction: column;
+                         align-items: center; justify-content: center; overflow: auto; }
+figure.anim:fullscreen figcaption { max-width: 60rem; }
+@media (max-width: 520px) { .anim-tools small { visibility: hidden; } }
+@media print { .anim-tools { display: none; } figure.anim canvas { border-radius: 4px; } }
 
 /* ---------- home page ---------- */
 .brand-logo { display: block; width: 92px; height: 80px; margin-bottom: .4rem; }

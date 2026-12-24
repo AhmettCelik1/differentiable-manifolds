@@ -55,7 +55,10 @@
     var box = document.getElementById('search-results');
     if (!input || !window.SEARCH_INDEX) return;
     var root = input.getAttribute('data-root');
-    var pages = window.SEARCH_INDEX.map(function (p) { return { page: p, text: fold(p.x), title: fold(p.t) }; });
+    // one entry for every box or heading; p is the title of its page
+    var pages = window.SEARCH_INDEX.map(function (p) {
+      return { page: p, text: fold(p.x), title: fold(p.t), where: fold(p.p || '') };
+    });
     input.addEventListener('input', function () {
       var words = fold(input.value).split(/\s+/).filter(function (w) { return w.length > 1; });
       if (!words.length) { box.classList.remove('open'); box.innerHTML = ''; return; }
@@ -63,18 +66,26 @@
       pages.forEach(function (p) {
         var score = 0;
         for (var i = 0; i < words.length; i++) {
-          var inTitle = p.title.indexOf(words[i]) >= 0, inText = p.text.indexOf(words[i]) >= 0;
-          if (!inTitle && !inText) return;
-          score += inTitle ? 10 : 1;
+          var inTitle = p.title.indexOf(words[i]) >= 0, inPage = p.where.indexOf(words[i]) >= 0,
+              inText = p.text.indexOf(words[i]) >= 0;
+          if (!inTitle && !inPage && !inText) return;
+          score += inTitle ? 10 : inPage ? 3 : 1;
         }
-        var at = p.text.indexOf(words[0]);
+        var at = Math.max(0, p.text.indexOf(words[0]));
         var snippet = p.page.x.substring(Math.max(0, at - 40), at + 90);
+        snippet = snippet.replace(/^[\uDC00-\uDFFF]|[\uD800-\uDBFF]$/g, '');   // no half characters at the ends
         hits.push({ p: p.page, score: score, snippet: snippet });
       });
       hits.sort(function (a, b) { return b.score - a.score; });
+      var perPage = {};                                   // at most three hits from one page
+      hits = hits.filter(function (h) {
+        var key = h.p.u.split('#')[0];
+        perPage[key] = (perPage[key] || 0) + 1;
+        return perPage[key] <= 3;
+      });
       box.innerHTML = hits.length ? hits.slice(0, 12).map(function (h) {
-        return '<a href="' + root + h.p.u + '"><b>' + escapeHtml(h.p.t) + '</b><small>…' +
-          escapeHtml(h.snippet) + '…</small></a>';
+        return '<a href="' + root + h.p.u + '"><b>' + escapeHtml(h.p.t) + '</b>' +
+          (h.p.p ? '<em>' + escapeHtml(h.p.p) + '</em>' : '') + '<small>…' + escapeHtml(h.snippet) + '…</small></a>';
       }).join('') : '<p>' + input.getAttribute('data-empty') + '</p>';
       box.classList.add('open');
     });

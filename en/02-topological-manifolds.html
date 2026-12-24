@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
-<script defer src="../assets/figures.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -37,9 +37,11 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">2</span> Topological Manifolds</h1>
+<details class="onpage"><summary>On this page (5)</summary><ol><li><a href="#tanim-2-1">Definition 2.1 (Hausdorff space)</a></li><li><a href="#tanim-2-2">Definition 2.2 (Topological manifold)</a></li><li><a href="#ornek-2-3">Example 2.3</a></li><li><a href="#ornek-2-4">Example 2.4 (Stereographic projection)</a></li><li><a href="#ornek-2-5">Example 2.5</a></li></ol></details>
 <div class="box definition" id="tanim-2-1"><p><span class="box-head">Definition 2.1</span> <span class="box-title">(Hausdorff space)</span>.  Let <span class="math">X</span> be a topological space. If for any two different points <span class="math">p</span> and <span class="math">q</span> of <span class="math">X</span> there are open sets <span class="math">A_p</span> and <span class="math">A_q</span> containing <span class="math">p</span> and <span class="math">q</span> with <span class="math">A_p\cap A_q=\emptyset</span>, then <span class="math">X</span> is called a <strong>Hausdorff space</strong>.</p></div>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-32d08d2c6a3f.svg" width="230" height="116" alt="" loading="lazy"></p></div>
 <p><span class="math">*</span> <strong>Every metric space is a Hausdorff space.</strong></p>
+<figure class="anim" data-anim="hausdorff"><canvas role="img" aria-label="Animation"></canvas><figcaption>The point <span class="math">q</span> comes close to <span class="math">p</span> and moves away again. The radius is always <span class="math">r=\tfrac12 d(p,q)</span>; the open balls <span class="math">B(p,r)</span> and <span class="math">B(q,r)</span> (dashed boundary) never meet. A common point <span class="math">z</span> would give <span class="math">d(p,q)\le d(p,z)+d(z,q)&lt;2r=d(p,q)</span> by the triangle inequality. The hollow point in the middle lies on both boundaries and in neither ball.</figcaption></figure>
 <div class="box definition" id="tanim-2-2"><p><span class="box-head">Definition 2.2</span> <span class="box-title">(Topological manifold)</span>.  Let <span class="math">M</span> be a topological space. If the following statements are true for <span class="math">M</span>, then <span class="math">M</span> is called a <strong>topological <span class="math">n</span>-manifold</strong> (<span class="math">n</span>-dimensional topological manifold).</p>
 <ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">(M1)</span><div class="item-body"><p><span class="math">M</span> is a Hausdorff space.</p></div></li><li><span class="item-label">(M2)</span><div class="item-body"><p>Every point of <span class="math">M</span> has an open neighbourhood that is homeomorphic to <span class="math">\E^n</span> or to an open subset of <span class="math">\E^n</span>.</p></div></li><li><span class="item-label">(M3)</span><div class="item-body"><p><span class="math">M</span> can be covered by countably many open sets (of this kind).</p></div></li></ul></div>
 <p><strong><span class="math">\Rightarrow</span> <span class="math">\E^n</span> is a topological manifold.</strong> Indeed,</p>
@@ -51,11 +53,12 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="center"><p><img class="figure" src="../assets/figures/fig-c9b68025aa42.svg" width="205" height="152" alt="" loading="lazy"></p></div>
 <div class="math display">f:X\to Y,\qquad P\mapsto f(P)=P',\qquad f(x,y)=f(x,x^2)=(x,0).</div>
 <p>The function <span class="math">f</span> is continuous, one-to-one and onto, and it has the inverse <span class="math">f^{-1}(x,0)=(x,x^2)</span>, which is also continuous. So <span class="math">f</span> is a homeomorphism. Hence the spaces <span class="math">X</span> and <span class="math">Y</span> are homeomorphic.</p></div>
+<figure class="anim" data-anim="parabol"><canvas role="img" aria-label="Animation"></canvas><figcaption><span class="math">P</span> moves on the parabola and <span class="math">P'=f(P)</span> on the axis; <span class="math">f</span> is the vertical projection. The green open arc goes to the green open interval under <span class="math">f</span> and comes back under <span class="math">f^{-1}(x,0)=(x,x^2)</span>: open sets correspond to open sets, so <span class="math">f</span> and <span class="math">f^{-1}</span> are continuous.</figcaption></figure>
 <div class="box example" id="ornek-2-4"><p><span class="box-head">Example 2.4</span> <span class="box-title">(Stereographic projection)</span>.  A <strong>sphere</strong> without one point is homeomorphic to the plane. (A homeomorphism means topological equivalence.)</p>
 <p>Take the <span class="math">xOy</span> plane as the plane <span class="math">\E^2</span> and the sphere <span class="math">x^2+y^2+(z-1)^2=1</span> as <span class="math">S^2</span>. Let us derive the stereographic projection of this unit sphere.</p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-b52e56da2a59.svg" width="369" height="161" alt="" loading="lazy"></p></div>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-988ebc3b61ee.svg" width="270" height="172" alt="" loading="lazy"></p></div>
-<p>Here <span class="math">r</span> is the distance of <span class="math">P</span> from the <span class="math">z</span>-axis and <span class="math">R</span> is the distance of <span class="math">P'</span> from the <span class="math">z</span>-axis. By similar triangles Assume <span class="math">R&gt;0</span> for the similar-triangle derivation.</p>
+<p>Here <span class="math">r</span> is the distance of <span class="math">P</span> from the <span class="math">z</span>-axis and <span class="math">R</span> is the distance of <span class="math">P'</span> from the <span class="math">z</span>-axis. Assume <span class="math">R&gt;0</span> for the similar-triangle derivation. By similar triangles</p>
 <div class="math display">\frac{2-p_3}{2}=\frac rR\ \Longrightarrow\ p_3=2-\frac{2r}{R}\qquad(*)</div>
 <p>The parametric equation of the line through <span class="math">(0,0,2)</span> and <span class="math">(a,b,0)</span> is</p>
 <div class="math display">x=0+at,\qquad y=0+bt,\qquad z=2-2t .</div>

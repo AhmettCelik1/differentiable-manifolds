@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">11</span> Tensörler</h1>
+<details class="onpage"><summary>Bu sayfada (11)</summary><ol><li><a href="#tanim-11-1">Tanım 11.1 (r-lineer fonksiyon)</a></li><li class="h2"><a href="#s11-x1">Kovaryant Tensörler</a></li><li><a href="#ornek-11-2">Örnek 11.2</a></li><li><a href="#ornek-11-3">Örnek 11.3</a></li><li class="h2"><a href="#s11-x2">Kontravaryant Tensörler</a></li><li><a href="#tanim-11-4">Tanım 11.4 (Kontravaryant tensör)</a></li><li><a href="#ornek-11-5">Örnek 11.5</a></li><li class="h2"><a href="#s11-x3">Karışık Tensörler</a></li><li><a href="#tanim-11-6">Tanım 11.6 (Karışık tensör)</a></li><li><a href="#tanim-11-7">Tanım 11.7 (İki tensörün tensörel çarpımı)</a></li><li><a href="#teorem-11-8">Teorem 11.8 (Tensörel çarpım uzayının bazı)</a></li></ol></details>
 <div class="box definition" id="tanim-11-1"><p><span class="box-head">Tanım 11.1</span> <span class="box-title">(<span class="math">r</span>-lineer fonksiyon)</span>.  <span class="math">V_1,V_2,\dots,V_r</span> sonlu boyutlu reel vektör uzayları olsun. <span class="math">L:V_1\times V_2\times\dots\times V_r\to\R</span> fonksiyonu <span class="math">\forall i=1,2,\dots,r</span>, <span class="math">\alpha_i,\beta_i\in V_i</span> ve <span class="math">\forall a,b\in\R</span> için</p>
 <div class="math display">\begin{aligned}L(\alpha_1,\dots,\alpha_{i-1},a\alpha_i+b\beta_i,\alpha_{i+1},\dots,\alpha_r)
 &amp;=a\,L(\alpha_1,\dots,\alpha_{i-1},\alpha_i,\alpha_{i+1},\dots,\alpha_r)\\
@@ -58,6 +60,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="box example" id="ornek-11-3"><p><span class="box-head">Örnek 11.3</span>.  <span class="math">\det:\R^n\times\R^n\times\dots\times\R^n\to\R</span> fonksiyonu: <span class="math">\alpha_i=(a_{i1},a_{i2},a_{i3},\dots,a_{in})</span> olmak üzere</p>
 <div class="math display">\det(\alpha_1,\alpha_2,\dots,\alpha_n)=\sum_{\sigma\in S_n}s(\sigma)\,a_{\sigma(1)1}\,a_{\sigma(2)2}\cdots a_{\sigma(n)n}</div>
 <p>ile tanımlı determinant fonksiyonu <span class="math">n</span>-lineer olduğundan <span class="math">n</span>. dereceden bir kovaryant tensördür. (<span class="math">s(\sigma)</span>: permütasyonun işareti.)</p></div>
+<figure class="anim" data-anim="det"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">n=2</span> için: <span class="math">\det(u,w)=u_1w_2-u_2w_1</span>, <span class="math">u</span> ve <span class="math">w</span>'nun gerdiği paralelkenarın işaretli alanıdır. Önce <span class="math">w</span> döner: alanın işareti yönle değişir, <span class="math">u\parallel w</span> iken sıfırdır. Sonra <span class="math">u</span> yerine <span class="math">\lambda u</span> alınır: alan <span class="math">\lambda</span> ile çarpılır, <span class="math">\det(\lambda u,w)=\lambda\det(u,w)</span> (birinci argümanda lineerlik). Tensör olarak <span class="math">\det=dx\otimes dy-dy\otimes dx</span>.</figcaption></figure>
 <h2 id="s11-x2">Kontravaryant Tensörler</h2>
 <div class="box definition" id="tanim-11-4"><p><span class="box-head">Tanım 11.4</span> <span class="box-title">(Kontravaryant tensör)</span>.  <span class="math">L(V,V,\dots,V;\R)</span> kovaryant tensör uzayında <span class="math">V</span> vektör uzayı yerine <span class="math">V^*</span> dual uzayı alınır ve <span class="math">(V^*)^*\cong V</span> olduğu kullanılırsa elde edilen <span class="math">L(V^*,V^*,\dots,V^*;\R)</span> tensör uzayına <strong>kontravaryant tensör uzayı</strong> ve her bir elemanına da <strong><span class="math">s</span>. dereceden kontravaryant tensör</strong> denir.</p>
 <div class="math display">L(V^*,V^*,\dots,V^*;\R)=\underbrace{V\otimes V\otimes\dots\otimes V}_{s\ \text{tane}}=\otimes^sV=T_s(V)</div></div>

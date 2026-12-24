@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">11</span> Tensors</h1>
+<details class="onpage"><summary>On this page (11)</summary><ol><li><a href="#tanim-11-1">Definition 11.1 (r-linear function)</a></li><li class="h2"><a href="#s11-x1">Covariant Tensors</a></li><li><a href="#ornek-11-2">Example 11.2</a></li><li><a href="#ornek-11-3">Example 11.3</a></li><li class="h2"><a href="#s11-x2">Contravariant Tensors</a></li><li><a href="#tanim-11-4">Definition 11.4 (Contravariant tensor)</a></li><li><a href="#ornek-11-5">Example 11.5</a></li><li class="h2"><a href="#s11-x3">Mixed Tensors</a></li><li><a href="#tanim-11-6">Definition 11.6 (Mixed tensor)</a></li><li><a href="#tanim-11-7">Definition 11.7 (Tensor product of two tensors)</a></li><li><a href="#teorem-11-8">Theorem 11.8 (Basis of the tensor product space)</a></li></ol></details>
 <div class="box definition" id="tanim-11-1"><p><span class="box-head">Definition 11.1</span> <span class="box-title">(<span class="math">r</span>-linear function)</span>.  Let <span class="math">V_1,V_2,\dots,V_r</span> be finite-dimensional real vector spaces. If the function <span class="math">L:V_1\times V_2\times\dots\times V_r\to\R</span> satisfies</p>
 <div class="math display">\begin{aligned}L(\alpha_1,\dots,\alpha_{i-1},a\alpha_i+b\beta_i,\alpha_{i+1},\dots,\alpha_r)
 &amp;=a\,L(\alpha_1,\dots,\alpha_{i-1},\alpha_i,\alpha_{i+1},\dots,\alpha_r)\\
@@ -57,6 +59,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="box example" id="ornek-11-3"><p><span class="box-head">Example 11.3</span>.  Consider <span class="math">\det:\R^n\times\R^n\times\dots\times\R^n\to\R</span>. For <span class="math">\alpha_i=(a_{i1},a_{i2},a_{i3},\dots,a_{in})</span> the determinant function is defined by</p>
 <div class="math display">\det(\alpha_1,\alpha_2,\dots,\alpha_n)=\sum_{\sigma\in S_n}s(\sigma)\,a_{\sigma(1)1}\,a_{\sigma(2)2}\cdots a_{\sigma(n)n} .</div>
 <p>It is <span class="math">n</span>-linear, so it is a covariant tensor of order <span class="math">n</span>. (<span class="math">s(\sigma)</span>: the sign of the permutation.)</p></div>
+<figure class="anim" data-anim="det"><canvas role="img" aria-label="Animation"></canvas><figcaption>For <span class="math">n=2</span>: <span class="math">\det(u,w)=u_1w_2-u_2w_1</span> is the signed area of the parallelogram of <span class="math">u</span> and <span class="math">w</span>. First <span class="math">w</span> turns: the sign of the area follows the orientation and it is zero when <span class="math">u\parallel w</span>. Then <span class="math">u</span> is replaced by <span class="math">\lambda u</span>: the area is multiplied by <span class="math">\lambda</span>, <span class="math">\det(\lambda u,w)=\lambda\det(u,w)</span> (linearity in the first argument). As a tensor, <span class="math">\det=dx\otimes dy-dy\otimes dx</span>.</figcaption></figure>
 <h2 id="s11-x2">Contravariant Tensors</h2>
 <div class="box definition" id="tanim-11-4"><p><span class="box-head">Definition 11.4</span> <span class="box-title">(Contravariant tensor)</span>.  If we replace the vector space <span class="math">V</span> by its dual space <span class="math">V^*</span> in the space of covariant tensors <span class="math">L(V,V,\dots,V;\R)</span> and use <span class="math">(V^*)^*\cong V</span>, we get the tensor space <span class="math">L(V^*,V^*,\dots,V^*;\R)</span>. It is called the <strong>space of contravariant tensors</strong>, and each of its elements is called a <strong>contravariant tensor of order <span class="math">s</span></strong>.</p>
 <div class="math display">L(V^*,V^*,\dots,V^*;\R)=\underbrace{V\otimes V\otimes\dots\otimes V}_{s\ \text{times}}=\otimes^sV=T_s(V)</div></div>

@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -74,6 +75,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">\begin{aligned} \phi_{12}(u,v)&amp;=(\psi_2^{-1}\circ\psi_1)(u,v)\\&amp;=\psi_2^{-1}(\cos u,\sin u,v)\\&amp;=
 \begin{cases}(u,v),&amp;0&lt;u&lt;\pi\\(u+2\pi,v),&amp;-\pi&lt;u&lt;0\end{cases}\end{aligned}</div>
 <p>The coordinate functions of this map are differentiable, so <span class="math">\phi_{12}</span> is differentiable.</p>
+<figure class="anim" data-anim="silindir"><canvas role="img" aria-label="Animation"></canvas><figcaption>The point <span class="math">p</span> goes once around the cylinder. On the left, on one <span class="math">u</span>-axis, are the strips <span class="math">U_1=(-\pi,\pi)\times\R</span> and <span class="math">U_2=(0,2\pi)\times\R</span> with the coordinates of <span class="math">p</span> in the two charts. For <span class="math">0&lt;u&lt;\pi</span> the two coordinates agree; for <span class="math">-\pi&lt;u&lt;0</span> the transition jumps: <span class="math">\phi_{12}(u,v)=(u+2\pi,v)</span>. The line <span class="math">x=-1</span> is not in <span class="math">W_1</span> and the line <span class="math">x=1</span> is not in <span class="math">W_2</span>; there the point is drawn hollow. You can turn the cylinder with the mouse.</figcaption></figure>
 <div class="math display">\phi_{21}:\psi_2^{-1}(W)\to\psi_1^{-1}(W)</div>
 <p>For every <span class="math">(u,v)\in\psi_2^{-1}(W)</span></p>
 <div class="math display">\begin{aligned} \phi_{21}(u,v)&amp;=(\psi_1^{-1}\circ\psi_2)(u,v)\\&amp;=\psi_1^{-1}(\cos u,\sin u,v)\\&amp;=

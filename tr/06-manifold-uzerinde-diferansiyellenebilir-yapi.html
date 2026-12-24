@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -74,6 +75,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">\begin{aligned} \phi_{12}(u,v)&amp;=(\psi_2^{-1}\circ\psi_1)(u,v)\\&amp;=\psi_2^{-1}(\cos u,\sin u,v)\\&amp;=
 \begin{cases}(u,v),&amp;0&lt;u&lt;\pi\\(u+2\pi,v),&amp;-\pi&lt;u&lt;0\end{cases}\end{aligned}</div>
 <p>Bu fonksiyonun koordinat fonksiyonları diferansiyellenebilir olduğundan <span class="math">\phi_{12}</span> dönüşümü diferansiyellenebilirdir.</p>
+<figure class="anim" data-anim="silindir"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Silindirdeki <span class="math">p</span> noktası bir tur atar. Solda aynı <span class="math">u</span>-ekseni üzerinde <span class="math">U_1=(-\pi,\pi)\times\R</span> ve <span class="math">U_2=(0,2\pi)\times\R</span> şeritleri ve <span class="math">p</span>'nin iki haritadaki koordinatları görülür. <span class="math">0&lt;u&lt;\pi</span> iken iki koordinat aynıdır; <span class="math">-\pi&lt;u&lt;0</span> iken <span class="math">\phi_{12}(u,v)=(u+2\pi,v)</span> sıçraması olur. <span class="math">x=-1</span> doğrusu <span class="math">W_1</span>'de, <span class="math">x=1</span> doğrusu <span class="math">W_2</span>'de yoktur; orada nokta boş çizilir. Silindiri fareyle döndürebilirsiniz.</figcaption></figure>
 <div class="math display">\phi_{21}:\psi_2^{-1}(W)\to\psi_1^{-1}(W)</div>
 <p><span class="math">\forall(u,v)\in\psi_2^{-1}(W)</span> için</p>
 <div class="math display">\begin{aligned} \phi_{21}(u,v)&amp;=(\psi_1^{-1}\circ\psi_2)(u,v)\\&amp;=\psi_1^{-1}(\cos u,\sin u,v)\\&amp;=

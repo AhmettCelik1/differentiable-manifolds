@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">12</span> The Lie Bracket Operator</h1>
+<details class="onpage"><summary>On this page (5)</summary><ol><li><a href="#tanim-12-1">Definition 12.1 (Lie bracket operator)</a></li><li><a href="#ornek-12-2">Example 12.2</a></li><li><a href="#ornek-12-3">Example 12.3</a></li><li><a href="#lemma-12-4">Lemma 12.4 (Properties of the Lie bracket)</a></li><li><a href="#lemma-12-5">Lemma 12.5</a></li></ol></details>
 <div class="box definition" id="tanim-12-1"><p><span class="box-head">Definition 12.1</span> <span class="box-title">(Lie bracket operator)</span>.  Let <span class="math">M</span> be a differentiable manifold and <span class="math">X,Y</span> vector fields on an open set <span class="math">U</span> of <span class="math">M</span>. The map defined for <span class="math">f\in\Cinf(U,\R)</span> by</p>
 <div class="math display">[\,,\,]:\vf\times\vf\to\vf,\qquad (X,Y)\mapsto[X,Y],\qquad \boxed{\,[X,Y](f)=X[Y[f]]-Y[X[f]]\,}</div>
 <p>is called the <strong>Lie (bracket) operator</strong> of the vector fields <span class="math">X</span> and <span class="math">Y</span>.</p></div>
@@ -58,6 +60,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">\begin{aligned}[u,v](f)&amp;=x\pdd x(y\cdot x)+y\pdd z(y\cdot x)-y\pdd y(x\cdot y)-y\pdd y(y\cdot0)\\
 &amp;=xy+0-yx-0=xy-xy=0 .\end{aligned}</div></div>
 <div class="box added"><p><span class="box-head">[Added note]</span>  Check: in general <span class="math">[u,v]=-y\pdd z</span>; since <span class="math">f=xy</span> does not depend on <span class="math">z</span>, we get <span class="math">[u,v](f)=0</span>.</p></div>
+<figure class="anim" data-anim="lieakis"><canvas role="img" aria-label="Animation"></canvas><figcaption>The fields of Example <a href="12-the-lie-bracket-operator.html#ornek-12-3">12.3</a>: <span class="math">u=x\pdd x+y\pdd z</span>, <span class="math">v=y\pdd y</span>. From <span class="math">p=(1,1,0)</span> we move for the time <span class="math">h</span> along the flows of <span class="math">u</span>, <span class="math">v</span>, <span class="math">-u</span>, <span class="math">-v</span> in this order (blue: <span class="math">u</span>, orange: <span class="math">v</span>). The path does not close; the gap is exactly <span class="math">\big(0,0,h(1-e^h)\big)</span>. Compare it with <span class="math">h^2[u,v]_p=-h^2\,y\,\pdd z=(0,0,-h^2)</span> (green): for <span class="math">h=0.7,\,0.5,\,0.3</span> the ratio gap<span class="math">/h^2</span> is <span class="math">-1.45</span>, <span class="math">-1.30</span>, <span class="math">-1.17</span>, and it tends to <span class="math">-y=-1</span> as <span class="math">h\to0</span>. So the result of the check above, <span class="math">[u,v]=-y\pdd z</span>, can also be seen geometrically. The picture can be turned with the mouse.</figcaption></figure>
 <div class="box theorem" id="lemma-12-4"><p><span class="box-head">Lemma 12.4</span> <span class="box-title">(Properties of the Lie bracket)</span>.  Let <span class="math">M</span> be a differentiable manifold and <span class="math">X,Y,Z</span> vector fields on an open set <span class="math">U</span> of <span class="math">M</span>. For <span class="math">f,g\in\Cinf(M,\R)</span> and <span class="math">\lambda\in\R</span> the Lie bracket operator has the following properties:</p>
 <ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">i)</span><div class="item-body"><p><span class="math">[X,Y](f+g)=[X,Y](f)+[X,Y](g)</span></p></div></li><li><span class="item-label">ii)</span><div class="item-body"><p><span class="math">[X,Y](\lambda f)=\lambda\,[X,Y](f)</span></p></div></li><li><span class="item-label">iii)</span><div class="item-body"><p><span class="math">[X,Y](f\cdot g)=[X,Y](f)\,g+f\,[X,Y](g)</span></p></div></li><li><span class="item-label">iv)</span><div class="item-body"><p><span class="math">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</span> <span class="hfill"></span>(<strong>Jacobi identity</strong>)</p></div></li></ul></div>
 <div class="box proof"><p><em class="box-head">Proof.</em>  <strong>i)</strong></p>

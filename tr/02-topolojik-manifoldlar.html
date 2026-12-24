@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
-<script defer src="../assets/figures.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -37,9 +37,11 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">2</span> Topolojik Manifoldlar</h1>
+<details class="onpage"><summary>Bu sayfada (5)</summary><ol><li><a href="#tanim-2-1">Tanım 2.1 (Hausdorff uzayı)</a></li><li><a href="#tanim-2-2">Tanım 2.2 (Topolojik manifold)</a></li><li><a href="#ornek-2-3">Örnek 2.3</a></li><li><a href="#ornek-2-4">Örnek 2.4 (Stereografik izdüşüm)</a></li><li><a href="#ornek-2-5">Örnek 2.5</a></li></ol></details>
 <div class="box definition" id="tanim-2-1"><p><span class="box-head">Tanım 2.1</span> <span class="box-title">(Hausdorff uzayı)</span>.  <span class="math">X</span> bir topolojik uzay olsun. <span class="math">X</span>'in <span class="math">p</span> ve <span class="math">q</span> gibi iki farklı noktası için, <span class="math">p</span> ve <span class="math">q</span> noktalarını içine alan <span class="math">A_p</span> ve <span class="math">A_q</span> açık kümeleri <span class="math">A_p\cap A_q=\emptyset</span> olacak şekilde bulunabiliyorsa <span class="math">X</span> topolojik uzayına bir <strong>Hausdorff uzayı</strong> denir.</p></div>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-07e6053a8b99.svg" width="230" height="116" alt="" loading="lazy"></p></div>
 <p><span class="math">*</span> <strong>Her metrik uzay Hausdorff uzayıdır.</strong></p>
+<figure class="anim" data-anim="hausdorff"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">q</span> noktası <span class="math">p</span>'ye yaklaşıp uzaklaşır. Yarıçap her an <span class="math">r=\tfrac12 d(p,q)</span> seçilir; <span class="math">B(p,r)</span> ve <span class="math">B(q,r)</span> açık yuvarları (kesikli sınır) hiç kesişmez. Ortak bir <span class="math">z</span> olsaydı üçgen eşitsizliğinden <span class="math">d(p,q)\le d(p,z)+d(z,q)&lt;2r=d(p,q)</span> çıkardı. Ortadaki boş nokta iki yuvarın da sınırındadır, hiçbirine ait değildir.</figcaption></figure>
 <div class="box definition" id="tanim-2-2"><p><span class="box-head">Tanım 2.2</span> <span class="box-title">(Topolojik manifold)</span>.  <span class="math">M</span> bir topolojik uzay olsun. <span class="math">M</span> için aşağıdaki önermeler doğru ise <span class="math">M</span>'ye bir <strong>topolojik <span class="math">n</span>-manifold</strong> (<span class="math">n</span>-boyutlu topolojik manifold) denir.</p>
 <ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">(M1)</span><div class="item-body"><p><span class="math">M</span> bir Hausdorff uzayıdır.</p></div></li><li><span class="item-label">(M2)</span><div class="item-body"><p><span class="math">M</span>'nin her noktasının, <span class="math">\E^n</span>'e veya <span class="math">\E^n</span>'in bir açık alt kümesine homeomorf olan bir açık komşuluğu vardır.</p></div></li><li><span class="item-label">(M3)</span><div class="item-body"><p><span class="math">M</span>, sayılabilir çoklukta (bu türden) açık kümeyle örtülebilir.</p></div></li></ul></div>
 <p><strong><span class="math">\Rightarrow</span> <span class="math">\E^n</span> bir topolojik manifolddur.</strong> Gerçekten,</p>
@@ -51,11 +53,12 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="center"><p><img class="figure" src="../assets/figures/fig-29dbce1c6de5.svg" width="205" height="152" alt="" loading="lazy"></p></div>
 <div class="math display">f:X\to Y,\qquad P\mapsto f(P)=P',\qquad f(x,y)=f(x,x^2)=(x,0).</div>
 <p><span class="math">f</span> fonksiyonu süreklidir, birebir ve örtendir, tersi vardır: <span class="math">f^{-1}(x,0)=(x,x^2)</span>; tersi de süreklidir. Bu yüzden <span class="math">f</span> bir homeomorfizmdir. Dolayısıyla <span class="math">X</span> ve <span class="math">Y</span> uzayları homeomorftur.</p></div>
+<figure class="anim" data-anim="parabol"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">P</span> parabol üzerinde, <span class="math">P'=f(P)</span> eksen üzerinde hareket eder; <span class="math">f</span> düşey izdüşümdür. Yeşil açık yay, <span class="math">f</span> ile yeşil açık aralığa gider ve <span class="math">f^{-1}(x,0)=(x,x^2)</span> ile geri gelir: açık kümeler açık kümelere karşılık gelir, yani <span class="math">f</span> ve <span class="math">f^{-1}</span> süreklidir.</figcaption></figure>
 <div class="box example" id="ornek-2-4"><p><span class="box-head">Örnek 2.4</span> <span class="box-title">(Stereografik izdüşüm)</span>.  Bir noktası çıkarılmış <strong>küre</strong> düzleme homeomorftur. (Homeomorfizm, topolojik olarak denk demektir.)</p>
 <p><span class="math">\E^2</span> düzlemi olarak <span class="math">xOy</span> düzlemini, <span class="math">S^2</span> küresi olarak <span class="math">x^2+y^2+(z-1)^2=1</span> küresini alalım ve bu birim kürenin stereografik izdüşümünü çıkaralım.</p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-56a6c6696c82.svg" width="369" height="161" alt="" loading="lazy"></p></div>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-e2c9d1be92e0.svg" width="270" height="172" alt="" loading="lazy"></p></div>
-<p><span class="math">r</span>, <span class="math">P</span> noktasının <span class="math">z</span>-eksenine olan uzaklığı; <span class="math">R</span> ise <span class="math">P'</span> noktasının <span class="math">z</span>-eksenine olan uzaklığıdır. Üçgenlerin benzerliğinden Benzerlik hesabında <span class="math">R&gt;0</span> olsun.</p>
+<p><span class="math">r</span>, <span class="math">P</span> noktasının <span class="math">z</span>-eksenine olan uzaklığı; <span class="math">R</span> ise <span class="math">P'</span> noktasının <span class="math">z</span>-eksenine olan uzaklığıdır. Benzerlik hesabında <span class="math">R&gt;0</span> olsun. Üçgenlerin benzerliğinden</p>
 <div class="math display">\frac{2-p_3}{2}=\frac rR\ \Longrightarrow\ p_3=2-\frac{2r}{R}\qquad(*)</div>
 <p><span class="math">(0,0,2)</span> ve <span class="math">(a,b,0)</span> noktalarından geçen doğrunun parametrik denklemi</p>
 <div class="math display">x=0+at,\qquad y=0+bt,\qquad z=2-2t</div>

@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">10</span> Vector Fields, the Dual Space and 1-Forms</h1>
+<details class="onpage"><summary>On this page (5)</summary><ol><li><a href="#tanim-10-1">Definition 10.1 (Vector field)</a></li><li><a href="#ornek-10-2">Example 10.2</a></li><li><a href="#tanim-10-3">Definition 10.3 (Dual space, cotangent vector)</a></li><li><a href="#ornek-10-4">Example 10.4</a></li><li><a href="#ornek-10-5">Example 10.5 (Finding the dual basis)</a></li></ol></details>
 <div class="box definition" id="tanim-10-1"><p><span class="box-head">Definition 10.1</span> <span class="box-title">(Vector field)</span>.  Let <span class="math">M</span> be a manifold and <span class="math">T_pM</span> its tangent space at the point <span class="math">p</span>. A differentiable map <span class="math">X</span> that assigns to every point <span class="math">p\in M</span> a tangent vector in <span class="math">T_pM</span> is called a <strong>vector field</strong>. So a vector field on the manifold <span class="math">M</span> is a differentiable map</p>
 <div class="math display">X:M\to TM=\bigsqcup_{p\in M}T_pM,\qquad \pi\circ X=\mathrm{id}_M .</div>
 <p>The vector field is differentiable if for every <span class="math">f\in\Cinf(M,\R)</span> the function <span class="math">X[f]</span> defined by</p>
@@ -63,6 +65,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>is linear, so it is a cotangent vector. The map</p>
 <div class="math display">dx_i:\chi(\E^n)\to\Cinf(\E^n,\R),\qquad X\mapsto dx_i(X)=X[x_i]</div>
 <p>is linear. So <span class="math">dx_i</span> is a <strong>1-form</strong>.</p></div>
+<figure class="anim" data-anim="form"><canvas role="img" aria-label="Animation"></canvas><figcaption>Think of <span class="math">dx</span> as the lines <span class="math">x=</span> const (blue) and of <span class="math">dy</span> as the lines <span class="math">y=</span> const (orange), one unit apart. The number of lines the turning vector <span class="math">X_p</span> crosses (thick lines) is <span class="math">dx(X_p)=X_p[x]=X^1</span> and <span class="math">dy(X_p)=X_p[y]=X^2</span>. When <span class="math">X_p</span> is parallel to the lines of a 1-form, its value is <span class="math">0</span>; this is <span class="math">dx_i\big(\pdd{x_j}\big)=\delta_{ij}</span>.</figcaption></figure>
 <div class="box example" id="ornek-10-5"><p><span class="box-head">Example 10.5</span> <span class="box-title">(Finding the dual basis)</span>.  Let <span class="math">\{e_1,e_2,e_3\}</span> be the standard basis of <span class="math">\R^3</span>. Find the dual basis of this basis.</p></div>
 <div class="box solution-text"><p><span class="box-head">Solution</span>.  For the map <span class="math">f:\R^3\to\R</span> to be linear, it must have the form <span class="math">f=ax+by+cz</span>. Take</p>
 <div class="math display">f_1=a_{11}x+a_{12}y+a_{13}z,\qquad f_2=a_{21}x+a_{22}y+a_{23}z,\qquad f_3=a_{31}x+a_{32}y+a_{33}z .</div>

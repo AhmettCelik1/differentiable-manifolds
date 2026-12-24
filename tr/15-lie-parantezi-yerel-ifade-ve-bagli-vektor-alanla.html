@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -46,7 +47,9 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p><strong><span class="math">\phi</span>-bağlı vektör alanları.</strong> <span class="math">M</span> ve <span class="math">N</span> diferansiyellenebilir manifoldlar ve <span class="math">\phi:M\to N</span> diferansiyellenebilir dönüşüm olsun. <span class="math">X\in\chi(M)</span> ve <span class="math">\widetilde X\in\chi(N)</span> olmak üzere eğer</p>
 <div class="math display">\phi_*(X)=\widetilde X\qquad\big(\text{yani }\forall p\in M:\ \phi_*(X_p)=\widetilde X_{\phi(p)}\big)</div>
 <p>ise <span class="math">X</span> ve <span class="math">\widetilde X</span> vektör alanlarına <strong><span class="math">\phi</span>-bağlı vektör alanları</strong> denir. Aşağıdaki lemma, <span class="math">\phi</span>-bağlı vektör alanları ile Lie parantezi arasındaki ilişkiyi göstermektedir.</p>
-<div class="box theorem" id="lemma-15-2"><p><span class="box-head">Lemma 15.2</span>.  <span class="math">M</span> ve <span class="math">N</span> diferansiyellenebilir manifoldlar ve <span class="math">\phi:M\to N</span> diferansiyellenebilir dönüşüm, <span class="math">X,Y\in\chi(M)</span> ve <span class="math">\widetilde X,\widetilde Y\in\chi(N)</span> olmak üzere <span class="math">X</span> ile <span class="math">\widetilde X</span> ve <span class="math">Y</span> ile <span class="math">\widetilde Y</span> <span class="math">\phi</span>-bağlı ise <span class="math">[X,Y]</span> ile <span class="math">[\widetilde X,\widetilde Y]</span> de <span class="math">\phi</span>-bağlıdır.</p></div>
+<div class="box theorem" id="lemma-15-2"><p><span class="box-head">Lemma 15.2</span>.</p>
+<figure class="anim" data-anim="itme"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Bir örnek: <span class="math">\phi(x,y)=(x,y+x^2)</span>. Solda <span class="math">X=\partial_x</span> alanı ve onun bir integral eğrisi (yatay doğru), sağda görüntüleri: ızgara parabollere, doğru <span class="math">v=y_0+u^2</span> parabolüne gider. Her noktada <span class="math">\phi_*(X_p)=\partial_u+2u\,\partial_v</span> olur, yani <span class="math">X</span> ile <span class="math">\phi_*X=\partial_u+2u\,\partial_v</span> <span class="math">\phi</span>-bağlıdır; görüntü eğrisinin hızı tam olarak bu vektördür.</figcaption></figure>
+<p><span class="math">M</span> ve <span class="math">N</span> diferansiyellenebilir manifoldlar ve <span class="math">\phi:M\to N</span> diferansiyellenebilir dönüşüm, <span class="math">X,Y\in\chi(M)</span> ve <span class="math">\widetilde X,\widetilde Y\in\chi(N)</span> olmak üzere <span class="math">X</span> ile <span class="math">\widetilde X</span> ve <span class="math">Y</span> ile <span class="math">\widetilde Y</span> <span class="math">\phi</span>-bağlı ise <span class="math">[X,Y]</span> ile <span class="math">[\widetilde X,\widetilde Y]</span> de <span class="math">\phi</span>-bağlıdır.</p></div>
 <div class="box proof"><p><em class="box-head">İspat.</em>  <span class="math">X</span> ile <span class="math">\widetilde X</span> <span class="math">\phi</span>-bağlı olduğundan <span class="math">g\in\Cinf(N,\R)</span> (<span class="math">g:N\to\R</span>) için, türev dönüşümünün tanımından</p>
 <div class="math display">\widetilde X(g)\circ\phi=\phi_*(X)g=X(g\circ\phi)\qquad(*)</div>
 <p>dir (<span class="math">Y</span> için de aynısı geçerlidir). Buna göre</p>

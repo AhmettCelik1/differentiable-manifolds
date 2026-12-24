@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
-<script defer src="../assets/figures.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -37,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">16</span> 1-Parameter Groups of Transformations and the Lie Derivative</h1>
+<details class="onpage"><summary>On this page (6)</summary><ol><li><a href="#tanim-16-1">Definition 16.1 (1-parameter group)</a></li><li><a href="#lemma-16-2">Lemma 16.2 (Lemma (*))</a></li><li><a href="#teorem-16-3">Theorem 16.3</a></li><li><a href="#ornek-16-4">Example 16.4</a></li><li><a href="#tanim-16-5">Definition 16.5 (Lie derivative)</a></li><li><a href="#lemma-16-6">Lemma 16.6 (Properties of the Lie derivative)</a></li></ol></details>
 <div class="box definition" id="tanim-16-1"><p><span class="box-head">Definition 16.1</span> <span class="box-title">(1-parameter group)</span>.  Let <span class="math">M</span> be an <span class="math">n</span>-dimensional manifold and <span class="math">\varphi:\R\times M\to M</span>, <span class="math">(t,p)\mapsto\varphi_t(p)=\varphi(t,p)</span> a differentiable map. If</p>
 <ul class="tex-list numbers" style="--label:1.5em"><li><span class="item-label">①</span><div class="item-body"><p><span class="math">\varphi_0(p)=p</span></p></div></li><li><span class="item-label">②</span><div class="item-body"><p><span class="math">\varphi_s\circ\varphi_t(p)=\varphi_{s+t}(p)</span> for <span class="math">s,t\in\R</span>,</p></div></li></ul>
 <p>then <span class="math">\R</span> acts differentiably on <span class="math">M</span>. In this case <span class="math">\varphi_t</span> is called a <strong>1-parameter group of diffeomorphisms</strong> of the manifold <span class="math">M</span>.</p></div>
@@ -70,6 +71,7 @@ X_qf&amp;=X_p(f\circ\varphi_s)=(\varphi_s)_*(X_p)f\end{aligned}</div>
 <p><span class="qed">∎</span></p></div>
 <div class="box added"><p><span class="box-head">[Added note]</span>  Since <span class="math">p(t)=\varphi_{-t}(p)</span>, we have <span class="math">\frac1t[(Yf)(p)-(Yf)(\varphi_{-t}(p))]</span>; with <span class="math">u=-t</span> this is <span class="math">\frac1u[(Yf)(\varphi_u(p))-(Yf)(p)]\to X_p(Yf)</span>.</p></div>
 <figure class="anim" data-anim="parantez"><canvas role="img" aria-label="Animation"></canvas><figcaption>For <span class="math">X=\partial_x</span> and <span class="math">Y=x\,\partial_y</span>, <span class="math">[X,Y]=XY-YX=\partial_y</span>. Starting at <span class="math">p</span> we follow the flows of <span class="math">X</span>, <span class="math">Y</span>, <span class="math">-X</span>, <span class="math">-Y</span> for time <span class="math">t</span> each. The path does not close: the gap between start and end is exactly <span class="math">t^2[X,Y]_p=t^2\,\partial_y</span>. The Lie bracket measures how far two flows fail to commute.</figcaption></figure>
+<figure class="anim" data-anim="lietur"><canvas role="img" aria-label="Animation"></canvas><figcaption>An example of the theorem: <span class="math">X=\partial_x</span> (flow <span class="math">\varphi_t(x,y)=(x+t,y)</span>) and <span class="math">Y=x\,\partial_y</span>. The value of <span class="math">Y</span> at <span class="math">\varphi_{-t}(p)</span> is carried to <span class="math">p</span> by <span class="math">(\varphi_t)_*</span> (green); <span class="math">Y_p</span> is orange. The difference is <span class="math">t\,\partial_y</span>; divided by <span class="math">t</span> it is <span class="math">\partial_y</span> for every <span class="math">t</span>. The limit <span class="math">t\to0</span> is <span class="math">[X,Y]=\partial_y</span>.</figcaption></figure>
 <div class="box example" id="ornek-16-4"><p><span class="box-head">Example 16.4</span>.  Consider the map defined by</p>
 <div class="math display">\phi:\R\times\R^2\to\R^2,\qquad(t,(x,y))\mapsto\phi_t(x,y)=(xe^t,\,ye^{-t}) .</div>
 <p><span class="math">\phi_t</span> is differentiable and one-to-one.</p>

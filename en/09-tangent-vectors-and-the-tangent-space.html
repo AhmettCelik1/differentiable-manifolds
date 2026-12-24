@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
-<script defer src="../assets/figures.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -37,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">9</span> Tangent Vectors and the Tangent Space</h1>
+<details class="onpage"><summary>On this page (5)</summary><ol><li><a href="#tanim-9-1">Definition 9.1 (Tangent vector of a curve)</a></li><li><a href="#tanim-9-2">Definition 9.2 (Tangent vector – algebraic definition)</a></li><li><a href="#ornek-9-3">Example 9.3 (Tangent space of a surface)</a></li><li><a href="#ornek-9-4">Example 9.4</a></li><li><a href="#ornek-9-5">Example 9.5 (Qualifying exam question)</a></li></ol></details>
 <div class="box definition" id="tanim-9-1"><p><span class="box-head">Definition 9.1</span> <span class="box-title">(Tangent vector of a curve)</span>.  Let <span class="math">M</span> be a differentiable manifold and <span class="math">\alpha:(-\varepsilon,\varepsilon)\to M</span> a differentiable curve with <span class="math">\alpha(0)=p</span>. Let <span class="math">D</span> be the set of functions that are differentiable at the point <span class="math">p</span>. The function <span class="math">\alpha'(0)</span> defined on <span class="math">D</span> by</p>
 <div class="math display">\alpha'(0)f=\at{\frac{d\,(f\circ\alpha)}{dt}}{t=0},\qquad f\in D</div>
 <p>is called the <strong>tangent vector</strong> of the curve <span class="math">\alpha</span> at <span class="math">t=0</span>. A <strong>tangent vector</strong> of the manifold at a point <span class="math">p</span> is the tangent vector at <span class="math">t=0</span> of a curve <span class="math">\alpha</span> with <span class="math">\alpha(0)=p</span>.</p></div>
@@ -86,6 +87,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="center"><p><img class="figure" src="../assets/figures/fig-aeedad48038a.svg" width="409" height="111" alt="" loading="lazy"></p></div>
 <p><strong>Solution (c).</strong> Since <span class="math">\vec u_P=(3,k-2,k)\in T_PM</span>, it satisfies the equation <span class="math">-2x-4y+z=0</span>:</p>
 <div class="math display">-2(3)-4(k-2)+k=0\ \Longrightarrow\ -6-4k+8+k=0\ \Longrightarrow\ 2-3k=0\ \Longrightarrow\ \boxed{k=\tfrac23}.</div>
+<figure class="anim" data-anim="teget9"><canvas role="img" aria-label="Animation"></canvas><figcaption>Blue: <span class="math">\varphi_u</span>, <span class="math">\varphi_v</span> at <span class="math">P=(1,2,5)</span> and the tangent plane they span; <span class="math">N=\varphi_u\times\varphi_v</span>. As <span class="math">k</span> changes, the tip of <span class="math">\vec u_P=(3,k-2,k)</span> leaves the plane; the dashed line shows its distance and <span class="math">\ip{N}{\vec u_P}=2-3k</span> its signed size. Only for <span class="math">k=\tfrac23</span> does the vector lie in the plane. (Heights are drawn shortened for readability; this is a linear change and keeps tangency.)</figcaption></figure>
 <p><span class="math">*</span> <strong>How do we construct a tangent vector on a surface?</strong> (If there is a parametrization, of course): compute <span class="math">\varphi_u,\varphi_v</span>; every vector of the form <span class="math">a\varphi_u+b\varphi_v</span> is tangent to the surface.</p>
   </main>
   <nav class="pager"><a class="prev" href="08-immersion-embedding-and-submersion.html"><span>← Previous</span>Immersion, Embedding and Submersion</a><a class="next" href="10-vector-fields-the-dual-space-and-1-forms.html"><span>Next →</span>Vector Fields, the Dual Space and 1-Forms</a></nav>

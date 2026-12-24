@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">12</span> Lie Parantez Operatörü</h1>
+<details class="onpage"><summary>Bu sayfada (5)</summary><ol><li><a href="#tanim-12-1">Tanım 12.1 (Lie parantez operatörü)</a></li><li><a href="#ornek-12-2">Örnek 12.2</a></li><li><a href="#ornek-12-3">Örnek 12.3</a></li><li><a href="#lemma-12-4">Lemma 12.4 (Lie parantezinin özellikleri)</a></li><li><a href="#lemma-12-5">Lemma 12.5</a></li></ol></details>
 <div class="box definition" id="tanim-12-1"><p><span class="box-head">Tanım 12.1</span> <span class="box-title">(Lie parantez operatörü)</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold, <span class="math">M</span> manifoldunda bir <span class="math">U</span> açık kümesi üzerinde vektör alanları <span class="math">X,Y</span> olmak üzere <span class="math">f\in\Cinf(U,\R)</span> fonksiyonu için</p>
 <div class="math display">[\,,\,]:\vf\times\vf\to\vf,\qquad (X,Y)\mapsto[X,Y],\qquad \boxed{\,[X,Y](f)=X[Y[f]]-Y[X[f]]\,}</div>
 <p>ile tanımlanan dönüşüme <span class="math">X</span> ve <span class="math">Y</span> vektör alanlarının <strong>Lie (parantez) operatörü</strong> denir.</p></div>
@@ -58,6 +60,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">\begin{aligned}[u,v](f)&amp;=x\pdd x(y\cdot x)+y\pdd z(y\cdot x)-y\pdd y(x\cdot y)-y\pdd y(y\cdot0)\\
 &amp;=xy+0-yx-0=xy-xy=0 .\end{aligned}</div></div>
 <div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Kontrol: genel olarak <span class="math">[u,v]=-y\pdd z</span> dir; <span class="math">f=xy</span>, <span class="math">z</span>'ye bağlı olmadığından <span class="math">[u,v](f)=0</span> çıkar.</p></div>
+<figure class="anim" data-anim="lieakis"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Alanlar Örnek <a href="12-lie-parantez-operatoru.html#ornek-12-3">12.3</a> ile aynıdır: <span class="math">u=x\pdd x+y\pdd z</span>, <span class="math">v=y\pdd y</span>. <span class="math">p=(1,1,0)</span>'dan sırasıyla <span class="math">u</span>, <span class="math">v</span>, <span class="math">-u</span>, <span class="math">-v</span> akışlarıyla <span class="math">h</span> kadar gidilir (mavi: <span class="math">u</span>, turuncu: <span class="math">v</span>). Yol kapanmaz; açık tam olarak <span class="math">\big(0,0,h(1-e^h)\big)</span>'dir. Bu, <span class="math">h^2[u,v]_p=-h^2\,y\,\pdd z=(0,0,-h^2)</span> (yeşil) ile karşılaştırılır: <span class="math">h=0{,}7;\,0{,}5;\,0{,}3</span> için açık<span class="math">/h^2</span> oranı <span class="math">-1{,}45</span>; <span class="math">-1{,}30</span>; <span class="math">-1{,}17</span> olur ve <span class="math">h\to0</span> iken <span class="math">-y=-1</span>'e gider. Yani yukarıdaki kontrol sonucu <span class="math">[u,v]=-y\pdd z</span> geometrik olarak da görülür. Şekil fareyle döndürülebilir.</figcaption></figure>
 <div class="box theorem" id="lemma-12-4"><p><span class="box-head">Lemma 12.4</span> <span class="box-title">(Lie parantezinin özellikleri)</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold, <span class="math">M</span> manifoldunda bir <span class="math">U</span> açık kümesi üzerinde vektör alanları <span class="math">X,Y,Z</span>; <span class="math">f,g\in\Cinf(M,\R)</span> ve <span class="math">\lambda\in\R</span> için Lie parantez operatörünün özellikleri:</p>
 <ul class="tex-list numbers" style="--label:3.4em"><li><span class="item-label">i)</span><div class="item-body"><p><span class="math">[X,Y](f+g)=[X,Y](f)+[X,Y](g)</span></p></div></li><li><span class="item-label">ii)</span><div class="item-body"><p><span class="math">[X,Y](\lambda f)=\lambda\,[X,Y](f)</span></p></div></li><li><span class="item-label">iii)</span><div class="item-body"><p><span class="math">[X,Y](f\cdot g)=[X,Y](f)\,g+f\,[X,Y](g)</span></p></div></li><li><span class="item-label">iv)</span><div class="item-body"><p><span class="math">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</span> <span class="hfill"></span>(<strong>Jacobi özdeşliği</strong>)</p></div></li></ul></div>
 <div class="box proof"><p><em class="box-head">İspat.</em>  <strong>i)</strong></p>

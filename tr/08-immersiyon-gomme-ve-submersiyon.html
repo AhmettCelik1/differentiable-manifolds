@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">8</span> İmmersiyon, Gömme ve Submersiyon</h1>
+<details class="onpage"><summary>Bu sayfada (5)</summary><ol><li><a href="#tanim-8-1">Tanım 8.1 (İmmersiyon)</a></li><li><a href="#tanim-8-2">Tanım 8.2 (Submersiyon)</a></li><li><a href="#ornek-8-3">Örnek 8.3 (Helis)</a></li><li><a href="#ornek-8-4">Örnek 8.4 (Küre)</a></li><li><a href="#ornek-8-5">Örnek 8.5 (Submersiyon)</a></li></ol></details>
 <div class="box definition" id="tanim-8-1"><p><span class="box-head">Tanım 8.1</span> <span class="box-title">(İmmersiyon)</span>.  <span class="math">M</span> ve <span class="math">N</span> iki diferansiyellenebilir manifold, <span class="math">F:M\to N</span> bir dönüşüm olsun. Eğer <span class="math">\forall p\in M</span> noktasındaki <span class="math">\at{F_*}{p}</span> dönüşümü 1–1 ise <span class="math">F</span>'ye <strong>immersiyon</strong> denir.</p></div>
 <p>O hâlde <span class="math">F</span> bir immersiyon ise <span class="math">\at{F_*}{p}</span> dönüşümü 1–1 olacağından</p>
 <div class="math display">\rank\at{F_*}{p}=\boy T_pM=\boy M\qquad(\boy=\dim)</div>
@@ -64,6 +66,7 @@ D_{13}&amp;=-\sin^2\theta\sin\phi,\qquad D_{23}=\sin^2\theta\cos\phi .\end{align
 <p><span class="math">D_{12}</span>, <span class="math">\theta=\frac\pi2</span> için sıfır olduğundan üçüne birlikte bakılır:</p>
 <div class="math display">D_{12}^2+D_{13}^2+D_{23}^2=\sin^2\theta\cos^2\theta+\sin^4\theta=\sin^2\theta\neq0\qquad(0&lt;\theta&lt;\pi).</div>
 <p>Yani her noktada en az bir <span class="math">2\times2</span> determinant sıfırdan farklıdır. <span class="math">\rank J(F)=2</span> dir <span class="math">\Rightarrow F</span> <strong>immersiyondur</strong>. Ek boyut <span class="math">3-2=1</span> dir. Görüntüsü, sıfır boylamındaki kapalı meridyen (iki kutup dahil) çıkarılmış küredir.</p></div>
+<figure class="anim" data-anim="kureimm"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Solda <span class="math">V</span> parametre dikdörtgeni, sağda <span class="math">F(V)</span>. Nokta kutuplara yaklaşırken <span class="math">F_\phi</span> kısalır: <span class="math">|F_\phi|=\sin\theta</span>. Ama <span class="math">0&lt;\theta&lt;\pi</span> olduğundan hiç sıfır olmaz; <span class="math">F_\theta</span> ile birlikte her noktada bir teğet düzlem gererler (<span class="math">\rank J(F)=2</span>). Bu, <span class="math">D_{12}^2+D_{13}^2+D_{23}^2=\sin^2\theta\neq0</span> eşitliğinin geometrik anlamıdır. Kesikli pembe meridyen <span class="math">\phi=0</span> görüntüde yoktur.</figcaption></figure>
 <div class="box example" id="ornek-8-5"><p><span class="box-head">Örnek 8.5</span> <span class="box-title">(Submersiyon)</span>.</p>
 <div class="math display">F:\R^4\to\R^2,\qquad (x_1,x_2,x_3,x_4)\mapsto\frac1{\sqrt2}(x_1+x_3,\ x_2+x_4)</div>
 <div class="math display">J(F)=\frac1{\sqrt2}\begin{bmatrix}1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{bmatrix}</div>

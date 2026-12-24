@@ -33,7 +33,8 @@ BUILDER = SITE / 'builder'
 ASSETS = SITE / 'assets'
 # Added to the links of the style and the scripts (?v=...): it changes when they change,
 # so browsers load the new files at once instead of an old copy from their cache.
-VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js'))).hexdigest()[:8]
+VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js'))
+                         + (SITE.parent / 'course_project/web/veri/project_data.js').read_bytes()).hexdigest()[:8]
 FIGURES = ASSETS / 'figures'
 
 NOTES = {
@@ -342,7 +343,9 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None,
         switch += f'<a href="{"#" if k == lang else other_href}" hreflang="{k}" lang="{k}" title="{word}"{here}>{k.upper()}</a>'
     crumb_html = ' <span class="sep">/</span> '.join(crumbs)
     layers_script = f'\n<script defer src="{root}assets/layers.js?v={VERSION}"></script>' if layers else ''
-    if '<figure class="anim"' in body:               # looping animations of the notes
+    if '<figure class="anim"' in body:               # looping animations (notes, exercises, project)
+        if re.search(r'data-anim="(kkt|pertur|manevra)"', body):     # solver output of the project
+            layers_script += f'\n<script defer src="{root}assets/project/project_data.js?v={VERSION}"></script>'
         layers_script += f'\n<script defer src="{root}assets/figures.js?v={VERSION}"></script>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -446,10 +449,209 @@ def redirect(target):
             f'</head><body><a href="{target}">{target}</a></body></html>\n')
 
 
+# ---------------------------------------------------------------------------- search and page contents
+# The search shows plain text, so the formulas are written with Unicode signs: \alpha -> α, x^2 -> x², \pdd{x} -> ∂/∂x.
+# Only signs of the basic plane (no 𝔼): the snippets are cut by position and must not split a character.
+TEX_SIGNS = {
+    'alpha': 'α', 'beta': 'β', 'gamma': 'γ', 'delta': 'δ', 'epsilon': 'ϵ', 'varepsilon': 'ε', 'zeta': 'ζ', 'eta': 'η',
+    'theta': 'θ', 'vartheta': 'ϑ', 'iota': 'ι', 'kappa': 'κ', 'lambda': 'λ', 'mu': 'μ', 'nu': 'ν', 'xi': 'ξ', 'pi': 'π',
+    'rho': 'ρ', 'sigma': 'σ', 'tau': 'τ', 'phi': 'ϕ', 'varphi': 'φ', 'chi': 'χ', 'psi': 'ψ', 'omega': 'ω',
+    'Gamma': 'Γ', 'Delta': 'Δ', 'Theta': 'Θ', 'Lambda': 'Λ', 'Sigma': 'Σ', 'Phi': 'Φ', 'Psi': 'Ψ', 'Omega': 'Ω',
+    'R': 'ℝ', 'E': 'E', 'n': '∇', 'nabla': '∇', 'Lie': 'ℒ', 'vf': 'χ(M)', 'Cinf': 'C^∞', 'partial': '∂',
+    'in': '∈', 'notin': '∉', 'to': '→', 'mapsto': '↦', 'longmapsto': '⟼', 'circ': '∘', 'times': '×', 'otimes': '⊗',
+    'cdot': '·', 'dots': '…', 'ldots': '…', 'cdots': '⋯', 'vdots': '⋮', 'Rightarrow': '⇒', 'Longrightarrow': '⟹',
+    'Leftarrow': '⇐', 'iff': '⟺', 'Longleftrightarrow': '⟺', 'leftrightarrow': '↔', 'longleftrightarrow': '⟷',
+    'leftarrow': '←', 'longrightarrow': '⟶', 'leadsto': '⇝', 'subset': '⊂', 'subseteq': '⊆', 'supset': '⊃',
+    'mid': '|', 'neq': '≠', 'ne': '≠', 'le': '≤', 'leq': '≤', 'ge': '≥', 'geq': '≥', 'approx': '≈', 'sim': '∼',
+    'simeq': '≃', 'cong': '≅', 'equiv': '≡', 'forall': '∀', 'exists': '∃', 'cap': '∩', 'cup': '∪', 'bigcup': '⋃',
+    'bigcap': '⋂', 'bigsqcup': '⨆', 'setminus': '∖', 'emptyset': '∅', 'infty': '∞', 'pm': '±', 'square': '□',
+    'bullet': '•', 'wedge': '∧', 'vee': '∨', 'int': '∫', 'sum': 'Σ', 'prod': 'Π', 'lVert': '‖', 'rVert': '‖',
+    'langle': '⟨', 'rangle': '⟩', 'lbrack': '[', 'rbrack': ']', 'checkmark': '✓', 'quad': ' ', 'qquad': ' ',
+    'not': '¬', 'perp': '⊥', 'parallel': '∥', 'star': '⋆', 'ast': '∗', 'hbar': 'ħ', 'ell': 'ℓ',
+}
+TEX_WORDS = {'sin', 'cos', 'tan', 'exp', 'log', 'ln', 'lim', 'det', 'dim', 'min', 'max', 'sup', 'inf', 'arcsin',
+             'arccos', 'arctan', 'rank', 'Span', 'codim', 'Ad', 'SO', 'Log', 'Exp', 'tr'}
+TEX_ALIAS = {'boy': 'dim', 'cek': 'Ker', 'Ker': 'Ker'}
+TEX_DROP = {'big', 'Big', 'bigg', 'Bigg', 'left', 'right', 'displaystyle', 'textstyle', 'mathrm', 'mathsf', 'mathcal',
+            'mathfrak', 'mathbf', 'mathbb', 'textbf', 'textit', 'emph', 'boxed', 'operatorname', 'text', 'mbox',
+            'limits', 'nolimits', 'linebreak', 'nonumber', 'notag', 'hfill', 'underbrace', 'overbrace'}
+TEX_ACCENTS = {'widetilde': '\u0303', 'tilde': '\u0303', 'hat': '\u0302', 'widehat': '\u0302', 'vec': '\u20d7',
+               'dot': '\u0307', 'ddot': '\u0308', 'bar': '\u0305', 'overline': '\u0305'}
+SUP = dict(zip('0123456789+-=()nijkrstxyT*', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱʲᵏʳˢᵗˣʸᵀ*'))
+SUB = dict(zip('0123456789+-=()aeijkmnoprstuvx', '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑᵢⱼₖₘₙₒₚᵣₛₜᵤᵥₓ'))
+
+
+def tex_plain(tex):
+    """A formula as readable plain text (only for the search)."""
+    i, n = 0, len(tex)
+
+    def group():                        # the next argument: {...} or one sign
+        nonlocal i
+        while i < n and tex[i] == ' ':
+            i += 1
+        if i < n and tex[i] == '{':
+            depth, j = 0, i
+            while j < n:
+                depth += tex[j] == '{'
+                depth -= tex[j] == '}'
+                if depth == 0:
+                    break
+                j += 1
+            inner, i = tex[i + 1:j], j + 1
+            return tex_plain(inner)
+        if i < n and tex[i] == '\\':
+            m = re.match(r'\\([A-Za-z]+|.)?', tex[i:], re.S)
+            i += m.end()
+            return tex_plain(m.group(0)) if m.group(1) else ''
+        if i < n:
+            i += 1
+            return tex[i - 1]
+        return ''
+
+    def script(s, table, mark):
+        s = s.strip()
+        if s and all(c in table for c in s):
+            return ''.join(table[c] for c in s)
+        return mark + (s if len(s) == 1 else '(' + s + ')')
+
+    out = []
+    while i < n:
+        c = tex[i]
+        if c == '\\':
+            m = re.match(r'\\([A-Za-z]+)\*?|\\(.?)', tex[i:], re.S)
+            i += m.end()
+            name = m.group(1)
+            if name is None:                                # \, \; \! \\ \{ \}
+                ch = m.group(2)
+                out.append({'{': '{', '}': '}', '|': '‖', '\\': ' '}.get(ch, ' ' if ch in ',;: ' else ''))
+            elif name in ('begin', 'end'):
+                group()
+            elif name in ('frac', 'dfrac', 'tfrac'):
+                a, b = group(), group()
+                a = a if len(a) <= 1 else '(' + a + ')'
+                b = b if len(b) <= 1 else '(' + b + ')'
+                out.append(f'{a}/{b}')
+            elif name == 'pd':
+                a, b = group(), group()
+                out.append(f'∂{a}/∂{b}')
+            elif name == 'pdd':
+                out.append(f'∂/∂{group()}')
+            elif name == 'at':
+                a, b = group(), group()
+                out.append(f'{a}|_{b}')
+            elif name == 'ip':
+                a, b = group(), group()
+                out.append(f'⟨{a}, {b}⟩')
+            elif name == 'sqrt':
+                out.append(f'√({group()})')
+            elif name in ('xrightarrow', 'xleftarrow'):
+                group()
+                out.append('→' if name == 'xrightarrow' else '←')
+            elif name in ('overset', 'underset', 'stackrel'):
+                group()
+                out.append(group())
+            elif name in TEX_ACCENTS:
+                g = group()
+                out.append(g + TEX_ACCENTS[name] if len(g) == 1 else g)
+            elif name in TEX_SIGNS:
+                out.append(TEX_SIGNS[name])
+            elif name in TEX_WORDS or name in TEX_ALIAS:
+                out.append(TEX_ALIAS.get(name, name) + ' ')
+            elif name in ('textcircled',):
+                out.append(group())
+            elif name in TEX_DROP:
+                pass
+            else:
+                out.append(name)
+        elif c in '^_':
+            i += 1
+            out.append(script(group(), SUP if c == '^' else SUB, c))
+        elif c in '{}':
+            i += 1
+        elif c == '&':
+            i += 1
+            out.append(' ')
+        elif c == '~':
+            i += 1
+            out.append(' ')
+        else:
+            out.append(c)
+            i += 1
+    return re.sub(r' {2,}', ' ', ''.join(out))
+
+
+def plain_text(body):
+    """The text of a piece of a page for the search: formulas readable, no tags."""
+    body = re.sub(r'<(span|div) class="math[^"]*">(.*?)</\1>',
+                  lambda m: (' ' if m.group(1) == 'div' else '') + tex_plain(html.unescape(m.group(2))) + (' ' if m.group(1) == 'div' else ''),
+                  body, flags=re.S)
+    body = re.sub(r'<figure class="anim".*?</figure>', ' ', body, flags=re.S)
+    body = re.sub(r'</?(span|b|i|em|strong|a|code|sup|sub)\b[^>]*>', '', body)      # inline tags: no space
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', body))).strip()
+
+
+ANCHOR = re.compile(r'<div class="box [^"]*" id="([^"]+)">|<h2 id="([^"]+)">')
+
+
+def anchors(body):
+    """The boxes and the headings of a page, in order: (position, id, title)."""
+    out = []
+    for m in ANCHOR.finditer(body):
+        if m.group(2):
+            end = body.index('</h2>', m.end())
+            title = plain_text(body[m.end():end])
+        else:
+            head = re.match(r'(?:<p>|<div class="problem-head">)?<span class="box-head">(.*?)</span>', body[m.end():m.end() + 80], re.S)
+            if not head:
+                continue
+            title = plain_text(head.group(1))
+            rest = body[m.end() + head.end():m.end() + head.end() + 1500]
+            if rest.lstrip().startswith('<span class="box-title">'):          # the title may hold formulas: count the spans
+                start = rest.index('>') + 1
+                depth, k = 1, start
+                for t in re.finditer(r'<span\b|</span>', rest[start:]):
+                    depth += 1 if t.group(0) == '<span' else -1
+                    if depth == 0:
+                        k = start + t.start()
+                        break
+                inner = plain_text(rest[start:k]).strip()
+                if inner.startswith('(') and inner.endswith(')'):
+                    inner = inner[1:-1].strip()
+                title += ' (' + inner + ')'
+        out.append((m.start(), m.group(1) or m.group(2), title))
+    return out
+
+
+def search_entries(page_title, url, body):
+    """One entry for the start of a page and one for every box or heading: a hit opens the right place."""
+    marks = anchors(body)
+    starts = [0] + [p for p, _, _ in marks] + [len(body)]
+    entries = []
+    head = plain_text(body[:starts[1]])
+    if head:
+        entries.append({'t': page_title, 'p': '', 'u': url, 'x': head})
+    for k, (pos, ident, title) in enumerate(marks):
+        entries.append({'t': title, 'p': page_title, 'u': f'{url}#{ident}', 'x': plain_text(body[pos:starts[k + 2]])})
+    return entries
+
+
 def search_index(lang, items):
-    data = [{'t': t, 'u': u, 'x': re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()}
-            for t, u, x in items]
-    return f'window.SEARCH_INDEX = {json.dumps(data, ensure_ascii=False)};\n'
+    data = []
+    for t, u, x in items:
+        data += search_entries(t, u, x)
+    return f'window.SEARCH_INDEX = {json.dumps(data, ensure_ascii=False, separators=(",", ":"))};\n'
+
+
+def on_this_page(lang, body):
+    """A short list of the definitions, theorems, examples and headings of a long page."""
+    marks = anchors(body)
+    if len(marks) < 5:
+        return ''
+    word = 'Bu sayfada' if lang == 'tr' else 'On this page'
+    heads = set(re.findall(r'<h2 id="([^"]+)">', body))
+    cls = {i: ' class="h2"' for i in heads}
+    items = ''.join(f'<li{cls.get(i, "")}><a href="#{i}">{html.escape(t)}</a></li>' for _, i, t in marks)
+    return f'<details class="onpage"><summary>{word} ({len(marks)})</summary><ol>{items}</ol></details>\n'
 
 
 # ---------------------------------------------------------------------------- main
@@ -488,7 +690,7 @@ def main():
         for k, p in enumerate(notes):
             root = '../'
             body = put_references(put_figures(p['body'], names, root), labels)
-            content = f'<h1><span class="secnum">{p["number"]}</span> {p["title"]}</h1>\n{body}'
+            content = f'<h1><span class="secnum">{p["number"]}</span> {p["title"]}</h1>\n{on_this_page(lang, body)}{body}'
             prev = (notes[k - 1]['file'], notes[k - 1]['title']) if k > 0 else None
             nxt = (notes[k + 1]['file'], notes[k + 1]['title']) if k + 1 < len(notes) else None
             crumbs = [f'<a href="{home_href}">{t["home"]}</a>', f'{t["notes"]}', p['title']]
@@ -539,6 +741,8 @@ def main():
             f.unlink()
     for name in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js'):
         shutil.copyfile(BUILDER / name, ASSETS / name)
+    (ASSETS / 'project').mkdir(exist_ok=True)
+    shutil.copyfile(COURSE_PROJECT / 'web/veri/project_data.js', ASSETS / 'project/project_data.js')
     print('pages:', len(built['en'][0]), 'sections per language, figures:', len(used))
     if unknown:
         print('UNKNOWN LaTeX:', sorted(unknown))

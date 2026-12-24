@@ -8,12 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
-<script defer src="../assets/figures.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -37,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">9</span> Tanjant Vektör ve Tanjant Uzay</h1>
+<details class="onpage"><summary>Bu sayfada (5)</summary><ol><li><a href="#tanim-9-1">Tanım 9.1 (Eğriye teğet vektör)</a></li><li><a href="#tanim-9-2">Tanım 9.2 (Tanjant vektör – cebirsel tanım)</a></li><li><a href="#ornek-9-3">Örnek 9.3 (Yüzeyin tanjant uzayı)</a></li><li><a href="#ornek-9-4">Örnek 9.4</a></li><li><a href="#ornek-9-5">Örnek 9.5 (Yeterlilik sorusu)</a></li></ol></details>
 <div class="box definition" id="tanim-9-1"><p><span class="box-head">Tanım 9.1</span> <span class="box-title">(Eğriye teğet vektör)</span>.  <span class="math">M</span> bir diferansiyellenebilir manifold ve <span class="math">\alpha:(-\varepsilon,\varepsilon)\to M</span> diferansiyellenebilir bir eğri, <span class="math">\alpha(0)=p</span> olsun. <span class="math">D</span> de <span class="math">p</span> noktasında diferansiyellenebilir fonksiyonların kümesi olsun. Bu durumda <span class="math">D</span> üzerinde tanımlanan</p>
 <div class="math display">\alpha'(0)f=\at{\frac{d\,(f\circ\alpha)}{dt}}{t=0},\qquad f\in D</div>
 <p>ile tanımlı <span class="math">\alpha'(0)</span> fonksiyonuna <span class="math">t=0</span>'da <span class="math">\alpha</span> eğrisine <strong>teğet vektör</strong> denir. Manifoldun bir <span class="math">p</span> noktasındaki <strong>tanjant vektör</strong>, <span class="math">\alpha(0)=p</span> olmak üzere <span class="math">t=0</span>'da bir <span class="math">\alpha</span> eğrisine teğet olan vektördür.</p></div>
@@ -87,6 +88,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="center"><p><img class="figure" src="../assets/figures/fig-0a7741b03b57.svg" width="409" height="111" alt="" loading="lazy"></p></div>
 <p><strong>Çözüm (c).</strong> <span class="math">\vec u_P=(3,k-2,k)\in T_PM</span> olduğundan <span class="math">-2x-4y+z=0</span> denklemini sağlar:</p>
 <div class="math display">-2(3)-4(k-2)+k=0\ \Longrightarrow\ -6-4k+8+k=0\ \Longrightarrow\ 2-3k=0\ \Longrightarrow\ \boxed{k=\tfrac23}.</div>
+<figure class="anim" data-anim="teget9"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Mavi: <span class="math">P=(1,2,5)</span> noktasında <span class="math">\varphi_u</span>, <span class="math">\varphi_v</span> ve gerdikleri teğet düzlem; <span class="math">N=\varphi_u\times\varphi_v</span>. <span class="math">k</span> değişirken <span class="math">\vec u_P=(3,k-2,k)</span> vektörünün ucu düzlemin dışına çıkar; kesikli çizgi düzleme uzaklığı, <span class="math">\ip{N}{\vec u_P}=2-3k</span> ise işaretli farkı gösterir. Yalnızca <span class="math">k=\tfrac23</span> için vektör düzlemin içindedir. (Yükseklikler daha okunur olsun diye kısaltılmıştır; bu doğrusal bir değişimdir ve teğetliği bozmaz.)</figcaption></figure>
 <p><span class="math">*</span> <strong>Yüzey üzerinde tanjant vektör nasıl oluşturulur?</strong> (Parametrizasyon varsa tabii): <span class="math">\varphi_u,\varphi_v</span> hesaplanır; <span class="math">a\varphi_u+b\varphi_v</span> şeklindeki her vektör yüzeye teğettir.</p>
   </main>
   <nav class="pager"><a class="prev" href="08-immersiyon-gomme-ve-submersiyon.html"><span>← Önceki</span>İmmersiyon, Gömme ve Submersiyon</a><a class="next" href="10-vektor-alanlari-dual-uzay-ve-1-formlar.html"><span>Sonraki →</span>Vektör Alanları, Dual Uzay ve 1-Formlar</a></nav>

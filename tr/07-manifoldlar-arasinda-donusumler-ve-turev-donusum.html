@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -78,6 +79,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 \vdots&amp;\vdots&amp;&amp;\vdots\\
 \at{\pd{f_n}{x_1}}{p}&amp;\at{\pd{f_n}{x_2}}{p}&amp;\cdots&amp;\at{\pd{f_n}{x_m}}{p}\end{bmatrix}_{n\times m}</div>
 <p>şeklindedir. Bu matrise <span class="math">F</span>'nin <strong>Jacobi (Jakobiyen) matrisi</strong> denir ve <span class="math">J(F,p)</span> ile gösterilir.</p>
+<figure class="anim" data-anim="turev"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Kutupsal dönüşüm <span class="math">F(r,\theta)=(r\cos\theta,r\sin\theta)</span>: solda <span class="math">(r,\theta)</span> düzlemi, sağda görüntüsü. <span class="math">p</span> noktasındaki <span class="math">\at{\pdd r}{p}</span> (mavi) ve <span class="math">\at{\pdd\theta}{p}</span> (turuncu), <span class="math">F_*</span> ile Jacobi matrisinin sütunlarına gider: <span class="math">F_*\big(\at{\pdd r}{p}\big)=\cos\theta\,\pdd x+\sin\theta\,\pdd y</span>, <span class="math">F_*\big(\at{\pdd\theta}{p}\big)=-r\sin\theta\,\pdd x+r\cos\theta\,\pdd y</span>. Yeşil <span class="math">v_p</span> dönerken <span class="math">F_*(v_p)=J(F,p)\,v_p</span> de döner. Kesikli doğru <span class="math">\gamma(t)=p+t\,v_p</span> sağda eğri olur, ama eğrinin <span class="math">F(p)</span>'deki hız vektörü tam <span class="math">F_*(v_p)</span>'dir. Alttaki sayılar o anki <span class="math">J(F,p)</span> matrisidir.</figcaption></figure>
   </main>
   <nav class="pager"><a class="prev" href="06-manifold-uzerinde-diferansiyellenebilir-yapi.html"><span>← Önceki</span>Manifold Üzerinde Diferansiyellenebilir Yapı</a><a class="next" href="08-immersiyon-gomme-ve-submersiyon.html"><span>Sonraki →</span>İmmersiyon, Gömme ve Submersiyon</a></nav>
   <footer class="footer"><p>Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.</p></footer>

@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-tr.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">10</span> Vektör Alanları, Dual Uzay ve 1-Formlar</h1>
+<details class="onpage"><summary>Bu sayfada (5)</summary><ol><li><a href="#tanim-10-1">Tanım 10.1 (Vektör alanı)</a></li><li><a href="#ornek-10-2">Örnek 10.2</a></li><li><a href="#tanim-10-3">Tanım 10.3 (Dual uzay, kotanjant vektör)</a></li><li><a href="#ornek-10-4">Örnek 10.4</a></li><li><a href="#ornek-10-5">Örnek 10.5 (Dual baz bulma)</a></li></ol></details>
 <div class="box definition" id="tanim-10-1"><p><span class="box-head">Tanım 10.1</span> <span class="box-title">(Vektör alanı)</span>.  <span class="math">M</span> bir manifold, <span class="math">T_pM</span> manifoldun <span class="math">p</span> noktasındaki tanjant uzayı olsun. Bu durumda her <span class="math">p\in M</span> noktasına <span class="math">T_pM</span> uzayında bir tanjant vektör karşılık getiren <span class="math">X</span> diferansiyellenebilir dönüşümüne <strong>vektör alanı</strong> denir. Böylece <span class="math">M</span> manifoldu üzerinde bir vektör alanı</p>
 <div class="math display">X:M\to TM=\bigsqcup_{p\in M}T_pM,\qquad \pi\circ X=\mathrm{id}_M</div>
 <p>bir diferansiyellenebilir dönüşümdür. Burada vektör alanının diferansiyellenebilir olması, <span class="math">\forall f\in\Cinf(M,\R)</span> için</p>
@@ -63,6 +65,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>dönüşümü lineer olduğundan bir kotanjant vektördür.</p>
 <div class="math display">dx_i:\chi(\E^n)\to\Cinf(\E^n,\R),\qquad X\mapsto dx_i(X)=X[x_i]</div>
 <p>lineer dönüşüm olur. Böylece <span class="math">dx_i</span> bir <strong>1-formdur</strong>.</p></div>
+<figure class="anim" data-anim="form"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">dx</span>'i <span class="math">x=</span> sabit doğrularıyla (mavi), <span class="math">dy</span>'yi <span class="math">y=</span> sabit doğrularıyla (turuncu) düşünelim; doğrular birer birim aralıklıdır. Dönen <span class="math">X_p</span> vektörünün geçtiği doğru sayısı (kalın çizgiler) <span class="math">dx(X_p)=X_p[x]=X^1</span> ve <span class="math">dy(X_p)=X_p[y]=X^2</span> değerleridir. <span class="math">X_p</span> bir doğruya paralel olduğunda o 1-formun değeri <span class="math">0</span> olur; buradan <span class="math">dx_i\big(\pdd{x_j}\big)=\delta_{ij}</span> görülür.</figcaption></figure>
 <div class="box example" id="ornek-10-5"><p><span class="box-head">Örnek 10.5</span> <span class="box-title">(Dual baz bulma)</span>.  <span class="math">\{e_1,e_2,e_3\}</span> kümesi <span class="math">\R^3</span>'ün standart bazı olmak üzere bu bazın dual bazını bulunuz.</p></div>
 <div class="box solution-text"><p><span class="box-head">Çözüm</span>.  <span class="math">f:\R^3\to\R</span> dönüşümünün lineer olması için <span class="math">f=ax+by+cz</span> şeklinde olmalıdır.</p>
 <div class="math display">f_1=a_{11}x+a_{12}y+a_{13}z,\qquad f_2=a_{21}x+a_{22}y+a_{23}z,\qquad f_3=a_{31}x+a_{32}y+a_{33}z</div>

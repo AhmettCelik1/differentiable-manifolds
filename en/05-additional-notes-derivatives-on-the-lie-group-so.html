@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -53,6 +54,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>• <strong>Specialize to <span class="math">SO(3)</span>:</strong> for <span class="math">SO(3)</span>, <span class="math">\Ad_R=R</span>. Hence</p>
 <div class="math display">\boxed{\ \pd{R_2}{R_0}=R_1\ }</div>
 <p>The interpretation is <span class="math">\omega\mapsto\varepsilon=R_1\omega</span>: a small left perturbation of <span class="math">R_0</span> is rotated by <span class="math">R_1</span> when expressed as a left perturbation of <span class="math">R_2</span>.</p>
+<figure class="anim" data-anim="adjoint"><canvas role="img" aria-label="Animation"></canvas><figcaption>On the left the frame <span class="math">R_0</span> (dashed grey) turns about the axis <span class="math">\omega</span>: <span class="math">R_0^+=\exp(s\hat\omega)R_0</span>. On the right <span class="math">R_2=R_1R_0</span> changes at the same time: <span class="math">R_2^+=R_1\exp(s\hat\omega)R_0=\exp(s\hat\varepsilon)R_2</span>. Its axis is not <span class="math">\omega</span> but <span class="math">\varepsilon=\Ad_{R_1}\omega=R_1\omega</span>; hence <span class="math">\pd{R_2}{R_0}=R_1</span>. In the picture <span class="math">\hat\omega</span> is written <span class="math">\omega^\wedge</span>. You can turn the picture with the mouse.</figcaption></figure>
 <p><em>The derivative on a manifold is the derivative of the output tangent coordinates with respect to the input tangent coordinates.</em></p>
 <h2 id="s5-x2">Derivative of a Lie-group product with respect to one rotation (<span class="math">R_1</span>)</h2>
 <div class="math display">R_2=f(R_1)=R_1R_0,\qquad R_0\ \text{fixed.}\qquad\text{Find}\ \pd{R_2}{R_1}.</div>

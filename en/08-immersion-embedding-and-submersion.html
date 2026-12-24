@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=9ddc55af">
+<link rel="stylesheet" href="../assets/style.css?v=7b5156d0">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=9ddc55af"></script>
-<script defer src="../assets/site.js?v=9ddc55af"></script>
-<script defer src="../assets/torus.js?v=9ddc55af"></script>
+<script defer src="../assets/search-en.js?v=7b5156d0"></script>
+<script defer src="../assets/site.js?v=7b5156d0"></script>
+<script defer src="../assets/torus.js?v=7b5156d0"></script>
+<script defer src="../assets/figures.js?v=7b5156d0"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -36,6 +37,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   </header>
   <main class="content">
 <h1><span class="secnum">8</span> Immersion, Embedding and Submersion</h1>
+<details class="onpage"><summary>On this page (5)</summary><ol><li><a href="#tanim-8-1">Definition 8.1 (Immersion)</a></li><li><a href="#tanim-8-2">Definition 8.2 (Submersion)</a></li><li><a href="#ornek-8-3">Example 8.3 (Helix)</a></li><li><a href="#ornek-8-4">Example 8.4 (Sphere)</a></li><li><a href="#ornek-8-5">Example 8.5 (Submersion)</a></li></ol></details>
 <div class="box definition" id="tanim-8-1"><p><span class="box-head">Definition 8.1</span> <span class="box-title">(Immersion)</span>.  Let <span class="math">M</span> and <span class="math">N</span> be two differentiable manifolds and <span class="math">F:M\to N</span> a map. If the map <span class="math">\at{F_*}{p}</span> is one-to-one at every point <span class="math">p\in M</span>, then <span class="math">F</span> is called an <strong>immersion</strong>.</p></div>
 <p>So if <span class="math">F</span> is an immersion, then <span class="math">\at{F_*}{p}</span> is one-to-one and therefore</p>
 <div class="math display">\rank\at{F_*}{p}=\boy T_pM=\boy M .</div>
@@ -63,6 +65,7 @@ D_{13}&amp;=-\sin^2\theta\sin\phi,\qquad D_{23}=\sin^2\theta\cos\phi .\end{align
 <p><span class="math">D_{12}</span> is zero for <span class="math">\theta=\frac\pi2</span>, so we look at all three together:</p>
 <div class="math display">D_{12}^2+D_{13}^2+D_{23}^2=\sin^2\theta\cos^2\theta+\sin^4\theta=\sin^2\theta\neq0\qquad(0&lt;\theta&lt;\pi).</div>
 <p>So at every point at least one <span class="math">2\times2</span> determinant is different from zero. <span class="math">\rank J(F)=2</span> <span class="math">\Rightarrow F</span> is an <strong>immersion</strong>. The codimension is <span class="math">3-2=1</span>. Its image is the sphere with the closed meridian of longitude zero removed, including both poles.</p></div>
+<figure class="anim" data-anim="kureimm"><canvas role="img" aria-label="Animation"></canvas><figcaption>Left: the parameter rectangle <span class="math">V</span>; right: <span class="math">F(V)</span>. Near the poles <span class="math">F_\phi</span> becomes short: <span class="math">|F_\phi|=\sin\theta</span>. Since <span class="math">0&lt;\theta&lt;\pi</span> it never vanishes; with <span class="math">F_\theta</span> it spans a tangent plane at every point (<span class="math">\rank J(F)=2</span>). This is the geometric meaning of <span class="math">D_{12}^2+D_{13}^2+D_{23}^2=\sin^2\theta\neq0</span>. The dashed pink meridian <span class="math">\phi=0</span> is not in the image.</figcaption></figure>
 <div class="box example" id="ornek-8-5"><p><span class="box-head">Example 8.5</span> <span class="box-title">(Submersion)</span>.</p>
 <div class="math display">F:\R^4\to\R^2,\qquad (x_1,x_2,x_3,x_4)\mapsto\frac1{\sqrt2}(x_1+x_3,\ x_2+x_4)</div>
 <div class="math display">J(F)=\frac1{\sqrt2}\begin{bmatrix}1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{bmatrix}</div>

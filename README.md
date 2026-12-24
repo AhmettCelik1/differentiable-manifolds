@@ -19,10 +19,23 @@ Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web site
 | `index.html`, `en/`, `tr/` | The pages: one page per section of the notes, the exercise pages (`en/midterm.html`, `en/final.html`, `tr/vize.html`, `tr/final.html`) and the project page (`en/project.html`, `tr/proje.html`). |
 | `assets/` | Style, script, search index, KaTeX, fonts the figures (`assets/figures/*.svg`) and the images and GIFs of the project page (`assets/project/`). |
 | `notes/` | The PDFs: lecture notes, the two exercise booklets and the project slides, each in both languages. |
-| `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). `figures.js` draws the six small looping animations of the notes (marked `\animasyon[caption]{name}` in the LaTeX; empty in the PDF). |
+| `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). `figures.js` draws the animations of the notes, the exercise solutions and the project (marked `\animasyon[caption]{name}` in the LaTeX; empty in the PDF). |
 | `archive/interactive-textbook/` | The old interactive textbook, kept for later. It is not linked from the site. |
 
 The pages are generated, so do not edit them by hand. The LaTeX sources live outside this repository, in the course folder (`lecture_notes/digital_notebook/`, `exam_preparation/review_pages/` and `course_project/web/`).
+
+## Animations
+
+Each animation is a canvas with a caption that says what is seen, which concept it shows and how it relates to the formula. They run only while they are on the screen; readers who ask for less motion get one still frame. Every animation can be paused (click, or the space key) and restarted. The 3D pictures turn when dragged (or with the arrow keys) and have zoom, reset view and full screen buttons; turning changes only the camera, never the mathematics. In the exercise pages the animations sit inside the solutions, under the step they belong to.
+
+| Where | Animations |
+|---|---|
+| Notes | `yuvar`, `homeo` (1), `hausdorff`, `parabol`, `stereo` (2), `atlas` (3), `sekiz` (4), `adjoint` (5), `silindir` (6), `turev` (7), `kureimm` (8), `hiz`, `teget9` (9), `form` (10), `det` (11), `lieakis` (12), `itme` (15), `parantez`, `lietur`, `akis` (16), `kovaryant`, `torsiyon`, `holonomi` (18) |
+| Midterm exercises | `eyer`, `hausdorff`, `cember`, `atlas`, `sivri`, `teget`, `det`, `parantez` |
+| Final exercises | `itme`, `akis`, `lietur`, `kovaryant` |
+| Project | `kkt`, `gimbal3d`, `pertur`, `so3exp`, `manevra` (numbers from `course_project/web/veri/project_data.js`, written by `course_project/kod/web_data.py`) |
+
+The search reads the formulas as plain text (`\pdd{x}` becomes ∂/∂x) and opens the box or heading it found. Long sections start with an "On this page" list.
 
 ## Building
 
