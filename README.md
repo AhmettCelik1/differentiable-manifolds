@@ -50,6 +50,6 @@ The program reads the LaTeX of both editions, turns it into HTML (formulas are d
 
 The site is plain HTML and is published by GitHub Pages from the `main` branch (root folder).
 
-Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.
+Compiled by Ahmet Çelik from the lecture notes of [Prof. Dr. Fatma KARACA](https://avesis.yildiz.edu.tr/fatma.karaca), with permission.
 
-Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA'nın ders notlarından, izniyle derlenmiştir.
+Derleyen: Ahmet Çelik. [Prof. Dr. Fatma KARACA](https://avesis.yildiz.edu.tr/fatma.karaca)'nın ders notlarından, izniyle derlenmiştir.
