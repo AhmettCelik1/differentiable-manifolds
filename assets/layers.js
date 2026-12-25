@@ -644,22 +644,17 @@ demo('whole', {
     // Sample the surface once. Its geometry stays fixed as the camera turns.
     const NM = 36, mesh=range(-1.5,1.5,NM).map(x=>range(-1.5,1.5,NM).map(y=>S.at(x,y)));
     const vertex=(i,j)=>mesh[i][j];
-    // colours by height: indigo valleys, blue, violet, orchid, a light peach summit
-    const STOPS = [[0, [38, 40, 120]], [0.3, [52, 104, 214]], [0.55, [112, 92, 214]], [0.8, [196, 110, 196]], [1, [255, 214, 170]]];
-    const ramp = z => {
-      const h = clamp((z + 0.35) / 1.3, 0, 1); let k = 1;
-      while (k < STOPS.length - 1 && STOPS[k][0] < h) k++;
-      const [h0, c0] = STOPS[k - 1], [h1, c1] = STOPS[k], f = (h - h0) / (h1 - h0 || 1);
-      return c0.map((x, i) => x + (c1[i] - x) * f);
-    };
+    // the colours of the torus and the sphere: blue on the left, violet on the right, the same light
+    const BLUE0 = [64, 99, 216], VIOLET0 = [163, 88, 196];
+    const shade = (k, s) => BLUE0.map((a, i) => { const c = a + (VIOLET0[i] - a) * k; return (255 - (255 - c) * (1.22 - 0.55 * s)) * (0.55 + 0.45 * s); });
+    const ramp = z => shade(clamp((z + 0.35) / 1.3, 0, 1), 0.75);          // by height: for the points and the height lines
     const rgbText = c => `rgb(${c.map(x => Math.round(clamp(x, 0, 255))).join(',')})`;
-    // each patch: its height colour, lit from the upper left of the camera, with a small shine
+    // each patch: blue to violet from left to right on the screen, lit from the upper left of the camera
     const tint=(u,w)=>{
       const i=Math.floor(u), j=Math.floor(w), P=mesh[i][j], Q=mesh[i+1][j+1], A=mesh[i+1][j], B=mesh[i][j+1];
       let n=unit(cross(sub(Q,P),sub(B,A))); if(n[2]<0)n=mul(-1,n);
-      const L=unit(add(mul(.6,v.eye),add(mul(.8,v.up),mul(-.5,v.right)))), H=unit(add(L,v.eye));
-      const diff=Math.max(0,dot(n,L)), spec=Math.pow(Math.max(0,dot(n,H)),36)*.55;
-      return rgbText(ramp((P[2]+Q[2]+A[2]+B[2])/4).map(x=>x*(.42+.62*diff)+255*spec));
+      const L=unit(add(mul(.6,v.eye),add(mul(.8,v.up),mul(-.5,v.right)))), m=mul(.25,add(add(P,Q),add(A,B)));
+      return rgbText(shade(clamp(.5+.24*dot(m,v.right),0,1), .5+.5*Math.max(0,dot(n,L))));
     };
     // the height lines of the surface, drawn on the floor (marching squares on the mesh)
     const floorZ = -1.02, xs = range(-1.5, 1.5, NM), contours = [];
@@ -707,7 +702,7 @@ demo('whole', {
       backdrop(k);
       if (k === 1) cloud.forEach(p => { const q = S.at(...p); v.dot(q, { c: rgbText(ramp(q[2])), r: 3.2, top: false, glow: 4 }); });
       else {
-        v.surface(vertex,[0,NM,NM],[0,NM,NM],{paint:tint,a:1,shade:0,wc:'rgb(255,255,255)',wa:k===3?.06:.16});
+        v.surface(vertex,[0,NM,NM],[0,NM,NM],{paint:tint,a:1,shade:0,wc:'rgb(255,255,255)',wa:k===3?.04:.08});
         v.text(S.at(-1.44,1.4),'M',{size:19,bold:true,c:'deep'});
       }
       const c = [0.35 + 0.75 * Math.cos(t * 0.5), -0.1 + 0.75 * Math.sin(t * 0.5)];
