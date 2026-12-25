@@ -70,7 +70,7 @@
     if (plane) {
       var pu = -2.45, pv = 0.8, p = at(pu, pv), t = tangents(pu, pv), q = 0.4;
       var on = function (a, b) { return add(p, add(mul(a, t[0]), mul(b, t[1]))); }, tip = on(0.6, 0.2), xy = screen(p);
-      top = path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#ffc861" fill-opacity=".82" stroke="#b9770e" stroke-width=".014" stroke-linejoin="round"')
+      top = path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#63e6be" fill-opacity=".85" stroke="#0ca678" stroke-width=".014" stroke-linejoin="round"')
         + path([p, tip], 'stroke="#222" stroke-width=".035" stroke-linecap="round"')
         + path([on(0.5, 0.24), tip, on(0.54, 0.09)], 'fill="none" stroke="#222" stroke-width=".035" stroke-linecap="round" stroke-linejoin="round"')
         + '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r=".045" fill="#222"/>';
@@ -154,14 +154,14 @@
     var u = time * 0.36, v = bend(1.35, u), p = at(u, v), t = tangents(u, v), q = 0.36;
     var on = function (a, b) { return add(p, add(mul(a, t[0]), mul(b, t[1]))); };
     // the trail: 14 lines on top of each other, each one shorter, so it fades out behind p
-    ctx.globalAlpha = 0.16 * fade; ctx.strokeStyle = '#ffc861'; ctx.lineWidth = w * 0.009 * thick; ctx.lineCap = 'butt'; ctx.setLineDash([]);
+    ctx.globalAlpha = 0.16 * fade; ctx.strokeStyle = PLANE; ctx.lineWidth = w * 0.009 * thick; ctx.lineCap = 'butt'; ctx.setLineDash([]);
     for (var n = 1; n <= 14; n++) {
       var pts = [];
       for (var m = 0; m <= 40; m++) { var s = u - 0.11 * n + 0.11 * n * m / 40; pts.push(at(s, bend(1.35, s))); }
       S.line(pts); ctx.stroke();
     }
-    ctx.globalAlpha = 0.82 * fade; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = '#ffc861'; ctx.fill();
-    ctx.globalAlpha = fade; ctx.strokeStyle = '#b9770e'; ctx.lineWidth = w * 0.005 * thick; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.globalAlpha = 0.82 * fade; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = PLANE; ctx.fill();
+    ctx.globalAlpha = fade; ctx.strokeStyle = PEDGE; ctx.lineWidth = w * 0.005 * thick; ctx.lineJoin = 'round'; ctx.stroke();
     S.arrow(p, mul(0.6, field(u, v)), '#222', w * 0.011 * thick, w * 0.05 * (small ? 1.4 : 1));
     S.dot(p, '#222', w * 0.0145 * (small ? 1.5 : 1));
     ctx.globalAlpha = 1;
@@ -170,7 +170,8 @@
   // ------------------------------------------------------------------ the sidebar logo: the sphere S^2
   // Made like the torus: flat faces, blue on the left and violet on the right, lit from the upper left.
   // The sphere turns slowly about its axis and carries a chart (a small grid in blue and orange).
-  // The tangent plane T_pS^2 with a tangent vector X_p goes round a dashed circle and leaves a trail.
+  // The tangent plane T_pS^2 (mint, as on the torus) with a tangent vector X_p goes round a dashed circle
+  // and leaves a trail. The name S^2 stands at the upper left.
   var RHO = 1.22, SPHERE_BOX = [-1.78, -1.56, 3.56, 3.12];         // radius, picture box (240 x 210 px)
   function onSphere(d) { return mul(RHO, d); }                       // the point of S^2 in the direction d
   function sphDir(th, ph) { return [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)]; }
@@ -243,7 +244,7 @@
     // the dashed circle of p, and the trail: lines on top of each other, each one shorter
     pts = []; for (i = 0; i <= 96; i++) pts.push(circlePoint(TAU * i / 96)[0]);
     curve(pts, '#fff', 0.6, lw * 0.9, [w * 0.012, w * 0.012]);
-    ctx.globalAlpha = 0.16; ctx.strokeStyle = GOLD; ctx.lineWidth = w * 0.013; ctx.lineCap = 'butt';
+    ctx.globalAlpha = 0.16; ctx.strokeStyle = PLANE; ctx.lineWidth = w * 0.013; ctx.lineCap = 'butt';
     for (var n = 1; n <= 14; n++) {
       pts = [];
       for (i = 0; i <= 40; i++) pts.push(onSphere(circlePoint(s - 0.11 * n + 0.11 * n * i / 40)[0]));
@@ -252,15 +253,15 @@
     // the tangent plane, the vector X_p and the point p (as on the torus)
     var P = circlePoint(s), d = P[0], p = onSphere(d), v1 = P[1], v2 = cross(d, v1), q = 0.32;
     var on = function (a, b) { return add(p, add(mul(a, v1), mul(b, v2))); };
-    ctx.globalAlpha = 0.82; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = GOLD; ctx.fill();
-    ctx.globalAlpha = 1; ctx.strokeStyle = EDGE; ctx.lineWidth = w * 0.0075; ctx.stroke();
+    ctx.globalAlpha = 0.82; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = PLANE; ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = PEDGE; ctx.lineWidth = w * 0.0075; ctx.stroke();
     S.arrow(p, mul(0.5, v1), DARK, w * 0.016, w * 0.07);
     S.dot(p, DARK, w * 0.021);
     // the axis above the north pole, and the name of the surface
     ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
     ctx.beginPath(); ctx.moveTo.apply(ctx, S.px(north)); ctx.lineTo.apply(ctx, S.bx(0, -RHO - 0.24)); ctx.stroke();
     ctx.globalAlpha = 1; S.dot(north, S.ink, w * 0.011);
-    mtext(S, 'S^2', S.bx(1.3, 0)[0], S.bx(0, 1.18)[1], S.ink, w * 0.095, 'center');
+    mtext(S, 'S^2', S.bx(-1.3, 0)[0], S.bx(0, -1.18)[1], S.ink, w * 0.095, 'center');
   }
   function logo(host) {
     var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = 0;
@@ -274,7 +275,7 @@
   }
 
   // ------------------------------------------------------------------ drawing on the surface (for the tour)
-  var GOLD = '#ffc861', EDGE = '#b9770e', BLUE = '#74c0fc', ORANGE = '#ffa94d', MAG = '#f06595', GREEN = '#69db7c', DARK = '#222';
+  var GOLD = '#ffc861', PLANE = '#63e6be', PEDGE = '#0ca678', BLUE = '#74c0fc', ORANGE = '#ffa94d', MAG = '#f06595', GREEN = '#69db7c', DARK = '#222';
   // a curve of (u, v) points on the torus; its parts on the far side of the tube are not drawn
   function surfPath(S, uv, color, width, alpha, dash) {
     var c = S.ctx, run = 0;
@@ -432,11 +433,11 @@
     surfPath(S, line, GOLD, w * 0.007, 0.8 * a);
     var u = -2.85 + 2.5 * ease(t), v = cv(u), p = at(u, v), T = tangents(u, v), q = 0.38;
     var on = function (x, y) { return add(p, add(mul(x, T[0]), mul(y, T[1]))); };
-    ctx.globalAlpha = 0.85 * a; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = GOLD; ctx.fill();
-    ctx.globalAlpha = a; ctx.strokeStyle = EDGE; ctx.lineWidth = w * 0.004; ctx.stroke();
+    ctx.globalAlpha = 0.85 * a; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = PLANE; ctx.fill();
+    ctx.globalAlpha = a; ctx.strokeStyle = PEDGE; ctx.lineWidth = w * 0.004; ctx.stroke();
     var vel = mul(0.62, unit(add(mul(R + r * Math.cos(v), T[0]), mul(r * 0.56 * Math.cos(2 * u), T[1]))));
     S.arrow(p, mul(0.4, T[0]), '#c2255c', w * 0.008, w * 0.035);
-    S.arrow(p, mul(0.4, T[1]), '#2b8a3e', w * 0.008, w * 0.035);
+    S.arrow(p, mul(0.4, T[1]), '#1c7ed6', w * 0.008, w * 0.035);
     S.arrow(p, vel, DARK, w * 0.011, w * 0.045);
     S.dot(p, DARK, w * 0.012);
     var lab = function (x, s) { var c = S.px(add(p, x)); mtext(S, s, c[0], c[1], '#fff', fs, 'center', true); };

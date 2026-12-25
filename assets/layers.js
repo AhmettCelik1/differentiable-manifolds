@@ -725,10 +725,10 @@ demo('whole', {
       }
       if (k === 4) {
         const p = S.at(...c), n = S.normal(...c), e1 = unit(S.xu(...c)), e2 = cross(n, e1);
-        v.plane(p, e1, e2, 0.64, { lift: 0.4, fa: 0.84 });
+        v.plane(p, e1, e2, 0.64, { c: 'rgb(99,230,190)', lift: 0.4, fa: 0.8 });
         const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>add(p,add(mul(.64*a,e1),mul(.64*b,e2))));
-        v.poly(corners,{c:'orange',w:2,top:true,glow:12});
-        v.text(corners[0],'T_{p}M',{c:'orange',align:'center',size:18,bold:true});
+        v.poly(corners,{c:'rgb(18,184,134)',w:2,top:true,glow:12});
+        v.text(corners[0],'T_{p}M',{c:'rgb(18,184,134)',align:'center',size:18,bold:true});
         v.line(curve(a => S.at(0.35 + 0.75 * Math.cos(a), -0.1 + 0.75 * Math.sin(a)), 0, TAU), { c: 'magenta', w: 2.5, top: true, a: 0.9, glow: 8 });
         v.arrow(p, mul(0.8, unit(push(...c, [-Math.sin(t * 0.5), Math.cos(t * 0.5)]))), { c: 'magenta', w: 3.5, label: 'v', glow: 10 }); v.dot(p, { label: 'p' });
       }
