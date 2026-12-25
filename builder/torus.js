@@ -61,7 +61,7 @@
   function flow(host, small) {
     host.innerHTML = torusSvg(false, WIDE_BOX) + '<canvas aria-hidden="true"></canvas>';
     var canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d'), box = WIDE_BOX;
-    var thick = small ? 1.9 : 1;                                           // line widths grow on the small logo
+    var thick = small ? 1.5 : 1;                                           // line widths grow on the small logo
     // the canvas lies exactly on the picture; set here so it also holds with an old style sheet
     host.style.position = 'relative';
     canvas.style.position = 'absolute';

@@ -192,7 +192,7 @@ figure.anim:fullscreen figcaption { max-width: 60rem; }
 @media print { .anim-tools { display: none; } figure.anim canvas { border-radius: 4px; } }
 
 /* ---------- home page ---------- */
-.brand-logo { display: block; position: relative; width: 104px; height: 78px; margin-bottom: .4rem; margin-left: -6px; }
+.brand-logo { display: block; position: relative; width: 168px; height: 126px; margin-bottom: .4rem; margin-left: -13px; }
 .brand-logo svg { display: block; width: 100%; height: auto; }
 .brand-logo canvas { position: absolute; pointer-events: none; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
