@@ -53,7 +53,8 @@ TEXT = {
         'no_results': 'No results',
         'credit': 'Compiled by Ahmet Çelik from the lecture notes of Prof. Dr. Fatma KARACA, with permission.',
         'added': 'The green <span class="added-mark">[Added note]</span> parts were added by the compiler.',
-        'download_en': 'Lecture notes (PDF, English)', 'download_tr': 'Ders notları (PDF, Türkçe)',
+        'download_en': 'Lecture notes (PDF, English)', 'download_tr': 'Lecture notes (PDF, Turkish)',
+        'open_page': 'Open page', 'pdf_here': 'PDF (English)', 'pdf_other': 'PDF (Turkish)',
         'intro': 'MAT5109 · Yıldız Technical University, Mathematics · Fall 2026',
         'layers': 'One surface in seven layers',
         'layers_intro': 'Choose a layer to see what each part of the course adds to the same surface. Drag the picture to turn it.',
@@ -69,7 +70,8 @@ TEXT = {
         'no_results': 'Sonuç yok',
         'credit': 'Derleyen: Ahmet Çelik. Prof. Dr. Fatma KARACA\'nın ders notlarından, izniyle derlenmiştir.',
         'added': 'Yeşil <span class="added-mark">[Ek açıklama]</span> kısımlarını derleyen eklemiştir.',
-        'download_en': 'Lecture notes (PDF, English)', 'download_tr': 'Ders notları (PDF, Türkçe)',
+        'download_en': 'Ders notları (PDF, İngilizce)', 'download_tr': 'Ders notları (PDF, Türkçe)',
+        'open_page': 'Sayfayı aç', 'pdf_here': 'PDF (Türkçe)', 'pdf_other': 'PDF (İngilizce)',
         'intro': 'MAT5109 · Yıldız Teknik Üniversitesi, Matematik · 2026 Güz',
         'layers': 'Aynı yüzeyde yedi katman',
         'layers_intro': 'Dersin her kısmının aynı yüzeye ne eklediğini görmek için bir katman seçin. Resmi sürükleyerek döndürebilirsiniz.',
@@ -80,21 +82,21 @@ TEXT = {
     },
 }
 
-# The two exercise pages: same titles in both languages, as asked
+# The two exercise pages: each language has its own title (one language per page)
 EXAM_PAGES = [
     {'key': 'midterm', 'file': {'en': 'midterm.html', 'tr': 'vize.html'},
-     'title': 'Vize Alıştırmaları — Midterm Exercises', 'short': {'en': 'Midterm Exercises', 'tr': 'Vize Alıştırmaları'},
+     'title': {'en': 'Midterm Exercises', 'tr': 'Vize Alıştırmaları'}, 'short': {'en': 'Midterm Exercises', 'tr': 'Vize Alıştırmaları'},
      'pdf': {'en': 'notes/midterm-exercises/Midterm_Exercises.pdf',
              'tr': 'notes/midterm-exercises/Vize_Alistirmalari.pdf'}},
     {'key': 'final', 'file': {'en': 'final.html', 'tr': 'final.html'},
-     'title': 'Final Alıştırmaları — Final Exercises', 'short': {'en': 'Final Exercises', 'tr': 'Final Alıştırmaları'},
+     'title': {'en': 'Final Exercises', 'tr': 'Final Alıştırmaları'}, 'short': {'en': 'Final Exercises', 'tr': 'Final Alıştırmaları'},
      'pdf': {'en': 'notes/final-exercises/Final_Exercises.pdf',
              'tr': 'notes/final-exercises/Final_Alistirmalari.pdf'}},
 ]
 # The course project: one page per language, written from the slides (course_project/sunum)
 PROJECT_PAGE = {
     'key': 'project', 'file': {'en': 'project.html', 'tr': 'proje.html'},
-    'title': 'Ders Projesi — Course Project', 'short': {'en': 'Project slides', 'tr': 'Proje sunumu'},
+    'title': {'en': 'Course Project', 'tr': 'Ders Projesi'}, 'short': {'en': 'Project slides', 'tr': 'Proje sunumu'},
     'heading': {'en': 'Robot Attitude Trajectory Optimization on a Manifold',
                 'tr': 'Manifold Üzerinde Robot Yönelim Yörüngesi Optimizasyonu'},
     'pdf': {'en': 'notes/course-project/Course_Project_Slides.pdf',
@@ -313,7 +315,7 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
         if here and headings:
             sub = '<ul class="toc-sub">' + ''.join(f'<li><a href="#{a}">{h}</a></li>' for a, h in headings) + '</ul>'
         exams.append(f'<li{CURRENT if here else ""}><a href="{folder}{e["file"][lang]}">'
-                     f'{e["title"]}</a>{sub}</li>')
+                     f'{e["title"][lang]}</a>{sub}</li>')
     home = f'{root}index.html' if lang == 'en' else f'{root}tr/index.html'
     return f'''<nav class="sidebar" id="sidebar" aria-label="{t["contents"]}">
   <a class="brand" href="{home}"><span class="brand-logo" aria-hidden="true"></span><span class="brand-code">MAT5109</span>
@@ -398,6 +400,7 @@ def pager_html(lang, prev, nxt):
 
 def home_body(lang, root, notes, exam_info, counts):
     t = TEXT[lang]
+    other = 'tr' if lang == 'en' else 'en'
     folder = f'{root}{lang}/'
     rows = ''.join(f'<li><a href="{folder}{p["file"]}"><span class="secnum">{p["number"]}</span><span>{p["title"]}</span></a></li>'
                    for p in notes)
@@ -412,11 +415,10 @@ def home_body(lang, root, notes, exam_info, counts):
         else:
             info = f'{exam_info[e["key"]]}. {counts[e["key"]]} {t["questions"]}.'
         panels.append(f'''<section class="exam-panel">
-  <h3>{e["title"]}</h3>
+  <h3>{e["title"][lang]}</h3>
   <p class="exam-topics">{info}</p>
-  <p class="exam-links"><a class="button" href="{root}tr/{e["file"]["tr"]}">Türkçe</a>
-     <a class="button" href="{root}en/{e["file"]["en"]}">English</a>
-     <a href="{root}{e["pdf"]["tr"]}">PDF (TR)</a> · <a href="{root}{e["pdf"]["en"]}">PDF (EN)</a></p>
+  <p class="exam-links"><a class="button" href="{root}{lang}/{e["file"][lang]}">{t["open_page"]}</a>
+     <a href="{root}{e["pdf"][lang]}">{t["pdf_here"]}</a> · <a href="{root}{e["pdf"][other]}">{t["pdf_other"]}</a></p>
 </section>''')
     return f'''<section class="hero">
 <div class="hero-text">
@@ -720,24 +722,24 @@ def main():
                 continue
             body, headings, conv = exams[e['key']]
             body = put_references(put_figures(body, names, '../'), {**labels, **conv.labels}, notes=notes, notes_lang=lang)
-            content = f'<h1>{e["title"]}</h1>\n{on_this_page(lang, body)}{body}'
-            crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title']]
-            page = frame(lang, '../', f'{e["title"]} · {t["course"]}', crumbs, content,
+            content = f'<h1>{e["title"][lang]}</h1>\n{on_this_page(lang, body)}{body}'
+            crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title'][lang]]
+            page = frame(lang, '../', f'{e["title"][lang]} · {t["course"]}', crumbs, content,
                          sidebar(lang, '../', notes, None, headings, e['key']),
                          f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))
             (SITE / lang / e['file'][lang]).write_text(page)
-            search.append((e['title'], f'{lang}/{e["file"][lang]}', body))
+            search.append((e['title'][lang], f'{lang}/{e["file"][lang]}', body))
         # the course project
         e = PROJECT_PAGE
         body, headings, pconv = project
         body = put_images(put_figures(body, project_names, '../'), lang, pconv.images, '../')
         body = put_references(body, {**labels, **pconv.labels}, notes=notes, notes_lang=lang)
-        crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title']]
-        page = frame(lang, '../', f'{e["title"]} · {t["course"]}', crumbs, f'<h1>{e["heading"][lang]}</h1>\n{on_this_page(lang, body)}{body}',
+        crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title'][lang]]
+        page = frame(lang, '../', f'{e["title"][lang]} · {t["course"]}', crumbs, f'<h1>{e["heading"][lang]}</h1>\n{on_this_page(lang, body)}{body}',
                      sidebar(lang, '../', notes, None, headings, e['key']),
                      f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))
         (SITE / lang / e['file'][lang]).write_text(page)
-        search.append((e['title'], f'{lang}/{e["file"][lang]}', body))
+        search.append((e['title'][lang], f'{lang}/{e["file"][lang]}', body))
         # home page: English at the top of the site, Turkish in tr/
         root = '' if lang == 'en' else '../'
         home = frame(lang, root, f'{t["course"]} · {t["notes"]}', [t['home']],
