@@ -36,7 +36,7 @@ Each animation is a canvas with a caption that says what is seen, which concept 
 | Final exercises | `itme`, `akis`, `lietur`, `kovaryant` |
 | Project | `kkt`, `gimbal3d`, `pertur`, `so3exp`, `manevraA`, `manevraB`, `manevraC` (each under its own section, with the angles of the Euler plan), `manevra` (all three, comparison section) (numbers: the solver output in `assets/project/project_data.js`) |
 
-The search reads the formulas as plain text (`\pdd{x}` becomes ∂/∂x) and opens the box or heading it found. The torus logo in the sidebar moves as well (the tangent plane travels along an integral curve). Pages start with an "On this page" list; on wide screens the same list stays at the right of the text and marks the part being read, the text column is centred (about 75 letters a line) and the animations and pictures are a little wider than the text.
+The search reads the formulas as plain text (`\pdd{x}` becomes ∂/∂x) and opens the box or heading it found. The torus logo in the sidebar moves as well (the tangent plane travels along an integral curve). The home page opens with a tour of the course on the same torus: ten short scenes (Hausdorff, charts and atlas, SO(3), embedding, tangent space, 1-forms, Lie bracket, flow, parallel transport, Gauss curvature), each with its chapter link, its formula and a dot to jump to it. The sidebar and the home contents are grouped into lecture notes, additional notes, review notes, exercises and project; the section numbers stay those of the PDF. Pages start with an "On this page" list; on wide screens the same list stays at the right of the text and marks the part being read, the text column is centred (about 75 letters a line) and the animations and pictures are a little wider than the text.
 
 ## Building
 

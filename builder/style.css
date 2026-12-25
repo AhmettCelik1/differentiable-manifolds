@@ -197,16 +197,31 @@ figure.anim:fullscreen figcaption { max-width: 60rem; }
 .brand-logo canvas { position: absolute; pointer-events: none; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
 .hero-art { position: relative; }
-.hero-art::before { content: ""; position: absolute; inset: 6% 4%; z-index: -1; border-radius: 50%;
+.hero-art::before { content: ""; position: absolute; inset: 4% 4% 30%; z-index: -1; border-radius: 50%;
                     background: linear-gradient(120deg, #9558b2, #4063d8); filter: blur(50px); opacity: .28; }
 .hero-art svg { display: block; width: 100%; max-width: 420px; height: auto; margin: auto; }
 .hero-art canvas { position: absolute; }
+/* the course tour under the torus: topic and chapter, its formula, one dot per scene */
+.tour { max-width: 420px; margin: .3rem auto 0; text-align: center; }
+.tour-title { margin: 0; font-weight: 700; font-size: 1rem; }
+.tour-num { display: inline-block; min-width: 1.5rem; margin-right: .4rem; padding: 0 .35rem; border-radius: 1rem;
+            background: var(--main); color: var(--on-main); font-size: .78rem; line-height: 1.4rem; }
+.tour-math { margin: .2rem 0 .4rem; min-height: 2.2rem; color: var(--ink); font-size: .95rem; }
+.tour-dots { margin: 0; display: flex; justify-content: center; align-items: center; gap: .15rem; }
+.tour-dots button { width: 1.3rem; height: 1.3rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.tour-dots button::before { content: ""; display: block; width: .5rem; height: .5rem; margin: auto; border-radius: 50%;
+                            background: var(--line); transition: transform .2s, background .2s; }
+.tour-dots button[aria-current="true"]::before { background: var(--main); transform: scale(1.35); }
+.tour-dots button:hover::before { background: var(--muted); }
+.tour-dots .tour-pause { width: auto; margin-left: .4rem; color: var(--muted); font-size: .75rem; }
+.tour-dots .tour-pause::before { display: none; }
 .home-title { font-size: 2.1rem; margin-bottom: .2rem; }
 .home-sub { color: var(--muted); margin-top: 0; }
 .button { display: inline-block; padding: .4rem .9rem; border: 1px solid var(--link); border-radius: 4px;
           margin: .2rem .4rem .2rem 0; font-size: .9rem; }
 .button:hover { background: var(--link); color: var(--on-main); text-decoration: none; }
-.home-toc { list-style: none; padding: 0; columns: 2; column-gap: 2rem; }
+.home-group { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 1.1rem 0 .2rem; }
+.home-toc { list-style: none; padding: 0; columns: 2; column-gap: 2rem; margin-top: .2rem; }
 .home-toc li { break-inside: avoid; padding: .2rem 0; }
 .home-toc a { display: flex; gap: .3rem; }
 .home-toc .secnum { flex: none; min-width: 1.6rem; color: var(--muted); }

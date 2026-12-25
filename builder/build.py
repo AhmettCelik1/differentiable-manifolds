@@ -49,6 +49,8 @@ TEXT = {
     'en': {
         'course': 'Differentiable Manifolds', 'notes': 'Lecture Notes', 'home': 'Home',
         'search': 'Search the notes…', 'contents': 'Contents', 'exams': 'Exercises and project',
+        'grp_main': 'Lecture notes', 'grp_extra': 'Additional notes', 'grp_review': 'Review notes',
+        'grp_exercises': 'Exercises', 'grp_project': 'Project',
         'notes_short': 'Lecture Notes', 'prev': 'Previous', 'next': 'Next', 'menu': 'Menu',
         'no_results': 'No results',
         'credit': 'Compiled by Ahmet Çelik from the lecture notes of <a href="https://avesis.yildiz.edu.tr/fatma.karaca">Prof. Dr. Fatma KARACA</a>, with permission.',
@@ -66,6 +68,8 @@ TEXT = {
     'tr': {
         'course': 'Diferansiyellenebilir Manifoldlar', 'notes': 'Ders Notları', 'home': 'Ana sayfa',
         'search': 'Notlarda ara…', 'contents': 'İçindekiler', 'exams': 'Alıştırmalar ve proje',
+        'grp_main': 'Ders notları', 'grp_extra': 'Ek notlar', 'grp_review': 'Tekrar notları',
+        'grp_exercises': 'Alıştırmalar', 'grp_project': 'Proje',
         'notes_short': 'Ders Notları', 'prev': 'Önceki', 'next': 'Sonraki', 'menu': 'Menü',
         'no_results': 'Sonuç yok',
         'credit': 'Derleyen: Ahmet Çelik. <a href="https://avesis.yildiz.edu.tr/fatma.karaca">Prof. Dr. Fatma KARACA</a>\'nın ders notlarından, izniyle derlenmiştir.',
@@ -297,35 +301,51 @@ def put_references(text, labels, here_prefix='', notes=None, notes_lang='en'):
 
 
 # ---------------------------------------------------------------------------- page frame
+def note_group(p):
+    """The block of a section in the contents: 'extra' (additional notes), 'review' or 'main'."""
+    if re.match(r'(Ek Notlar|Additional Notes):', p['title']):
+        return 'extra'
+    if re.match(r'(Tekrar Notları|Review Notes)', p['title']):
+        return 'review'
+    return 'main'
+
+
+def short_title(p):
+    """The title in a list: the block name 'Ek Notlar:' / 'Additional Notes:' is left out."""
+    return re.sub(r'^(Ek Notlar|Additional Notes):\s*', '', p['title'])
+
+
 def sidebar(lang, root, notes, current, headings, exam_current=None):
     t = TEXT[lang]
     folder = f'{root}{lang}/' if lang == 'en' else f'{root}tr/'
-    items = []
-    for p in notes:
+    def sub_list(here):
+        if here and headings:
+            return '<ul class="toc-sub">' + ''.join(f'<li><a href="#{a}">{h}</a></li>' for a, h in headings) + '</ul>'
+        return ''
+
+    def note_item(p):
         here = p['file'] == current
-        sub = ''
-        if here and headings:
-            sub = '<ul class="toc-sub">' + ''.join(f'<li><a href="#{a}">{h}</a></li>' for a, h in headings) + '</ul>'
-        items.append(f'<li{CURRENT if here else ""}><a href="{folder}{p["file"]}">'
-                     f'<span class="secnum">{p["number"]}</span><span>{p["title"]}</span></a>{sub}</li>')
-    exams = []
-    for e in EXAM_PAGES + [PROJECT_PAGE]:
+        return (f'<li{CURRENT if here else ""}><a href="{folder}{p["file"]}" data-ch="{p["number"]}">'
+                f'<span class="secnum">{p["number"]}</span><span>{short_title(p)}</span></a>{sub_list(here)}</li>')
+
+    def page_item(e):
         here = e['key'] == exam_current
-        sub = ''
-        if here and headings:
-            sub = '<ul class="toc-sub">' + ''.join(f'<li><a href="#{a}">{h}</a></li>' for a, h in headings) + '</ul>'
-        exams.append(f'<li{CURRENT if here else ""}><a href="{folder}{e["file"][lang]}">'
-                     f'{e["title"][lang]}</a>{sub}</li>')
+        return (f'<li{CURRENT if here else ""}><a href="{folder}{e["file"][lang]}">'
+                f'{e["title"][lang]}</a>{sub_list(here)}</li>')
+    # five blocks: lecture notes, additional notes, review notes, exercises, project
+    blocks = ''.join(f'\n  <p class="toc-caption">{t["grp_" + g]}</p>\n  <ul class="toc">'
+                     + ''.join(note_item(p) for p in notes if note_group(p) == g) + '</ul>'
+                     for g in ('main', 'extra', 'review'))
+    blocks += (f'\n  <p class="toc-caption">{t["grp_exercises"]}</p>\n  <ul class="toc exams">'
+               + ''.join(page_item(e) for e in EXAM_PAGES) + '</ul>'
+               f'\n  <p class="toc-caption">{t["grp_project"]}</p>\n  <ul class="toc exams">{page_item(PROJECT_PAGE)}</ul>')
     home = f'{root}index.html' if lang == 'en' else f'{root}tr/index.html'
     return f'''<nav class="sidebar" id="sidebar" aria-label="{t["contents"]}">
   <a class="brand" href="{home}"><span class="brand-logo" aria-hidden="true"></span><span class="brand-code">MAT5109</span>
     <span class="brand-title">{t["course"]}</span><span class="brand-sub">{t["notes"]}</span></a>
   <div class="search"><input type="search" id="search" placeholder="{t["search"]}" autocomplete="off"
     data-root="{root}" data-empty="{t["no_results"]}"><div id="search-results"></div></div>
-  <p class="toc-caption">{t["contents"]}</p>
-  <ul class="toc">{"".join(items)}</ul>
-  <p class="toc-caption">{t["exams"]}</p>
-  <ul class="toc exams">{"".join(exams)}</ul>
+  {blocks.strip()}
 </nav>'''
 
 
@@ -402,8 +422,10 @@ def home_body(lang, root, notes, exam_info, counts):
     t = TEXT[lang]
     other = 'tr' if lang == 'en' else 'en'
     folder = f'{root}{lang}/'
-    rows = ''.join(f'<li><a href="{folder}{p["file"]}"><span class="secnum">{p["number"]}</span><span>{p["title"]}</span></a></li>'
-                   for p in notes)
+    rows = ''.join(f'<h3 class="home-group">{t["grp_" + g]}</h3><ol class="home-toc">'
+                   + ''.join(f'<li><a href="{folder}{p["file"]}"><span class="secnum">{p["number"]}</span><span>{short_title(p)}</span></a></li>'
+                             for p in notes if note_group(p) == g) + '</ol>'
+                   for g in ('main', 'extra', 'review'))
     # pages opened by the seven layers of the figure: point set, topology, charts, tangent plane,
     # vector field, flow, parallel transport
     by_number = {int(p['number']): f'{folder}{p["file"]}' for p in notes}
@@ -434,7 +456,7 @@ def home_body(lang, root, notes, exam_info, counts):
 <p>{t["layers_intro"]}</p>
 <div class="demo" data-demo="whole" data-links='{layer_links}'></div>
 <h2>{t["contents"]}</h2>
-<ol class="home-toc">{rows}</ol>
+{rows}
 <h2 id="exams">{t["exams"]}</h2>
 <div class="exam-panels">
 {"".join(panels)}
