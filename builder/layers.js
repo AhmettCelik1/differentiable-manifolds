@@ -133,31 +133,37 @@ function paintLabel(ctx,str,x,y,{c='ink',size=16,align='left',bold=false,halo=tr
 }
 
 /* shared low-level drawing in pixels */
-function strokePath(ctx, pts, { c = 'ink', w = 2, dash = null, a = 1, close = false, fill = null, fa = 1 } = {}) {
+function strokePath(ctx, pts, { c = 'ink', w = 2, dash = null, a = 1, close = false, fill = null, fa = 1, glow = 0 } = {}) {
   if (pts.length < 2) return;
+  if (glow) { ctx.save(); ctx.shadowColor = color(c, 0.85); ctx.shadowBlur = glow; }   // a soft light around the line
   ctx.beginPath();
   pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
   if (close) ctx.closePath();
   if (fill) { ctx.fillStyle = color(fill, fa); ctx.fill(); }
   if (w > 0) { ctx.strokeStyle = color(c, a); ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); }
+  if (glow) ctx.restore();
 }
-function pixelArrow(ctx, p, q, { c = 'ink', w = 3, a = 1, dash = null, label = null, size = 17, lx = 0, ly = 0 } = {}) {
+function pixelArrow(ctx, p, q, { c = 'ink', w = 3, a = 1, dash = null, label = null, size = 17, lx = 0, ly = 0, glow = 0 } = {}) {
   if(ctx.hideVectors)return;
   const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy);
   if (L < 1.5) { strokePath(ctx, [p, [p[0] + .1, p[1]]], { c, w: w + 2, a }); }
   else {
     const ux = dx / L, uy = dy / L, h = Math.min(6 + w * 2.6, L * 0.6);
-    strokePath(ctx, [p, [q[0] - ux * h * .8, q[1] - uy * h * .8]], { c, w, a, dash });
+    strokePath(ctx, [p, [q[0] - ux * h * .8, q[1] - uy * h * .8]], { c, w, a, dash, glow });
+    if (glow) { ctx.save(); ctx.shadowColor = color(c, 0.85); ctx.shadowBlur = glow; }
     ctx.beginPath(); ctx.moveTo(q[0], q[1]);
     ctx.lineTo(q[0] - ux * h - uy * h * .42, q[1] - uy * h + ux * h * .42);
     ctx.lineTo(q[0] - ux * h + uy * h * .42, q[1] - uy * h - ux * h * .42);
     ctx.closePath(); ctx.fillStyle = color(c, a); ctx.fill();
+    if (glow) ctx.restore();
   }
   if (label) { const u = L < 1.5 ? [1, 0] : [dx / L, dy / L]; richText(ctx, label, q[0] + u[0] * 15 + lx, q[1] + u[1] * 15 + ly, { c, size, align: 'center', bold: true, anchor:q }); }
 }
-function pixelDot(ctx, p, { c = 'ink', r = 5, hollow = false, label = null, lx = 10, ly = -12, size = 17, a = 1 } = {}) {
+function pixelDot(ctx, p, { c = 'ink', r = 5, hollow = false, label = null, lx = 10, ly = -12, size = 17, a = 1, glow = 0 } = {}) {
   ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU);
+  if (glow) { ctx.save(); ctx.shadowColor = color(c, 0.9); ctx.shadowBlur = glow; }
   ctx.fillStyle = color(hollow ? 'bg' : c, a); ctx.fill();
+  if (glow) ctx.restore();
   ctx.lineWidth = 2; ctx.strokeStyle = color(hollow ? c : 'bg', a); ctx.stroke();
   if(ctx.labels && r>=4)ctx.labels.occupied.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r]);
   if (label) richText(ctx, label, p[0] + lx, p[1] + ly, { c, size, bold: true, anchor:p });
@@ -636,23 +642,76 @@ demo('whole', {
     const rnd = i => { const x = Math.sin(i * 127.1) * 43758.5; return x - Math.floor(x); };
     const cloud = range(0, 420, 420).map(i => [rnd(i + 1) * 3 - 1.5, rnd(i + 999) * 3 - 1.5]);
     // Sample the surface once. Its geometry stays fixed as the camera turns.
-    const mesh=range(-1.5,1.5,30).map(x=>range(-1.5,1.5,30).map(y=>S.at(x,y)));
-    const heights=range(0,1,32).map(t=>mix('sea','deep',t*.68));
+    const NM = 36, mesh=range(-1.5,1.5,NM).map(x=>range(-1.5,1.5,NM).map(y=>S.at(x,y)));
     const vertex=(i,j)=>mesh[i][j];
-    const tint=(i,j)=>heights[Math.round(32*clamp((mesh[Math.floor(i)][Math.floor(j)][2]+.35)/1.3,0,1))];
+    // colours by height: indigo valleys, blue, violet, orchid, a light peach summit
+    const STOPS = [[0, [38, 40, 120]], [0.3, [52, 104, 214]], [0.55, [112, 92, 214]], [0.8, [196, 110, 196]], [1, [255, 214, 170]]];
+    const ramp = z => {
+      const h = clamp((z + 0.35) / 1.3, 0, 1); let k = 1;
+      while (k < STOPS.length - 1 && STOPS[k][0] < h) k++;
+      const [h0, c0] = STOPS[k - 1], [h1, c1] = STOPS[k], f = (h - h0) / (h1 - h0 || 1);
+      return c0.map((x, i) => x + (c1[i] - x) * f);
+    };
+    const rgbText = c => `rgb(${c.map(x => Math.round(clamp(x, 0, 255))).join(',')})`;
+    // each patch: its height colour, lit from the upper left of the camera, with a small shine
+    const tint=(u,w)=>{
+      const i=Math.floor(u), j=Math.floor(w), P=mesh[i][j], Q=mesh[i+1][j+1], A=mesh[i+1][j], B=mesh[i][j+1];
+      let n=unit(cross(sub(Q,P),sub(B,A))); if(n[2]<0)n=mul(-1,n);
+      const L=unit(add(mul(.6,v.eye),add(mul(.8,v.up),mul(-.5,v.right)))), H=unit(add(L,v.eye));
+      const diff=Math.max(0,dot(n,L)), spec=Math.pow(Math.max(0,dot(n,H)),36)*.55;
+      return rgbText(ramp((P[2]+Q[2]+A[2]+B[2])/4).map(x=>x*(.42+.62*diff)+255*spec));
+    };
+    // the height lines of the surface, drawn on the floor (marching squares on the mesh)
+    const floorZ = -1.02, xs = range(-1.5, 1.5, NM), contours = [];
+    for (let lv = -0.3; lv <= 0.86; lv += 0.08) {
+      const col = rgbText(ramp(lv));
+      for (let i = 0; i < NM; i++) for (let j = 0; j < NM; j++) {
+        const c = [[xs[i], xs[j]], [xs[i + 1], xs[j]], [xs[i + 1], xs[j + 1]], [xs[i], xs[j + 1]]];
+        const h = [mesh[i][j][2], mesh[i + 1][j][2], mesh[i + 1][j + 1][2], mesh[i][j + 1][2]], cut = [];
+        for (let e = 0; e < 4; e++) {
+          const a = h[e] - lv, b = h[(e + 1) % 4] - lv;
+          if ((a < 0) !== (b < 0)) { const f = a / (a - b), p = c[e], q = c[(e + 1) % 4]; cut.push([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, floorZ]); }
+        }
+        for (let e = 0; e + 1 < cut.length; e += 2) contours.push([cut[e], cut[e + 1], col]);
+      }
+    }
+    // behind everything: a soft backdrop, a glow, and the floor with its height lines
+    const backdrop = (k) => v.push(-1e9, ctx => {
+      const [l, t, w, h] = v.px;
+      let g = ctx.createRadialGradient(l + w * .45, t + h * .38, 0, l + w * .45, t + h * .38, Math.max(w, h) * .8);
+      g.addColorStop(0, color('bg')); g.addColorStop(1, color('panel'));
+      ctx.fillStyle = g; ctx.fillRect(l, t, w, h);
+      g = ctx.createRadialGradient(l + w * .5, t + h * .5, 0, l + w * .5, t + h * .5, Math.min(w, h) * .62);
+      g.addColorStop(0, 'rgba(118, 92, 230, .16)'); g.addColorStop(1, 'rgba(118, 92, 230, 0)');
+      ctx.fillStyle = g; ctx.fillRect(l, t, w, h);
+      strokePath(ctx, [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]].map(q => v.to([...q, floorZ])), { close: true, fill: 'panel', fa: .55, c: 'line', w: 1, a: .8 });
+      ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+      for (const [a, b, col] of contours) {
+        const p = v.to(a), q = v.to(b);
+        ctx.strokeStyle = col; ctx.globalAlpha = k === 3 ? .25 : .6;
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    });
+    d.ctx.hideGrid = true;                                   // the floor with height lines replaces the grid walls
+    let lastT = 0, sway = 0;
     const X = p => [-(p[1] + 0.1) * 0.8, (p[0] - 0.35) * 0.8];       // rotation around the hill
     const push = (x, y, a) => add(mul(a[0], S.xu(x, y)), mul(a[1], S.xv(x, y)));
     return t => {
       const k = layer, floor = -1.02;
+      // the camera sways slowly while the figure plays and nobody has turned it
+      const step = t >= lastT ? t - lastT : 0; lastT = t;
+      if (d.playing && !v.touched && !calm.matches) { sway += step; v.yaw += 0.3 * 0.16 * Math.cos(0.16 * sway) * step; }
       v.size = Math.max(1.56, 2.28 * Math.min(d.W,d.H)/d.W);
       v.begin();
-      if (k === 1) cloud.forEach(p => v.dot(S.at(...p), { c: 'deep', r: 3, top: false }));
+      backdrop(k);
+      if (k === 1) cloud.forEach(p => { const q = S.at(...p); v.dot(q, { c: rgbText(ramp(q[2])), r: 3.2, top: false, glow: 4 }); });
       else {
-        v.surface(vertex,[0,30,30],[0,30,30],{paint:tint,a:1,shade:.53,wa:k===3?.1:.32});
+        v.surface(vertex,[0,NM,NM],[0,NM,NM],{paint:tint,a:1,shade:0,wc:'rgb(255,255,255)',wa:k===3?.06:.16});
         v.text(S.at(-1.44,1.4),'M',{size:19,bold:true,c:'deep'});
       }
       const c = [0.35 + 0.75 * Math.cos(t * 0.5), -0.1 + 0.75 * Math.sin(t * 0.5)];
-      if (k === 2) for (const r of [0.15, 0.3, 0.45]) v.line(curve(a => S.at(c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)), 0, TAU), { c: 'magenta', w: 2.4 });
+      if (k === 2) for (const r of [0.15, 0.3, 0.45]) v.line(curve(a => S.at(c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)), 0, TAU), { c: 'magenta', w: 2.4, glow: 8 });
       if (k === 3) {
         const a0 = -0.35, a1 = 1.05, b0 = -0.8, b1 = 0.6;
         for (let i = 0; i <= 7; i++) {
@@ -668,30 +727,30 @@ demo('whole', {
         const p = S.at(...c), n = S.normal(...c), e1 = unit(S.xu(...c)), e2 = cross(n, e1);
         v.plane(p, e1, e2, 0.64, { lift: 0.4, fa: 0.84 });
         const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>add(p,add(mul(.64*a,e1),mul(.64*b,e2))));
-        v.poly(corners,{c:'orange',w:1.5,top:true});
+        v.poly(corners,{c:'orange',w:2,top:true,glow:12});
         v.text(corners[0],'T_{p}M',{c:'orange',align:'center',size:18,bold:true});
-        v.line(curve(a => S.at(0.35 + 0.75 * Math.cos(a), -0.1 + 0.75 * Math.sin(a)), 0, TAU), { c: 'magenta', w: 2.5, top: true, a: 0.9 });
-        v.arrow(p, mul(0.8, unit(push(...c, [-Math.sin(t * 0.5), Math.cos(t * 0.5)]))), { c: 'magenta', w: 3.5, label: 'v' }); v.dot(p, { label: 'p' });
+        v.line(curve(a => S.at(0.35 + 0.75 * Math.cos(a), -0.1 + 0.75 * Math.sin(a)), 0, TAU), { c: 'magenta', w: 2.5, top: true, a: 0.9, glow: 8 });
+        v.arrow(p, mul(0.8, unit(push(...c, [-Math.sin(t * 0.5), Math.cos(t * 0.5)]))), { c: 'magenta', w: 3.5, label: 'v', glow: 10 }); v.dot(p, { label: 'p' });
       }
       if (k === 5 || k === 6) for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) {
-        const x = -1.3 + i * 0.325, y = -1.3 + j * 0.325; v.arrow(S.at(x, y), mul(0.24, push(x, y, X([x, y]))), { c: 'blue', w: 1.8, a: k === 6 ? 0.4 : 1, top: false, lift: 0.12 });
+        const x = -1.3 + i * 0.325, y = -1.3 + j * 0.325; v.arrow(S.at(x, y), mul(0.24, push(x, y, X([x, y]))), { c: 'rgb(255,255,255)', w: 1.8, a: k === 6 ? 0.45 : 0.95, top: false, lift: 0.12, glow: 4 });
       }
       if (k === 5) {
         const a=.8*t, q=[.35+.85*Math.cos(a),-.1+.85*Math.sin(a)], p=S.at(...q);
-        v.arrow(p,mul(.75,push(...q,X(q))),{c:'magenta',w:3.6,label:'X_p'});
+        v.arrow(p,mul(.75,push(...q,X(q))),{c:'magenta',w:3.6,label:'X_p',glow:10});
         v.dot(p,{r:5,label:'p'});
       }
       if (k === 6) for (let i = 0; i < 16; i++) {
         const r = 0.2 + 0.06 * i, a = i * 2.4 + t * 0.8, q = s => [0.35 + r * Math.cos(a - s), -0.1 + r * Math.sin(a - s)];
-        v.line(curve(s => S.at(...q(s)), 0, 0.9, 12), { c: 'magenta', w: 2, a: 0.6, lift: 0.1 }); v.dot(S.at(...q(0)), { c: 'magenta', r: 4.5, top: false, lift: 0.2 });
+        v.line(curve(s => S.at(...q(s)), 0, 0.9, 12), { c: 'magenta', w: 2, a: 0.6, lift: 0.1 }); v.dot(S.at(...q(0)), { c: 'magenta', r: 4.5, top: false, lift: 0.2, glow: 8 });
       }
       if (k === 7) {
         const A = range(0, TAU, 240), q = a => [0.35 + 0.62 * Math.cos(a), -0.1 + 0.62 * Math.sin(a)];
         const P = A.map(a => S.at(...q(a))), N = A.map(a => S.normal(...q(a))), w0 = mul(0.55, unit(S.xv(...q(0)))), W = transport(P, N, w0);
         const i = Math.min(240, Math.floor((t * 0.16 % 1.25) * 240));
-        v.line(P, { c: 'muted', w: 2, top: true });
-        for (let j = 0; j < i; j += 16) v.arrow(P[j], W[j], { c: 'orange', w: 1.8, a: 0.55 });
-        v.arrow(P[0], w0, { c: 'blue', w: 3, label: 'start' }); v.arrow(P[i], W[i], { c: 'magenta', w: 3.6, label: i === 240 ? 'end' : '' });
+        v.line(P, { c: 'rgb(255,255,255)', w: 2.2, top: true, a: .85, glow: 6 });
+        for (let j = 0; j < i; j += 16) v.arrow(P[j], W[j], { c: 'rgb(255,255,255)', w: 1.8, a: 0.7 });
+        v.arrow(P[0], w0, { c: 'orange', w: 3.2, label: 'start', glow: 8 }); v.arrow(P[i], W[i], { c: 'magenta', w: 3.6, label: i === 240 ? 'end' : '', glow: 10 });
       }
       v.end();
     };

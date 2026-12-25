@@ -1,6 +1,7 @@
 /* The torus of the site (taken from the old interactive textbook).
-   - Every page: the sphere S^2 as the logo in the sidebar: a glossy sphere with a turning grid;
-     the tangent plane T_pS^2 with a tangent vector X_p goes round a circle on its front half.
+   - Every page: the sphere S^2 as the logo in the sidebar, in the colours of the torus. It turns
+     slowly about its axis and carries a chart; the tangent plane T_pS^2 with a tangent vector X_p
+     goes round a circle on its front half.
      The tab icon is the still torus with its tangent plane.
    - Home page: a tour of the course on the same torus. Ten short scenes, one topic each, in the
      order of the chapters: Hausdorff, charts and atlas, SO(3), embedding, tangent space, 1-forms,
@@ -167,11 +168,18 @@
   }
 
   // ------------------------------------------------------------------ the sidebar logo: the sphere S^2
-  // A glossy sphere with a soft halo and a slowly turning grid of meridians and parallels. The tangent
-  // plane T_pS^2 with a tangent vector X_p goes round a circle on the front half and leaves a glowing trail.
-  var RHO = 1.22, MID = [0, 0, 0], SPHERE_BOX = [-1.78, -1.56, 3.56, 3.12];   // radius, centre, picture box (240 x 210 px)
-  function onSphere(d) { return add(MID, mul(RHO, d)); }              // the point of S^2 in the direction d
+  // Made like the torus: flat faces, blue on the left and violet on the right, lit from the upper left.
+  // The sphere turns slowly about its axis and carries a chart (a small grid in blue and orange).
+  // The tangent plane T_pS^2 with a tangent vector X_p goes round a dashed circle and leaves a trail.
+  var RHO = 1.22, SPHERE_BOX = [-1.78, -1.56, 3.56, 3.12];         // radius, picture box (240 x 210 px)
+  function onSphere(d) { return mul(RHO, d); }                       // the point of S^2 in the direction d
   function sphDir(th, ph) { return [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)]; }
+  function sphereColor(d) {                                          // the torus colours, from left to right
+    var s = brightness(d), k = (d[0] + 1) / 2;
+    return [[64, 163], [99, 88], [216, 196]].map(function (ab) {
+      return Math.round(255 - (255 - (ab[0] + (ab[1] - ab[0]) * k)) * (1.22 - 0.55 * s)) * (0.55 + 0.45 * s) | 0;
+    });
+  }
   // the circle of the point p: angular radius 0.85 around a direction c near the viewer
   var CIRC = (function () {
     var c = unit(add(look, [-0.12, 0, 0.1])), e1 = unit(cross(c, [0, 0, 1])), e2 = cross(c, e1);
@@ -183,71 +191,82 @@
     var v = add(mul(-Math.sin(s), C.e1), mul(Math.cos(s), C.e2));
     return [d, v];
   }
+  var NT = 14, NP = 28;                                              // faces: 14 rows from pole to pole, 28 around
+  var CHART = [0.6, 1.4, -0.5, 0.5];                             // the chart: theta and phi ranges (it turns with the sphere)
   function paintSphere(S, time) {
-    var ctx = S.ctx, w = S.w, c = S.px(MID), Rp = RHO * S.scale, s = time * 0.55, i, k, g;
-    var disc = function () { ctx.beginPath(); ctx.arc(c[0], c[1], Rp, 0, TAU); };
-    // the halo behind the sphere
-    g = ctx.createRadialGradient(c[0], c[1], Rp * 0.9, c[0], c[1], Rp * 1.27);
-    g.addColorStop(0, 'rgba(125, 95, 235, 0.5)'); g.addColorStop(1, 'rgba(125, 95, 235, 0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c[0], c[1], Rp * 1.27, 0, TAU); ctx.fill();
-    // the body: lit from the upper left; blue on the left, violet on the right; a light rim
-    g = ctx.createRadialGradient(c[0] - 0.38 * Rp, c[1] - 0.42 * Rp, Rp * 0.05, c[0], c[1], Rp);
-    g.addColorStop(0, '#e3e8ff'); g.addColorStop(0.2, '#a7b2ff'); g.addColorStop(0.58, '#6c6ae0');
-    g.addColorStop(0.86, '#5a3db6'); g.addColorStop(1, '#3a2585');
-    ctx.fillStyle = g; disc(); ctx.fill();
-    g = ctx.createLinearGradient(c[0] - Rp, 0, c[0] + Rp, 0);
-    g.addColorStop(0, 'rgba(64, 99, 216, 0.38)'); g.addColorStop(1, 'rgba(149, 88, 178, 0.38)');
-    ctx.fillStyle = g; ctx.fill();
-    g = ctx.createRadialGradient(c[0], c[1], Rp * 0.8, c[0], c[1], Rp);
-    g.addColorStop(0, 'rgba(190, 210, 255, 0)'); g.addColorStop(1, 'rgba(190, 210, 255, 0.5)');
-    ctx.fillStyle = g; ctx.fill();
-    // the grid, turning about the z-axis; only its front half is drawn
-    var curve = function (dirs, alpha, width) {
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = width; ctx.lineCap = 'round';
-      for (var j = 0; j + 1 < dirs.length; j++) {
-        var a = clamp(dot(add(dirs[j], dirs[j + 1]), look) * 1.6, 0, 1) * alpha;
+    var ctx = S.ctx, w = S.w, s = time * 0.55, turn = calm.matches ? -1.75 : -2.2 + time * 0.16, i, j, pts;
+    var lw = w * 0.0042;
+    // a curve on the sphere: only its parts on the front half are drawn
+    var curve = function (dirs, color, alpha, width, dash) {
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = dash ? 'butt' : 'round'; ctx.setLineDash(dash || []);
+      for (var m = 0; m + 1 < dirs.length; m++) {
+        var a = clamp(dot(add(dirs[m], dirs[m + 1]), look) * 2.2, 0, 1) * alpha;
         if (a < 0.02) continue;
-        var p0 = S.px(onSphere(dirs[j])), p1 = S.px(onSphere(dirs[j + 1]));
+        var p0 = S.px(onSphere(dirs[m])), p1 = S.px(onSphere(dirs[m + 1]));
         ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
       }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
     };
-    var turn = calm.matches ? 0.3 : time * 0.16, pts;
-    for (k = 0; k < 12; k++) {
-      pts = []; for (i = 0; i <= 48; i++) pts.push(sphDir(Math.PI * i / 48, turn + TAU * k / 12));
-      curve(pts, 0.3, w * 0.0035);
+    // the axis below the sphere (the part above is drawn last)
+    var north = onSphere([0, 0, 1]);
+    ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
+    ctx.beginPath(); ctx.moveTo.apply(ctx, S.bx(0, RHO * 0.98)); ctx.lineTo.apply(ctx, S.bx(0, RHO + 0.24)); ctx.stroke();
+    // the faces that look at us, far ones first; those of the chart are lighter
+    var faces = [];
+    for (i = 0; i < NT; i++) for (j = 0; j < NP; j++) {
+      var t0 = Math.PI * i / NT, t1 = Math.PI * (i + 1) / NT, f0 = TAU * j / NP, f1 = TAU * (j + 1) / NP;
+      var mid = sphDir((t0 + t1) / 2, (f0 + f1) / 2 + turn), seen = dot(mid, look);
+      if (seen < -0.08) continue;
+      var fm = ((f0 + f1) / 2 + Math.PI) % TAU - Math.PI, th = (t0 + t1) / 2;
+      var inChart = th > CHART[0] && th < CHART[1] && fm > CHART[2] && fm < CHART[3];
+      faces.push({ seen: seen, mid: mid, chart: inChart,
+                   corners: [sphDir(t0, f0 + turn), sphDir(t0, f1 + turn), sphDir(t1, f1 + turn), sphDir(t1, f0 + turn)].map(onSphere) });
     }
-    [1, 2, 3, 4, 5].forEach(function (m) {
-      pts = []; for (i = 0; i <= 72; i++) pts.push(sphDir(Math.PI * m / 6, TAU * i / 72));
-      curve(pts, m === 3 ? 0.5 : 0.3, w * (m === 3 ? 0.005 : 0.0035));
+    faces.sort(function (a, b) { return a.seen - b.seen; });
+    ctx.lineJoin = 'round'; ctx.globalAlpha = 1;
+    faces.forEach(function (f) {
+      var c = sphereColor(f.mid);
+      if (f.chart) c = c.map(function (x) { return Math.round(x + (255 - x) * 0.22); });
+      ctx.fillStyle = ctx.strokeStyle = 'rgb(' + c + ')'; ctx.lineWidth = 0.8;
+      S.line(f.corners); ctx.closePath(); ctx.fill(); ctx.stroke();
     });
-    // a soft spot of light
-    g = ctx.createRadialGradient(c[0] - 0.42 * Rp, c[1] - 0.48 * Rp, 0, c[0] - 0.42 * Rp, c[1] - 0.48 * Rp, Rp * 0.32);
-    g.addColorStop(0, 'rgba(255, 255, 255, 0.75)'); g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.globalAlpha = 1; ctx.fillStyle = g; disc(); ctx.fill();
-    // the glowing trail: lines on top of each other, each one shorter, so it fades out behind p
-    ctx.save(); ctx.shadowColor = '#ffb238'; ctx.shadowBlur = w * 0.035;
-    ctx.globalAlpha = 0.17; ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = w * 0.013; ctx.lineCap = 'round'; ctx.setLineDash([]);
+    // the equator, and the grid of the chart: blue lines of constant phi, orange lines of constant theta
+    pts = []; for (i = 0; i <= 96; i++) pts.push(sphDir(Math.PI / 2, TAU * i / 96));
+    curve(pts, '#fff', 0.35, lw * 0.8);
+    for (i = 0; i <= 4; i++) {
+      var ph = CHART[2] + (CHART[3] - CHART[2]) * i / 4 + turn, the = CHART[0] + (CHART[1] - CHART[0]) * i / 4;
+      pts = []; for (j = 0; j <= 16; j++) pts.push(sphDir(CHART[0] + (CHART[1] - CHART[0]) * j / 16, ph));
+      curve(pts, BLUE, 1, lw * (i % 4 ? 1.1 : 1.8));
+      pts = []; for (j = 0; j <= 16; j++) pts.push(sphDir(the, CHART[2] + (CHART[3] - CHART[2]) * j / 16 + turn));
+      curve(pts, ORANGE, 1, lw * (i % 4 ? 1.1 : 1.8));
+    }
+    // the dashed circle of p, and the trail: lines on top of each other, each one shorter
+    pts = []; for (i = 0; i <= 96; i++) pts.push(circlePoint(TAU * i / 96)[0]);
+    curve(pts, '#fff', 0.6, lw * 0.9, [w * 0.012, w * 0.012]);
+    ctx.globalAlpha = 0.16; ctx.strokeStyle = GOLD; ctx.lineWidth = w * 0.013; ctx.lineCap = 'butt';
     for (var n = 1; n <= 14; n++) {
       pts = [];
       for (i = 0; i <= 40; i++) pts.push(onSphere(circlePoint(s - 0.11 * n + 0.11 * n * i / 40)[0]));
       S.line(pts); ctx.stroke();
     }
-    ctx.restore();
-    // the tangent plane, the vector X_p and the point p
-    var P = circlePoint(s), d = P[0], p = onSphere(d), t1 = P[1], t2 = cross(d, t1), q = 0.32;
-    var on = function (a, b) { return add(p, add(mul(a, t1), mul(b, t2))); };
-    ctx.save(); ctx.shadowColor = 'rgba(255, 190, 70, 0.9)'; ctx.shadowBlur = w * 0.04;
-    ctx.globalAlpha = 0.86; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = '#ffc861'; ctx.fill();
-    ctx.restore();
-    ctx.globalAlpha = 1; ctx.strokeStyle = '#b9770e'; ctx.lineWidth = w * 0.0075; ctx.lineJoin = 'round';
-    S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.stroke();
-    S.arrow(p, mul(0.5, t1), '#222', w * 0.016, w * 0.07);
-    S.dot(p, '#222', w * 0.021);
-    ctx.globalAlpha = 1;
+    // the tangent plane, the vector X_p and the point p (as on the torus)
+    var P = circlePoint(s), d = P[0], p = onSphere(d), v1 = P[1], v2 = cross(d, v1), q = 0.32;
+    var on = function (a, b) { return add(p, add(mul(a, v1), mul(b, v2))); };
+    ctx.globalAlpha = 0.82; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = GOLD; ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = EDGE; ctx.lineWidth = w * 0.0075; ctx.stroke();
+    S.arrow(p, mul(0.5, v1), DARK, w * 0.016, w * 0.07);
+    S.dot(p, DARK, w * 0.021);
+    // the axis above the north pole, and the name of the surface
+    ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
+    ctx.beginPath(); ctx.moveTo.apply(ctx, S.px(north)); ctx.lineTo.apply(ctx, S.bx(0, -RHO - 0.24)); ctx.stroke();
+    ctx.globalAlpha = 1; S.dot(north, S.ink, w * 0.011);
+    mtext(S, 'S^2', S.bx(1.3, 0)[0], S.bx(0, 1.18)[1], S.ink, w * 0.095, 'center');
   }
   function logo(host) {
     var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = 0;
     S.box = SPHERE_BOX;
+    var readInk = function () { S.ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#222'; };
+    readInk(); document.addEventListener('themechange', readInk);
     run(host, function (dt) {
       if (!calm.matches) time += dt;
       if (S.fit()) paintSphere(S, time);
