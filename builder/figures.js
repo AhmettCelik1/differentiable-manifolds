@@ -12,7 +12,7 @@
                turev (derivative map of the polar map), lieakis (bracket of two flows in E^3),
                lietur (Lie derivative), kovaryant (connection of E^2), torsiyon (T = 0 in E^2), bianchi (first Bianchi identity on S^2, extra), geri (pullback of dx, dy), holonomi (parallel transport, extra)
      exercises eyer (saddle chart), sivri (x_u = 0), cember (charts of S^1), teget (k = 2) and some of the above
-     project   kkt, gimbal3d, so3exp, pertur, manevra, manevraA/B/C: numbers from course_project/kod/web_data.py
+     project   kkt, gimbal3d, so3exp, pertur, manevra, manevraA/B/C: numbers from the solver output (assets/project/project_data.js)
 
    A click pauses or continues; 3D pictures turn when dragged and have zoom, reset and full screen buttons.
    An animation runs only while it is on the screen, and readers who ask for less motion see one still frame.
@@ -624,7 +624,7 @@
     c.restore();
     return x + W + 16;
   };
-  // project data (course_project/kod/web_data.py): only on the project page
+  // project data (solver output, assets/project/project_data.js): only on the project page
   function data() { return window.PROJECT_DATA; }
   function noData(pen) { pen.text(TR ? 'Veri yüklenemedi.' : 'The data could not be loaded.', [pen.w / 2, pen.h / 2], C.muted, 15, 'center', true); }
 
@@ -1504,7 +1504,7 @@
     }
   };
 
-  // ================================================================== course project (data: web_data.py)
+  // ================================================================== course project (data: project_data.js)
 
   // the R^2 example: SQP iterates (solver output) and, at x*, the KKT stationarity grad f + lambda grad g = 0
   ANIMS.kkt = {
