@@ -1,6 +1,6 @@
 /* The torus of the site (taken from the old interactive textbook).
-   - Every page: a small moving torus as the logo in the sidebar: the tangent plane with the
-     vector X_p travels along an integral curve (no field arrows, thicker lines).
+   - Every page: the sphere S^2 as the logo in the sidebar: a glossy sphere with a turning grid;
+     the tangent plane T_pS^2 with a tangent vector X_p goes round a circle on its front half.
      The tab icon is the still torus with its tangent plane.
    - Home page: a tour of the course on the same torus. Ten short scenes, one topic each, in the
      order of the chapters: Hausdorff, charts and atlas, SO(3), embedding, tangent space, 1-forms,
@@ -78,8 +78,8 @@
   }
 
   // ------------------------------------------------------------------ a canvas lying on the torus picture
-  function stage(host) {
-    host.innerHTML = torusSvg(false, WIDE_BOX) + '<canvas aria-hidden="true"></canvas>';
+  function stage(host, picture) {
+    host.innerHTML = (picture || torusSvg(false, WIDE_BOX)) + '<canvas aria-hidden="true"></canvas>';
     var S = { svg: host.querySelector('svg'), canvas: host.querySelector('canvas'), box: WIDE_BOX, w: 0, scale: 1 };
     var ctx = S.ctx = S.canvas.getContext('2d');
     // the canvas lies exactly on the picture; set here so it also holds with an old style sheet
@@ -166,12 +166,91 @@
     ctx.globalAlpha = 1;
   }
 
-  // the sidebar logo
+  // ------------------------------------------------------------------ the sidebar logo: the sphere S^2
+  // A glossy sphere with a soft halo and a slowly turning grid of meridians and parallels. The tangent
+  // plane T_pS^2 with a tangent vector X_p goes round a circle on the front half and leaves a glowing trail.
+  var RHO = 1.22, MID = [0, 0, 0], SPHERE_BOX = [-1.78, -1.56, 3.56, 3.12];   // radius, centre, picture box (240 x 210 px)
+  function onSphere(d) { return add(MID, mul(RHO, d)); }              // the point of S^2 in the direction d
+  function sphDir(th, ph) { return [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)]; }
+  // the circle of the point p: angular radius 0.85 around a direction c near the viewer
+  var CIRC = (function () {
+    var c = unit(add(look, [-0.12, 0, 0.1])), e1 = unit(cross(c, [0, 0, 1])), e2 = cross(c, e1);
+    return { c: c, e1: e1, e2: e2, a: 0.85 };
+  })();
+  function circlePoint(s) {                                          // direction of p and of its velocity
+    var C = CIRC, ca = Math.cos(C.a), sa = Math.sin(C.a);
+    var d = add(mul(ca, C.c), mul(sa, add(mul(Math.cos(s), C.e1), mul(Math.sin(s), C.e2))));
+    var v = add(mul(-Math.sin(s), C.e1), mul(Math.cos(s), C.e2));
+    return [d, v];
+  }
+  function paintSphere(S, time) {
+    var ctx = S.ctx, w = S.w, c = S.px(MID), Rp = RHO * S.scale, s = time * 0.55, i, k, g;
+    var disc = function () { ctx.beginPath(); ctx.arc(c[0], c[1], Rp, 0, TAU); };
+    // the halo behind the sphere
+    g = ctx.createRadialGradient(c[0], c[1], Rp * 0.9, c[0], c[1], Rp * 1.27);
+    g.addColorStop(0, 'rgba(125, 95, 235, 0.5)'); g.addColorStop(1, 'rgba(125, 95, 235, 0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c[0], c[1], Rp * 1.27, 0, TAU); ctx.fill();
+    // the body: lit from the upper left; blue on the left, violet on the right; a light rim
+    g = ctx.createRadialGradient(c[0] - 0.38 * Rp, c[1] - 0.42 * Rp, Rp * 0.05, c[0], c[1], Rp);
+    g.addColorStop(0, '#e3e8ff'); g.addColorStop(0.2, '#a7b2ff'); g.addColorStop(0.58, '#6c6ae0');
+    g.addColorStop(0.86, '#5a3db6'); g.addColorStop(1, '#3a2585');
+    ctx.fillStyle = g; disc(); ctx.fill();
+    g = ctx.createLinearGradient(c[0] - Rp, 0, c[0] + Rp, 0);
+    g.addColorStop(0, 'rgba(64, 99, 216, 0.38)'); g.addColorStop(1, 'rgba(149, 88, 178, 0.38)');
+    ctx.fillStyle = g; ctx.fill();
+    g = ctx.createRadialGradient(c[0], c[1], Rp * 0.8, c[0], c[1], Rp);
+    g.addColorStop(0, 'rgba(190, 210, 255, 0)'); g.addColorStop(1, 'rgba(190, 210, 255, 0.5)');
+    ctx.fillStyle = g; ctx.fill();
+    // the grid, turning about the z-axis; only its front half is drawn
+    var curve = function (dirs, alpha, width) {
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = width; ctx.lineCap = 'round';
+      for (var j = 0; j + 1 < dirs.length; j++) {
+        var a = clamp(dot(add(dirs[j], dirs[j + 1]), look) * 1.6, 0, 1) * alpha;
+        if (a < 0.02) continue;
+        var p0 = S.px(onSphere(dirs[j])), p1 = S.px(onSphere(dirs[j + 1]));
+        ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      }
+    };
+    var turn = calm.matches ? 0.3 : time * 0.16, pts;
+    for (k = 0; k < 12; k++) {
+      pts = []; for (i = 0; i <= 48; i++) pts.push(sphDir(Math.PI * i / 48, turn + TAU * k / 12));
+      curve(pts, 0.3, w * 0.0035);
+    }
+    [1, 2, 3, 4, 5].forEach(function (m) {
+      pts = []; for (i = 0; i <= 72; i++) pts.push(sphDir(Math.PI * m / 6, TAU * i / 72));
+      curve(pts, m === 3 ? 0.5 : 0.3, w * (m === 3 ? 0.005 : 0.0035));
+    });
+    // a soft spot of light
+    g = ctx.createRadialGradient(c[0] - 0.42 * Rp, c[1] - 0.48 * Rp, 0, c[0] - 0.42 * Rp, c[1] - 0.48 * Rp, Rp * 0.32);
+    g.addColorStop(0, 'rgba(255, 255, 255, 0.75)'); g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = g; disc(); ctx.fill();
+    // the glowing trail: lines on top of each other, each one shorter, so it fades out behind p
+    ctx.save(); ctx.shadowColor = '#ffb238'; ctx.shadowBlur = w * 0.035;
+    ctx.globalAlpha = 0.17; ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = w * 0.013; ctx.lineCap = 'round'; ctx.setLineDash([]);
+    for (var n = 1; n <= 14; n++) {
+      pts = [];
+      for (i = 0; i <= 40; i++) pts.push(onSphere(circlePoint(s - 0.11 * n + 0.11 * n * i / 40)[0]));
+      S.line(pts); ctx.stroke();
+    }
+    ctx.restore();
+    // the tangent plane, the vector X_p and the point p
+    var P = circlePoint(s), d = P[0], p = onSphere(d), t1 = P[1], t2 = cross(d, t1), q = 0.32;
+    var on = function (a, b) { return add(p, add(mul(a, t1), mul(b, t2))); };
+    ctx.save(); ctx.shadowColor = 'rgba(255, 190, 70, 0.9)'; ctx.shadowBlur = w * 0.04;
+    ctx.globalAlpha = 0.86; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = '#ffc861'; ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#b9770e'; ctx.lineWidth = w * 0.0075; ctx.lineJoin = 'round';
+    S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.stroke();
+    S.arrow(p, mul(0.5, t1), '#222', w * 0.016, w * 0.07);
+    S.dot(p, '#222', w * 0.021);
+    ctx.globalAlpha = 1;
+  }
   function logo(host) {
-    var S = stage(host), time = 2.3;
+    var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = 0;
+    S.box = SPHERE_BOX;
     run(host, function (dt) {
       if (!calm.matches) time += dt;
-      if (S.fit()) paintFlow(S, time, true, 1);
+      if (S.fit()) paintSphere(S, time);
     });
   }
 
