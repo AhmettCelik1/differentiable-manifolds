@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=c93f0af1">
+<link rel="stylesheet" href="../assets/style.css?v=adb036b4">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-en.js?v=c93f0af1"></script>
-<script defer src="../assets/site.js?v=c93f0af1"></script>
-<script defer src="../assets/torus.js?v=c93f0af1"></script>
+<script defer src="../assets/search-en.js?v=adb036b4"></script>
+<script defer src="../assets/site.js?v=adb036b4"></script>
+<script defer src="../assets/torus.js?v=adb036b4"></script>
+<script defer src="../assets/figures.js?v=adb036b4"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="Contents">
@@ -45,6 +46,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p><strong>Definition.</strong> Let <span class="math">X</span> be a topological space. If for any two different points <span class="math">p</span> and <span class="math">q</span> of <span class="math">X</span> there are open sets <span class="math">A_p</span> and <span class="math">A_q</span> containing <span class="math">p</span> and <span class="math">q</span> with <span class="math">A_p\cap A_q=\emptyset</span>, then <span class="math">X</span> is called a <strong>Hausdorff space</strong>.</p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-66ab8f89c3f7.svg" width="194" height="99" alt="" loading="lazy"></p></div>
 <p>Every metric space is a Hausdorff space.</p>
+<figure class="anim" data-anim="hausdorff"><canvas role="img" aria-label="Animation"></canvas><figcaption>In a metric space, for two different points <span class="math">p,q</span> the balls of radius <span class="math">r=d(p,q)/2</span> are disjoint: <span class="math">B(p,r)\cap B(q,r)=\emptyset</span>. So every metric space is Hausdorff.</figcaption></figure>
 <p><strong>Definition.</strong> Let <span class="math">M</span> be a topological space. If the following statements are true for <span class="math">M</span>, then <span class="math">M</span> is called a <strong>topological <span class="math">n</span>-manifold</strong> (<span class="math">n</span>-dimensional topological manifold):</p>
 <ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> is a Hausdorff space.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Every point of <span class="math">M</span> has an open neighbourhood that is homeomorphic to <span class="math">\E^n</span> or to an open subset of <span class="math">\E^n</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> can be covered by countably many open sets (of this kind).</p></div></li></ul>
 <p><span class="math">*</span> <span class="math">\E^n</span> is an <span class="math">n</span>-dimensional topological manifold.</p>
@@ -75,6 +77,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">q_\alpha\xrightarrow{\ \psi_\alpha\ }p\xrightarrow{\ \psi_\beta^{-1}\ }q_\beta .</div>
 <p>Condition for differentiability: this change of coordinates, that is, <span class="math">\psi_\beta^{-1}\circ\psi_\alpha</span>, must be <span class="math">C^\infty</span> on all overlaps.</p>
 <div class="math display">\left.\begin{array}{l}n\text{-dimensional topological manifold}\\ \text{Transitions are diffeomorphisms}\end{array}\right\}\ \text{Differentiable manifold}</div>
+<figure class="anim" data-anim="silindir"><canvas role="img" aria-label="Animation"></canvas><figcaption>An example of a change of coordinates: the charts <span class="math">U_1=(-\pi,\pi)\times\R</span> and <span class="math">U_2=(0,2\pi)\times\R</span> of the cylinder. Where the images meet, the transition is <span class="math">\varphi_{12}(u,v)=(u,v)</span> or <span class="math">(u+2\pi,v)</span>; both are <span class="math">C^\infty</span>.</figcaption></figure>
 <div class="box example" id="ornek-17-2"><p><span class="box-head">Example 17.2</span>.  On <span class="math">M=\{(x,y,z)\in\R^3: z=x^2+y^2\}</span> let the maps</p>
 <div class="math display">\psi_1(u,v)=(u,v,u^2+v^2),\qquad \psi_2(s,t)=(s+t,\,s-t,\,2s^2+2t^2)</div>
 <p>be given. Show that these charts form a differentiable structure on <span class="math">M</span>.</p></div>
@@ -106,6 +109,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">(\psi_1^{-1}\circ\psi_2)(s,t)=\psi_1^{-1}(s+t,\,s-t,\,2s^2+2t^2)=(s+t,\ s-t)</div>
 <p>The components are polynomials, so this map is also <span class="math">C^\infty</span>.</p>
 <p><strong>Conclusion:</strong> <span class="math">M</span> is a topological manifold. The given charts cover <span class="math">M</span>, and all changes of coordinates are <span class="math">C^\infty</span>. Hence the atlas forms a differentiable structure. With the structure determined by this atlas, <span class="math">M</span> is a two-dimensional differentiable manifold.</p></div>
+<figure class="anim" data-anim="paraharita"><canvas role="img" aria-label="Animation"></canvas><figcaption>The example above: the point <span class="math">p</span> moves on the paraboloid. The blue grid shows the <span class="math">(u,v)</span> coordinate lines of <span class="math">\psi_1</span>, the dashed orange grid the <span class="math">(s,t)</span> lines of <span class="math">\psi_2</span>; the orange lines are turned by <span class="math">45^\circ</span>. The small planes show the two coordinates of the same point: <span class="math">(s,t)=\big(\tfrac{u+v}2,\tfrac{u-v}2\big)</span>. The dashed square is the image of the square of <span class="math">\psi_1</span> in the <span class="math">(s,t)</span> plane. The transition is linear, so it is <span class="math">C^\infty</span>.</figcaption></figure>
 <h2 id="s17-3"><span class="secnum">17.3</span> Definitions and their meanings</h2>
 <p><strong>Definition (Topological manifold).</strong> Let <span class="math">M</span> be a topological space. <span class="math">M</span> is called an <span class="math">n</span>-dimensional topological manifold if it satisfies the following conditions:</p>
 <ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> is Hausdorff.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> has a countable basis.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Every point has an open neighbourhood that is homeomorphic to an open subset of <span class="math">\R^n</span>.</p></div></li></ul>
@@ -117,6 +121,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">M=\bigcup_{\alpha\in I}W_\alpha</div>
 <p>must hold.</p>
 <p><em>Meaning:</em> When we join the regions covered by the charts, no point of the manifold is left out.</p>
+<figure class="anim" data-anim="atlas"><canvas role="img" aria-label="Animation"></canvas><figcaption>An example of an atlas: the six hemisphere charts of the sphere are added one by one. Together they cover all of <span class="math">S^2</span>; no point is left out.</figcaption></figure>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-bd5e867e3815.svg" width="397" height="267" alt="" loading="lazy"></p></div>
 <p><strong>Definition (Submanifold).</strong> A submanifold is a manifold that lies in another manifold and is compatible with the differentiable structure of that manifold. For example, the sphere</p>
 <div class="math display">S^2=\{(x,y,z)\in\R^3: x^2+y^2+z^2=1\}</div>
@@ -145,6 +150,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p><strong>Jacobian matrix.</strong> The matrix of the derivative map with respect to these bases is</p>
 <div class="math display">J(F,p)=\left[\begin{array}{ccc}\dfrac{\partial f_1}{\partial x_1}&amp;\cdots&amp;\dfrac{\partial f_1}{\partial x_m}\\ \vdots&amp;&amp;\vdots\\
 \dfrac{\partial f_n}{\partial x_1}&amp;\cdots&amp;\dfrac{\partial f_n}{\partial x_m}\end{array}\right]_{n\times m}\quad(\text{at the point }p) .</div>
+<figure class="anim" data-anim="turev"><canvas role="img" aria-label="Animation"></canvas><figcaption>An example of the derivative map: the polar map <span class="math">F(r,\theta)=(r\cos\theta,r\sin\theta)</span>. <span class="math">F</span> carries the point, <span class="math">F_*|_p</span> carries tangent vectors: the basis vectors <span class="math">\pdd r</span> and <span class="math">\pdd\theta</span> go to the columns of <span class="math">J(F,p)</span>.</figcaption></figure>
 <p><strong>Definition (Immersion).</strong> Let <span class="math">M</span> and <span class="math">N</span> be differentiable manifolds and <span class="math">F:M\to N</span> a (differentiable) map. If the map <span class="math">F_*|_p</span> is one-to-one at every point <span class="math">p\in M</span>, then <span class="math">F</span> is called an <strong>immersion</strong>. <span class="math">F</span> moves points, and the derivative map moves tangent vectors:</p>
 <div class="math display">F:p\to F(p),\qquad F_*|_p:T_pM\to T_{F(p)}N .</div>
 <p><span class="math">F_*|_p</span> is linear, and its matrix with respect to the coordinate bases is the <span class="math">n\times m</span> Jacobian matrix.</p>
@@ -157,6 +163,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">F\ \text{is an immersion}\iff F'(t)\neq0\quad\text{(for every $t$).}</div>
 <p>Example: <span class="math">F(t)=(t,t^2)</span>,  <span class="math">F'(t)=(1,2t)\neq(0,0)</span>. So <span class="math">F</span> is an immersion.</p>
 <p><span class="math">H(t)=(t^2,t^3)</span>,  <span class="math">H'(t)=(2t,3t^2)</span>,  <span class="math">H'(0)=(0,0)</span>. So <span class="math">H</span> is not an immersion at <span class="math">0</span>.</p>
+<figure class="anim" data-anim="kasp"><canvas role="img" aria-label="Animation"></canvas><figcaption>Blue: <span class="math">F(t)=(t,t^2)</span>, its velocity <span class="math">F'(t)=(1,2t)</span> is never zero; <span class="math">F</span> is an immersion. Orange: <span class="math">H(t)=(t^2,t^3)</span>; at <span class="math">t=0</span> the velocity is <span class="math">H'(0)=(0,0)</span> (empty circle) and the curve has a sharp point. <span class="math">H</span> is not an immersion at <span class="math">0</span>.</figcaption></figure>
 <p><strong>Notation:</strong> <span class="math">F_*</span> is the derivative map;  <span class="math">F_*|_p</span> means that this derivative is computed at the point <span class="math">p</span>.</p>
 <p><strong>Embedding.</strong> If <span class="math">F</span> is an immersion and <span class="math">F:M\to F(M)</span> is a homeomorphism with respect to the subspace topology of the image, then <span class="math">F</span> is called an <strong>embedding</strong>. That is, in addition to the immersion condition, there is a one-to-one and topologically compatible correspondence between <span class="math">M</span> and its image.</p>
 <p><strong>Codimension.</strong> For an immersion, this is the difference between the dimensions of the target and the source:</p>
@@ -171,6 +178,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>For example, for <span class="math">F:\R^3\to\R^2</span>, <span class="math">F(x,y,z)=(x,y)</span>:</p>
 <div class="math display">F^{-1}(\{(a,b)\})=\{(a,b,z): z\in\R\} .</div>
 <p>This fibre is a line, and its dimension is <span class="math">3-2=1</span>.</p>
+<figure class="anim" data-anim="lif"><canvas role="img" aria-label="Animation"></canvas><figcaption><span class="math">F(x,y,z)=(x,y)</span>: the point <span class="math">q</span> moves slowly in the plane, and the point <span class="math">p</span> moves up and down the fibre <span class="math">F^{-1}(\{q\})</span> (the vertical line); <span class="math">F(p)=q</span> stays the same. Since <span class="math">\rank J_F=2=n</span>, <span class="math">F</span> is a submersion and every fibre has dimension <span class="math">3-2=1</span>.</figcaption></figure>
 <p><span class="math">*</span> <strong>Method:</strong> compute the Jacobian matrix <span class="math">\to</span> look at the points where the rank changes <span class="math">\to</span> compare the rank:</p>
 <ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>for an immersion, with the dimension of the source (<span class="math">m</span>),</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>for a submersion, with the dimension of the target (<span class="math">n</span>).</p></div></li></ul>
 <p><strong>Example: What does immersion mean?</strong> Let a differentiable map <span class="math">F:U\subseteq\R^m\to\R^n</span> be given. The derivative map at a point <span class="math">p</span> is denoted by <span class="math">dF_p:\R^m\to\R^n</span>. The matrix of this linear map in standard coordinates is the Jacobian matrix. For <span class="math">F</span> to be an immersion, <span class="math">dF_p</span> must be one-to-one at every point. In terms of matrices,</p>
@@ -183,6 +191,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>The last component is 1, so the column is not zero for any <span class="math">t</span>: <span class="math">\dim\R=1=\rank(J_F)</span>. Hence <span class="math">F</span> is an immersion.</p>
 <p>The helix is a curve and has one independent parameter: <span class="math">\dim(\text{helix})=1</span>. The ambient space is <span class="math">\R^3</span>, so</p>
 <div class="math display">\codim(\text{helix})=3-1=2 .</div></div>
+<figure class="anim" data-anim="helis"><canvas role="img" aria-label="Animation"></canvas><figcaption>A point moving on the helix and its velocity <span class="math">F'(t)</span>. The velocity is never zero: <span class="math">|F'(t)|=\sqrt{4\pi^2+1}\approx6.36</span>. So <span class="math">\rank J_F=1=m</span> and <span class="math">F</span> is an immersion. Drag to turn the picture.</figcaption></figure>
 <div class="box example" id="ornek-17-4"><p><span class="box-head">Example 17.4</span>.  Show that the map</p>
 <div class="math display">F(\theta,\phi)=(\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta)</div>
 <p>defined on <span class="math">U=\{(\theta,\phi): 0&lt;\theta&lt;\pi,\ 0&lt;\phi&lt;2\pi\}</span> is an immersion.</p></div>
@@ -196,6 +205,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 \text{derivative with respect to }\phi:\begin{bmatrix}-\sin\theta\sin\phi\\ \sin\theta\cos\phi\\ 0\end{bmatrix}</div>
 <div class="box added"><p><span class="box-head">[Added note]</span>  Why is the rank 2? Since <span class="math">0&lt;\theta&lt;\pi</span>, we have <span class="math">\sin\theta\neq0</span>. The second column is not zero (its length is <span class="math">\sin\theta</span>) and its third component is <span class="math">0</span>; the third component of the first column is <span class="math">-\sin\theta\neq0</span>. So the columns cannot be multiples of each other; they are linearly independent.</p></div>
 <p>Since <span class="math">\rank(J(F))=2=m</span>, <span class="math">F</span> is an immersion. <span class="math">\codim=n-m=3-2=1</span>,  <span class="math">\dim=2</span>.</p></div>
+<figure class="anim" data-anim="kureimm"><canvas role="img" aria-label="Animation"></canvas><figcaption>The partial derivatives <span class="math">F_\theta</span> and <span class="math">F_\phi</span> span the tangent plane. Since <span class="math">|F_\phi|=\sin\theta</span>, <span class="math">F_\phi</span> gets shorter as <span class="math">\theta</span> comes near <span class="math">0</span> or <span class="math">\pi</span>; but for <span class="math">0&lt;\theta&lt;\pi</span> it never vanishes, and the rank is always 2.</figcaption></figure>
 <p><span class="math">\bullet</span> <strong>What does submersion mean?</strong> The map <span class="math">F:U\subseteq\R^m\to\R^n</span> is a submersion if its derivative map is onto at every point. In terms of matrices: <span class="math">\rank J_F=n</span>. Here <span class="math">n</span> is the dimension of the target space.</p>
 <p><strong>Difference between the two definitions:</strong></p>
 <div class="center"><div class="table-wrap"><table class="tex-table line-below"><tr class="line-above"><td style="text-align:left">Concept</td><td style="text-align:left">Condition on the derivative map</td><td style="text-align:left">Condition on the rank</td></tr><tr class="line-above"><td style="text-align:left">Immersion</td><td style="text-align:left">One-to-one</td><td style="text-align:left">Dimension of the domain (<span class="math">m</span>)</td></tr><tr><td style="text-align:left">Submersion</td><td style="text-align:left">Onto</td><td style="text-align:left">Dimension of the target space (<span class="math">n</span>)</td></tr></table></div></div>
@@ -236,6 +246,7 @@ v_p[fg]&amp;=v_p[f]\,g(p)+f(p)\,v_p[g]\end{aligned}</div>
 <p>Since <span class="math">u'(t)=1</span>,  <span class="math">v'(t)=2t</span>,</p>
 <div class="math display">\alpha'(t)=u'(t)\,\varphi_u(t,t^2)+v'(t)\,\varphi_v(t,t^2)\ \Longrightarrow\ \boxed{\,\alpha'(t)=\varphi_u(t,t^2)+2t\,\varphi_v(t,t^2)\,}</div>
 <div class="box added"><p><span class="box-head">[Added note]</span> Check: <span class="math">(1,0,2t)+2t(0,1,2t^2)=(1,2t,2t+4t^3)</span>. ✓</p></div></div>
+<figure class="anim" data-anim="hiz"><canvas role="img" aria-label="Animation"></canvas><figcaption>The example above: the velocity of the curve <span class="math">\alpha(t)=\varphi(t,t^2)</span> is <span class="math">\alpha'(t)=\varphi_u+2t\,\varphi_v</span>, a sum of the two parameter tangent vectors. Drag to turn the picture.</figcaption></figure>
 <p><span class="math">*</span>  <span class="math">r(u,v)=(x(u,v),y(u,v),z(u,v))</span>,  <span class="math">r_u=\pd ru</span>,  <span class="math">r_v=\pd rv</span>,  <span class="math">T_pM=\Span\{r_u(u_0,v_0),r_v(u_0,v_0)\}</span>,</p>
 <div class="math display">\alpha(t)=r(u(t),v(t)),\qquad \alpha'(t)=u'(t)\,r_u+v'(t)\,r_v .</div>
 <p><strong>Recall:</strong> If <span class="math">\vec v_p\in T_pM</span>, then <span class="math">\vec v_p\in\Span\{\varphi_u(q),\varphi_v(q)\}</span>, that is, <span class="math">\vec v_p=a\,\varphi_u+b\,\varphi_v</span>.</p>
@@ -255,6 +266,7 @@ v_p[fg]&amp;=v_p[f]\,g(p)+f(p)\,v_p[g]\end{aligned}</div>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-e8508879e5a3.svg" width="343" height="127" alt="" loading="lazy"></p></div>
 <p><strong>c)</strong> <span class="math">w_p=(3,k-2,k)</span> must satisfy the equation <span class="math">-2x-4y+z=0</span>:</p>
 <div class="math display">-6-4(k-2)+k=0\ \Rightarrow\ -6-4k+8+k=0\ \Rightarrow\ -3k=-2\ \Rightarrow\ \boxed{\,k=\tfrac23\,}</div></div>
+<figure class="anim" data-anim="teget9"><canvas role="img" aria-label="Animation"></canvas><figcaption>The qualifying question: the tangent plane at <span class="math">p=\varphi(1,2)</span>. As <span class="math">k</span> changes, the vector <span class="math">(3,k-2,k)</span> leaves the plane; it lies in the tangent plane only for <span class="math">k=2/3</span>.</figcaption></figure>
 <p><span class="math">\bullet</span> A <strong>vector field</strong> assigns to every point <span class="math">p</span> of the manifold a tangent vector at that point:  <span class="math">V(p)=V_p\in T_pM</span>.</p>
 <p>In coordinates  <span class="math">V=\sum_{i=1}^{n}v^i\,\pdd{x_i}</span>.  Here the <span class="math">v^i</span> are smooth functions that depend on the point.</p>
 <p>For example, the field <span class="math">V=x\pdd x+y\pdd y</span> assigns the vector <span class="math">(1,2)</span> to the point <span class="math">(1,2)</span> and the vector <span class="math">(3,4)</span> to the point <span class="math">(3,4)</span>.</p>
@@ -287,6 +299,7 @@ a_{11}\cdot0+a_{12}\cdot0+a_{13}\cdot1&amp;=0\ \Rightarrow\ a_{13}=0\end{aligned
 <p><span class="math">*</span> The dual basis is a basis of the cotangent space. A cotangent vector is a linear function that takes a tangent vector and gives a real number. The cotangent space <span class="math">T_p^*M</span> is the vector space of all these functions. <strong>The dual basis is not a basis of the real numbers that are produced; it is a basis of the space of these linear functions.</strong></p>
 <div class="math display">f_1[(a,b)]=a,\quad f_2[(a,b)]=b,\qquad g[(a,b)]=Aa+Bb\ \Rightarrow\ g=Af_1+Bf_2</div>
 <p><span class="math">\{f_1,f_2\}</span> is the dual basis.</p>
+<figure class="anim" data-anim="form"><canvas role="img" aria-label="Animation"></canvas><figcaption>The 1-forms <span class="math">dx</span> and <span class="math">dy</span> applied to a vector <span class="math">X_p</span> give its components: <span class="math">dx(X_p)=X^1</span>, <span class="math">dy(X_p)=X^2</span>. This is the dual basis <span class="math">f_1,f_2</span> above.</figcaption></figure>
 <h2 id="s17-7"><span class="secnum">17.7</span> Tensors</h2>
 <p><strong>The basic condition for a tensor: linearity in each input separately.</strong> A cotangent vector <span class="math">\omega:V\to\R</span> takes one vector. A tensor can take more than one vector:</p>
 <div class="math display">T:V_1\times V_2\times\cdots\times V_r\to\R .</div>
@@ -325,6 +338,7 @@ L(u,av+bw)&amp;=a\,L(u,v)+b\,L(u,w)\end{aligned}</div>
 <div class="math display">(\alpha\otimes\beta)(v,w)=\alpha(v)\,\beta(w) .</div>
 <p>Example: if <span class="math">\alpha(x,y)=x</span>, <span class="math">\beta(x,y)=y</span>, <span class="math">v=(1,2)</span>, <span class="math">w=(3,4)</span>, then</p>
 <div class="math display">(\alpha\otimes\beta)(v,w)=\alpha(1,2)\,\beta(3,4)=1\cdot4=4 .</div>
+<figure class="anim" data-anim="det"><canvas role="img" aria-label="Animation"></canvas><figcaption>A tensor built from tensor products: <span class="math">\det=dx\otimes dy-dy\otimes dx</span>. It is linear in each input separately: <span class="math">\det(\lambda u,w)=\lambda\det(u,w)</span>. Its value is the signed area of the parallelogram of <span class="math">u</span> and <span class="math">w</span>.</figcaption></figure>
 <p>The tensor product is also distributive:</p>
 <div class="math display">[(F_1+F_2)\otimes G](v,w)=[F_1\otimes G+F_2\otimes G](v,w)</div>
 <p><strong>Basis and dimension of the tensor space.</strong> If <span class="math">\{e_1,\dots,e_m\}</span> is a basis of <span class="math">V_1</span> and <span class="math">\{f_1,\dots,f_n\}</span> a basis of <span class="math">V_2</span>, then</p>
@@ -332,11 +346,13 @@ L(u,av+bw)&amp;=a\,L(u,v)+b\,L(u,w)\end{aligned}</div>
 <p>For <span class="math">m=n=2</span>: <span class="math">\{e_1\otimes f_1,\ e_1\otimes f_2,\ e_2\otimes f_1,\ e_2\otimes f_2\}</span>.</p>
 <h2 id="s17-8"><span class="secnum">17.8</span> Affine connection (introduction), Lie bracket, Lie derivative</h2>
 <p><strong>Affine connection on a manifold.</strong> An affine connection is a structure that defines the derivative of one vector field in the direction of another vector field on a manifold. The expression <span class="math">\n_XY</span> is the <strong>covariant derivative</strong> of the vector field <span class="math">Y</span> in the direction of <span class="math">X</span>. The result is again a vector field.</p>
+<figure class="anim" data-anim="kovaryant"><canvas role="img" aria-label="Animation"></canvas><figcaption>The covariant derivative in Euclidean space: <span class="math">\n_XY|_p</span> is the rate of change of <span class="math">Y</span> along the flow curve of <span class="math">X</span>. The fields: <span class="math">X=x\pdd x+\pdd y</span>, <span class="math">Y=xy\pdd x+y^2\pdd y</span>.</figcaption></figure>
 <p><strong>Applying a vector field to a function.</strong> <span class="math">X[f]</span> is the derivative of the function <span class="math">f</span> in the direction of <span class="math">X</span>. For example,</p>
 <div class="math display">X=x\pdd x+y\pdd z\ \Rightarrow\ X[f]=x\pd fx+y\pd fz .</div>
 <p><strong>Lie bracket.</strong> Let <span class="math">X,Y</span> be smooth vector fields. The vector field defined for every smooth function <span class="math">f</span> by</p>
 <div class="math display">[X,Y][f]=X[Y[f]]-Y[X[f]]</div>
 <p>is called the Lie bracket.</p>
+<figure class="anim" data-anim="parantez"><canvas role="img" aria-label="Animation"></canvas><figcaption>The geometric meaning of the Lie bracket: with the flows of <span class="math">X=\pdd x</span> and <span class="math">Y=x\pdd y</span> we move for the time <span class="math">t</span> along <span class="math">X</span>, <span class="math">Y</span>, <span class="math">-X</span>, <span class="math">-Y</span> in this order. The path does not close; the gap is about <span class="math">t^2[X,Y]_p=t^2\pdd y</span>.</figcaption></figure>
 <div class="box example" id="ornek-17-10"><p><span class="box-head">Example 17.10</span>.  Let <span class="math">U=z\pdd z</span>,  <span class="math">V=x\pdd z</span> be vector fields. Find <span class="math">[U,V]</span>.</p></div>
 <div class="box solution-text"><p><span class="box-head">Solution</span>.</p>
 <div class="math display">\begin{aligned}[U,V][f]&amp;=U[V[f]]-V[U[f]]=U\Big[x\pd fz\Big]-V\Big[z\pd fz\Big]\\

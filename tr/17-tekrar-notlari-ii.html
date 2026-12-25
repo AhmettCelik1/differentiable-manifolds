@@ -8,11 +8,12 @@
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=c93f0af1">
+<link rel="stylesheet" href="../assets/style.css?v=adb036b4">
 <script defer src="../assets/katex/katex.min.js"></script>
-<script defer src="../assets/search-tr.js?v=c93f0af1"></script>
-<script defer src="../assets/site.js?v=c93f0af1"></script>
-<script defer src="../assets/torus.js?v=c93f0af1"></script>
+<script defer src="../assets/search-tr.js?v=adb036b4"></script>
+<script defer src="../assets/site.js?v=adb036b4"></script>
+<script defer src="../assets/torus.js?v=adb036b4"></script>
+<script defer src="../assets/figures.js?v=adb036b4"></script>
 </head>
 <body>
 <nav class="sidebar" id="sidebar" aria-label="İçindekiler">
@@ -45,6 +46,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p><strong>Tanım.</strong> <span class="math">X</span> bir topolojik uzay olsun. <span class="math">X</span>'in <span class="math">p</span> ve <span class="math">q</span> gibi iki farklı noktası için <span class="math">p</span> ve <span class="math">q</span> noktalarını içine alan <span class="math">A_p</span> ve <span class="math">A_q</span> açık kümeleri <span class="math">A_p\cap A_q=\emptyset</span> olacak şekilde bulunabiliyorsa <span class="math">X</span> topolojik uzayına bir <strong>Hausdorff uzayı</strong> denir.</p>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-16ffa687cfb3.svg" width="194" height="99" alt="" loading="lazy"></p></div>
 <p>Her metrik uzay Hausdorff uzayıdır.</p>
+<figure class="anim" data-anim="hausdorff"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Metrik uzayda iki farklı <span class="math">p,q</span> noktası için <span class="math">r=d(p,q)/2</span> yarıçaplı yuvarlar ayrıktır: <span class="math">B(p,r)\cap B(q,r)=\emptyset</span>. Bu yüzden her metrik uzay Hausdorff'tur.</figcaption></figure>
 <p><strong>Tanım.</strong> <span class="math">M</span> bir topolojik uzay olsun. <span class="math">M</span> için aşağıdaki önermeler doğru ise <span class="math">M</span>'ye bir <strong>topolojik <span class="math">n</span>-manifold</strong> (<span class="math">n</span>-boyutlu topolojik manifold) denir:</p>
 <ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> bir Hausdorff uzayıdır.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span>'nin her noktasının <span class="math">\E^n</span>'e veya <span class="math">\E^n</span>'in bir açık alt kümesine homeomorf bir açık komşuluğu vardır.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span> sayılabilir çoklukta (bu türden) açık kümeyle örtülebilir.</p></div></li></ul>
 <p><span class="math">*</span> <span class="math">\E^n</span> bir <span class="math">n</span>-boyutlu topolojik manifolddur.</p>
@@ -75,6 +77,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">q_\alpha\xrightarrow{\ \psi_\alpha\ }p\xrightarrow{\ \psi_\beta^{-1}\ }q_\beta .</div>
 <p>Diferansiyellenebilirlik şartı: bu koordinat değiştirme işlemi, yani <span class="math">\psi_\beta^{-1}\circ\psi_\alpha</span>, bütün örtüşmelerde <span class="math">C^\infty</span> olmalıdır.</p>
 <div class="math display">\left.\begin{array}{l}n\text{-boyutlu topolojik manifold}\\ \text{Geçişler diffeomorfizm}\end{array}\right\}\ \text{Diferansiyellenebilir manifold}</div>
+<figure class="anim" data-anim="silindir"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Bir koordinat geçişi örneği: silindirin <span class="math">U_1=(-\pi,\pi)\times\R</span> ve <span class="math">U_2=(0,2\pi)\times\R</span> haritaları. Görüntülerin kesiştiği yerde geçiş <span class="math">\varphi_{12}(u,v)=(u,v)</span> ya da <span class="math">(u+2\pi,v)</span> olur; ikisi de <span class="math">C^\infty</span>'dir.</figcaption></figure>
 <div class="box example" id="ornek-17-2"><p><span class="box-head">Örnek 17.2</span>.  <span class="math">M=\{(x,y,z)\in\R^3: z=x^2+y^2\}</span> üzerinde</p>
 <div class="math display">\psi_1(u,v)=(u,v,u^2+v^2),\qquad \psi_2(s,t)=(s+t,\,s-t,\,2s^2+2t^2)</div>
 <p>dönüşümleri veriliyor. Bu haritaların <span class="math">M</span> üzerinde diferansiyellenebilir yapı oluşturduğunu gösteriniz.</p></div>
@@ -106,6 +109,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">(\psi_1^{-1}\circ\psi_2)(s,t)=\psi_1^{-1}(s+t,\,s-t,\,2s^2+2t^2)=(s+t,\ s-t)</div>
 <p>Bileşenleri polinom olduğundan bu dönüşüm de <span class="math">C^\infty</span>'dir.</p>
 <p><strong>Sonuç:</strong> <span class="math">M</span> bir topolojik manifolddur. Verilen haritalar <span class="math">M</span>'yi örter ve bütün koordinat geçişleri <span class="math">C^\infty</span>'dir. Dolayısıyla atlas bir diferansiyellenebilir yapı oluşturur. <span class="math">M</span>, bu atlasın belirlediği yapıyla iki boyutlu bir diferansiyellenebilir manifolddur.</p></div>
+<figure class="anim" data-anim="paraharita"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Yukarıdaki örnek: <span class="math">p</span> noktası paraboloid üzerinde hareket eder. Mavi ızgara <span class="math">\psi_1</span>'in <span class="math">(u,v)</span>, kesikli turuncu ızgara <span class="math">\psi_2</span>'nin <span class="math">(s,t)</span> koordinat çizgileridir; turuncu çizgiler <span class="math">45^\circ</span> dönmüştür. Küçük düzlemlerde aynı noktanın iki koordinatı görünür: <span class="math">(s,t)=\big(\tfrac{u+v}2,\tfrac{u-v}2\big)</span>. Kesikli kare, <span class="math">\psi_1</span>'in karesinin <span class="math">(s,t)</span> düzlemindeki görüntüsüdür. Geçiş lineerdir, dolayısıyla <span class="math">C^\infty</span>'dir.</figcaption></figure>
 <h2 id="s17-3"><span class="secnum">17.3</span> Tanımlar ve anlamları</h2>
 <p><strong>Tanım (Topolojik manifold).</strong> <span class="math">M</span> bir topolojik uzay olsun. Aşağıdaki şartları sağlıyorsa <span class="math">M</span>'ye <span class="math">n</span>-boyutlu topolojik manifold denir:</p>
 <ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span>, Hausdorff'tur.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">M</span>'nin sayılabilir bazı vardır.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Her noktanın bir açık komşuluğu, <span class="math">\R^n</span>'nin bir açık alt kümesine homeomorftur.</p></div></li></ul>
@@ -117,6 +121,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">M=\bigcup_{\alpha\in I}W_\alpha</div>
 <p>şartı sağlanmalıdır.</p>
 <p><em>Anlamı:</em> Haritaların kapsadığı bölgeler birleştiğinde manifoldun hiçbir noktası dışarıda kalmaz.</p>
+<figure class="anim" data-anim="atlas"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Bir atlas örneği: kürenin altı yarım küre haritası tek tek eklenir. Hepsi birlikte bütün <span class="math">S^2</span>'yi örter; hiçbir nokta dışarıda kalmaz.</figcaption></figure>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-033eedd264f4.svg" width="401" height="267" alt="" loading="lazy"></p></div>
 <p><strong>Tanım (Alt manifold).</strong> Alt manifold, bir manifoldun içinde bulunan ve bulunduğu manifoldun diferansiyellenebilir yapısıyla uyumlu olan bir manifolddur. Örneğin</p>
 <div class="math display">S^2=\{(x,y,z)\in\R^3: x^2+y^2+z^2=1\}</div>
@@ -145,6 +150,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p><strong>Jacobi matrisi.</strong> Türev dönüşümünün bu bazlara göre matrisi:</p>
 <div class="math display">J(F,p)=\left[\begin{array}{ccc}\dfrac{\partial f_1}{\partial x_1}&amp;\cdots&amp;\dfrac{\partial f_1}{\partial x_m}\\ \vdots&amp;&amp;\vdots\\
 \dfrac{\partial f_n}{\partial x_1}&amp;\cdots&amp;\dfrac{\partial f_n}{\partial x_m}\end{array}\right]_{n\times m}\quad(p\text{ noktasında})</div>
+<figure class="anim" data-anim="turev"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Türev dönüşümü örneği: kutupsal dönüşüm <span class="math">F(r,\theta)=(r\cos\theta,r\sin\theta)</span>. <span class="math">F</span> noktayı taşır, <span class="math">F_*|_p</span> ise teğet vektörleri: <span class="math">\pdd r</span> ve <span class="math">\pdd\theta</span> baz vektörleri <span class="math">J(F,p)</span>'nin sütunlarına gider.</figcaption></figure>
 <p><strong>Tanım (İmmersiyon).</strong> <span class="math">M</span> ve <span class="math">N</span> diferansiyellenebilir manifold, <span class="math">F:M\to N</span> bir (diferansiyellenebilir) dönüşüm olsun. Eğer <span class="math">\forall p\in M</span> noktasındaki <span class="math">F_*|_p</span> dönüşümü 1–1 ise <span class="math">F</span>'ye <strong>immersiyon</strong> denir. <span class="math">F</span> noktaları, türev dönüşümü ise tanjant vektörleri taşır:</p>
 <div class="math display">F:p\to F(p),\qquad F_*|_p:T_pM\to T_{F(p)}N .</div>
 <p><span class="math">F_*|_p</span> lineerdir ve koordinat bazlarına göre matrisi <span class="math">n\times m</span> boyutlu Jacobi matrisidir.</p>
@@ -157,6 +163,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <div class="math display">F\ \text{immersiyon}\iff F'(t)\neq0\quad\text{(her $t$ için).}</div>
 <p>Örnek: <span class="math">F(t)=(t,t^2)</span>,  <span class="math">F'(t)=(1,2t)\neq(0,0)</span>. Bu nedenle <span class="math">F</span> immersiyondur.</p>
 <p><span class="math">H(t)=(t^2,t^3)</span>,  <span class="math">H'(t)=(2t,3t^2)</span>,  <span class="math">H'(0)=(0,0)</span>. Bu nedenle <span class="math">H</span>, <span class="math">0</span>'da immersiyon değildir.</p>
+<figure class="anim" data-anim="kasp"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Mavi: <span class="math">F(t)=(t,t^2)</span>, hızı <span class="math">F'(t)=(1,2t)</span> hiç sıfır olmaz; <span class="math">F</span> immersiyondur. Turuncu: <span class="math">H(t)=(t^2,t^3)</span>; <span class="math">t=0</span>'da hız <span class="math">H'(0)=(0,0)</span> olur (boş daire) ve eğride sivri bir uç oluşur. <span class="math">H</span>, <span class="math">0</span>'da immersiyon değildir.</figcaption></figure>
 <p><strong>Gösterim:</strong> <span class="math">F_*</span> türev dönüşümüdür;  <span class="math">F_*|_p</span>, bu türevin <span class="math">p</span> noktasında hesaplandığını belirtir.</p>
 <p><strong>Embedding – Gömme.</strong> <span class="math">F</span> bir immersiyon ve <span class="math">F:M\to F(M)</span>, görüntü kümesinin alt uzay topolojisine göre bir homeomorfizm ise <span class="math">F</span>'ye <strong>gömme</strong> denir. Yani immersiyon şartına ek olarak, <span class="math">M</span> ile görüntüsü arasında birebir ve topolojik olarak uyumlu bir eşleme bulunur.</p>
 <p><strong>Kodimensiyon – Eş boyut.</strong> Bir immersiyon için hedef ile kaynak boyutlarının farkıdır:</p>
@@ -171,6 +178,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>Örneğin <span class="math">F:\R^3\to\R^2</span>, <span class="math">F(x,y,z)=(x,y)</span>:</p>
 <div class="math display">F^{-1}(\{(a,b)\})=\{(a,b,z): z\in\R\} .</div>
 <p>Bu lif bir doğrudur ve boyutu <span class="math">3-2=1</span>'dir.</p>
+<figure class="anim" data-anim="lif"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">F(x,y,z)=(x,y)</span>: <span class="math">q</span> noktası düzlemde yavaşça dolaşır, <span class="math">p</span> noktası <span class="math">q</span>'nun lifi <span class="math">F^{-1}(\{q\})</span> boyunca (dikey doğru) iner çıkar; <span class="math">F(p)=q</span> hep aynı kalır. <span class="math">\rank J_F=2=n</span> olduğundan <span class="math">F</span> submersiyondur ve her lif <span class="math">3-2=1</span> boyutludur.</figcaption></figure>
 <p><span class="math">*</span> <strong>Uygulanacak yöntem:</strong> Jacobi matrisini hesapla <span class="math">\to</span> rankın değiştiği noktaları incele <span class="math">\to</span> rankı karşılaştır:</p>
 <ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p>immersiyon için kaynak boyutuyla (<span class="math">m</span>),</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>submersiyon için hedef boyutuyla (<span class="math">n</span>).</p></div></li></ul>
 <p><strong>Örnek: İmmersiyon ne demektir?</strong> Diferansiyellenebilir bir dönüşüm verilsin: <span class="math">F:U\subseteq\R^m\to\R^n</span>. Bir <span class="math">p</span> noktasındaki türev dönüşümü <span class="math">dF_p:\R^m\to\R^n</span> ile gösterilir. Bu doğrusal dönüşümün standart koordinatlardaki matrisi, Jacobi matrisidir. <span class="math">F</span>'nin immersiyon olması için her noktada <span class="math">dF_p</span>'nin birebir olması gerekir. Bunun matris karşılığı</p>
@@ -183,6 +191,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 <p>Son bileşen 1 olduğundan sütun hiçbir <span class="math">t</span> için sıfır olmaz: <span class="math">\dim\R=1=\rank(J_F)</span>. Dolayısıyla <span class="math">F</span> bir immersiyondur.</p>
 <p>Helis bir eğridir ve tek bağımsız parametresi vardır: <span class="math">\dim(\text{helis})=1</span>. Ortam uzayı <span class="math">\R^3</span> olduğundan</p>
 <div class="math display">\codim(\text{helis})=3-1=2 .</div></div>
+<figure class="anim" data-anim="helis"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Helis üzerinde hareket eden nokta ve hız vektörü <span class="math">F'(t)</span>. Hız hiç sıfır olmaz: <span class="math">|F'(t)|=\sqrt{4\pi^2+1}\approx6{,}36</span>. Bu yüzden <span class="math">\rank J_F=1=m</span> ve <span class="math">F</span> immersiyondur. Resmi döndürmek için sürükleyin.</figcaption></figure>
 <div class="box example" id="ornek-17-4"><p><span class="box-head">Örnek 17.4</span>.  <span class="math">U=\{(\theta,\phi): 0&lt;\theta&lt;\pi,\ 0&lt;\phi&lt;2\pi\}</span> üzerinde tanımlanan</p>
 <div class="math display">F(\theta,\phi)=(\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta)</div>
 <p>dönüşümünün immersiyon olduğunu gösteriniz.</p></div>
@@ -196,6 +205,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 \phi\text{'ye göre türev: }\begin{bmatrix}-\sin\theta\sin\phi\\ \sin\theta\cos\phi\\ 0\end{bmatrix}</div>
 <div class="box added"><p><span class="box-head">[Ek açıklama]</span>  Rank neden 2? <span class="math">0&lt;\theta&lt;\pi</span> olduğundan <span class="math">\sin\theta\neq0</span>. İkinci sütun sıfır değildir (boyu <span class="math">\sin\theta</span>) ve üçüncü bileşeni <span class="math">0</span>'dır; birinci sütunun üçüncü bileşeni <span class="math">-\sin\theta\neq0</span> olduğundan sütunlar birbirinin katı olamaz, lineer bağımsızdır.</p></div>
 <p><span class="math">\rank(J(F))=2=m</span> olduğundan (<span class="math">2=2</span>) <span class="math">F</span> immersiyondur. <span class="math">\codim=n-m=3-2=1</span>,  <span class="math">\dim=2</span>.</p></div>
+<figure class="anim" data-anim="kureimm"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">F_\theta</span> ve <span class="math">F_\phi</span> kısmi türevleri teğet düzlemi gerer. <span class="math">|F_\phi|=\sin\theta</span> olduğundan <span class="math">\theta</span>, <span class="math">0</span>'a ya da <span class="math">\pi</span>'ye yaklaştıkça <span class="math">F_\phi</span> kısalır; ama <span class="math">0&lt;\theta&lt;\pi</span> aralığında sıfır olmaz ve rank hep 2'dir.</figcaption></figure>
 <p><span class="math">\bullet</span> <strong>Submersiyon ne demektir?</strong> <span class="math">F:U\subseteq\R^m\to\R^n</span> dönüşümü, her noktada türev dönüşümü örten ise submersiyondur. Matris karşılığı: <span class="math">\rank J_F=n</span>. Buradaki <span class="math">n</span>, hedef uzayın boyutudur.</p>
 <p><strong>İki tanımın farkı:</strong></p>
 <div class="center"><div class="table-wrap"><table class="tex-table line-below"><tr class="line-above"><td style="text-align:left">Kavram</td><td style="text-align:left">Türev dönüşümünün şartı</td><td style="text-align:left">Rank şartı</td></tr><tr class="line-above"><td style="text-align:left">İmmersiyon</td><td style="text-align:left">Birebir</td><td style="text-align:left">Tanım kümesinin boyutu (<span class="math">m</span>)</td></tr><tr><td style="text-align:left">Submersiyon</td><td style="text-align:left">Örten</td><td style="text-align:left">Hedef uzayın boyutu (<span class="math">n</span>)</td></tr></table></div></div>
@@ -236,6 +246,7 @@ v_p[fg]&amp;=v_p[f]\,g(p)+f(p)\,v_p[g]\end{aligned}</div>
 <p><span class="math">u'(t)=1</span>,  <span class="math">v'(t)=2t</span> olduğundan</p>
 <div class="math display">\alpha'(t)=u'(t)\,\varphi_u(t,t^2)+v'(t)\,\varphi_v(t,t^2)\ \Longrightarrow\ \boxed{\,\alpha'(t)=\varphi_u(t,t^2)+2t\,\varphi_v(t,t^2)\,}</div>
 <div class="box added"><p><span class="box-head">[Ek açıklama]</span> Sağlama: <span class="math">(1,0,2t)+2t(0,1,2t^2)=(1,2t,2t+4t^3)</span>. ✓</p></div></div>
+<figure class="anim" data-anim="hiz"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Yukarıdaki örnek: <span class="math">\alpha(t)=\varphi(t,t^2)</span> eğrisinin hızı <span class="math">\alpha'(t)=\varphi_u+2t\,\varphi_v</span>, iki parametre teğet vektörünün toplamıdır. Resmi döndürmek için sürükleyin.</figcaption></figure>
 <p><span class="math">*</span>  <span class="math">r(u,v)=(x(u,v),y(u,v),z(u,v))</span>,  <span class="math">r_u=\pd ru</span>,  <span class="math">r_v=\pd rv</span>,  <span class="math">T_pM=\Span\{r_u(u_0,v_0),r_v(u_0,v_0)\}</span>,</p>
 <div class="math display">\alpha(t)=r(u(t),v(t)),\qquad \alpha'(t)=u'(t)\,r_u+v'(t)\,r_v .</div>
 <p><strong>Hatırlatma:</strong> <span class="math">\vec v_p\in T_pM</span> ise <span class="math">\vec v_p\in\Span\{\varphi_u(q),\varphi_v(q)\}</span>, yani <span class="math">\vec v_p=a\,\varphi_u+b\,\varphi_v</span>.</p>
@@ -255,6 +266,7 @@ v_p[fg]&amp;=v_p[f]\,g(p)+f(p)\,v_p[g]\end{aligned}</div>
 <div class="center"><p><img class="figure" src="../assets/figures/fig-258fb384c18d.svg" width="343" height="127" alt="" loading="lazy"></p></div>
 <p><strong>c)</strong> <span class="math">w_p=(3,k-2,k)</span>, <span class="math">-2x-4y+z=0</span> denklemini sağlamalı:</p>
 <div class="math display">-6-4(k-2)+k=0\ \Rightarrow\ -6-4k+8+k=0\ \Rightarrow\ -3k=-2\ \Rightarrow\ \boxed{\,k=\tfrac23\,}</div></div>
+<figure class="anim" data-anim="teget9"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Yeterlilik sorusu: <span class="math">p=\varphi(1,2)</span> noktasındaki teğet düzlem. <span class="math">k</span> değişirken <span class="math">(3,k-2,k)</span> vektörü düzlemin dışına çıkar; yalnız <span class="math">k=2/3</span> iken teğet düzlemde yatar.</figcaption></figure>
 <p><span class="math">\bullet</span> <strong>Vektör alanı,</strong> manifoldun her <span class="math">p</span> noktasına o noktada bir teğet vektör atar:  <span class="math">V(p)=V_p\in T_pM</span>.</p>
 <p>Koordinatlarda  <span class="math">V=\sum_{i=1}^{n}v^i\,\pdd{x_i}</span>.  Burada <span class="math">v^i</span>'ler noktaya bağlı düzgün fonksiyonlardır.</p>
 <p>Örneğin <span class="math">V=x\pdd x+y\pdd y</span> alanı <span class="math">(1,2)</span> noktasına <span class="math">(1,2)</span>, <span class="math">(3,4)</span> noktasına <span class="math">(3,4)</span> vektörünü atar.</p>
@@ -288,6 +300,7 @@ a_{11}\cdot0+a_{12}\cdot0+a_{13}\cdot1&amp;=0\ \Rightarrow\ a_{13}=0\end{aligned
 <p><span class="math">*</span> Dual baz, kotanjant uzayının bazıdır. Kotanjant vektör, bir tanjant vektörünü alıp reel sayı üreten doğrusal fonksiyondur. Kotanjant uzayı <span class="math">T_p^*M</span> ise bu fonksiyonların tamamının oluşturduğu vektör uzayıdır. <strong>Dual baz, üretilen reel sayıların bazı değildir; bu doğrusal fonksiyonların uzayının bazıdır.</strong></p>
 <div class="math display">f_1[(a,b)]=a,\quad f_2[(a,b)]=b,\qquad g[(a,b)]=Aa+Bb\ \Rightarrow\ g=Af_1+Bf_2</div>
 <p><span class="math">\{f_1,f_2\}</span> dual bazdır.</p>
+<figure class="anim" data-anim="form"><canvas role="img" aria-label="Animasyon"></canvas><figcaption><span class="math">dx</span> ve <span class="math">dy</span> 1-formları bir <span class="math">X_p</span> vektörüne uygulanınca onun bileşenlerini verir: <span class="math">dx(X_p)=X^1</span>, <span class="math">dy(X_p)=X^2</span>. Bu, yukarıdaki <span class="math">f_1,f_2</span> dual bazıdır.</figcaption></figure>
 <h2 id="s17-7"><span class="secnum">17.7</span> Tensörler</h2>
 <p><strong>Tensörün temel şartı: her girdiye ayrı ayrı doğrusallık.</strong> Kotanjant vektör <span class="math">\omega:V\to\R</span> bir vektör alıyordu. Tensör, birden fazla vektör alabilir:</p>
 <div class="math display">T:V_1\times V_2\times\cdots\times V_r\to\R .</div>
@@ -326,6 +339,7 @@ L(u,av+bw)&amp;=a\,L(u,v)+b\,L(u,w)\end{aligned}</div>
 <div class="math display">(\alpha\otimes\beta)(v,w)=\alpha(v)\,\beta(w) .</div>
 <p>Örnek: <span class="math">\alpha(x,y)=x</span>, <span class="math">\beta(x,y)=y</span>, <span class="math">v=(1,2)</span>, <span class="math">w=(3,4)</span> ise</p>
 <div class="math display">(\alpha\otimes\beta)(v,w)=\alpha(1,2)\,\beta(3,4)=1\cdot4=4 .</div>
+<figure class="anim" data-anim="det"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Tensörel çarpımla kurulan bir tensör: <span class="math">\det=dx\otimes dy-dy\otimes dx</span>. Her girdiye ayrı ayrı lineerdir: <span class="math">\det(\lambda u,w)=\lambda\det(u,w)</span>. Değeri, <span class="math">u</span> ve <span class="math">w</span>'nun gerdiği paralelkenarın işaretli alanıdır.</figcaption></figure>
 <p>Tensörel çarpım dağılma özelliğini de sağlar:</p>
 <div class="math display">[(F_1+F_2)\otimes G](v,w)=[F_1\otimes G+F_2\otimes G](v,w)</div>
 <p><strong>Tensör uzayının bazı ve boyutu.</strong> <span class="math">V_1</span>'in bazı <span class="math">\{e_1,\dots,e_m\}</span>, <span class="math">V_2</span>'nin bazı <span class="math">\{f_1,\dots,f_n\}</span> ise</p>
@@ -333,11 +347,13 @@ L(u,av+bw)&amp;=a\,L(u,v)+b\,L(u,w)\end{aligned}</div>
 <p><span class="math">m=n=2</span> için: <span class="math">\{e_1\otimes f_1,\ e_1\otimes f_2,\ e_2\otimes f_1,\ e_2\otimes f_2\}</span>.</p>
 <h2 id="s17-8"><span class="secnum">17.8</span> Afin konneksiyon (giriş), Lie parantezi, Lie türevi</h2>
 <p><strong>Manifold üzerinde afin konneksiyon.</strong> Afin konneksiyon, manifold üzerinde bir vektör alanının başka bir vektör alanı yönündeki türevini tanımlayan yapıdır. <span class="math">\n_XY</span> ifadesi <span class="math">Y</span> vektör alanının <span class="math">X</span> yönündeki <strong>kovaryant türevidir</strong>. Sonuç yine bir vektör alanıdır.</p>
+<figure class="anim" data-anim="kovaryant"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Öklid uzayında kovaryant türev: <span class="math">\n_XY|_p</span>, <span class="math">Y</span>'nin <span class="math">X</span>'in akış eğrisi boyunca değişim hızıdır. Alanlar: <span class="math">X=x\pdd x+\pdd y</span>, <span class="math">Y=xy\pdd x+y^2\pdd y</span>.</figcaption></figure>
 <p><strong>Vektör alanının fonksiyona uygulanması.</strong> <span class="math">X[f]</span>, <span class="math">f</span> fonksiyonunun <span class="math">X</span> yönündeki türevidir. Örneğin</p>
 <div class="math display">X=x\pdd x+y\pdd z\ \Rightarrow\ X[f]=x\pd fx+y\pd fz .</div>
 <p><strong>Lie parantezi.</strong> <span class="math">X,Y</span> düzgün vektör alanları olsun. Her düzgün <span class="math">f</span> fonksiyonu için</p>
 <div class="math display">[X,Y][f]=X[Y[f]]-Y[X[f]]</div>
 <p>eşitliğiyle tanımlanan vektör alanına Lie parantezi denir.</p>
+<figure class="anim" data-anim="parantez"><canvas role="img" aria-label="Animasyon"></canvas><figcaption>Lie parantezinin geometrik anlamı: <span class="math">X=\pdd x</span> ve <span class="math">Y=x\pdd y</span> akışlarıyla sırasıyla <span class="math">X</span>, <span class="math">Y</span>, <span class="math">-X</span>, <span class="math">-Y</span> yönünde <span class="math">t</span> kadar gidilir. Yol kapanmaz; açıklık yaklaşık <span class="math">t^2[X,Y]_p=t^2\pdd y</span>'dir.</figcaption></figure>
 <div class="box example" id="ornek-17-10"><p><span class="box-head">Örnek 17.10</span>.  <span class="math">U=z\pdd z</span>,  <span class="math">V=x\pdd z</span> vektör alanlarıdır. <span class="math">[U,V]</span>'yi bulunuz.</p></div>
 <div class="box solution-text"><p><span class="box-head">Çözüm</span>.</p>
 <div class="math display">\begin{aligned}[U,V][f]&amp;=U[V[f]]-V[U[f]]=U\Big[x\pd fz\Big]-V\Big[z\pd fz\Big]\\

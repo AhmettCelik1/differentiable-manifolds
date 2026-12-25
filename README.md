@@ -31,11 +31,12 @@ Each animation is a canvas with a caption that says what is seen, which concept 
 | Where | Animations |
 |---|---|
 | Notes | `yuvar`, `homeo` (1), `hausdorff`, `parabol`, `stereo` (2), `atlas` (3), `sekiz` (4), `adjoint` (5), `silindir` (6), `turev` (7), `kureimm` (8), `hiz`, `teget9` (9), `form`, `geri` (10), `det` (11), `lieakis` (12), `itme` (15), `parantez`, `lietur`, `akis` (16), `kovaryant`, `torsiyon`, `holonomi`, `bianchi` (18) |
+| Review notes | (13) `homeo`, `hausdorff`, `parabol`, `paraboloid`, `sivri`; (17) `hausdorff`, `silindir`, `paraharita` (two charts of the paraboloid), `atlas`, `turev`, `kasp` (curves F and H), `lif` (fibres of a submersion), `helis`, `kureimm`, `hiz`, `teget9`, `form`, `det`, `kovaryant`, `parantez` |
 | Midterm exercises | `eyer`, `hausdorff`, `cember`, `atlas`, `sivri`, `teget`, `det`, `parantez` |
 | Final exercises | `itme`, `akis`, `lietur`, `kovaryant` |
 | Project | `kkt`, `gimbal3d`, `pertur`, `so3exp`, `manevraA`, `manevraB`, `manevraC` (each under its own section, with the angles of the Euler plan), `manevra` (all three, comparison section) (numbers: the solver output in `assets/project/project_data.js`) |
 
-The search reads the formulas as plain text (`\pdd{x}` becomes ∂/∂x) and opens the box or heading it found. Pages start with an "On this page" list; on wide screens the same list stays at the right of the text and marks the part being read, the text column is centred (about 75 letters a line) and the animations and pictures are a little wider than the text.
+The search reads the formulas as plain text (`\pdd{x}` becomes ∂/∂x) and opens the box or heading it found. The torus logo in the sidebar moves as well (the tangent plane travels along an integral curve). Pages start with an "On this page" list; on wide screens the same list stays at the right of the text and marks the part being read, the text column is centred (about 75 letters a line) and the animations and pictures are a little wider than the text.
 
 ## Building
 

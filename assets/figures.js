@@ -12,6 +12,8 @@
                turev (derivative map of the polar map), lieakis (bracket of two flows in E^3),
                lietur (Lie derivative), kovaryant (connection of E^2), torsiyon (T = 0 in E^2), bianchi (first Bianchi identity on S^2, extra), geri (pullback of dx, dy), holonomi (parallel transport, extra)
      exercises eyer (saddle chart), sivri (x_u = 0), cember (charts of S^1), teget (k = 2) and some of the above
+     review    paraboloid (graph chart), paraharita (two charts of the paraboloid), kasp (F(t) = (t, t^2), H(t) = (t^2, t^3)),
+               helis (helix, an immersion), lif (fibres of F(x, y, z) = (x, y)) and some of the above
      project   kkt, gimbal3d, so3exp, pertur, manevra, manevraA/B/C: numbers from the solver output (assets/project/project_data.js)
 
    A click pauses or continues; 3D pictures turn when dragged and have zoom, reset and full screen buttons.
@@ -1009,40 +1011,54 @@
   };
 
   // the graph chart psi(u, v) = (u, v, u^2 - v^2) of the saddle: the grid of the plane is carried up
-  ANIMS.eyer = {
-    ratio: 0.58, seconds: 14, turn: true, still: 0.5,
+  // a graph chart: the grid of a square of E^2 is lifted to the graph z = f(u, v) and back;
+  // the dashed line is the inverse chart, the vertical projection (x, y, z) -> (x, y)
+  function graphChart(o) {
+    return {
+      ratio: 0.58, seconds: 14, turn: true, still: 0.5, label: o.label,
+      draw: function (pen, s) {
+        var w = pen.w, h = pen.h, k, j;
+        var cam = pen.camera(-0.6, 0.42, Math.min(w / 7.2, h / o.fit), w * 0.58, h * o.cy);
+        var P = function (q) { return cam.p(q); };
+        var lift = s < 0.22 ? ease(s / 0.22) : s < 0.78 ? 1 : 1 - ease((s - 0.78) / 0.18);
+        var psi = function (u, v, l) { return [u, v, l * o.f(u, v)]; };
+        // the domain E^2 (a square of it) and its grid
+        for (k = -4; k <= 4; k++) {
+          pen.line([P([k / 4, -1, 0]), P([k / 4, 1, 0])], C.line, 1);
+          pen.line([P([-1, k / 4, 0]), P([1, k / 4, 0])], C.line, 1);
+        }
+        [[[1.35, 0, 0], 'x'], [[0, 1.35, 0], 'y'], [[0, 0, o.zAxis], 'z']].forEach(function (A) {
+          pen.arrow(P([0, 0, 0]), P(A[0]), C.muted, 1.2, 0.7); pen.text(A[1], P(mul(A[0], 1.1)), C.muted, 14, 'center');
+        });
+        // the image grid
+        for (k = -4; k <= 4; k++) {
+          var a = [], b = [];
+          for (j = 0; j <= 32; j++) { a.push(P(psi(k / 4, -1 + j / 16, lift))); b.push(P(psi(-1 + j / 16, k / 4, lift))); }
+          pen.line(a, C.blue, 1.2, null, 0.65); pen.line(b, C.blue, 1.2, null, 0.65);
+        }
+        // a point (u, v) and its image
+        var g = clamp((s - 0.24) / 0.5, 0, 1), u = 0.62 * Math.cos(TAU * g + 0.4), v = 0.62 * Math.sin(TAU * g + 0.4);
+        if (lift > 0.05) pen.line([P([u, v, 0]), P(psi(u, v, lift))], C.magenta, 1.3, [5, 4]);
+        pen.dot(P([u, v, 0]), C.ink, 4);
+        pen.dot(P(psi(u, v, lift)), C.magenta, 5);
+        pen.text('(u, v)', [P([u, v, 0])[0] + 8, P([u, v, 0])[1] + 14], C.ink, 14);
+        if (lift > 0.5) pen.text(o.name, [P(psi(u, v, lift))[0] + 9, P(psi(u, v, lift))[1] - 10], C.magenta, 15, 'left', false, o.box);
+        pen.text(o.up, [14, 22], C.blue, 15, 'left', false, true);
+        pen.text(o.down, [14, 46], C.magenta, 15, 'left', false, true);
+      }
+    };
+  }
+  ANIMS.eyer = graphChart({
     label: ['eyer yüzeyinin grafik haritası', 'the graph chart of the saddle surface'],
-    draw: function (pen, s) {
-      var w = pen.w, h = pen.h, k, j;
-      var cam = pen.camera(-0.6, 0.42, Math.min(w / 7.2, h / 4.3), w * 0.58, h * 0.56);
-      var P = function (q) { return cam.p(q); };
-      var lift = s < 0.22 ? ease(s / 0.22) : s < 0.78 ? 1 : 1 - ease((s - 0.78) / 0.18);
-      var psi = function (u, v, l) { return [u, v, l * (u * u - v * v)]; };
-      // the domain E^2 (a square of it) and its grid
-      for (k = -4; k <= 4; k++) {
-        pen.line([P([k / 4, -1, 0]), P([k / 4, 1, 0])], C.line, 1);
-        pen.line([P([-1, k / 4, 0]), P([1, k / 4, 0])], C.line, 1);
-      }
-      [[[1.35, 0, 0], 'x'], [[0, 1.35, 0], 'y'], [[0, 0, 1.25], 'z']].forEach(function (A) {
-        pen.arrow(P([0, 0, 0]), P(A[0]), C.muted, 1.2, 0.7); pen.text(A[1], P(mul(A[0], 1.1)), C.muted, 14, 'center');
-      });
-      // the image grid
-      for (k = -4; k <= 4; k++) {
-        var a = [], b = [];
-        for (j = 0; j <= 32; j++) { a.push(P(psi(k / 4, -1 + j / 16, lift))); b.push(P(psi(-1 + j / 16, k / 4, lift))); }
-        pen.line(a, C.blue, 1.2, null, 0.65); pen.line(b, C.blue, 1.2, null, 0.65);
-      }
-      // a point (u, v) and its image; the dashed line is psi^-1 = vertical projection
-      var g = clamp((s - 0.24) / 0.5, 0, 1), u = 0.62 * Math.cos(TAU * g + 0.4), v = 0.62 * Math.sin(TAU * g + 0.4);
-      if (lift > 0.05) pen.line([P([u, v, 0]), P(psi(u, v, lift))], C.magenta, 1.3, [5, 4]);
-      pen.dot(P([u, v, 0]), C.ink, 4);
-      pen.dot(P(psi(u, v, lift)), C.magenta, 5);
-      pen.text('(u, v)', [P([u, v, 0])[0] + 8, P([u, v, 0])[1] + 14], C.ink, 14);
-      if (lift > 0.5) pen.text('ψ(u, v)', [P(psi(u, v, lift))[0] + 9, P(psi(u, v, lift))[1] - 10], C.magenta, 15);
-      pen.text('ψ(u, v) = (u, v, u^2 − v^2)', [14, 22], C.blue, 15, 'left', false, true);
-      pen.text('ψ^{−1}(x, y, z) = (x, y)', [14, 46], C.magenta, 15, 'left', false, true);
-    }
-  };
+    f: function (u, v) { return u * u - v * v; }, fit: 4.3, cy: 0.56, zAxis: 1.25, name: 'ψ(u, v)',
+    up: 'ψ(u, v) = (u, v, u^2 − v^2)', down: 'ψ^{−1}(x, y, z) = (x, y)'
+  });
+  // Review Notes (I): the paraboloid z = x^2 + y^2 and f(x, y, z) = (x, y)
+  ANIMS.paraboloid = graphChart({
+    label: ['paraboloidin grafik haritası', 'the graph chart of the paraboloid'],
+    f: function (u, v) { return u * u + v * v; }, fit: 4.4, cy: 0.82, zAxis: 2.3, name: 'f^{−1}(u, v)', box: true,
+    up: 'f^{−1}(u, v) = (u, v, u^2 + v^2)', down: 'f(x, y, z) = (x, y)'
+  });
 
   // x(u, v) = (u^2, u^3, v): a topological manifold, but x_u = 0 at u = 0
   ANIMS.sivri = {
@@ -1745,6 +1761,165 @@
       }
     };
   });
+
+  // ================================================================== Review Notes (II)
+
+  // two charts of the paraboloid: psi1(u, v) = (u, v, u^2 + v^2), psi2(s, t) = (s + t, s - t, 2s^2 + 2t^2);
+  // the same point p gets the coordinates (u, v) and (s, t) = ((u + v)/2, (u - v)/2)
+  ANIMS.paraharita = {
+    ratio: 0.66, narrow: 1.45, seconds: 16, turn: true, still: 0.12,
+    label: ['paraboloidin iki haritası ve koordinat geçişi', 'two charts of the paraboloid and the change of coordinates'],
+    draw: function (pen, s) {
+      var w = pen.w, h = pen.h, k, small = w < 520, top = 86 * pen.f;
+      // the place of the surface and of the two coordinate planes
+      var k3, cx, cy, S, box1, box2;
+      if (small) {
+        k3 = Math.min(w / 3.1, (h * 0.6 - top) / 2.7); cx = w / 2; cy = h * 0.6 - 0.3 * k3;
+        S = Math.min(w * 0.38, h * 0.3); box1 = [w * 0.27 - S / 2, h - S - 12]; box2 = [w * 0.73 - S / 2, h - S - 12];
+      } else {
+        k3 = Math.min(w * 0.6 / 3.1, (h - top - 10) / 2.85); cx = w * 0.3; cy = h - 12 - 0.3 * k3;
+        S = Math.min(w * 0.24, h * 0.3); box1 = [w * 0.78 - S / 2, top + 4]; box2 = [w * 0.78 - S / 2, h - S - 14];
+      }
+      var cam = pen.camera(-0.6, 0.42, k3, cx, cy), P = function (q) { return cam.p(q); };
+      var psi1 = function (u, v) { return [u, v, u * u + v * v]; };
+      var psi2 = function (a, b) { return [a + b, a - b, 2 * a * a + 2 * b * b]; };
+      // the grids of both charts on the same square of M: psi2 lines turn by 45 degrees
+      for (k = -4; k <= 4; k++) {
+        var c = k / 4;
+        pen.line(pts2(function (t) { return P(psi1(c, -1 + 2 * t)); }, 30), C.blue, 1.1, null, 0.5);
+        pen.line(pts2(function (t) { return P(psi1(-1 + 2 * t, c)); }, 30), C.blue, 1.1, null, 0.5);
+      }
+      for (k = -4; k <= 4; k++) {                    // s = const and t = const, inside the square |s| + |t| <= 1
+        var a0 = k / 4, half = 1 - Math.abs(a0);
+        if (half < 0.01) continue;
+        pen.line(pts2(function (t) { return P(psi2(a0, -half + 2 * half * t)); }, 30), C.orange, 1.1, [4, 3], 0.7);
+        pen.line(pts2(function (t) { return P(psi2(-half + 2 * half * t, a0)); }, 30), C.orange, 1.1, [4, 3], 0.7);
+      }
+      // the moving point
+      var u = 0.7 * Math.cos(TAU * s), v = 0.5 * Math.sin(2 * TAU * s), ss = (u + v) / 2, tt = (u - v) / 2, p = psi1(u, v);
+      pen.dot(P(p), C.magenta, 5.5);
+      pen.text('p', [P(p)[0] + 9, P(p)[1] - 10], C.magenta, 15);
+      // a coordinate plane: its grid, the image of the square (dashed in the second one) and the point
+      var plane = function (b, tint, names, q, other) {
+        var X = function (x) { return b[0] + S * (x + 1) / 2; }, Y = function (y) { return b[1] + S * (1 - y) / 2; };
+        pen.fill([[X(-1), Y(-1)], [X(1), Y(-1)], [X(1), Y(1)], [X(-1), Y(1)]], tint, 0.07);
+        for (var i = -4; i <= 4; i++) {
+          pen.line([[X(i / 4), Y(-1)], [X(i / 4), Y(1)]], tint, 1, null, i === 0 ? 0.7 : 0.3);
+          pen.line([[X(-1), Y(i / 4)], [X(1), Y(i / 4)]], tint, 1, null, i === 0 ? 0.7 : 0.3);
+        }
+        if (other) pen.line([[X(0), Y(1)], [X(1), Y(0)], [X(0), Y(-1)], [X(-1), Y(0)], [X(0), Y(1)]], C.muted, 1.2, [5, 4]);
+        pen.text(names[0], [X(1) - 6, Y(0) + 12], tint, 13);
+        pen.text(names[1], [X(0) + 10, Y(1) + 8], tint, 13);
+        pen.dot([X(q[0]), Y(q[1])], C.magenta, 5);
+        pen.text(names[2] + ' = ' + point([+q[0].toFixed(2), +q[1].toFixed(2)]), [b[0], b[1] - 11], tint, 13);
+      };
+      plane(box1, C.blue, ['u', 'v', '(u, v)'], [u, v], false);
+      plane(box2, C.orange, ['s', 't', '(s, t)'], [ss, tt], true);
+      // the change of coordinates between the two planes
+      if (small) {
+        pen.arrow([box1[0] + S + 4, box1[1] + S * 0.5], [box2[0] - 4, box2[1] + S * 0.5], C.magenta, 1.8);
+      } else {
+        pen.arrow([box1[0] - 10, box1[1] + S + 4], [box2[0] - 10, box2[1] - 22], C.magenta, 1.8);
+        pen.text('ψ_2^{−1}∘ψ_1', [box1[0] - 16, (box1[1] + S + box2[1]) / 2 - 8], C.magenta, 15, 'right');
+      }
+      pen.text('ψ_1(u, v) = (u, v, u^2 + v^2)', [14, 20 * pen.f + 2], C.blue, 15, 'left', false, true);
+      pen.text('ψ_2(s, t) = (s + t, s − t, 2s^2 + 2t^2)', [14, 44 * pen.f + 2], C.orange, 15, 'left', false, true);
+      pen.text('(ψ_2^{−1}∘ψ_1)(u, v) = ((u + v)/2, (u − v)/2)', [14, 68 * pen.f + 2], C.magenta, 15, 'left', false, true);
+    }
+  };
+
+  // F(t) = (t, t^2) is an immersion, H(t) = (t^2, t^3) is not one at t = 0: there H'(0) = 0
+  ANIMS.kasp = {
+    ratio: 0.5, narrow: 1.1, seconds: 12, still: 0.25,
+    label: ['eğrilerde immersiyon: F′(t) ≠ 0, ama H′(0) = 0', 'immersions among curves: F′(t) ≠ 0, but H′(0) = 0'],
+    draw: function (pen, s) {
+      var w = pen.w, h = pen.h, small = w < 520;
+      var wv = Math.sin(TAU * s), hold = 0.16;
+      var t = Math.abs(wv) < hold ? 0 : 1.15 * Math.sign(wv) * (Math.abs(wv) - hold) / (1 - hold);
+      // one picture: the curve c on [-1.2, 1.2], the point c(t) and the velocity c'(t)
+      var panel = function (x0, y0, W, H, c, d, xr, yr, col, name, formula) {
+        var sc = Math.min(W / (xr[1] - xr[0]), (H - 70) / (yr[1] - yr[0]));
+        var ox = x0 + (W - sc * (xr[1] - xr[0])) / 2 - sc * xr[0], oy = y0 + 64 + sc * yr[1];
+        var Q = function (q) { return [ox + sc * q[0], oy - sc * q[1]]; };
+        pen.line([Q([xr[0], 0]), Q([xr[1], 0])], C.line, 1); pen.line([Q([0, yr[0]]), Q([0, yr[1]])], C.line, 1);
+        pen.line(pts2(function (r) { return Q(c(-1.2 + 2.4 * r)); }, 80), col, 2);
+        var p = c(t), v = d(t), q = 0.25;
+        pen.dot(Q(p), C.ink, 4.5);
+        if (Math.hypot(v[0], v[1]) * q * sc > 4) pen.arrow(Q(p), Q([p[0] + q * v[0], p[1] + q * v[1]]), C.magenta, 2.4);
+        else pen.dot(Q(p), C.magenta, 7, true);
+        pen.text(formula, [x0 + 6, y0 + 16], col, 15, 'left', false, true);
+        pen.text(name + '′(t) = ' + point([+v[0].toFixed(2), +v[1].toFixed(2)]), [x0 + 6, y0 + 40], C.magenta, 15, 'left', false, true);
+      };
+      var F = function (r) { return [r, r * r]; }, dF = function (r) { return [1, 2 * r]; };
+      var H = function (r) { return [r * r, r * r * r]; }, dH = function (r) { return [2 * r, 3 * r * r]; };
+      var W = small ? w : w / 2, Hh = small ? h / 2 : h;
+      panel(0, 0, W - 8, Hh, F, dF, [-1.3, 1.3], [-0.2, 1.5], C.blue, 'F', 'F(t) = (t, t^2)');
+      panel(small ? 0 : W + 8, small ? Hh : 0, W - 8, Hh, H, dH, [-0.2, 1.5], [-1.8, 1.8], C.orange, 'H', 'H(t) = (t^2, t^3)');
+      var msg = t === 0 ? (TR ? 't = 0:  H′(0) = (0, 0), immersiyon değil' : 't = 0:  H′(0) = (0, 0), not an immersion')
+                        : 't = ' + fix(t, 2);
+      pen.text(msg, [w - 10, h - 14], t === 0 ? C.magenta : C.muted, 14, 'right', true, true);
+    }
+  };
+
+  // the helix F(t) = (cos 2 pi t, sin 2 pi t, t): F'(t) is never zero, so rank J_F = 1 = m
+  ANIMS.helis = {
+    ratio: 0.62, narrow: 1.05, seconds: 14, turn: true, still: 0.3,
+    label: ['helis bir immersiyondur: F′(t) hiç sıfır olmaz', 'the helix is an immersion: F′(t) is never zero'],
+    draw: function (pen, s) {
+      var w = pen.w, h = pen.h, small = w < 520, top = 80 * pen.f, i;
+      var k3 = Math.min(w / (small ? 3 : 4.6), (h - top - 16) / 2.5);
+      var cam = pen.camera(0.3, 0.32, k3, small ? w / 2 : w * 0.62, top + (h - top) / 2 + 4), P = function (q) { return cam.p(q); };
+      var F = function (t) { return [Math.cos(TAU * t), Math.sin(TAU * t), t]; };
+      var dF = function (t) { return [-TAU * Math.sin(TAU * t), TAU * Math.cos(TAU * t), 1]; };
+      pen.line([P([0, 0, -1.25]), P([0, 0, 1.3])], C.muted, 1, [4, 4], 0.7);
+      pen.text('z', [P([0, 0, 1.42])[0], P([0, 0, 1.42])[1]], C.muted, 14, 'center');
+      // the helix, its back half faint
+      for (i = 0; i < 200; i++) {
+        var a = -1 + 2 * i / 200, b = -1 + 2 * (i + 1) / 200, m = F((a + b) / 2);
+        pen.line([P(F(a)), P(F(b))], C.blue, 2, null, cam.depth([m[0], m[1], 0]) >= 0 ? 1 : 0.3);
+      }
+      var t = -1 + 2 * s, p = F(t), v = dF(t), q = 0.11;
+      pen.arrow(P(p), P(add(p, mul(v, q))), C.magenta, 2.6);
+      pen.dot(P(p), C.ink, 4.5);
+      pen.text('F′(t)', [P(add(p, mul(v, q * 1.12)))[0], P(add(p, mul(v, q * 1.12)))[1] - 10], C.magenta, 15, 'center', false, true);
+      pen.text('F(t) = (cos 2πt, sin 2πt, t)', [14, 20 * pen.f + 2], C.blue, 15, 'left', false, true);
+      pen.text('F′(t) = (−2π sin 2πt, 2π cos 2πt, 1)', [14, 44 * pen.f + 2], C.magenta, 15, 'left', false, true);
+      pen.text(TR ? 'üçüncü bileşen 1 ≠ 0  ⇒  rank J_F = 1 = m' : 'third component 1 ≠ 0  ⇒  rank J_F = 1 = m', [14, 68 * pen.f + 2], C.green, 14, 'left', true, true);
+      pen.text('t = ' + fix(t, 2) + ',   |F′(t)| = ' + fix(norm(v), 2), [w - 10, h - 14], C.muted, 14, 'right', false, true);
+      pen.text(TR ? 'boyut 1, eş boyut 3 − 1 = 2' : 'dimension 1, codimension 3 − 1 = 2', [14, h - 14], C.ink, 14, 'left', true, true);
+    }
+  };
+
+  // the submersion F(x, y, z) = (x, y): the fiber over (a, b) is the vertical line {(a, b, z)}
+  ANIMS.lif = {
+    ratio: 0.62, narrow: 1.05, seconds: 16, turn: true, still: 0.2,
+    label: ['submersiyon F(x, y, z) = (x, y) ve lifleri', 'the submersion F(x, y, z) = (x, y) and its fibers'],
+    draw: function (pen, s) {
+      var w = pen.w, h = pen.h, small = w < 520, top = 80 * pen.f, k, j;
+      var k3 = Math.min(w / (small ? 3.2 : 5), (h - top - 30) / 2.45);
+      var cam = pen.camera(-0.55, 0.38, k3, small ? w / 2 : w * 0.64, h - 14 - 0.55 * k3), P = function (q) { return cam.p(q); };
+      // the target plane E^2 (z = 0) and some fibers
+      for (k = -4; k <= 4; k++) {
+        pen.line([P([k / 4, -1, 0]), P([k / 4, 1, 0])], C.line, 1);
+        pen.line([P([-1, k / 4, 0]), P([1, k / 4, 0])], C.line, 1);
+      }
+      for (k = -2; k <= 2; k++) for (j = -2; j <= 2; j++) pen.line([P([k / 2.5, j / 2.5, 0]), P([k / 2.5, j / 2.5, 1.45])], C.muted, 1, null, 0.22);
+      pen.text('E^2', P([1.15, 1.05, 0]), C.muted, 14, 'center');
+      // a point q = (a, b) moves slowly in the plane; p moves fast up and down its fiber
+      var a = 0.6 * Math.cos(TAU * s + 0.6), b = 0.6 * Math.sin(TAU * s + 0.6), z = 0.75 + 0.6 * Math.sin(3 * TAU * s);
+      pen.line([P([a, b, -0.05]), P([a, b, 1.5])], C.magenta, 2.4);
+      pen.line([P([a, b, z]), P([a, b, 0])], C.ink, 1.2, [4, 4]);
+      pen.dot(P([a, b, 0]), C.orange, 5.5);
+      pen.dot(P([a, b, z]), C.blue, 5);
+      pen.text('F(p) = q', [P([a, b, 0])[0] + 10, P([a, b, 0])[1] + 14], C.orange, 14);
+      pen.text('p', [P([a, b, z])[0] + 10, P([a, b, z])[1] - 6], C.blue, 15);
+      pen.text('F^{−1}(q)', [P([a, b, 1.5])[0] + 8, P([a, b, 1.5])[1] + 2], C.magenta, 15, 'left', false, true);
+      pen.text('F(x, y, z) = (x, y),   q = (a, b) = ' + point([+a.toFixed(2), +b.toFixed(2)]), [14, 20 * pen.f + 2], C.orange, 15, 'left', false, true);
+      pen.text('F^{−1}({q}) = {(a, b, z) : z ∈ ℝ}', [14, 44 * pen.f + 2], C.magenta, 15, 'left', false, true);
+      pen.text(TR ? 'rank J_F = 2 = n  ⇒  submersiyon;  lifin boyutu 3 − 2 = 1' : 'rank J_F = 2 = n  ⇒  submersion;  fiber dimension 3 − 2 = 1',
+               [14, 68 * pen.f + 2], C.green, 14, 'left', true, true);
+    }
+  };
 
   // ------------------------------------------------------------------ mounting
   // A strip above each canvas: pause / play and restart; for a 3D picture also zoom, reset view and

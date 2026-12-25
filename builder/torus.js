@@ -1,7 +1,10 @@
 /* The torus of the site (taken from the old interactive textbook).
-   - Every page: a still torus with a tangent plane as the logo in the sidebar, and as the tab icon.
+   - Every page: a small moving torus as the logo in the sidebar: the tangent plane with the
+     vector X_p travels along an integral curve (no field arrows, thicker lines).
+     The tab icon is the still torus with its tangent plane.
    - Home page: a moving torus. The vector field X = d/du + 0.7 cos(2u) d/dv flows over it
-     (white arrows) and the tangent plane with the vector X_p travels along an integral curve. */
+     (white arrows) and the tangent plane with the vector X_p travels along an integral curve.
+   Both stop when off screen or when the tab is hidden; with reduced motion they stand still. */
 (function () {
   'use strict';
   var TAU = 2 * Math.PI;
@@ -54,10 +57,11 @@
       + faces.map(function (f) { return f[1]; }).join('') + top + '</svg>';
   }
 
-  // the moving torus of the home page
-  function flow(host) {
+  // the moving torus; small = true is the sidebar logo (no field arrows, thicker lines)
+  function flow(host, small) {
     host.innerHTML = torusSvg(false, WIDE_BOX) + '<canvas aria-hidden="true"></canvas>';
     var canvas = host.querySelector('canvas'), ctx = canvas.getContext('2d'), box = WIDE_BOX;
+    var thick = small ? 1.9 : 1;                                           // line widths grow on the small logo
     // the canvas lies exactly on the picture; set here so it also holds with an old style sheet
     host.style.position = 'relative';
     canvas.style.position = 'absolute';
@@ -89,7 +93,7 @@
       canvas.style.left = (pic.left - frame.left) + 'px'; canvas.style.top = (pic.top - frame.top) + 'px';
       ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); scale = w / box[2];
       // the vector field: arrows fade out where the surface turns away from us
-      for (var j = 0; j < 9; j++) for (var i = 0; i < 13; i++) {
+      for (var j = 0; j < 9 && !small; j++) for (var i = 0; i < 13; i++) {
         var u0 = TAU * (i + (j % 2) / 2) / 13 + time * 0.22, v0 = bend(TAU * j / 9, u0), seen = dot(normal(u0, v0), look);
         ctx.globalAlpha = clamp((seen - 0.08) * 3, 0, 0.9);
         if (ctx.globalAlpha > 0.02) arrow(at(u0, v0), mul(0.21, field(u0, v0)), '#fff', w * 0.0052, w * 0.024);
@@ -99,16 +103,16 @@
       var u = time * 0.36, v = bend(1.35, u), p = at(u, v), t = tangents(u, v), q = 0.36;
       var on = function (a, b) { return add(p, add(mul(a, t[0]), mul(b, t[1]))); };
       // the trail: 14 lines on top of each other, each one shorter, so it fades out behind p
-      ctx.globalAlpha = 0.16; ctx.strokeStyle = '#ffc861'; ctx.lineWidth = w * 0.009; ctx.lineCap = 'butt';
+      ctx.globalAlpha = 0.16; ctx.strokeStyle = '#ffc861'; ctx.lineWidth = w * 0.009 * thick; ctx.lineCap = 'butt';
       for (var n = 1; n <= 14; n++) {
         var pts = [];
         for (var m = 0; m <= 40; m++) { var s = u - 0.11 * n + 0.11 * n * m / 40; pts.push(at(s, bend(1.35, s))); }
         line(pts); ctx.stroke();
       }
       ctx.globalAlpha = 0.82; line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = '#ffc861'; ctx.fill();
-      ctx.globalAlpha = 1; ctx.strokeStyle = '#b9770e'; ctx.lineWidth = w * 0.005; ctx.lineJoin = 'round'; ctx.stroke();
-      arrow(p, mul(0.6, field(u, v)), '#222', w * 0.011, w * 0.05);
-      var c = px(p); ctx.beginPath(); ctx.arc(c[0], c[1], w * 0.0145, 0, TAU); ctx.fillStyle = '#222'; ctx.fill();
+      ctx.globalAlpha = 1; ctx.strokeStyle = '#b9770e'; ctx.lineWidth = w * 0.005 * thick; ctx.lineJoin = 'round'; ctx.stroke();
+      arrow(p, mul(0.6, field(u, v)), '#222', w * 0.011 * thick, w * 0.05 * (small ? 1.4 : 1));
+      var c = px(p); ctx.beginPath(); ctx.arc(c[0], c[1], w * 0.0145 * (small ? 1.5 : 1), 0, TAU); ctx.fillStyle = '#222'; ctx.fill();
     }
     function frame(now) {
       if (last !== null && visible && !document.hidden && !calm.matches) time += Math.min((now - last) / 1000, 0.1);
@@ -127,7 +131,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var logo = torusSvg(true, LOGO_BOX);
     var slot = document.querySelector('.brand-logo');
-    if (slot) { slot.innerHTML = logo; slot.firstChild.style.width = '92px'; slot.firstChild.style.height = 'auto'; }
+    if (slot) flow(slot, true);
     var icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = 'data:image/svg+xml,' + encodeURIComponent(logo);
     var hero = document.querySelector('.hero-art');
