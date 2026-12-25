@@ -31,6 +31,7 @@ SITE = Path(__file__).resolve().parents[1]
 PROJECT = SITE.parent
 BUILDER = SITE / 'builder'
 ASSETS = SITE / 'assets'
+SITE_URL = 'https://ahmettcelik1.github.io/differentiable-manifolds/'   # link previews need a full address
 # Added to the links of the style and the scripts (?v=...): it changes when they change,
 # so browsers load the new files at once instead of an old copy from their cache.
 VERSION = hashlib.sha1(b''.join((BUILDER / n).read_bytes() for n in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js'))
@@ -48,6 +49,8 @@ PDF = {lang: f'notes/lecture_notes/{name}.pdf' for lang, (_, name) in NOTES.item
 TEXT = {
     'en': {
         'course': 'Differentiable Manifolds', 'notes': 'Lecture Notes', 'home': 'Home',
+        'about': 'Free lecture notes on differentiable manifolds (MAT5109, Yıldız Technical University) in English '
+                 'and Turkish: definitions, examples, exercises with solutions and animations.',
         'search': 'Search the notes…', 'contents': 'Contents', 'exams': 'Exercises and project',
         'grp_main': 'Lecture notes', 'grp_extra': 'Additional notes', 'grp_review': 'Review notes',
         'grp_exercises': 'Exercises', 'grp_project': 'Project',
@@ -67,6 +70,8 @@ TEXT = {
     },
     'tr': {
         'course': 'Diferansiyellenebilir Manifoldlar', 'notes': 'Ders Notları', 'home': 'Ana sayfa',
+        'about': 'Diferansiyellenebilir manifoldlar üzerine ücretsiz ders notları (MAT5109, Yıldız Teknik Üniversitesi), '
+                 'Türkçe ve İngilizce: tanımlar, örnekler, çözümlü alıştırmalar ve animasyonlar.',
         'search': 'Notlarda ara…', 'contents': 'İçindekiler', 'exams': 'Alıştırmalar ve proje',
         'grp_main': 'Ders notları', 'grp_extra': 'Ek notlar', 'grp_review': 'Tekrar notları',
         'grp_exercises': 'Alıştırmalar', 'grp_project': 'Proje',
@@ -376,6 +381,16 @@ def frame(lang, root, title, crumbs, body, side, other_href, pager='', pdf=None,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(t["about"])}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{html.escape(t["course"])}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(t["about"])}">
+<meta property="og:image" content="{SITE_URL}assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{"tr_TR" if lang == "tr" else "en_US"}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>/* theme before the first paint: the saved choice, else the setting of the computer */
 try {{ var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }} catch (e) {{}}</script>
@@ -779,7 +794,7 @@ def main():
     for f in FIGURES.glob('*.svg'):
         if f.name not in used:
             f.unlink()
-    for name in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js'):
+    for name in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js', 'preview.png'):   # preview.png: the link preview card
         shutil.copyfile(BUILDER / name, ASSETS / name)
     (ASSETS / 'project').mkdir(exist_ok=True)
     shutil.copyfile(COURSE_PROJECT / 'web/veri/project_data.js', ASSETS / 'project/project_data.js')
