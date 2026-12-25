@@ -70,7 +70,7 @@
     if (plane) {
       var pu = -2.45, pv = 0.8, p = at(pu, pv), t = tangents(pu, pv), q = 0.4;
       var on = function (a, b) { return add(p, add(mul(a, t[0]), mul(b, t[1]))); }, tip = on(0.6, 0.2), xy = screen(p);
-      top = path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#63e6be" fill-opacity=".85" stroke="#0ca678" stroke-width=".014" stroke-linejoin="round"')
+      top = path([on(-q, -q), on(q, -q), on(q, q), on(-q, q), on(-q, -q)], 'fill="#fff" fill-opacity=".8" stroke="#5f3dc4" stroke-width=".014" stroke-linejoin="round"')
         + path([p, tip], 'stroke="#222" stroke-width=".035" stroke-linecap="round"')
         + path([on(0.5, 0.24), tip, on(0.54, 0.09)], 'fill="none" stroke="#222" stroke-width=".035" stroke-linecap="round" stroke-linejoin="round"')
         + '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r=".045" fill="#222"/>';
@@ -154,7 +154,7 @@
     var u = time * 0.36, v = bend(1.35, u), p = at(u, v), t = tangents(u, v), q = 0.36;
     var on = function (a, b) { return add(p, add(mul(a, t[0]), mul(b, t[1]))); };
     // the trail: 14 lines on top of each other, each one shorter, so it fades out behind p
-    ctx.globalAlpha = 0.16 * fade; ctx.strokeStyle = PLANE; ctx.lineWidth = w * 0.009 * thick; ctx.lineCap = 'butt'; ctx.setLineDash([]);
+    ctx.globalAlpha = 0.16 * fade; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * 0.009 * thick; ctx.lineCap = 'butt'; ctx.setLineDash([]);
     for (var n = 1; n <= 14; n++) {
       var pts = [];
       for (var m = 0; m <= 40; m++) { var s = u - 0.11 * n + 0.11 * n * m / 40; pts.push(at(s, bend(1.35, s))); }
@@ -170,8 +170,8 @@
   // ------------------------------------------------------------------ the sidebar logo: the sphere S^2
   // Made like the torus: flat faces, blue on the left and violet on the right, lit from the upper left.
   // The sphere turns slowly about its axis and carries a chart (a small grid in blue and orange).
-  // The tangent plane T_pS^2 (mint, as on the torus) with a tangent vector X_p goes round a dashed circle
-  // and leaves a trail. The name S^2 stands at the upper left.
+  // The tangent plane T_pS^2 (frosted glass with a violet edge, as on the torus) with a tangent vector
+  // X_p goes round a dashed circle and leaves a trail. The name S^2 stands at the upper left.
   var RHO = 1.22, SPHERE_BOX = [-1.78, -1.56, 3.56, 3.12];         // radius, picture box (240 x 210 px)
   function onSphere(d) { return mul(RHO, d); }                       // the point of S^2 in the direction d
   function sphDir(th, ph) { return [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)]; }
@@ -244,7 +244,7 @@
     // the dashed circle of p, and the trail: lines on top of each other, each one shorter
     pts = []; for (i = 0; i <= 96; i++) pts.push(circlePoint(TAU * i / 96)[0]);
     curve(pts, '#fff', 0.6, lw * 0.9, [w * 0.012, w * 0.012]);
-    ctx.globalAlpha = 0.16; ctx.strokeStyle = PLANE; ctx.lineWidth = w * 0.013; ctx.lineCap = 'butt';
+    ctx.globalAlpha = 0.16; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * 0.013; ctx.lineCap = 'butt';
     for (var n = 1; n <= 14; n++) {
       pts = [];
       for (i = 0; i <= 40; i++) pts.push(onSphere(circlePoint(s - 0.11 * n + 0.11 * n * i / 40)[0]));
@@ -275,7 +275,8 @@
   }
 
   // ------------------------------------------------------------------ drawing on the surface (for the tour)
-  var GOLD = '#ffc861', PLANE = '#63e6be', PEDGE = '#0ca678', BLUE = '#74c0fc', ORANGE = '#ffa94d', MAG = '#f06595', GREEN = '#69db7c', DARK = '#222';
+  var GOLD = '#ffc861', PLANE = 'rgba(255, 255, 255, 0.78)', PEDGE = '#5f3dc4',            // tangent planes: frosted glass, violet edge
+      BLUE = '#74c0fc', ORANGE = '#ffa94d', MAG = '#f06595', GREEN = '#69db7c', DARK = '#222';
   // a curve of (u, v) points on the torus; its parts on the far side of the tube are not drawn
   function surfPath(S, uv, color, width, alpha, dash) {
     var c = S.ctx, run = 0;
@@ -320,7 +321,7 @@
     runs.forEach(function (q) { c.font = font(q); q.w = c.measureText(q.t).width; width += q.w; });
     if (align === 'center') x -= width / 2; else if (align === 'right') x -= width;
     c.save(); c.textBaseline = 'middle'; c.fillStyle = color;
-    if (halo) { c.shadowColor = 'rgba(25, 10, 50, .85)'; c.shadowBlur = 5; }
+    if (halo) { c.shadowColor = halo === 'light' ? 'rgba(255, 255, 255, .95)' : 'rgba(25, 10, 50, .85)'; c.shadowBlur = 5; }   // 'light': for dark text
     runs.forEach(function (q) { c.font = font(q); c.fillText(q.t, x, y + q.lev * size * 0.38); x += q.w; });
     c.restore();
   }
@@ -440,9 +441,10 @@
     S.arrow(p, mul(0.4, T[1]), '#1c7ed6', w * 0.008, w * 0.035);
     S.arrow(p, vel, DARK, w * 0.011, w * 0.045);
     S.dot(p, DARK, w * 0.012);
-    var lab = function (x, s) { var c = S.px(add(p, x)); mtext(S, s, c[0], c[1], '#fff', fs, 'center', true); };
-    lab(mul(0.52, T[0]), 'x_u'); lab(mul(0.5, T[1]), 'x_v'); lab(mul(1.22, vel), 'α′(0)');
-    lab(on(-q * 0.75, -q * 1.25), 'T_pM');
+    // dark labels with a light halo: they stand on the light plane
+    var lab = function (x, s, color) { var c = S.px(add(p, x)); mtext(S, s, c[0], c[1], color, fs, 'center', 'light'); };
+    lab(mul(0.52, T[0]), 'x_u', '#c2255c'); lab(mul(0.5, T[1]), 'x_v', '#1864ab'); lab(mul(1.22, vel), 'α′(0)', DARK);
+    lab(on(-q * 0.75, -q * 1.25), 'T_pM', PEDGE);
     ctx.globalAlpha = 1;
   }
   // 6. a 1-form: the level curves of the height f = z and df(X_p) = X_p[f] for a turning vector X_p
