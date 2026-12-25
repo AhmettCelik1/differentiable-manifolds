@@ -341,7 +341,7 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
                f'\n  <p class="toc-caption">{t["grp_project"]}</p>\n  <ul class="toc exams">{page_item(PROJECT_PAGE)}</ul>')
     home = f'{root}index.html' if lang == 'en' else f'{root}tr/index.html'
     return f'''<nav class="sidebar" id="sidebar" aria-label="{t["contents"]}">
-  <a class="brand" href="{home}"><span class="brand-logo" aria-hidden="true"></span><span class="brand-code">MAT5109</span>
+  <a class="brand" href="{home}"><span class="brand-logo" aria-hidden="true"></span><span class="brand-formula"></span><span class="brand-code">MAT5109</span>
     <span class="brand-title">{t["course"]}</span><span class="brand-sub">{t["notes"]}</span></a>
   <div class="search"><input type="search" id="search" placeholder="{t["search"]}" autocomplete="off"
     data-root="{root}" data-empty="{t["no_results"]}"><div id="search-results"></div></div>

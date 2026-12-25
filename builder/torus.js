@@ -171,7 +171,7 @@
   // Made like the torus: flat faces, blue on the left and violet on the right, lit from the upper left.
   // The sphere turns slowly about its axis and carries a chart (a small grid in blue and orange).
   // The tangent plane T_pS^2 (frosted glass with a violet edge, as on the torus) with a tangent vector
-  // X_p goes round a dashed circle and leaves a trail. The name S^2 stands at the upper left.
+  // X_p goes round a dashed circle and leaves a trail. Under the picture: the definition of S^2 (KaTeX).
   var RHO = 1.22, SPHERE_BOX = [-1.78, -1.56, 3.56, 3.12];         // radius, picture box (240 x 210 px)
   function onSphere(d) { return mul(RHO, d); }                       // the point of S^2 in the direction d
   function sphDir(th, ph) { return [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)]; }
@@ -211,7 +211,7 @@
     // the axis below the sphere (the part above is drawn last)
     var north = onSphere([0, 0, 1]);
     ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
-    ctx.beginPath(); ctx.moveTo.apply(ctx, S.bx(0, RHO * 0.98)); ctx.lineTo.apply(ctx, S.bx(0, RHO + 0.24)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo.apply(ctx, S.bx(0, RHO * 0.98)); ctx.lineTo.apply(ctx, S.bx(0, RHO + 0.12)); ctx.stroke();
     // the faces that look at us, far ones first; those of the chart are lighter
     var faces = [];
     for (i = 0; i < NT; i++) for (j = 0; j < NP; j++) {
@@ -257,11 +257,10 @@
     ctx.globalAlpha = 1; ctx.strokeStyle = PEDGE; ctx.lineWidth = w * 0.0075; ctx.stroke();
     S.arrow(p, mul(0.5, v1), DARK, w * 0.016, w * 0.07);
     S.dot(p, DARK, w * 0.021);
-    // the axis above the north pole, and the name of the surface
+    // the axis above the north pole
     ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
     ctx.beginPath(); ctx.moveTo.apply(ctx, S.px(north)); ctx.lineTo.apply(ctx, S.bx(0, -RHO - 0.24)); ctx.stroke();
     ctx.globalAlpha = 1; S.dot(north, S.ink, w * 0.011);
-    mtext(S, 'S^2', S.bx(-1.3, 0)[0], S.bx(0, -1.18)[1], S.ink, w * 0.095, 'center');
   }
   function logo(host) {
     var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = 0;
@@ -614,8 +613,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var slot = document.querySelector('.brand-logo');
+    var slot = document.querySelector('.brand-logo'), def = document.querySelector('.brand-formula');
     if (slot) logo(slot);
+    // the definition of the sphere under the logo
+    if (def && window.katex) window.katex.render('S^2=\\{(x,y,z)\\in\\mathbb{R}^3 \\mid x^2+y^2+z^2=1\\}', def, { throwOnError: false });
     var icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = 'data:image/svg+xml,' + encodeURIComponent(torusSvg(true, LOGO_BOX));
     var hero = document.querySelector('.hero-art');
