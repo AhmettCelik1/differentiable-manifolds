@@ -797,7 +797,12 @@ def main():
     for name in ('style.css', 'site.js', 'torus.js', 'layers.js', 'figures.js', 'preview.png'):   # preview.png: the link preview card
         shutil.copyfile(BUILDER / name, ASSETS / name)
     (ASSETS / 'project').mkdir(exist_ok=True)
-    shutil.copyfile(COURSE_PROJECT / 'web/veri/project_data.js', ASSETS / 'project/project_data.js')
+    # the numbers of the animations; the website does not talk about the solvers, so the copy has no
+    # iteration counts and no solver words (the file of the course project itself is not changed)
+    data = (COURSE_PROJECT / 'web/veri/project_data.js').read_text()
+    data = data.replace('// solver output of the course project -- do not edit', '// results of the course project -- do not edit')
+    data = re.sub(r',"iterations":\d+|"iterations":\d+,', '', data)
+    (ASSETS / 'project/project_data.js').write_text(data)
     print('pages:', len(built['en'][0]), 'sections per language, figures:', len(used))
     if unknown:
         print('UNKNOWN LaTeX:', sorted(unknown))

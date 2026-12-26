@@ -14,7 +14,7 @@
      exercises eyer (saddle chart), sivri (x_u = 0), cember (charts of S^1), teget (k = 2) and some of the above
      review    paraboloid (graph chart), paraharita (two charts of the paraboloid), kasp (F(t) = (t, t^2), H(t) = (t^2, t^3)),
                helis (helix, an immersion), lif (fibres of F(x, y, z) = (x, y)) and some of the above
-     project   kkt, gimbal3d, so3exp, pertur, manevra, manevraA/B/C: numbers from the solver output (assets/project/project_data.js)
+     project   kkt, gimbal3d, so3exp, pertur, manevra, manevraA/B/C: numbers from the results of the project (assets/project/project_data.js)
 
    A click pauses or continues; 3D pictures turn when dragged and have zoom, reset and full screen buttons.
    An animation runs only while it is on the screen, and readers who ask for less motion see one still frame.
@@ -626,7 +626,7 @@
     c.restore();
     return x + W + 16;
   };
-  // project data (solver output, assets/project/project_data.js): only on the project page
+  // project data (results of the project, assets/project/project_data.js): only on the project page
   function data() { return window.PROJECT_DATA; }
   function noData(pen) { pen.text(TR ? 'Veri yüklenemedi.' : 'The data could not be loaded.', [pen.w / 2, pen.h / 2], C.muted, 15, 'center', true); }
 
@@ -1522,10 +1522,10 @@
 
   // ================================================================== course project (data: project_data.js)
 
-  // the R^2 example: SQP iterates (solver output) and, at x*, the KKT stationarity grad f + lambda grad g = 0
+  // the R^2 example: the iterates (results of the project) and, at x*, the KKT stationarity grad f + lambda grad g = 0
   ANIMS.kkt = {
     ratio: 0.58, seconds: 14, still: 0.95,
-    label: ['R^2 örneğinde SQP iterasyonları ve KKT koşulu', 'SQP iterations and the KKT condition in the R^2 example'],
+    label: ['R^2 örneğinde iterasyonlar ve KKT koşulu', 'Iterations and the KKT condition in the R^2 example'],
     draw: function (pen, s) {
       var D = data(); if (!D) return noData(pen);
       var w = pen.w, h = pen.h, sc = Math.min(w / 6.0, h / 4.3), cx = w * 0.3, cy = h * 0.6;
@@ -1692,7 +1692,7 @@
   };
 
   // maneuvers A, B, C: the SO(3) and the Euler solutions replayed together (rates applied from the start)
-  // one maneuver: the two solutions side by side (rates of the solver applied from the start), and
+  // one maneuver: the two solutions side by side (the optimized rates applied from the start), and
   // below (plot = true) the angles of the Euler plan with the line theta = 90 deg; u in [0, 1] is the time of the play
   function drawManeuver(pen, D, name, u, top, bottom, plot) {
     var w = pen.w, h = pen.h, O = [0, 0, 0], M = D.maneuvers[name], play = 0.72;
@@ -1703,7 +1703,7 @@
     pen.text((TR ? 'Manevra ' : 'Maneuver ') + name + ':  (' + deg(M.start) + ') → (' + deg(M.end) + ')', [w / 2, 20], C.ink, 15, 'center', true, true);
     pen.text('t = ' + fix(x * D.dt, 2) + ' s', [w / 2, 44], C.muted, 14, 'center', false);
     var hh = bottom - top;
-    [['SO3', w * 0.25, 'SO(3): Pymanopt'], ['Euler', w * 0.75, 'Euler: CasADi + IPOPT']].forEach(function (p) {
+    [['SO3', w * 0.25, 'SO(3)'], ['Euler', w * 0.75, 'Euler']].forEach(function (p) {
       var sol = M[p[0]], R = at(sol.replay), cam = pen.camera(-0.55, 0.32, Math.min(w / 6.8, hh / 3.6), p[1], top + hh * 0.5);
       sphere(pen, cam, O, 0);
       line3(pen, cam, pts2(function (t) { return [Math.cos(TAU * t), Math.sin(TAU * t), 0]; }, 72), C.muted, 0.8, O, 0.4, 0.12);
@@ -1715,7 +1715,7 @@
       var err = angleBetween(R, M.target) / DEG, bad = done && sol.miss > 1;
       pen.text(p[2], [p[1], top + 6], C.ink, 14, 'center', true);
       pen.text((TR ? 'hedefe uzaklık: ' : 'distance to target: ') + fix(done ? sol.miss : err, 1) + '°', [p[1], bottom - 24], bad ? C.magenta : done ? C.green : C.ink, 14, 'center', true, true);
-      pen.text('J = ' + fix(sol.cost, 2) + ',  ' + sol.iterations + (TR ? ' iterasyon' : ' iterations'), [p[1], bottom - 2], C.muted, 13, 'center', true);
+      pen.text('J = ' + fix(sol.cost, 2), [p[1], bottom - 2], C.muted, 13, 'center', true);
     });
     if (!plot) return;
     // the angles of the Euler plan; roll, pitch, yaw in the colours of the x, y, z axes
