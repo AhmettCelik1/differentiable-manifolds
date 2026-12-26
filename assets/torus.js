@@ -3,9 +3,10 @@
      slowly about its axis and carries a chart; the tangent plane T_pS^2 with a tangent vector X_p
      goes round a circle on its front half.
      The tab icon is the still torus with its tangent plane.
-   - Home page: a tour of the course on the same torus. Ten short scenes, one topic each, in the
-     order of the chapters: Hausdorff, charts and atlas, SO(3), embedding, tangent space, 1-forms,
-     Lie bracket, flow, parallel transport, curvature. Under the picture: the topic with a link to
+   - Home page: a tour of the course on the same torus. Twelve short scenes, one topic each, in the
+     order of the chapters: Hausdorff, charts and atlas, the derivative map, embedding, tangent space,
+     1-forms, tensors (the metric), Lie bracket, phi-related vector fields, flow, parallel transport,
+     the curvature tensor. Under the picture: the topic with a link to
      its chapter, its formula, and one dot per scene (a dot jumps to its scene). A click on the
      picture, or the pause button, stops and continues the tour.
    Both stop when off screen or when the tab is hidden; with reduced motion they stand still
@@ -326,7 +327,7 @@
   }
   function num(x, d) { var s = x.toFixed(d); if (/^-0[.,]?0*$/.test(s)) s = s.slice(1); return (TR ? s.replace('.', ',') : s).replace('-', '−'); }
 
-  // ------------------------------------------------------------------ the ten scenes; t = 0..1 in the scene, a = fade
+  // ------------------------------------------------------------------ the twelve scenes; t = 0..1 in the scene, a = fade
   // 1. Hausdorff: two points and two disjoint open sets around them, also when the points come nearer
   function sHausdorff(S, t, a) {
     var w = S.w, fs = S.fs, v0 = 0.85, grow = ease(t / 0.35), near = ease((t - 0.45) / 0.35);
@@ -394,22 +395,47 @@
     }
     ctx.globalAlpha = 1;
   }
-  // 3. the Lie group SO(3): a frame turning by R(t) = exp(t [w]x) about the axis w
-  function sSO3(S, t, a) {
-    var ctx = S.ctx, w = S.w, fs = S.fs, ax = unit([0.35, -0.55, 1]), o = [0, 0, 0.1], L = 0.56, ang = TAU * 1.15 * t;
-    var rot = function (x, th) { var c = Math.cos(th), s = Math.sin(th); return add(add(mul(c, x), mul(s, cross(ax, x))), mul((1 - c) * dot(ax, x), ax)); };
-    ctx.globalAlpha = 0.75 * a; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * 0.004; ctx.setLineDash([w * 0.012, w * 0.01]);
-    S.line([add(o, mul(-0.7, ax)), add(o, mul(0.8, ax))]); ctx.stroke(); ctx.setLineDash([]);
-    var tip = S.px(add(o, mul(0.86, ax)));
-    ctx.globalAlpha = a; mtext(S, 'ω', tip[0], tip[1] - fs * 0.3, '#fff', fs, 'center', true);
-    [[[1, 0, 0], MAG], [[0, 1, 0], GREEN], [[0, 0, 1], BLUE]].forEach(function (E) {
-      var trail = [], from = Math.max(0, ang - 1.6);
-      for (var k = 0; k <= 40; k++) trail.push(add(o, mul(L, rot(E[0], from + (ang - from) * k / 40))));
-      ctx.globalAlpha = 0.45 * a; ctx.strokeStyle = E[1]; ctx.lineWidth = w * 0.004; S.line(trail); ctx.stroke();
-      ctx.globalAlpha = a; S.arrow(o, mul(L, rot(E[0], ang)), E[1], w * 0.011, w * 0.045);
-    });
-    ctx.globalAlpha = a; S.dot(o, '#fff', w * 0.01);
-    var d = S.bx(0, 0.62); mtext(S, 'R(t) e_1,  R(t) e_2,  R(t) e_3', d[0], d[1], '#fff', fs * 0.9, 'center', true);
+  // 3. the derivative map of F: M -> N, F(u, v) = the point u of the circle N around the torus.
+  //    A curve through p goes to a curve through F(p); F_* takes the velocity v_p to the velocity there.
+  var RING = 1.7;                                                   // radius of the circle N (in the plane z = 0)
+  function hidden(p) {                                              // is the point p behind the torus?
+    for (var s = 0.05; s < 3; s += 0.05) {
+      var q = add(p, mul(s, look)), d = Math.hypot(Math.hypot(q[0], q[1]) - R, q[2]);
+      if (d < r) return true;
+    }
+    return false;
+  }
+  function sDeriv(S, t, a) {
+    var ctx = S.ctx, w = S.w, fs = S.fs, k, ring = function (u) { return [RING * Math.cos(u), RING * Math.sin(u), 0]; };
+    // the circle N; its parts behind the torus are not drawn
+    ctx.strokeStyle = ORANGE; ctx.lineWidth = w * 0.006; ctx.lineCap = 'round'; ctx.setLineDash([]);
+    for (k = 0; k < 120; k++) {
+      var q0 = ring(TAU * k / 120), q1 = ring(TAU * (k + 1) / 120);
+      if (hidden(mul(0.5, add(q0, q1)))) continue;
+      ctx.globalAlpha = 0.9 * a; S.line([q0, q1]); ctx.stroke();
+    }
+    var corner = S.bx(-1.72, -1.22);
+    ctx.globalAlpha = a; mtext(S, 'F : M = T^2 → N = S^1', corner[0], corner[1], S.ink, fs, 'left', false);
+    // the curve through p and its image on N
+    var path = function (s) { return [-2.55 + 1.9 * s, 0.6 + 0.32 * Math.sin(TAU * s)]; };
+    var s = ease(t / 0.9), line = [], img = [];
+    for (k = 0; k <= 60; k++) { var q = path(s * k / 60); line.push(q); img.push(ring(q[0])); }
+    surfPath(S, line, GOLD, w * 0.008, 0.9 * a);
+    ctx.globalAlpha = a; ctx.strokeStyle = GOLD; ctx.lineWidth = w * 0.012; S.line(img); ctx.stroke();
+    // the fibre F^{-1}(F(p)): the circle u = const; F_* sends its tangent vectors to 0
+    var P = path(s), u = P[0], v = P[1], m = []; for (k = 0; k <= 90; k++) m.push([u, TAU * k / 90]);
+    surfPath(S, m, '#fff', w * 0.004, 0.6 * a, [w * 0.012, w * 0.009]);
+    // v_p and F_*(v_p), with the same scale
+    var T = tangents(u, v), du = 1.9, dv = 0.32 * TAU * Math.cos(TAU * s);
+    var vel = add(mul(du * (R + r * Math.cos(v)), T[0]), mul(dv * r, T[1])), f = 0.5 / Math.hypot.apply(null, vel);
+    var p = at(u, v), Fp = ring(u), Fv = mul(f * du * RING, [-Math.sin(u), Math.cos(u), 0]);
+    ctx.globalAlpha = a; S.arrow(p, mul(f, vel), MAG, w * 0.011, w * 0.045); S.dot(p, DARK, w * 0.012);
+    S.arrow(Fp, Fv, MAG, w * 0.011, w * 0.045); S.dot(Fp, DARK, w * 0.012);
+    var c = S.px(p), tip = S.px(add(p, mul(1.25 * f, vel))), d = S.px(Fp), tip2 = S.px(add(Fp, mul(1.3, Fv)));
+    mtext(S, 'p', c[0] - w * 0.03, c[1] + fs * 0.2, '#fff', fs, 'center', true);
+    mtext(S, 'v_p', tip[0], tip[1] - fs * 0.4, '#fff', fs, 'center', true);
+    mtext(S, 'F(p)', d[0] - w * 0.025, d[1] - fs * 0.2, DARK, fs, 'right', 'light');
+    mtext(S, 'F_*(v_p)', tip2[0] + w * 0.01, tip2[1] + fs * 0.6, DARK, fs, 'left', 'light');
     ctx.globalAlpha = 1;
   }
   // 4. an embedding of the circle: the (2, 3) torus knot (u, v) = (2t, 3t), its velocity never zero
@@ -461,7 +487,26 @@
     mtext(S, 'df(X_p) = ' + num(val, 2), c[0] + w * 0.03, c[1] + fs * 1.6, '#fff', fs, 'left', true);
     S.ctx.globalAlpha = 1;
   }
-  // 7. the Lie bracket: X = d/du and Y = 0.6 (1.2 - sin 2u) d/dv; going along X, Y, -X, -Y does not close
+  // 7. a tensor: the metric g = (R + r cos v)^2 du⊗du + r^2 dv⊗dv. Along the meridian u = const the
+  //    coordinate vector d/du gets shorter towards the hole, d/dv keeps its length; g_ij = g(d_i, d_j)
+  function sTensor(S, t, a) {
+    var ctx = S.ctx, w = S.w, fs = S.fs, u = -1.45, k, m = [];
+    for (k = 0; k <= 90; k++) m.push([u, TAU * k / 90]);
+    surfPath(S, m, '#fff', w * 0.004, 0.6 * a, [w * 0.012, w * 0.009]);
+    var v = -0.15 + 2.15 * (0.5 - 0.5 * Math.cos(Math.PI * clamp(t / 0.8, 0, 1))), T = tangents(u, v), g11 = Math.pow(R + r * Math.cos(v), 2);
+    var p = at(u, v), Xu = mul(0.55 * (R + r * Math.cos(v)), T[0]), Xv = mul(0.55 * r, T[1]);
+    ctx.globalAlpha = a; S.arrow(p, Xu, BLUE, w * 0.011, w * 0.045); S.arrow(p, Xv, ORANGE, w * 0.011, w * 0.045); S.dot(p, DARK, w * 0.012);
+    var c = S.px(p), tu = S.px(add(p, mul(1.18, Xu))), tv = S.px(add(p, mul(1.45, Xv)));
+    mtext(S, '∂_u', tu[0] + w * 0.012, tu[1] + fs * 0.6, BLUE, fs, 'left', true);
+    mtext(S, '∂_v', tv[0], tv[1] - fs * 0.2, ORANGE, fs, 'center', true);
+    var x = c[0] - w * 0.04, y = c[1] - fs * 1.2;
+    // dark text with a light halo: it stays readable on the torus, in the hole and beside the torus
+    mtext(S, 'g_{11} = g(∂_u, ∂_u) = ' + num(g11, 2), x, y, DARK, fs, 'right', 'light');
+    mtext(S, 'g_{22} = g(∂_v, ∂_v) = ' + num(r * r, 2), x, y + fs * 1.3, DARK, fs, 'right', 'light');
+    mtext(S, 'g_{12} = 0', x, y + fs * 2.6, DARK, fs, 'right', 'light');
+    ctx.globalAlpha = 1;
+  }
+  // 8. the Lie bracket: X = d/du and Y = 0.6 (1.2 - sin 2u) d/dv; going along X, Y, -X, -Y does not close
   //    (the end is h (Y(u0 + h) - Y(u0)) above the start, about h^2 [X, Y] = h^2 (-1.2 cos 2u) d/dv)
   function sBracket(S, t, a) {
     var w = S.w, fs = S.fs, u0 = -2.0, h = 0.8, v0 = 0.2, Y = function (u) { return 0.6 * (1.2 - Math.sin(2 * u)) * h; };
@@ -487,9 +532,30 @@
     }
     S.ctx.globalAlpha = 1;
   }
-  // 8. the flow of X = d/du + 0.7 cos(2u) d/dv (the former picture of the home page)
+  // 9. phi-related vector fields: phi turns the torus about its axis, phi(u, v) = (u + 1.2, v).
+  //    The vectors X_p go along the circles v = const to phi(p); there they are phi_*(X_p) = X~_phi(p)
+  function sRelated(S, t, a) {
+    var ctx = S.ctx, w = S.w, fs = S.fs, u1 = -2.45, ang = 1.2, vs = [-0.1, 0.35, 0.8, 1.25], k;
+    var X = function (u, v) { var T = tangents(u, v), th = 0.4 + 1.1 * v; return mul(0.36, add(mul(Math.cos(th), T[0]), mul(Math.sin(th), T[1]))); };
+    var go = ease((t - 0.22) / 0.5), u = u1 + ang * go, a1 = ease(t / 0.15) * a, a2 = ease((t - 0.72) / 0.1) * a;
+    [u1, u1 + ang].forEach(function (uu, i) {
+      var m = []; for (k = 0; k <= 30; k++) m.push([uu, -0.45 + 2.0 * k / 30]);
+      surfPath(S, m, '#fff', w * 0.004, 0.5 * (i ? a2 : a1), [w * 0.012, w * 0.009]);
+    });
+    vs.forEach(function (v) {
+      if (go > 0) surfPath(S, uvLine([u1, v], [u, v], 20), '#fff', w * 0.004, 0.55 * a, [w * 0.006, w * 0.008]);
+      ctx.globalAlpha = a1; S.arrow(at(u1, v), X(u1, v), ORANGE, w * 0.01, w * 0.04); S.dot(at(u1, v), DARK, w * 0.009);
+      if (go > 0) { ctx.globalAlpha = a; S.arrow(at(u, v), X(u, v), a2 > 0.5 ? BLUE : '#fff', w * 0.01, w * 0.04); S.dot(at(u, v), DARK, w * 0.009); }
+    });
+    var low = vs[0] - 0.42, l1 = S.px(at(u1, low)), l2 = S.px(at(u1 + ang, low)), mid = S.px(at(u1 + ang / 2, vs[vs.length - 1] + 0.12));
+    ctx.globalAlpha = a1; mtext(S, 'X', l1[0], l1[1], ORANGE, fs * 1.1, 'center', true);
+    ctx.globalAlpha = a2; mtext(S, 'φ_*X', l2[0], l2[1], BLUE, fs * 1.1, 'center', true);
+    ctx.globalAlpha = ease((t - 0.25) / 0.1) * a; mtext(S, 'φ', mid[0], mid[1] - fs * 0.6, '#fff', fs, 'center', true);
+    ctx.globalAlpha = 1;
+  }
+  // 10. the flow of X = d/du + 0.7 cos(2u) d/dv (the former picture of the home page)
   function sFlow(S, t, a, clock) { paintFlow(S, clock, false, a); }
-  // 9. parallel transport along the circle v = 0.75: the angle to d/du changes at the rate -sin v
+  // 11. parallel transport along the circle v = 0.75: the angle to d/du changes at the rate -sin v
   //    (for this metric the transport equations give d(angle)/du = -sin v on a circle v = const)
   function sParallel(S, t, a) {
     var w = S.w, fs = S.fs, v0 = 0.75, us = -3.05, ue = us + 3.0 * ease(t / 0.85), phi0 = 1.0, k;
@@ -507,58 +573,75 @@
     mtext(S, '∠(W, ∂_u) = ' + num(deg, 0) + '°', c[0], c[1], '#fff', fs, 'center', true);
     S.ctx.globalAlpha = 1;
   }
-  // 10. the Gauss curvature K = cos v / (r (R + r cos v)): warm where K > 0, cool where K < 0
-  var paper = null;
+  // 12. the curvature tensor R(X,Y)Z = n_X n_Y Z - n_Y n_X Z - n_[X,Y] Z: a vector carried by parallel
+  //     transport around a small closed curve comes back turned. The transport equations of the torus
+  //     (W = a d/du + b d/dv, metric (R + r cos v)^2 du^2 + r^2 dv^2) are solved once with Runge-Kutta.
+  var LOOP = (function () {
+    var uc = -1.6, vc = 0.7, ru = 0.4 / (R + r * Math.cos(vc)), rv = 0.4 / r, n = 480, h = TAU / n, out = [], A = 0, B = 0.42 / r, k;
+    var path = function (s) { return [uc + ru * Math.cos(s), vc + rv * Math.sin(s)]; };
+    var rhs = function (s, a, b) {
+      var v = path(s)[1], m = R + r * Math.cos(v), du = -ru * Math.sin(s), dv = rv * Math.cos(s);
+      return [r * Math.sin(v) / m * (a * dv + b * du), -m * Math.sin(v) / r * a * du];
+    };
+    for (k = 0; k <= n; k++) {
+      var s = h * k, q = path(s), m = R + r * Math.cos(q[1]), T = tangents(q[0], q[1]);
+      out.push({ uv: q, W: add(mul(A * m, T[0]), mul(B * r, T[1])), e: [A * m, B * r] });   // e: W in the unit frame
+      var k1 = rhs(s, A, B), k2 = rhs(s + h / 2, A + h / 2 * k1[0], B + h / 2 * k1[1]);
+      var k3 = rhs(s + h / 2, A + h / 2 * k2[0], B + h / 2 * k2[1]), k4 = rhs(s + h, A + h * k3[0], B + h * k3[1]);
+      A += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); B += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+    }
+    return out;
+  })();
   function sCurvature(S, t, a) {
-    if (!paper) paper = document.createElement('canvas');
-    if (paper.width !== S.canvas.width || paper.height !== S.canvas.height) { paper.width = S.canvas.width; paper.height = S.canvas.height; }
-    var c = paper.getContext('2d'), sweep = Math.PI * ease(t / 0.55) + 0.01, w = S.w, fs = S.fs, ctx = S.ctx;
-    c.setTransform(S.k, 0, 0, S.k, 0, 0); c.clearRect(0, 0, S.w, S.h); c.lineWidth = 0.8;
-    FACES.forEach(function (f) {
-      var d = Math.abs(((f.u + Math.PI / 2) % TAU + TAU + Math.PI) % TAU - Math.PI), col = f.color;
-      if (d < sweep) {                                              // the colour spreads from the front
-        var K = Math.cos(f.v) / (r * (R + r * Math.cos(f.v))), q = K > 0 ? Math.sqrt(K * r * (R + r)) : -Math.sqrt(-K * r * (R - r));
-        var hue = q > 0 ? [255, 120, 50] : [40, 190, 220], s = brightness(f.n), m = Math.abs(q) * 0.85 + 0.1;
-        col = col.map(function (x, i) { return Math.round(x * (1 - m) + hue[i] * m * (0.6 + 0.4 * s)); });
-      }
-      c.fillStyle = c.strokeStyle = 'rgb(' + col + ')';
-      c.beginPath(); f.corners.forEach(function (p) { c.lineTo.apply(c, S.px(p)); }); c.closePath(); c.fill(); c.stroke();
-    });
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.drawImage(paper, 0, 0); ctx.restore();
-    // K = 0 on the top and bottom circles v = +-pi/2
-    [Math.PI / 2, -Math.PI / 2].forEach(function (v) { var l = []; for (var k = 0; k <= 90; k++) l.push([TAU * k / 90, v]); surfPath(S, l, '#fff', w * 0.004, 0.8 * a * ease((t - 0.5) / 0.15), [w * 0.012, w * 0.01]); });
-    var p1 = S.px(at(-1.25, 0.15)), p2 = S.px(at(Math.PI / 2, Math.PI)), p3 = S.px(at(-0.6, Math.PI / 2));
-    ctx.globalAlpha = ease((t - 0.55) / 0.15) * a;
-    mtext(S, 'K > 0', p1[0], p1[1], '#fff', fs, 'center', true);
-    mtext(S, 'K < 0', p2[0], p2[1], '#fff', fs, 'center', true);
-    mtext(S, 'K = 0', p3[0] + w * 0.02, p3[1] - fs * 0.7, '#fff', fs * 0.9, 'left', true);
+    var ctx = S.ctx, w = S.w, fs = S.fs, n = LOOP.length - 1, i = Math.round(n * ease(t / 0.75)), k;
+    surfPath(S, LOOP.map(function (q) { return q.uv; }), '#fff', w * 0.004, 0.55 * a, [w * 0.012, w * 0.01]);
+    surfPath(S, LOOP.slice(0, i + 1).map(function (q) { return q.uv; }), GOLD, w * 0.01, a);
+    ctx.globalAlpha = 0.4 * a;
+    for (k = 0; k < i - 30; k += 60) S.arrow(at(LOOP[k].uv[0], LOOP[k].uv[1]), LOOP[k].W, '#fff', w * 0.007, w * 0.03);
+    var p0 = at(LOOP[0].uv[0], LOOP[0].uv[1]), end = ease((t - 0.78) / 0.1) * a;
+    if (end > 0) { ctx.globalAlpha = end; S.arrow(p0, LOOP[0].W, BLUE, w * 0.012, w * 0.05); }
+    var q = LOOP[i], p = at(q.uv[0], q.uv[1]);
+    ctx.globalAlpha = a; S.arrow(p, q.W, GOLD, w * 0.012, w * 0.05); S.dot(p, DARK, w * 0.012);
+    if (end > 0) {                                                  // the angle between W(0) and W(1)
+      var e0 = LOOP[0].e, e1 = LOOP[n].e, th0 = Math.atan2(e0[1], e0[0]), th1 = Math.atan2(e1[1], e1[0]), T = tangents(LOOP[0].uv[0], LOOP[0].uv[1]), arc = [];
+      for (k = 0; k <= 30; k++) { var th = th0 + (th1 - th0) * k / 30; arc.push(add(p0, mul(0.24, add(mul(Math.cos(th), T[0]), mul(Math.sin(th), T[1]))))); }
+      ctx.globalAlpha = end; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * 0.004; S.line(arc); ctx.stroke();
+      var t0 = S.px(add(p0, mul(1.15, LOOP[0].W))), t1 = S.px(add(p0, mul(1.15, LOOP[n].W))), c = S.px(p0), right = t0[0] > t1[0];
+      mtext(S, 'W(0)', t0[0] + (right ? 1 : -1) * w * 0.015, t0[1] - fs * 0.4, BLUE, fs, right ? 'left' : 'right', true);
+      mtext(S, 'W(1)', t1[0] + (right ? -1 : 1) * w * 0.015, t1[1] - fs * 0.4, GOLD, fs, right ? 'right' : 'left', true);
+      mtext(S, 'Δθ = ' + num(Math.abs(th1 - th0) * 180 / Math.PI, 0) + '°', c[0] + w * 0.035, c[1] + fs * 0.4, '#fff', fs, 'left', true);
+    }
     ctx.globalAlpha = 1;
   }
 
-  // the scenes: chapter, title, formula (TeX for KaTeX), drawing
+  // the scenes: chapter, title, formula (TeX for KaTeX), size of a long formula, drawing
   var SCENES = [
     { ch: 1, tr: 'Topolojik uzay ve Hausdorff', en: 'Topological spaces and Hausdorff',
       tex: 'p\\neq q\\ \\Rightarrow\\ A_p\\cap A_q=\\emptyset', draw: sHausdorff },
     { ch: 3, tr: 'Harita ve atlas', en: 'Charts and atlases',
       tex: '\\psi_\\beta^{-1}\\circ\\psi_\\alpha\\in C^\\infty', draw: sCharts },
-    { ch: 5, tr: 'Lie grubu SO(3)', en: 'The Lie group SO(3)',
-      tex: 'R(t)=\\exp(t\\,[\\omega]_\\times)\\in SO(3)', draw: sSO3 },
+    { ch: 7, tr: 'Türev dönüşümü', en: 'The derivative map',
+      tex: 'F_*(v_p)[g]=v_p[g\\circ F]', draw: sDeriv },
     { ch: 8, tr: 'İmmersiyon ve gömme', en: 'Immersion and embedding',
       tex: 'F(t)=(2t,\\,3t):\\ S^1\\to T^2,\\quad F\'(t)\\neq0', draw: sKnot },
     { ch: 9, tr: 'Teğet vektör ve teğet uzay', en: 'Tangent vectors and the tangent space',
       tex: '\\alpha\'(0)=u\'\\,x_u+v\'\\,x_v\\in T_pM', draw: sTangent },
     { ch: 10, tr: '1-formlar', en: '1-forms',
       tex: 'df(X_p)=X_p[f],\\quad f=z', draw: sForm },
+    { ch: 11, tr: 'Tensörler: metrik', en: 'Tensors: the metric',
+      tex: 'g=(R+r\\cos v)^2\\,du\\otimes du+r^2\\,dv\\otimes dv', size: 0.85, draw: sTensor },
     { ch: 12, tr: 'Lie parantezi', en: 'The Lie bracket',
       tex: '[X,Y]=XY-YX\\neq0', draw: sBracket },
+    { ch: 15, tr: 'φ-ilişkili vektör alanları', en: 'φ-related vector fields',
+      tex: '\\varphi_*(X_p)=\\widetilde X_{\\varphi(p)}', draw: sRelated },
     { ch: 16, tr: 'Vektör alanının akışı', en: 'The flow of a vector field',
       tex: TR ? 'X=\\partial_u+0{,}7\\cos 2u\\,\\partial_v' : 'X=\\partial_u+0.7\\cos 2u\\,\\partial_v', draw: sFlow },
     { ch: 18, tr: 'Paralel taşıma', en: 'Parallel transport',
       tex: '\\nabla_{\\gamma\'}W=0', draw: sParallel },
-    { ch: 18, tr: 'Gauss eğriliği', en: 'Gauss curvature',
-      tex: 'K=\\frac{\\cos v}{r\\,(R+r\\cos v)}', draw: sCurvature }
+    { ch: 18, tr: 'Eğrilik tensörü', en: 'The curvature tensor',
+      tex: 'R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z', size: 0.8, draw: sCurvature }
   ];
-  var START = 7, SECONDS = 7;                                       // the tour starts with the flow
+  var START = 9, SECONDS = 7;                                       // the tour starts with the flow
 
   function tour(host) {
     var S = stage(host), n = SCENES.length, clock = START * SECONDS + 0.5, paused = false, shown = -1;
@@ -597,6 +680,7 @@
       numBox.textContent = sc.ch;
       link.textContent = sc[TR ? 'tr' : 'en'];
       if (ch) link.href = ch.getAttribute('href');
+      math.style.fontSize = sc.size ? sc.size + 'em' : '';         // size: a long formula a little smaller
       if (window.katex) window.katex.render(sc.tex, math, { throwOnError: false });
       buttons.forEach(function (b, j) { b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
     }
