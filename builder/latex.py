@@ -32,7 +32,8 @@ MATH_ENVS = ['align*', 'align', 'equation*', 'equation', 'gather*']
 # Commands that only change the look in the PDF: they are dropped
 IGNORED = {'small', 'scriptsize', 'footnotesize', 'large', 'Large', 'normalsize', 'bfseries', 'itshape',
            'centering', 'noindent', 'medskip', 'smallskip', 'bigskip', 'newpage', 'clearpage', 'nobreak',
-           'linebreak', 'allowbreak', 'raggedright', 'normalfont', 'upshape', 'mdseries'}
+           'linebreak', 'allowbreak', 'raggedright', 'normalfont', 'upshape', 'mdseries',
+           'genistablo'}   # genistablo: wider table rows in the PDF only
 IGNORED_WITH_ARG = {'vspace', 'vspace*', 'color', 'hspace*', 'phantomsection', 'addcontentsline', 'pagetitle'}
 SYMBOLS = {'yildiz': '<span class="star">⊛</span>\u00a0', 'textbullet': '•', 'checkmark': '✓', 'S': '§',
            'quad': '\u2003', 'qquad': '\u2003\u2003', 'ldots': '…', 'dots': '…', 'LaTeX': 'LaTeX',
