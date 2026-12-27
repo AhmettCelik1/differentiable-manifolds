@@ -2,7 +2,7 @@
 build.py  --  Builds the website from the LaTeX sources.
 
   lecture notes:   ../../lecture_notes/digital_notebook/{english,turkish}/
-  exercises:       ../../exam_preparation/review_pages/{en,tr}/{midterm,final}.tex
+  exercises:       ../../exam_preparation/exercises/{midterm,final}/latex/{midterm,final}_{en,tr}.tex
   course project:  ../../course_project/web/{en,tr}/project.tex  (+ figures in ../../course_project/sekiller,
                    copies with English/Turkish words in web/sekiller_{en,tr}, animations in web/gifler/{en,tr})
 
@@ -42,7 +42,7 @@ NOTES = {
     'en': (PROJECT / 'lecture_notes/digital_notebook/english', 'Differentiable_Manifolds_Lecture_Notes'),
     'tr': (PROJECT / 'lecture_notes/digital_notebook/turkish', 'Diferansiyellenebilir_Manifoldlar_Ders_Notlari'),
 }
-EXAMS = PROJECT / 'exam_preparation/review_pages'
+EXAMS = PROJECT / 'exam_preparation/exercises'
 COURSE_PROJECT = PROJECT / 'course_project'
 PDF = {lang: f'notes/lecture_notes/{name}.pdf' for lang, (_, name) in NOTES.items()}
 
@@ -191,7 +191,7 @@ def build_notes(lang, figures):
 def build_exam(lang, key, figures, file=None, page=None):
     """An exercise page (or, with file and page, the project page): one h2 per \\section."""
     conv = Converter(lang, figures)
-    file = file or EXAMS / lang / f'{key}.tex'
+    file = file or EXAMS / key / 'latex' / f'{key}_{lang}.tex'
     text = strip_comments(file.read_text())
     text = text.split('\\begin{document}', 1)[-1].split('\\end{document}')[0]
     text = conv.cut_math(conv.cut_figures(text))
@@ -721,7 +721,7 @@ def main():
         notes, conv = build_notes(lang, figures)
         exams = {}
         for e in EXAM_PAGES:
-            source = EXAMS / lang / f'{e["key"]}.tex'
+            source = EXAMS / e['key'] / 'latex' / f'{e["key"]}_{lang}.tex'
             if source.exists():
                 exams[e['key']] = build_exam(lang, e['key'], figures)
         names = make_figures(lang, figures)
