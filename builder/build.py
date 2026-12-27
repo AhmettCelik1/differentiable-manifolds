@@ -105,11 +105,9 @@ EXAM_PAGES = [
 # The course project: one page per language, written from the slides (course_project/sunum)
 PROJECT_PAGE = {
     'key': 'project', 'file': {'en': 'project.html', 'tr': 'proje.html'},
-    'title': {'en': 'Course Project', 'tr': 'Ders Projesi'}, 'short': {'en': 'Project slides', 'tr': 'Proje sunumu'},
+    'title': {'en': 'Course Project', 'tr': 'Ders Projesi'},
     'heading': {'en': 'Robot Attitude Trajectory Optimization on a Manifold',
                 'tr': 'Manifold Üzerinde Robot Yönelim Yörüngesi Optimizasyonu'},
-    'pdf': {'en': 'notes/course-project/Course_Project_Slides.pdf',
-            'tr': 'notes/course-project/Ders_Projesi_Sunum.pdf'},
 }
 PROJECT_ASSETS = ASSETS / 'project'
 # colours and short commands of the slides, for compiling their TikZ pictures alone
@@ -451,11 +449,13 @@ def home_body(lang, root, notes, exam_info, counts):
             info = t['project_intro']
         else:
             info = f'{exam_info[e["key"]]}. {counts[e["key"]]} {t["questions"]}.'
+        pdf_links = (f'     <a href="{root}{e["pdf"][lang]}">{t["pdf_here"]}</a> · <a href="{root}{e["pdf"][other]}">{t["pdf_other"]}</a>'
+                     if 'pdf' in e else '')            # the project page has no PDF
         panels.append(f'''<section class="exam-panel">
   <h3>{e["title"][lang]}</h3>
   <p class="exam-topics">{info}</p>
   <p class="exam-links"><a class="button" href="{root}{lang}/{e["file"][lang]}">{t["open_page"]}</a>
-     <a href="{root}{e["pdf"][lang]}">{t["pdf_here"]}</a> · <a href="{root}{e["pdf"][other]}">{t["pdf_other"]}</a></p>
+{pdf_links}</p>
 </section>''')
     return f'''<section class="hero">
 <div class="hero-text">
@@ -774,7 +774,7 @@ def main():
         crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title'][lang]]
         page = frame(lang, '../', f'{e["title"][lang]} · {t["course"]}', crumbs, f'<h1>{e["heading"][lang]}</h1>\n{on_this_page(lang, body)}{body}',
                      sidebar(lang, '../', notes, None, headings, e['key']),
-                     f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))
+                     f'../{other}/{e["file"][other]}')
         (SITE / lang / e['file'][lang]).write_text(page)
         search.append((e['title'][lang], f'{lang}/{e["file"][lang]}', body))
         # home page: English at the top of the site, Turkish in tr/

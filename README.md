@@ -10,7 +10,7 @@ Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web site
 | Lecture notes · Ders notları (PDF) | [PDF](notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf) | [PDF](notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf) |
 | Midterm exercises · Vize alıştırmaları | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/midterm.html) · [PDF](notes/midterm-exercises/Midterm_Exercises.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/vize.html) · [PDF](notes/midterm-exercises/Vize_Alistirmalari.pdf) |
 | Final exercises · Final alıştırmaları | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/final.html) · [PDF](notes/final-exercises/Final_Exercises.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/final.html) · [PDF](notes/final-exercises/Final_Alistirmalari.pdf) |
-| Course project · Ders projesi | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/project.html) · [Slides](notes/course-project/Course_Project_Slides.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/proje.html) · [Sunum](notes/course-project/Ders_Projesi_Sunum.pdf) |
+| Course project · Ders projesi | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/project.html) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/proje.html) |
 
 ## Folders
 
@@ -18,7 +18,7 @@ Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web site
 |---|---|
 | `index.html`, `en/`, `tr/` | The pages: one page per section of the notes, the exercise pages (`en/midterm.html`, `en/final.html`, `tr/vize.html`, `tr/final.html`) and the project page (`en/project.html`, `tr/proje.html`). |
 | `assets/` | Style, script, search index, KaTeX, fonts the figures (`assets/figures/*.svg`) and the images and GIFs of the project page (`assets/project/`). |
-| `notes/` | The PDFs: lecture notes, the two exercise booklets and the project slides, each in both languages. |
+| `notes/` | The PDFs: lecture notes and the two exercise booklets, each in both languages. |
 | `builder/` | The program that writes the pages from the LaTeX sources. `torus.js` draws the torus logo and the moving torus, `layers.js` the seven-layer surface of the home page (it reuses the drawing engine of the old textbook). `figures.js` draws the animations of the notes, the exercise solutions and the project (marked `\animasyon[caption]{name}` in the LaTeX; empty in the PDF). |
 | `archive/interactive-textbook/` | The old interactive textbook, kept for later. It is not linked from the site. |
 
