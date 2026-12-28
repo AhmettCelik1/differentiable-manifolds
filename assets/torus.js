@@ -541,8 +541,18 @@
     { tr: 'Eğrilik (K = 1)', en: 'Curvature (K = 1)', tex: 'R(X,Y)Z=\\langle Y,Z\\rangle X-\\langle X,Z\\rangle Y', draw: lCurvature }
   ];
   var LOGO_SECONDS = 7;
+  // the logo goes on where it stopped on the last page: its clock is kept for this tab in sessionStorage
+  var LOGO_KEY = 'logo-time';
+  function savedTime() {
+    try { var x = parseFloat(window.sessionStorage.getItem(LOGO_KEY)); return isFinite(x) && x >= 0 ? x : 0; }
+    catch (e) { return 0; }
+  }
+  function saveTime(time) {
+    try { window.sessionStorage.setItem(LOGO_KEY, time.toFixed(3)); } catch (e) { /* storage not allowed */ }
+  }
   function logo(host, topic, formula) {
-    var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = 0, shown = -1, swap = null;
+    var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = savedTime(), shown = -1, swap = null, kept = time;
+    window.addEventListener('pagehide', function () { saveTime(time); });
     S.box = SPHERE_BOX;
     var readInk = function () { S.ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#222'; };
     readInk(); document.addEventListener('themechange', readInk);
@@ -563,6 +573,7 @@
     }
     run(host, function (dt) {
       if (!calm.matches) time += dt;
+      if (Math.abs(time - kept) > 0.5) { kept = time; saveTime(time); }      // also kept while it runs
       var n = LOGO_SCENES.length, i = calm.matches ? 0 : Math.floor(time / LOGO_SECONDS) % n;
       var t = calm.matches ? 0.5 : (time % LOGO_SECONDS) / LOGO_SECONDS;
       var a = calm.matches ? 1 : ease(Math.min(t / 0.07, (1 - t) / 0.07, 1));
