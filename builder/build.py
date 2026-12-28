@@ -51,7 +51,7 @@ TEXT = {
         'course': 'Differentiable Manifolds', 'notes': 'Lecture Notes', 'home': 'Home',
         'about': 'Free lecture notes on differentiable manifolds (MAT5109, Yıldız Technical University) in English '
                  'and Turkish: definitions, examples, exercises with solutions and animations.',
-        'search': 'Search the notes…', 'contents': 'Contents', 'exams': 'Exercises and project',
+        'search': 'Search the notes…', 'contents': 'Contents',
         'grp_main': 'Lecture notes', 'grp_extra': 'Additional notes', 'grp_review': 'Review notes',
         'grp_exercises': 'Exercises', 'grp_project': 'Project', 'grp_mock': 'Mock exams',
         'notes_short': 'Lecture Notes', 'prev': 'Previous', 'next': 'Next', 'menu': 'Menu',
@@ -73,7 +73,7 @@ TEXT = {
         'course': 'Diferansiyellenebilir Manifoldlar', 'notes': 'Ders Notları', 'home': 'Ana sayfa',
         'about': 'Diferansiyellenebilir manifoldlar üzerine ücretsiz ders notları (MAT5109, Yıldız Teknik Üniversitesi), '
                  'Türkçe ve İngilizce: tanımlar, örnekler, çözümlü alıştırmalar ve animasyonlar.',
-        'search': 'Notlarda ara…', 'contents': 'İçindekiler', 'exams': 'Alıştırmalar ve proje',
+        'search': 'Notlarda ara…', 'contents': 'İçindekiler',
         'grp_main': 'Ders notları', 'grp_extra': 'Ek notlar', 'grp_review': 'Tekrar notları',
         'grp_exercises': 'Alıştırmalar', 'grp_project': 'Proje', 'grp_mock': 'Deneme sınavları',
         'notes_short': 'Ders Notları', 'prev': 'Önceki', 'next': 'Sonraki', 'menu': 'Menü',
@@ -487,14 +487,18 @@ def home_body(lang, root, notes, exam_info, counts):
 <div class="demo" data-demo="whole" data-links='{layer_links}'></div>
 <h2>{t["contents"]}</h2>
 {rows}
-<h2 id="exams">{t["exams"]}</h2>
+<h2 id="exams">{t["grp_exercises"]}</h2>
 <div class="exam-panels">
-{"".join(panels[e["key"]] for e in EXAM_PAGES + [PROJECT_PAGE])}
+{"".join(panels[e["key"]] for e in EXAM_PAGES)}
 </div>
 <h2 id="mock-exams">{t["grp_mock"]}</h2>
 <p>{t["mock_intro"]}</p>
 <div class="exam-panels">
 {"".join(panels[e["key"]] for e in MOCK_PAGES)}
+</div>
+<h2 id="project">{t["grp_project"]}</h2>
+<div class="exam-panels">
+{panels["project"]}
 </div>'''
 
 
@@ -784,7 +788,7 @@ def main():
             body, headings, conv = exams[e['key']]
             body = put_references(put_figures(body, names, '../'), {**labels, **conv.labels}, notes=notes, notes_lang=lang)
             content = f'<h1>{e["title"][lang]}</h1>\n{on_this_page(lang, body)}{body}'
-            group = t['grp_mock'] if e in MOCK_PAGES else t['exams']
+            group = t['grp_mock'] if e in MOCK_PAGES else t['grp_exercises']
             crumbs = [f'<a href="{home_href}">{t["home"]}</a>', group, e['title'][lang]]
             page = frame(lang, '../', f'{e["title"][lang]} · {t["course"]}', crumbs, content,
                          sidebar(lang, '../', notes, None, headings, e['key']),
@@ -796,7 +800,7 @@ def main():
         body, headings, pconv = project
         body = put_images(put_figures(body, project_names, '../'), lang, pconv.images, '../')
         body = put_references(body, {**labels, **pconv.labels}, notes=notes, notes_lang=lang)
-        crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title'][lang]]
+        crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['grp_project'], e['title'][lang]]
         page = frame(lang, '../', f'{e["title"][lang]} · {t["course"]}', crumbs, f'<h1>{e["heading"][lang]}</h1>\n{on_this_page(lang, body)}{body}',
                      sidebar(lang, '../', notes, None, headings, e['key']),
                      f'../{other}/{e["file"][other]}')
