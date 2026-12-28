@@ -34,7 +34,7 @@ IGNORED = {'small', 'scriptsize', 'footnotesize', 'large', 'Large', 'normalsize'
            'centering', 'noindent', 'medskip', 'smallskip', 'bigskip', 'newpage', 'clearpage', 'nobreak',
            'linebreak', 'allowbreak', 'raggedright', 'normalfont', 'upshape', 'mdseries',
            'genistablo'}   # genistablo: wider table rows in the PDF only
-IGNORED_WITH_ARG = {'vspace', 'vspace*', 'color', 'hspace*', 'phantomsection', 'addcontentsline', 'pagetitle'}
+IGNORED_WITH_ARG = {'vspace', 'vspace*', 'color', 'hspace*', 'phantomsection', 'addcontentsline', 'pagetitle', 'needspace'}
 SYMBOLS = {'yildiz': '<span class="star">⊛</span>\u00a0', 'textbullet': '•', 'checkmark': '✓', 'S': '§',
            'quad': '\u2003', 'qquad': '\u2003\u2003', 'ldots': '…', 'dots': '…', 'LaTeX': 'LaTeX',
            'hfill': '<span class="hfill"></span>', 'ss': 'ß', 'textendash': '–', 'textemdash': '—'}
