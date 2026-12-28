@@ -195,8 +195,12 @@ figure.anim:fullscreen figcaption { max-width: 60rem; }
 .brand-logo { display: block; position: relative; width: 240px; height: 210px; margin-bottom: .2rem; margin-left: -10px; }
 .brand-logo svg { display: block; width: 100%; height: auto; }
 .brand-logo canvas { position: absolute; pointer-events: none; }
-/* the definition of S^2 under the logo (KaTeX, set by torus.js) */
-.brand-formula { display: block; margin: -.45rem 0 .8rem -10px; width: 240px; text-align: center; font-size: .8rem; color: var(--ink); white-space: nowrap; }
+/* under the logo: the topic of the scene and its formula (KaTeX); torus.js changes them every 7 s.
+   Fixed heights, so the sidebar does not move when they change */
+.brand-topic { display: block; margin: -.45rem 0 0 -10px; width: 240px; height: 1.1rem; line-height: 1.1rem; text-align: center;
+  font-size: .74rem; font-weight: 700; color: var(--main); transition: opacity .3s; }
+.brand-formula { display: block; margin: 0 0 .8rem -10px; width: 240px; height: 1.6rem; line-height: 1.6rem; text-align: center; font-size: .8rem;
+  color: var(--ink); white-space: nowrap; transition: opacity .3s; }
 .brand-formula .katex { font-size: 1em; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
 .hero-art { position: relative; }
@@ -312,7 +316,7 @@ body:has(.demo.expanded) { overflow: hidden; }
   :root[data-theme] { --bg: #fff; --panel: #f6f6f6; --ink: #222; --muted: #5f6368; --line: #dcdcdc; --link: #2e63b8;
                       --def-bg: #f7f9fd; --thm-bg: #faf8fd; --added-bg: #f3f9f3; --added-ink: #1f5a23; }
   :root[data-theme=dark] img.figure { filter: none; }
-  .hero-art, .brand-logo, .brand-formula, .demo { display: none; }
+  .hero-art, .brand-logo, .brand-topic, .brand-formula, .demo { display: none; }
   .sidebar, .topbar, .pager { display: none; }
   .page { margin-left: 0; }
   details.solution > summary { display: none; }

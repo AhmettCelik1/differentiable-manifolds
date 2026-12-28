@@ -1,7 +1,8 @@
 /* The torus of the site (taken from the old interactive textbook).
    - Every page: the sphere S^2 as the logo in the sidebar, in the colours of the torus. It turns
-     slowly about its axis and carries a chart; the tangent plane T_pS^2 with a tangent vector X_p
-     goes round a circle on its front half.
+     slowly about its axis; ten short scenes on it (chart, atlas, tangent and cotangent space, Lie
+     bracket, connection, geodesics, parallel transport, torsion, curvature) change by themselves,
+     with the topic and the formula under the picture.
      The tab icon is the still torus with its tangent plane.
    - Home page: a tour of the course on the same torus. Twelve short scenes, one topic each, in the
      order of the chapters: Hausdorff, charts and atlas, the derivative map, embedding, tangent space,
@@ -168,11 +169,21 @@
     ctx.globalAlpha = 1;
   }
 
-  // ------------------------------------------------------------------ the sidebar logo: the sphere S^2
+  // ------------------------------------------------------------------ the sidebar logo: a tour on the sphere S^2
   // Made like the torus: flat faces, blue on the left and violet on the right, lit from the upper left.
-  // The sphere turns slowly about its axis and carries a chart (a small grid in blue and orange).
-  // The tangent plane T_pS^2 (frosted glass with a violet edge, as on the torus) with a tangent vector
-  // X_p goes round a dashed circle and leaves a trail. Under the picture: the definition of S^2 (KaTeX).
+  // The sphere turns slowly about its axis. Ten short scenes, one topic each, change by themselves
+  // (7 s each, in a loop): the sphere stays, the drawing on it fades out and the next one fades in.
+  // Under the picture: the topic and its formula (KaTeX). Every picture is computed from the formula:
+  //   1 the sphere: a chart (grid) and the tangent plane T_pS^2 with X_p going round a circle;
+  //   2 atlas: two charts whose domains overlap; 3 tangent space: velocities of curves through p fill
+  //   the plane <v, p> = 0; 4 cotangent space: the covectors d theta, d phi as stacks of lines in T_pS^2
+  //   (d theta(d_theta) = 1: d_theta crosses one gap); 5 Lie bracket of the rotation fields
+  //   X = e3 x p, Y = e1 x p: the path X, Y, -X, -Y misses p by about h^2 [X, Y] = -h^2 e2 x p;
+  //   6 affine connection: D_X Y split into the normal part and nabla_X Y (X = d_phi, Y = e_phi on a
+  //   circle of latitude); 7 geodesics: great circles, the acceleration is normal; 8 parallel transport
+  //   round the triangle north pole - equator - equator: W comes back turned by 90 deg = the area;
+  //   9 torsion: the coordinate cell closes, [d_theta, d_phi] = 0; 10 curvature: geodesics that start
+  //   parallel on the equator meet at the pole (K = 1).
   var RHO = 1.22, SPHERE_BOX = [-1.78, -1.56, 3.56, 3.12];         // radius, picture box (240 x 210 px)
   function onSphere(d) { return mul(RHO, d); }                       // the point of S^2 in the direction d
   function sphDir(th, ph) { return [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)]; }
@@ -182,7 +193,61 @@
       return Math.round(255 - (255 - (ab[0] + (ab[1] - ab[0]) * k)) * (1.22 - 0.55 * s)) * (0.55 + 0.45 * s) | 0;
     });
   }
-  // the circle of the point p: angular radius 0.85 around a direction c near the viewer
+  var seen = function (d) { return clamp(dot(d, look) * 4.4, 0, 1); };   // 0 behind the sphere, 1 in front
+  function rot(k, ang, v) {                                          // v turned by ang about the unit axis k
+    var c = Math.cos(ang), s = Math.sin(ang);
+    return add(add(mul(c, v), mul(s, cross(k, v))), mul(dot(k, v) * (1 - c), k));
+  }
+  function frameAt(th, ph) {                                         // the point and the unit vectors e_theta, e_phi
+    return { d: sphDir(th, ph), eth: [Math.cos(th) * Math.cos(ph), Math.cos(th) * Math.sin(ph), -Math.sin(th)],
+             eph: [-Math.sin(ph), Math.cos(ph), 0] };
+  }
+  function great(d, v, s0, s1, n) {                                  // the great circle cos s d + sin s v
+    var pts = [];
+    for (var k = 0; k <= n; k++) { var s = s0 + (s1 - s0) * k / n; pts.push(add(mul(Math.cos(s), d), mul(Math.sin(s), v))); }
+    return pts;
+  }
+  function orbit(k, d, a0, a1, n) {                                  // d turned about k from a0 to a1
+    var pts = [];
+    for (var i = 0; i <= n; i++) pts.push(rot(k, a0 + (a1 - a0) * i / n, d));
+    return pts;
+  }
+  function latitude(th, p0, p1, n) { var pts = []; for (var i = 0; i <= n; i++) pts.push(sphDir(th, p0 + (p1 - p0) * i / n)); return pts; }
+  function meridian(ph, t0, t1, n) { var pts = []; for (var i = 0; i <= n; i++) pts.push(sphDir(t0 + (t1 - t0) * i / n, ph)); return pts; }
+  // a curve on the sphere (directions); only its parts on the front half are drawn
+  function sphCurve(S, dirs, color, alpha, width, dash) {
+    var ctx = S.ctx;
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = dash ? 'butt' : 'round'; ctx.setLineDash(dash || []);
+    for (var m = 0; m + 1 < dirs.length; m++) {
+      var a = clamp(dot(add(dirs[m], dirs[m + 1]), look) * 2.2, 0, 1) * alpha;
+      if (a < 0.02) continue;
+      var p0 = S.px(onSphere(dirs[m])), p1 = S.px(onSphere(dirs[m + 1]));
+      ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    }
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+  function vecAt(S, d, v, color, alpha, width) {                     // the vector v (world units) at the point d
+    S.ctx.globalAlpha = alpha * seen(d); S.arrow(onSphere(d), v, color, S.w * (width || 0.013), S.w * 0.055); S.ctx.globalAlpha = 1;
+  }
+  function beadAt(S, d, color, alpha, rad) { S.ctx.globalAlpha = alpha * seen(d); S.dot(onSphere(d), color, S.w * (rad || 0.018)); S.ctx.globalAlpha = 1; }
+  function planeAt(S, d, e1, e2, q, alpha) {                         // the tangent plane: frosted glass, violet edge
+    var ctx = S.ctx, p = onSphere(d), on = function (a, b) { return add(p, add(mul(a, e1), mul(b, e2))); };
+    ctx.globalAlpha = 0.82 * alpha; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = PLANE; ctx.fill();
+    ctx.globalAlpha = alpha; ctx.strokeStyle = PEDGE; ctx.lineWidth = S.w * 0.0075; ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.stroke();
+    ctx.globalAlpha = 1;
+    return on;
+  }
+  function segment(S, p, q, color, alpha, width, dash) {             // a straight line between two world points
+    var ctx = S.ctx; ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = S.w * width; ctx.lineCap = 'butt';
+    ctx.setLineDash(dash ? [S.w * 0.014, S.w * 0.01] : []); S.line([p, q]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+  function label(S, s, p, color, alpha, dx, dy, halo) {             // a small label at the world point p
+    var c = S.px(p); S.ctx.globalAlpha = alpha; mtext(S, s, c[0] + S.w * (dx || 0), c[1] + S.w * (dy || 0), color, S.fs, 'center', halo || true); S.ctx.globalAlpha = 1;
+  }
+  var INK_ORANGE = '#c2410c', INK_BLUE = '#1864ab';                  // darker colours for labels on a tangent plane
+  var fadeIn = function (t, t0, len) { return ease((t - t0) / (len || 0.12)); };
+
+  // the circle of the point p in scene 1: angular radius 0.85 around a direction c near the viewer
   var CIRC = (function () {
     var c = unit(add(look, [-0.12, 0, 0.1])), e1 = unit(cross(c, [0, 0, 1])), e2 = cross(c, e1);
     return { c: c, e1: e1, e2: e2, a: 0.85 };
@@ -194,83 +259,319 @@
     return [d, v];
   }
   var NT = 14, NP = 28;                                              // faces: 14 rows from pole to pole, 28 around
-  var CHART = [0.6, 1.4, -0.5, 0.5];                             // the chart: theta and phi ranges (it turns with the sphere)
-  function paintSphere(S, time) {
-    var ctx = S.ctx, w = S.w, s = time * 0.55, turn = calm.matches ? -1.75 : -2.2 + time * 0.16, i, j, pts;
-    var lw = w * 0.0042;
-    // a curve on the sphere: only its parts on the front half are drawn
-    var curve = function (dirs, color, alpha, width, dash) {
-      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = dash ? 'butt' : 'round'; ctx.setLineDash(dash || []);
-      for (var m = 0; m + 1 < dirs.length; m++) {
-        var a = clamp(dot(add(dirs[m], dirs[m + 1]), look) * 2.2, 0, 1) * alpha;
-        if (a < 0.02) continue;
-        var p0 = S.px(onSphere(dirs[m])), p1 = S.px(onSphere(dirs[m + 1]));
-        ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
-      }
-      ctx.setLineDash([]); ctx.globalAlpha = 1;
-    };
-    // the axis below the sphere (the part above is drawn last)
-    var north = onSphere([0, 0, 1]);
-    ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
+  var CHART = [0.6, 1.4, -0.5, 0.5];                                 // the chart of scene 1: theta and phi ranges
+  var turnOf = function (time) { return calm.matches ? -1.75 : -2.2 + time * 0.16; };
+  // the sphere itself; chart = how strongly the faces of the chart of scene 1 are lightened
+  function sphereBody(S, time, chart) {
+    var ctx = S.ctx, w = S.w, turn = turnOf(time), lw = w * 0.0042, i, j, pts;
+    ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;   // the axis below
     ctx.beginPath(); ctx.moveTo.apply(ctx, S.bx(0, RHO * 0.98)); ctx.lineTo.apply(ctx, S.bx(0, RHO + 0.12)); ctx.stroke();
-    // the faces that look at us, far ones first; those of the chart are lighter
-    var faces = [];
+    var faces = [];                                                  // the faces that look at us, far ones first
     for (i = 0; i < NT; i++) for (j = 0; j < NP; j++) {
       var t0 = Math.PI * i / NT, t1 = Math.PI * (i + 1) / NT, f0 = TAU * j / NP, f1 = TAU * (j + 1) / NP;
-      var mid = sphDir((t0 + t1) / 2, (f0 + f1) / 2 + turn), seen = dot(mid, look);
-      if (seen < -0.08) continue;
+      var mid = sphDir((t0 + t1) / 2, (f0 + f1) / 2 + turn), sn = dot(mid, look);
+      if (sn < -0.08) continue;
       var fm = ((f0 + f1) / 2 + Math.PI) % TAU - Math.PI, th = (t0 + t1) / 2;
       var inChart = th > CHART[0] && th < CHART[1] && fm > CHART[2] && fm < CHART[3];
-      faces.push({ seen: seen, mid: mid, chart: inChart,
+      faces.push({ seen: sn, mid: mid, chart: inChart,
                    corners: [sphDir(t0, f0 + turn), sphDir(t0, f1 + turn), sphDir(t1, f1 + turn), sphDir(t1, f0 + turn)].map(onSphere) });
     }
     faces.sort(function (a, b) { return a.seen - b.seen; });
     ctx.lineJoin = 'round'; ctx.globalAlpha = 1;
     faces.forEach(function (f) {
       var c = sphereColor(f.mid);
-      if (f.chart) c = c.map(function (x) { return Math.round(x + (255 - x) * 0.22); });
+      if (f.chart && chart > 0) c = c.map(function (x) { return Math.round(x + (255 - x) * 0.22 * chart); });
       ctx.fillStyle = ctx.strokeStyle = 'rgb(' + c + ')'; ctx.lineWidth = 0.8;
       S.line(f.corners); ctx.closePath(); ctx.fill(); ctx.stroke();
     });
-    // the equator, and the grid of the chart: blue lines of constant phi, orange lines of constant theta
-    pts = []; for (i = 0; i <= 96; i++) pts.push(sphDir(Math.PI / 2, TAU * i / 96));
-    curve(pts, '#fff', 0.35, lw * 0.8);
-    for (i = 0; i <= 4; i++) {
+    pts = []; for (i = 0; i <= 96; i++) pts.push(sphDir(Math.PI / 2, TAU * i / 96));   // the equator
+    sphCurve(S, pts, '#fff', 0.35, lw * 0.8);
+  }
+  function sphereTop(S) {                                            // the axis above the north pole
+    var ctx = S.ctx, north = onSphere([0, 0, 1]);
+    ctx.strokeStyle = S.ink; ctx.lineWidth = S.w * 0.0042 * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
+    ctx.beginPath(); ctx.moveTo.apply(ctx, S.px(north)); ctx.lineTo.apply(ctx, S.bx(0, -RHO - 0.24)); ctx.stroke();
+    ctx.globalAlpha = 1; S.dot(north, S.ink, S.w * 0.011);
+  }
+
+  // 1. the sphere: a chart turning with it, and the tangent plane T_pS^2 with X_p going round a circle
+  function lSphere(S, t, a, time) {
+    var ctx = S.ctx, w = S.w, s = time * 0.55, turn = turnOf(time), lw = w * 0.0042, i, j, pts;
+    for (i = 0; i <= 4; i++) {          // the grid of the chart: blue lines of constant phi, orange lines of constant theta
       var ph = CHART[2] + (CHART[3] - CHART[2]) * i / 4 + turn, the = CHART[0] + (CHART[1] - CHART[0]) * i / 4;
       pts = []; for (j = 0; j <= 16; j++) pts.push(sphDir(CHART[0] + (CHART[1] - CHART[0]) * j / 16, ph));
-      curve(pts, BLUE, 1, lw * (i % 4 ? 1.1 : 1.8));
+      sphCurve(S, pts, BLUE, a, lw * (i % 4 ? 1.1 : 1.8));
       pts = []; for (j = 0; j <= 16; j++) pts.push(sphDir(the, CHART[2] + (CHART[3] - CHART[2]) * j / 16 + turn));
-      curve(pts, ORANGE, 1, lw * (i % 4 ? 1.1 : 1.8));
+      sphCurve(S, pts, ORANGE, a, lw * (i % 4 ? 1.1 : 1.8));
     }
-    // the dashed circle of p, and the trail: lines on top of each other, each one shorter
-    pts = []; for (i = 0; i <= 96; i++) pts.push(circlePoint(TAU * i / 96)[0]);
-    curve(pts, '#fff', 0.6, lw * 0.9, [w * 0.012, w * 0.012]);
-    ctx.globalAlpha = 0.16; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * 0.013; ctx.lineCap = 'butt';
-    for (var n = 1; n <= 14; n++) {
+    pts = []; for (i = 0; i <= 96; i++) pts.push(circlePoint(TAU * i / 96)[0]);       // the dashed circle of p
+    sphCurve(S, pts, '#fff', 0.6 * a, lw * 0.9, [w * 0.012, w * 0.012]);
+    ctx.globalAlpha = 0.16 * a; ctx.strokeStyle = '#fff'; ctx.lineWidth = w * 0.013; ctx.lineCap = 'butt';
+    for (var n = 1; n <= 14; n++) {                                  // the trail: lines on top of each other, each one shorter
       pts = [];
       for (i = 0; i <= 40; i++) pts.push(onSphere(circlePoint(s - 0.11 * n + 0.11 * n * i / 40)[0]));
       S.line(pts); ctx.stroke();
     }
-    // the tangent plane, the vector X_p and the point p (as on the torus)
-    var P = circlePoint(s), d = P[0], p = onSphere(d), v1 = P[1], v2 = cross(d, v1), q = 0.32;
-    var on = function (a, b) { return add(p, add(mul(a, v1), mul(b, v2))); };
-    ctx.globalAlpha = 0.82; S.line([on(-q, -q), on(q, -q), on(q, q), on(-q, q)]); ctx.closePath(); ctx.fillStyle = PLANE; ctx.fill();
-    ctx.globalAlpha = 1; ctx.strokeStyle = PEDGE; ctx.lineWidth = w * 0.0075; ctx.stroke();
-    S.arrow(p, mul(0.5, v1), DARK, w * 0.016, w * 0.07);
-    S.dot(p, DARK, w * 0.021);
-    // the axis above the north pole
-    ctx.strokeStyle = S.ink; ctx.lineWidth = lw * 1.3; ctx.lineCap = 'round'; ctx.globalAlpha = 0.55;
-    ctx.beginPath(); ctx.moveTo.apply(ctx, S.px(north)); ctx.lineTo.apply(ctx, S.bx(0, -RHO - 0.24)); ctx.stroke();
-    ctx.globalAlpha = 1; S.dot(north, S.ink, w * 0.011);
+    var P = circlePoint(s), d = P[0], v1 = P[1], v2 = cross(d, v1);
+    planeAt(S, d, v1, v2, 0.32, a);
+    ctx.globalAlpha = a; S.arrow(onSphere(d), mul(0.5, v1), DARK, w * 0.016, w * 0.07); S.dot(onSphere(d), DARK, w * 0.021);
+    ctx.globalAlpha = 1;
   }
-  function logo(host) {
-    var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = 0;
+  // 2. an atlas: two charts (caps with their coordinate grids) whose domains overlap; the overlap glows
+  var CAPS = [unit([-0.42, -0.78, 0.42]), unit([0.36, -0.76, 0.5])], CAP_R = 0.56;
+  function capFrame(c) { var e1 = unit(cross([0, 0, 1], c)); return [e1, cross(c, e1)]; }
+  function capCircle(c, n) { var f = capFrame(c), pts = []; for (var i = 0; i <= n; i++) { var al = TAU * i / n; pts.push(add(mul(Math.cos(CAP_R), c), mul(Math.sin(CAP_R), add(mul(Math.cos(al), f[0]), mul(Math.sin(al), f[1]))))); } return pts; }
+  function lAtlas(S, t, a) {
+    var w = S.w, cols = [BLUE, ORANGE], names = ['U_α', 'U_β'];
+    CAPS.forEach(function (c, k) {
+      var al = fadeIn(t, 0.04 + k * 0.22, 0.16) * a, f = capFrame(c), g = Math.tan(CAP_R) * 0.66, i, j, pts;
+      if (al <= 0) return;
+      for (i = -2; i <= 2; i++) {                                    // the grid of the chart (lines x = const and y = const)
+        pts = []; for (j = 0; j <= 16; j++) pts.push(unit(add(c, add(mul(g * i / 2, f[0]), mul(g * (j / 8 - 1), f[1])))));
+        sphCurve(S, pts, cols[k], al, w * 0.0045);
+        pts = []; for (j = 0; j <= 16; j++) pts.push(unit(add(c, add(mul(g * (j / 8 - 1), f[0]), mul(g * i / 2, f[1])))));
+        sphCurve(S, pts, cols[k], al, w * 0.0045);
+      }
+      sphCurve(S, capCircle(c, 90), cols[k], al, w * 0.009);
+      label(S, names[k], onSphere(add(mul(Math.cos(CAP_R + 0.17), c), mul(Math.sin(CAP_R + 0.17), f[1]))), cols[k], al);
+    });
+    var glow = fadeIn(t, 0.55, 0.15) * a;                            // the overlap U_alpha n U_beta
+    if (glow > 0) {
+      var inside = function (c, d) { return dot(c, d) > Math.cos(CAP_R); };
+      var arcIn = function (k) {                                     // the part of circle k inside the other cap, in order
+        var pts = capCircle(CAPS[k], 120), o = CAPS[1 - k], start = 0, out = [], i;
+        for (i = 0; i < 120; i++) if (!inside(o, pts[i])) { start = i; break; }
+        for (i = 0; i < 120; i++) { var q = pts[(start + i) % 120]; if (inside(o, q)) out.push(q); }
+        return out;
+      };
+      var lens = arcIn(0).concat(arcIn(1)), ctx = S.ctx;
+      ctx.globalAlpha = glow * (0.45 + 0.15 * Math.sin(TAU * t * 3)); ctx.fillStyle = GOLD;
+      S.line(lens.map(onSphere)); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+      sphCurve(S, arcIn(0), '#fff', glow, w * 0.01); sphCurve(S, arcIn(1), '#fff', glow, w * 0.01);
+    }
+  }
+  // 3. the tangent space: the velocities alpha'(0) of curves through p fill the plane <v, p> = 0
+  var TP = unit([-0.12, -0.74, 0.62]);
+  function lTangent(S, t, a) {
+    var w = S.w, d = TP, e1 = unit(cross([0, 0, 1], d)), e2 = cross(d, e1), L = 0.5, psi = TAU * 0.92 * ease(t / 0.9), k;
+    var dirOf = function (ps) { return add(mul(Math.cos(ps), e1), mul(Math.sin(ps), e2)); };
+    for (k = 0; k < 6; k++) sphCurve(S, great(d, dirOf(k * Math.PI / 6), -0.75, 0.75, 30), '#fff', 0.22 * a, w * 0.004);
+    planeAt(S, d, e1, e2, 0.46, a);
+    segment(S, onSphere(d), onSphere(mul(1.32, d)), S.ink, 0.7 * a, 0.006, true);           // the normal p
+    label(S, 'p', onSphere(mul(1.36, d)), '#fff', a, 0.03, -0.02);
+    for (k = 0; k < 12; k++) if (k * TAU / 12 < psi) vecAt(S, d, mul(L, dirOf(k * TAU / 12)), '#fff', 0.55 * a, 0.009);
+    var u = dirOf(psi), sb = 0.62 * Math.sin(TAU * t * 2.5);
+    sphCurve(S, great(d, u, -0.75, 0.75, 40), GOLD, a, w * 0.011);
+    beadAt(S, great(d, u, sb, sb, 1)[0], GOLD, a, 0.016);
+    vecAt(S, d, mul(L, u), DARK, a, 0.016);
+    S.ctx.globalAlpha = a; S.dot(onSphere(d), DARK, w * 0.02); S.ctx.globalAlpha = 1;
+    label(S, 'α′(0)', add(onSphere(d), mul(L * 1.35, u)), DARK, a, 0, 0);
+  }
+  // 4. the cotangent space: d theta and d phi drawn as stacks of lines in T_pS^2; a vector crosses
+  //    as many gaps as the value of the covector on it (d theta(d_theta) = 1, d theta(d_phi) = 0, ...)
+  function lCotangent(S, t, a) {
+    var w = S.w, th = 0.95, F = frameAt(th, -1.75), d = F.d, L = 0.36, q = 0.52, p = onSphere(d);
+    var on = planeAt(S, d, F.eth, F.eph, q, a);                     // plane coordinates: x along e_theta, y along e_phi
+    var stacks = [{ al: fadeIn(t, 0.05) * (1 - fadeIn(t, 0.45)) * a, gap: L, along: 0, col: ORANGE, name: 'dθ' },
+                  { al: fadeIn(t, 0.52) * a, gap: L * Math.sin(th), along: 1, col: BLUE, name: 'dφ' }];
+    stacks.forEach(function (st) {
+      if (st.al <= 0) return;
+      var ctx = S.ctx, k, pt = function (x, y) { return st.along ? on(y, x) : on(x, y); };
+      ctx.globalAlpha = 0.3 * st.al; ctx.fillStyle = st.col;           // the gap between the levels 0 and 1
+      S.line([pt(0, -q), pt(st.gap, -q), pt(st.gap, q), pt(0, q)]); ctx.closePath(); ctx.fill();
+      for (k = -1; k <= 1; k++) segment(S, pt(k * st.gap, -q), pt(k * st.gap, q), st.col, st.al, k ? 0.006 : 0.009);
+      label(S, st.name, pt(-st.gap * 0.6, -q * 0.72), st.along ? INK_BLUE : INK_ORANGE, st.al, 0, 0, 'light');
+    });
+    S.ctx.globalAlpha = a;
+    S.arrow(p, mul(L, F.eth), ORANGE, w * 0.014, w * 0.055);                                    // d_theta = e_theta
+    S.arrow(p, mul(L * Math.sin(th), F.eph), BLUE, w * 0.014, w * 0.055);                       // d_phi = sin(theta) e_phi
+    S.dot(p, DARK, w * 0.018); S.ctx.globalAlpha = 1;
+    label(S, '∂_θ', add(p, mul(L * 1.3, F.eth)), INK_ORANGE, a, 0.045, 0, 'light');
+    label(S, '∂_φ', add(p, mul(L * Math.sin(th), F.eph)), INK_BLUE, a, 0.01, -0.05, 'light');
+  }
+  // 5. the Lie bracket of the rotation fields X = e3 x p and Y = e1 x p: [X, Y] = -e2 x p.
+  //    The path along X, Y, -X, -Y (each for the time h) misses p by about h^2 [X, Y]_p
+  var LP = unit([-0.2, -0.75, 0.6]), LH = 0.5, E1 = [1, 0, 0], E2 = [0, 1, 0], E3 = [0, 0, 1];
+  function lBracket(S, t, a) {
+    var w = S.w, p = LP, legs = [[E3, 1, BLUE, 'X'], [E1, 1, ORANGE, 'Y'], [E3, -1, BLUE, '−X'], [E1, -1, ORANGE, '−Y']], q = p, i;
+    sphCurve(S, orbit(E3, p, -Math.PI, Math.PI, 90), BLUE, 0.35 * a, w * 0.004, [w * 0.01, w * 0.01]);
+    sphCurve(S, orbit(E1, p, -Math.PI, Math.PI, 90), ORANGE, 0.35 * a, w * 0.004, [w * 0.01, w * 0.01]);
+    for (i = 0; i < 4; i++) {
+      var L = legs[i], g = clamp((t * 1.5 - 0.05 - i * 0.15) / 0.15, 0, 1);
+      if (g <= 0) break;
+      var path = orbit(L[0], q, 0, L[1] * LH * g, 24), end = path[path.length - 1];
+      sphCurve(S, path, L[2], a, w * 0.011);
+      vecAt(S, end, mul(0.3 * L[1], cross(L[0], end)), L[2], a, 0.011);
+      if (g > 0.5 && i < 2) label(S, L[3], onSphere(path[12]), L[2], a, i ? 0.05 : 0, i ? 0 : 0.05);
+      q = end;
+    }
+    beadAt(S, p, '#fff', a, 0.014);
+    var gap = fadeIn(t, 0.72, 0.1) * a;
+    if (gap > 0) {
+      segment(S, onSphere(q), onSphere(p), '#ff6b6b', gap, 0.009, true);
+      var br = mul(-1, cross(E2, p));
+      vecAt(S, p, mul(0.55 * RHO, br), MAG, gap, 0.015);
+      label(S, '[X,Y]', add(onSphere(p), mul(0.55 * RHO * 1.45, br)), MAG, gap);
+    }
+  }
+  // 6. the affine connection of S^2: X = d_phi along a circle of latitude, Y = e_phi on it.
+  //    D_X Y = -cos(theta) e_theta - sin(theta) N; its tangent part is nabla_X Y = -cos(theta) e_theta.
+  //    The point moves on the left of the circle, where the normal N is seen well (not end on)
+  function lConnection(S, t, a) {
+    var w = S.w, th = 0.8, ph = 3.65 - 0.4 * ease(t / 0.85), F = frameAt(th, ph), d = F.d, p = onSphere(d), L = 0.62;
+    sphCurve(S, latitude(th, 0, TAU, 96), '#fff', 0.5 * a, w * 0.004, [w * 0.012, w * 0.01]);
+    sphCurve(S, latitude(th, 3.65, ph, 40), GOLD, a, w * 0.01);
+    planeAt(S, d, F.eph, mul(-1, F.eth), 0.36, a);
+    var DY = mul(L, add(mul(-Math.cos(th), F.eth), mul(-Math.sin(th), d))), NY = mul(L, mul(-Math.cos(th), F.eth));
+    var show = fadeIn(t, 0.15, 0.15) * a, split = fadeIn(t, 0.4, 0.15) * a;
+    vecAt(S, d, mul(L, F.eph), BLUE, a, 0.014);
+    label(S, 'Y', add(p, mul(L * 1.05, F.eph)), BLUE, a, -0.05, 0);
+    if (show > 0) {
+      S.ctx.globalAlpha = show; S.arrow(p, DY, '#fff', w * 0.012, w * 0.05); S.ctx.globalAlpha = 1;
+      label(S, 'D_XY', add(p, mul(1.12, DY)), '#fff', show, 0.07, 0.02);
+    }
+    if (split > 0) {
+      segment(S, add(p, NY), add(p, DY), '#fff', 0.8 * split, 0.006, true);       // the normal part -sin(theta) N
+      S.ctx.globalAlpha = split; S.arrow(p, NY, GOLD, w * 0.015, w * 0.06); S.ctx.globalAlpha = 1;
+      label(S, '∇_XY', add(p, mul(1.2, NY)), GOLD, split, 0.03, -0.045);
+    }
+    S.ctx.globalAlpha = a; S.dot(p, DARK, w * 0.018); S.ctx.globalAlpha = 1;
+  }
+  // 7. geodesics: the great circles through p; along one of them (the equator) gamma'' = -gamma is normal,
+  //    so its tangent part nabla_gamma' gamma' is 0
+  var GP = [0, -1, 0];
+  function lGeodesic(S, t, a) {
+    var w = S.w, e1 = [1, 0, 0], e2 = cross(GP, e1), k;
+    for (k = 0; k < 8; k++) {
+      var v = add(mul(Math.cos(k * Math.PI / 8), e1), mul(Math.sin(k * Math.PI / 8), e2));
+      sphCurve(S, great(GP, v, -1.3, 1.3, 50), '#fff', 0.3 * fadeIn(t, 0.02 + k * 0.03, 0.1) * a, w * 0.004);
+    }
+    var v0 = e1, s = -1.0 + 2.0 * ease(t / 0.9);
+    sphCurve(S, great(GP, v0, -Math.PI, Math.PI, 120), GOLD, 0.45 * a, w * 0.006);
+    sphCurve(S, great(GP, v0, -1.0, s, 50), GOLD, a, w * 0.012);
+    var d = add(mul(Math.cos(s), GP), mul(Math.sin(s), v0)), vel = add(mul(-Math.sin(s), GP), mul(Math.cos(s), v0)), p = onSphere(d);
+    planeAt(S, d, vel, cross(d, vel), 0.3, a);
+    S.ctx.globalAlpha = a; S.arrow(p, mul(-0.5, d), MAG, w * 0.013, w * 0.05); S.ctx.globalAlpha = 1;   // gamma'' = -gamma: normal
+    label(S, 'γ″', add(p, mul(-0.62, d)), MAG, a, 0.05, 0);
+    vecAt(S, d, mul(0.55, vel), DARK, a, 0.016);
+    label(S, 'γ′', add(p, mul(0.75, vel)), DARK, a);
+    S.ctx.globalAlpha = a; S.dot(p, DARK, w * 0.018); S.ctx.globalAlpha = 1;
+  }
+  // 8. parallel transport round the triangle north pole -> A -> B -> north pole (three quarter great circles).
+  //    W keeps its angle with each side; it comes back turned by 90 deg = the area of the triangle (K = 1)
+  var TA = [-Math.SQRT1_2, -Math.SQRT1_2, 0], TB = [Math.SQRT1_2, -Math.SQRT1_2, 0], TN = [0, 0, 1];
+  function transported(x) {                                         // x = 0..3 along the sides: [point, W]
+    var s = Math.PI / 2 * (x - Math.floor(Math.min(x, 2.9999)));
+    if (x < 1) return [add(mul(Math.cos(s), TN), mul(Math.sin(s), TA)), add(mul(-Math.sin(s), TN), mul(Math.cos(s), TA))];
+    if (x < 2) return [add(mul(Math.cos(s), TA), mul(Math.sin(s), TB)), [0, 0, -1]];
+    return [add(mul(Math.cos(s), TB), mul(Math.sin(s), TN)), add(mul(Math.sin(s), TB), mul(-Math.cos(s), TN))];
+  }
+  function lParallel(S, t, a) {
+    var w = S.w, L = 0.5, x = 3 * ease(t / 0.75), k, pts = [];
+    sphCurve(S, great(TN, TA, 0, Math.PI / 2, 30).concat(great(TA, TB, 0, Math.PI / 2, 30), great(TB, TN, 0, Math.PI / 2, 30)),
+             '#fff', 0.55 * a, w * 0.005, [w * 0.012, w * 0.01]);
+    for (k = 0; k <= 90; k++) pts.push(transported(x * k / 90)[0]);
+    sphCurve(S, pts, GOLD, a, w * 0.011);
+    for (k = 0.25; k < x - 0.12; k += 0.25) { var c = transported(k); vecAt(S, c[0], mul(L * 0.8, c[1]), '#fff', 0.5 * a, 0.009); }
+    var now = transported(x), end = fadeIn(t, 0.78, 0.1) * a;
+    if (end > 0) {
+      vecAt(S, TN, mul(L, TA), BLUE, end, 0.015);
+      label(S, 'W_0', add(onSphere(TN), mul(L * 1.35, TA)), BLUE, end);
+      var arc = []; for (k = 0; k <= 20; k++) { var an = Math.PI / 2 * k / 20; arc.push(add(onSphere(TN), mul(0.3, add(mul(Math.cos(an), TA), mul(Math.sin(an), TB))))); }
+      S.ctx.globalAlpha = end; S.ctx.strokeStyle = '#fff'; S.ctx.lineWidth = w * 0.006; S.line(arc); S.ctx.stroke(); S.ctx.globalAlpha = 1;
+      label(S, '90°', add(onSphere(TN), mul(0.46, unit(add(TA, TB)))), '#fff', end);
+      label(S, 'W_1', add(onSphere(TN), mul(L * 1.35, TB)), GOLD, end);
+    }
+    vecAt(S, now[0], mul(L, now[1]), GOLD, a, 0.016);
+    beadAt(S, now[0], DARK, a, 0.016);
+  }
+  // 9. torsion: the coordinate cell; theta first then phi, or phi first then theta, end at the same corner
+  //    ([d_theta, d_phi] = 0); for the Levi-Civita connection nabla_dtheta dphi = nabla_dphi dtheta, so T = 0
+  var C0 = [0.8, -2.0], CD = [0.55, 0.8];
+  function lTorsion(S, t, a) {
+    var w = S.w, g = 2 * ease(t / 0.72), k, t0 = C0[0], t1 = C0[0] + CD[0], f0 = C0[1], f1 = C0[1] + CD[1];
+    for (k = -1; k <= 2; k++) {                                      // the coordinate net around the cell
+      sphCurve(S, meridian(f0 + k * CD[1], t0 - 0.35, t1 + 0.35, 30), ORANGE, 0.35 * a, w * 0.004);
+      sphCurve(S, latitude(t0 + k * CD[0], f0 - 0.5, f1 + 0.5, 30), BLUE, 0.35 * a, w * 0.004);
+    }
+    var leg = function (first, g1, g2) {                             // first = 'theta' or 'phi'
+      var A = first === 'theta', p1 = A ? [t0 + CD[0] * g1, f0] : [t0, f0 + CD[1] * g1];
+      sphCurve(S, A ? meridian(f0, t0, p1[0], 24) : latitude(t0, f0, p1[1], 24), A ? ORANGE : BLUE, a, w * 0.012);
+      if (g2 <= 0) return sphDir(p1[0], p1[1]);
+      var p2 = A ? [t1, f0 + CD[1] * g2] : [t0 + CD[0] * g2, f1];
+      sphCurve(S, A ? latitude(t1, f0, p2[1], 24) : meridian(f1, t0, p2[0], 24), A ? BLUE : ORANGE, a, w * 0.012);
+      return sphDir(p2[0], p2[1]);
+    };
+    var g1 = clamp(g, 0, 1), g2 = clamp(g - 1, 0, 1);
+    beadAt(S, leg('theta', g1, g2), '#fff', a, 0.016);
+    beadAt(S, leg('phi', g1, g2), DARK, a, 0.013);
+    var F = frameAt(t0, f0);
+    vecAt(S, F.d, mul(0.42, F.eth), ORANGE, a, 0.013); label(S, '∂_θ', add(onSphere(F.d), mul(0.6, F.eth)), ORANGE, a, -0.04, 0);
+    vecAt(S, F.d, mul(0.42 * Math.sin(t0), F.eph), BLUE, a, 0.013); label(S, '∂_φ', add(onSphere(F.d), mul(0.42, F.eph)), BLUE, a, 0, -0.05);
+    var meet = fadeIn(t, 0.76, 0.08) * a;
+    if (meet > 0) {
+      var c = S.px(onSphere(sphDir(t1, f1))); S.ctx.globalAlpha = meet; S.ctx.strokeStyle = GOLD; S.ctx.lineWidth = w * 0.008;
+      S.ctx.beginPath(); S.ctx.arc(c[0], c[1], w * (0.03 + 0.008 * Math.sin(TAU * t * 4)), 0, TAU); S.ctx.stroke(); S.ctx.globalAlpha = 1;
+    }
+  }
+  // 10. curvature K = 1: geodesics that start parallel (perpendicular to the equator) meet at the pole;
+  //     the distance J between neighbours goes as cos s, the solution of J'' + R(J, gamma') gamma' = J'' + J = 0
+  function lCurvature(S, t, a) {
+    var w = S.w, phs = [-2.01, -1.79, -1.57, -1.35, -1.13], th = Math.PI / 2 * (1 - 0.97 * ease(t / 0.8)), k;
+    phs.forEach(function (ph) {
+      sphCurve(S, meridian(ph, 0, Math.PI / 2, 40), '#fff', 0.35 * a, w * 0.004);
+      sphCurve(S, meridian(ph, th, Math.PI / 2, 40), GOLD, a, w * 0.01);
+      vecAt(S, sphDir(Math.PI / 2, ph), [0, 0, 0.42], '#fff', 0.7 * a * (1 - fadeIn(t, 0.5, 0.2)), 0.01);
+    });
+    for (k = 0; k + 1 < phs.length; k++) segment(S, onSphere(sphDir(th, phs[k])), onSphere(sphDir(th, phs[k + 1])), MAG, a, 0.008);
+    phs.forEach(function (ph) { beadAt(S, sphDir(th, ph), DARK, a, 0.014); });
+    label(S, 'J', onSphere(sphDir(th, -1.46)), MAG, a, 0, -0.045);
+  }
+
+  var LOGO_SCENES = [
+    { tr: 'Küre', en: 'The sphere', tex: 'S^2=\\{(x,y,z)\\in\\mathbb{R}^3 \\mid x^2+y^2+z^2=1\\}', draw: lSphere },
+    { tr: 'Atlas ve haritalar', en: 'Atlas and charts', tex: 'U_\\alpha\\cap U_\\beta\\neq\\emptyset:\\ \\psi_\\beta^{-1}\\circ\\psi_\\alpha\\in C^\\infty', draw: lAtlas },
+    { tr: 'Tanjant uzay', en: 'Tangent space', tex: 'T_pS^2=\\{v\\in\\mathbb{R}^3 \\mid \\langle v,p\\rangle=0\\}', draw: lTangent },
+    { tr: 'Kotanjant uzay', en: 'Cotangent space', tex: 'dx^i(\\partial_j)=\\delta^i_j,\\quad (x^1,x^2)=(\\theta,\\varphi)', draw: lCotangent },
+    { tr: 'Lie parantezi', en: 'The Lie bracket', tex: 'X=e_3\\times p,\\ Y=e_1\\times p:\\ [X,Y]=-e_2\\times p', size: 0.84, draw: lBracket },
+    { tr: 'Afin konneksiyon', en: 'Affine connection', tex: '\\nabla_XY=D_XY-\\langle D_XY,N\\rangle N', draw: lConnection },
+    { tr: 'Geodezikler', en: 'Geodesics', tex: '\\nabla_{\\gamma\'}\\gamma\'=0\\quad(\\gamma\'\'\\perp T_\\gamma S^2)', draw: lGeodesic },
+    { tr: 'Paralel taşıma', en: 'Parallel transport', tex: TR ? '\\nabla_{\\gamma\'}W=0:\\ \\angle(W_0,W_1)=\\text{alan}=\\tfrac{\\pi}{2}' : '\\nabla_{\\gamma\'}W=0:\\ \\angle(W_0,W_1)=\\text{area}=\\tfrac{\\pi}{2}', size: 0.95, draw: lParallel },
+    { tr: 'Torsiyon', en: 'Torsion', tex: '\\nabla_{\\partial_\\theta}\\partial_\\varphi-\\nabla_{\\partial_\\varphi}\\partial_\\theta=[\\partial_\\theta,\\partial_\\varphi]=0\\ \\Rightarrow\\ T=0', size: 0.85, draw: lTorsion },
+    { tr: 'Eğrilik (K = 1)', en: 'Curvature (K = 1)', tex: 'R(X,Y)Z=\\langle Y,Z\\rangle X-\\langle X,Z\\rangle Y', draw: lCurvature }
+  ];
+  var LOGO_SECONDS = 7;
+  function logo(host, topic, formula) {
+    var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = 0, shown = -1, swap = null;
     S.box = SPHERE_BOX;
     var readInk = function () { S.ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#222'; };
     readInk(); document.addEventListener('themechange', readInk);
+    function caption(i) {                                            // the topic and its formula; they fade over
+      var sc = LOGO_SCENES[i], write = function () {
+        if (topic) topic.textContent = sc[TR ? 'tr' : 'en'];
+        if (formula) {
+          formula.style.fontSize = sc.size ? sc.size + 'em' : '';
+          if (window.katex) window.katex.render(sc.tex, formula, { throwOnError: false });
+        }
+        [topic, formula].forEach(function (el) { if (el) el.style.opacity = 1; });
+      };
+      shown = i;
+      if (swap) window.clearTimeout(swap);
+      if (shown < 0 || !formula || !formula.innerHTML) { write(); return; }
+      [topic, formula].forEach(function (el) { if (el) el.style.opacity = 0; });
+      swap = window.setTimeout(write, 300);
+    }
     run(host, function (dt) {
       if (!calm.matches) time += dt;
-      if (S.fit()) paintSphere(S, time);
+      var n = LOGO_SCENES.length, i = calm.matches ? 0 : Math.floor(time / LOGO_SECONDS) % n;
+      var t = calm.matches ? 0.5 : (time % LOGO_SECONDS) / LOGO_SECONDS;
+      var a = calm.matches ? 1 : ease(Math.min(t / 0.07, (1 - t) / 0.07, 1));
+      if (i !== shown) caption(i);
+      if (!S.fit()) return;
+      S.fs = clamp(S.w * 0.05, 9, 12);
+      sphereBody(S, time, i === 0 ? a : 0);
+      LOGO_SCENES[i].draw(S, t, a, time);
+      sphereTop(S);
     });
   }
 
@@ -697,10 +998,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var slot = document.querySelector('.brand-logo'), def = document.querySelector('.brand-formula');
-    if (slot) logo(slot);
-    // the definition of the sphere under the logo
-    if (def && window.katex) window.katex.render('S^2=\\{(x,y,z)\\in\\mathbb{R}^3 \\mid x^2+y^2+z^2=1\\}', def, { throwOnError: false });
+    var slot = document.querySelector('.brand-logo'), def = document.querySelector('.brand-formula'), topic = null;
+    if (def) {                                                      // the topic of the logo scene, above its formula
+      topic = document.createElement('span'); topic.className = 'brand-topic';
+      def.parentNode.insertBefore(topic, def);
+    }
+    if (slot) logo(slot, topic, def);
     var icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = 'data:image/svg+xml,' + encodeURIComponent(torusSvg(true, LOGO_BOX));
     var hero = document.querySelector('.hero-art');
