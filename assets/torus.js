@@ -542,7 +542,7 @@
   ];
   var LOGO_SECONDS = 7;
   // the logo goes on where it stopped on the last page: its clock is kept for this tab in sessionStorage
-  var LOGO_KEY = 'logo-time';
+  var LOGO_KEY = 'logo-time', PAUSE_KEY = 'logo-paused';
   function savedTime() {
     try { var x = parseFloat(window.sessionStorage.getItem(LOGO_KEY)); return isFinite(x) && x >= 0 ? x : 0; }
     catch (e) { return 0; }
@@ -550,9 +550,34 @@
   function saveTime(time) {
     try { window.sessionStorage.setItem(LOGO_KEY, time.toFixed(3)); } catch (e) { /* storage not allowed */ }
   }
-  function logo(host, topic, formula) {
+  function logo(host, topic, formula, dots) {
     var S = stage(host, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + SPHERE_BOX.join(' ') + '" aria-hidden="true"></svg>'), time = savedTime(), shown = -1, swap = null, kept = time;
+    var paused = false, buttons = [], pause = null, n = LOGO_SCENES.length;
     window.addEventListener('pagehide', function () { saveTime(time); });
+    if (dots) {                                                      // one dot per scene and a pause button, as in the tour
+      buttons = LOGO_SCENES.map(function (sc, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.title = sc[TR ? 'tr' : 'en'];
+        b.setAttribute('aria-label', b.title);
+        b.addEventListener('click', function () { time = i * LOGO_SECONDS + 0.5; saveTime(time); step(0); });
+        dots.appendChild(b);
+        return b;
+      });
+      pause = document.createElement('button');
+      pause.type = 'button'; pause.className = 'tour-pause';
+      dots.appendChild(pause);
+      pause.addEventListener('click', function () { setPaused(!paused); });
+    }
+    function setPaused(p) {                                          // kept for the tab, like the clock
+      paused = p;
+      try { window.sessionStorage.setItem(PAUSE_KEY, p ? '1' : '0'); } catch (e) { /* storage not allowed */ }
+      if (!pause) return;
+      pause.textContent = p ? '▶' : '❚❚';
+      pause.title = p ? (TR ? 'Animasyonu sürdür' : 'Continue the animation') : (TR ? 'Animasyonu duraklat' : 'Pause the animation');
+      pause.setAttribute('aria-label', pause.title);
+    }
+    try { paused = window.sessionStorage.getItem(PAUSE_KEY) === '1'; } catch (e) { paused = false; }
+    setPaused(paused);
     S.box = SPHERE_BOX;
     var readInk = function () { S.ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#222'; };
     readInk(); document.addEventListener('themechange', readInk);
@@ -566,15 +591,16 @@
         [topic, formula].forEach(function (el) { if (el) el.style.opacity = 1; });
       };
       shown = i;
+      buttons.forEach(function (b, j) { b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
       if (swap) window.clearTimeout(swap);
       if (shown < 0 || !formula || !formula.innerHTML) { write(); return; }
       [topic, formula].forEach(function (el) { if (el) el.style.opacity = 0; });
       swap = window.setTimeout(write, 300);
     }
-    run(host, function (dt) {
-      if (!calm.matches) time += dt;
+    function step(dt) {
+      if (!calm.matches && !paused) time += dt;
       if (Math.abs(time - kept) > 0.5) { kept = time; saveTime(time); }      // also kept while it runs
-      var n = LOGO_SCENES.length, i = calm.matches ? 0 : Math.floor(time / LOGO_SECONDS) % n;
+      var i = Math.floor(time / LOGO_SECONDS) % n;                  // reduced motion: the scene stays until a dot is chosen
       var t = calm.matches ? 0.5 : (time % LOGO_SECONDS) / LOGO_SECONDS;
       var a = calm.matches ? 1 : ease(Math.min(t / 0.07, (1 - t) / 0.07, 1));
       if (i !== shown) caption(i);
@@ -583,7 +609,8 @@
       sphereBody(S, time, i === 0 ? a : 0);
       LOGO_SCENES[i].draw(S, t, a, time);
       sphereTop(S);
-    });
+    }
+    run(host, step);
   }
 
   // ------------------------------------------------------------------ drawing on the surface (for the tour)
@@ -1014,7 +1041,7 @@
       topic = document.createElement('span'); topic.className = 'brand-topic';
       def.parentNode.insertBefore(topic, def);
     }
-    if (slot) logo(slot, topic, def);
+    if (slot) logo(slot, topic, def, document.querySelector('.logo-dots'));
     var icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = 'data:image/svg+xml,' + encodeURIComponent(torusSvg(true, LOGO_BOX));
     var hero = document.querySelector('.hero-art');

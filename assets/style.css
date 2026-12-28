@@ -202,6 +202,13 @@ figure.anim:fullscreen figcaption { max-width: 60rem; }
 .brand-formula { display: block; margin: 0 0 .8rem -10px; width: 240px; height: 1.6rem; line-height: 1.6rem; text-align: center; font-size: .8rem;
   color: var(--ink); white-space: nowrap; transition: opacity .3s; }
 .brand-formula .katex { font-size: 1em; }
+.brand-pic { padding-bottom: 0; }
+.brand-pic .brand-formula { margin-bottom: .1rem; }
+/* under the formula: one dot per scene of the logo and a pause button (torus.js), as in the tour */
+.tour-dots.logo-dots { width: 240px; margin: 0 0 .8rem calc(1.2rem - 10px); gap: 0; }
+.tour-dots.logo-dots button { width: 1.05rem; height: 1.1rem; }
+.tour-dots.logo-dots button::before { width: .42rem; height: .42rem; }
+.tour-dots.logo-dots .tour-pause { width: auto; margin-left: .3rem; font-size: .68rem; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
 .hero-art { position: relative; }
 .hero-art::before { content: ""; position: absolute; inset: 4% 4% 30%; z-index: -1; border-radius: 50%;
@@ -316,7 +323,7 @@ body:has(.demo.expanded) { overflow: hidden; }
   :root[data-theme] { --bg: #fff; --panel: #f6f6f6; --ink: #222; --muted: #5f6368; --line: #dcdcdc; --link: #2e63b8;
                       --def-bg: #f7f9fd; --thm-bg: #faf8fd; --added-bg: #f3f9f3; --added-ink: #1f5a23; }
   :root[data-theme=dark] img.figure { filter: none; }
-  .hero-art, .brand-logo, .brand-topic, .brand-formula, .demo { display: none; }
+  .hero-art, .brand-logo, .brand-topic, .brand-formula, .logo-dots, .demo { display: none; }
   .sidebar, .topbar, .pager { display: none; }
   .page { margin-left: 0; }
   details.solution > summary { display: none; }
