@@ -348,15 +348,15 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
         here = e['key'] == exam_current
         return (f'<li{CURRENT if here else ""}><a href="{folder}{e["file"][lang]}">'
                 f'{e["title"][lang]}</a>{sub_list(here)}</li>')
-    # six blocks: lecture notes, additional notes, review notes, exercises, project, mock exams
+    # six blocks: lecture notes, additional notes, review notes, exercises, mock exams, project (last)
     blocks = ''.join(f'\n  <p class="toc-caption">{t["grp_" + g]}</p>\n  <ul class="toc">'
                      + ''.join(note_item(p) for p in notes if note_group(p) == g) + '</ul>'
                      for g in ('main', 'extra', 'review'))
     blocks += (f'\n  <p class="toc-caption">{t["grp_exercises"]}</p>\n  <ul class="toc exams">'
                + ''.join(page_item(e) for e in EXAM_PAGES) + '</ul>'
-               f'\n  <p class="toc-caption">{t["grp_project"]}</p>\n  <ul class="toc exams">{page_item(PROJECT_PAGE)}</ul>'
                f'\n  <p class="toc-caption">{t["grp_mock"]}</p>\n  <ul class="toc exams">'
-               + ''.join(page_item(e) for e in MOCK_PAGES) + '</ul>')
+               + ''.join(page_item(e) for e in MOCK_PAGES) + '</ul>'
+               f'\n  <p class="toc-caption">{t["grp_project"]}</p>\n  <ul class="toc exams">{page_item(PROJECT_PAGE)}</ul>')
     home = f'{root}index.html' if lang == 'en' else f'{root}tr/index.html'
     return f'''<nav class="sidebar" id="sidebar" aria-label="{t["contents"]}">
   <a class="brand" href="{home}"><span class="brand-logo" aria-hidden="true"></span><span class="brand-formula"></span><span class="brand-code">MAT5109</span>
