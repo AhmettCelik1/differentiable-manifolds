@@ -1,8 +1,8 @@
 # MAT5109 — Differentiable Manifolds / Diferansiyellenebilir Manifoldlar
 
-Lecture notes for differentiable manifolds as a website, in English and Turkish, with two exercise pages and the course project.
+Lecture notes for differentiable manifolds as a website, in English and Turkish, with exercise pages, mock exams and the course project.
 
-Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web sitesi olarak; iki alıştırma sayfası ve ders projesi ile birlikte.
+Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web sitesi olarak; alıştırma sayfaları, deneme sınavları ve ders projesi ile birlikte.
 
 | | English | Türkçe |
 |---|---|---|
@@ -10,6 +10,8 @@ Diferansiyellenebilir manifoldlar ders notları, Türkçe ve İngilizce web site
 | Lecture notes · Ders notları (PDF) | [PDF](notes/lecture_notes/Differentiable_Manifolds_Lecture_Notes.pdf) | [PDF](notes/lecture_notes/Diferansiyellenebilir_Manifoldlar_Ders_Notlari.pdf) |
 | Midterm exercises · Vize alıştırmaları | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/midterm.html) · [PDF](notes/midterm-exercises/Midterm_Exercises.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/vize.html) · [PDF](notes/midterm-exercises/Vize_Alistirmalari.pdf) |
 | Final exercises · Final alıştırmaları | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/final.html) · [PDF](notes/final-exercises/Final_Exercises.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/final.html) · [PDF](notes/final-exercises/Final_Alistirmalari.pdf) |
+| Midterm mock exams · Vize deneme sınavları | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/midterm-mock-exams.html) · [PDF](notes/mock-exams/Midterm_Mock_Exams.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/vize-deneme-sinavlari.html) · [PDF](notes/mock-exams/Vize_Deneme_Sinavlari.pdf) |
+| Final mock exam · Final deneme sınavı | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/final-mock-exam.html) · [PDF](notes/mock-exams/Final_Mock_Exam.pdf) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/final-deneme-sinavi.html) · [PDF](notes/mock-exams/Final_Deneme_Sinavi.pdf) |
 | Course project · Ders projesi | [Page](https://ahmettcelik1.github.io/differentiable-manifolds/en/project.html) | [Sayfa](https://ahmettcelik1.github.io/differentiable-manifolds/tr/proje.html) |
 
 ## Folders

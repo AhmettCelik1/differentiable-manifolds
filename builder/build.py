@@ -53,7 +53,7 @@ TEXT = {
                  'and Turkish: definitions, examples, exercises with solutions and animations.',
         'search': 'Search the notes…', 'contents': 'Contents', 'exams': 'Exercises and project',
         'grp_main': 'Lecture notes', 'grp_extra': 'Additional notes', 'grp_review': 'Review notes',
-        'grp_exercises': 'Exercises', 'grp_project': 'Project',
+        'grp_exercises': 'Exercises', 'grp_project': 'Project', 'grp_mock': 'Mock exams',
         'notes_short': 'Lecture Notes', 'prev': 'Previous', 'next': 'Next', 'menu': 'Menu',
         'no_results': 'No results',
         'credit': 'Compiled by Ahmet Çelik from the lecture notes of <a href="https://avesis.yildiz.edu.tr/fatma.karaca">Prof. Dr. Fatma KARACA</a>, with permission.',
@@ -67,6 +67,7 @@ TEXT = {
         'project_intro': 'Euler angles against the manifold SO(3): chart, atlas, gimbal lock, the exponential map '
                          'and trajectory optimization, with animations.',
         'slides': 'Slides',
+        'mock_intro': 'Exam-style questions; under each question a full step-by-step solution.',
     },
     'tr': {
         'course': 'Diferansiyellenebilir Manifoldlar', 'notes': 'Ders Notları', 'home': 'Ana sayfa',
@@ -74,7 +75,7 @@ TEXT = {
                  'Türkçe ve İngilizce: tanımlar, örnekler, çözümlü alıştırmalar ve animasyonlar.',
         'search': 'Notlarda ara…', 'contents': 'İçindekiler', 'exams': 'Alıştırmalar ve proje',
         'grp_main': 'Ders notları', 'grp_extra': 'Ek notlar', 'grp_review': 'Tekrar notları',
-        'grp_exercises': 'Alıştırmalar', 'grp_project': 'Proje',
+        'grp_exercises': 'Alıştırmalar', 'grp_project': 'Proje', 'grp_mock': 'Deneme sınavları',
         'notes_short': 'Ders Notları', 'prev': 'Önceki', 'next': 'Sonraki', 'menu': 'Menü',
         'no_results': 'Sonuç yok',
         'credit': 'Derleyen: Ahmet Çelik. <a href="https://avesis.yildiz.edu.tr/fatma.karaca">Prof. Dr. Fatma KARACA</a>\'nın ders notlarından, izniyle derlenmiştir.',
@@ -88,6 +89,7 @@ TEXT = {
         'project_intro': 'Euler açıları ile SO(3) manifoldunun karşılaştırması: harita, atlas, gimbal lock, '
                          'üstel dönüşüm ve yörünge optimizasyonu, animasyonlarla.',
         'slides': 'Sunum',
+        'mock_intro': 'Sınav tarzı sorular; her sorunun altında adım adım, eksiksiz çözüm.',
     },
 }
 
@@ -101,6 +103,17 @@ EXAM_PAGES = [
      'title': {'en': 'Final Exercises', 'tr': 'Final Alıştırmaları'}, 'short': {'en': 'Final Exercises', 'tr': 'Final Alıştırmaları'},
      'pdf': {'en': 'notes/final-exercises/Final_Exercises.pdf',
              'tr': 'notes/final-exercises/Final_Alistirmalari.pdf'}},
+]
+# The mock exams: a block of their own at the bottom of the sidebar
+MOCK_PAGES = [
+    {'key': 'mock_midterm', 'file': {'en': 'midterm-mock-exams.html', 'tr': 'vize-deneme-sinavlari.html'},
+     'title': {'en': 'Midterm Mock Exams', 'tr': 'Vize Deneme Sınavları'},
+     'short': {'en': 'Midterm Mock Exams', 'tr': 'Vize Deneme Sınavları'},
+     'pdf': {'en': 'notes/mock-exams/Midterm_Mock_Exams.pdf', 'tr': 'notes/mock-exams/Vize_Deneme_Sinavlari.pdf'}},
+    {'key': 'mock_final', 'file': {'en': 'final-mock-exam.html', 'tr': 'final-deneme-sinavi.html'},
+     'title': {'en': 'Final Mock Exam', 'tr': 'Final Deneme Sınavı'},
+     'short': {'en': 'Final Mock Exam', 'tr': 'Final Deneme Sınavı'},
+     'pdf': {'en': 'notes/mock-exams/Final_Mock_Exam.pdf', 'tr': 'notes/mock-exams/Final_Deneme_Sinavi.pdf'}},
 ]
 # The course project: one page per language, written from the slides (course_project/sunum)
 PROJECT_PAGE = {
@@ -196,7 +209,7 @@ def build_exam(lang, key, figures, file=None, page=None):
     text = text.split('\\begin{document}', 1)[-1].split('\\end{document}')[0]
     text = conv.cut_math(conv.cut_figures(text))
     head, sections = split_sections(text)
-    conv.page = page or [p for p in EXAM_PAGES if p['key'] == key][0]['file'][lang]
+    conv.page = page or [p for p in EXAM_PAGES + MOCK_PAGES if p['key'] == key][0]['file'][lang]
     conv.sub_tag = 'h3'
     out, headings = [conv.blocks(head)], []
     for number, (title, body) in enumerate(sections, 1):
@@ -335,13 +348,15 @@ def sidebar(lang, root, notes, current, headings, exam_current=None):
         here = e['key'] == exam_current
         return (f'<li{CURRENT if here else ""}><a href="{folder}{e["file"][lang]}">'
                 f'{e["title"][lang]}</a>{sub_list(here)}</li>')
-    # five blocks: lecture notes, additional notes, review notes, exercises, project
+    # six blocks: lecture notes, additional notes, review notes, exercises, project, mock exams
     blocks = ''.join(f'\n  <p class="toc-caption">{t["grp_" + g]}</p>\n  <ul class="toc">'
                      + ''.join(note_item(p) for p in notes if note_group(p) == g) + '</ul>'
                      for g in ('main', 'extra', 'review'))
     blocks += (f'\n  <p class="toc-caption">{t["grp_exercises"]}</p>\n  <ul class="toc exams">'
                + ''.join(page_item(e) for e in EXAM_PAGES) + '</ul>'
-               f'\n  <p class="toc-caption">{t["grp_project"]}</p>\n  <ul class="toc exams">{page_item(PROJECT_PAGE)}</ul>')
+               f'\n  <p class="toc-caption">{t["grp_project"]}</p>\n  <ul class="toc exams">{page_item(PROJECT_PAGE)}</ul>'
+               f'\n  <p class="toc-caption">{t["grp_mock"]}</p>\n  <ul class="toc exams">'
+               + ''.join(page_item(e) for e in MOCK_PAGES) + '</ul>')
     home = f'{root}index.html' if lang == 'en' else f'{root}tr/index.html'
     return f'''<nav class="sidebar" id="sidebar" aria-label="{t["contents"]}">
   <a class="brand" href="{home}"><span class="brand-logo" aria-hidden="true"></span><span class="brand-formula"></span><span class="brand-code">MAT5109</span>
@@ -443,15 +458,15 @@ def home_body(lang, root, notes, exam_info, counts):
     # vector field, flow, parallel transport
     by_number = {int(p['number']): f'{folder}{p["file"]}' for p in notes}
     layer_links = json.dumps([by_number[n] for n in (1, 1, 3, 9, 10, 16, 18)])
-    panels = []
-    for e in EXAM_PAGES + [PROJECT_PAGE]:
+    panels = {}
+    for e in EXAM_PAGES + [PROJECT_PAGE] + MOCK_PAGES:
         if e['key'] == 'project':
             info = t['project_intro']
         else:
             info = f'{exam_info[e["key"]]}. {counts[e["key"]]} {t["questions"]}.'
         pdf_links = (f'     <a href="{root}{e["pdf"][lang]}">{t["pdf_here"]}</a> · <a href="{root}{e["pdf"][other]}">{t["pdf_other"]}</a>'
                      if 'pdf' in e else '')            # the project page has no PDF
-        panels.append(f'''<section class="exam-panel">
+        panels[e['key']] = (f'''<section class="exam-panel">
   <h3>{e["title"][lang]}</h3>
   <p class="exam-topics">{info}</p>
   <p class="exam-links"><a class="button" href="{root}{lang}/{e["file"][lang]}">{t["open_page"]}</a>
@@ -474,15 +489,24 @@ def home_body(lang, root, notes, exam_info, counts):
 {rows}
 <h2 id="exams">{t["exams"]}</h2>
 <div class="exam-panels">
-{"".join(panels)}
+{"".join(panels[e["key"]] for e in EXAM_PAGES + [PROJECT_PAGE])}
+</div>
+<h2 id="mock-exams">{t["grp_mock"]}</h2>
+<p>{t["mock_intro"]}</p>
+<div class="exam-panels">
+{"".join(panels[e["key"]] for e in MOCK_PAGES)}
 </div>'''
 
 
 EXAM_TOPICS = {
     'en': {'midterm': 'Topological manifold · charts and atlas · differentiable maps, derivative map, immersion · tangent vector and tangent space · 1-forms · tensors · Lie bracket',
-           'final': 'Lie bracket and Lie derivative · φ-related vector fields · 1-parameter groups · affine connection · torsion and curvature · Bianchi identities'},
+           'final': 'Lie bracket and Lie derivative · φ-related vector fields · 1-parameter groups · affine connection · torsion and curvature · Bianchi identities',
+           'mock_midterm': 'Three midterm-style mock exams: manifold and atlas, tangent space, 1-forms and tensors, immersion and submersion, Lie bracket',
+           'mock_final': 'One final-style mock exam covering every final topic: Lie bracket, φ-relatedness, flows, Lie derivative, connection, torsion and curvature, Bianchi'},
     'tr': {'midterm': 'Topolojik manifold · harita ve atlas · diferansiyellenebilir dönüşüm, türev dönüşümü, immersiyon · tanjant vektör ve tanjant uzay · 1-formlar · tensörler · Lie parantezi',
-           'final': 'Lie parantezi ve Lie türevi · φ-bağlı vektör alanları · 1-parametreli gruplar · afin konneksiyon · torsiyon ve eğrilik · Bianchi özdeşlikleri'},
+           'final': 'Lie parantezi ve Lie türevi · φ-bağlı vektör alanları · 1-parametreli gruplar · afin konneksiyon · torsiyon ve eğrilik · Bianchi özdeşlikleri',
+           'mock_midterm': 'Vize tarzı üç deneme sınavı: manifold ve atlas, tanjant uzay, 1-formlar ve tensörler, immersiyon ve submersiyon, Lie parantezi',
+           'mock_final': 'Bütün final konularını kapsayan bir deneme sınavı: Lie parantezi, φ-bağlılık, akış, Lie türevi, konneksiyon, torsiyon ve eğrilik, Bianchi'},
 }
 
 
@@ -720,7 +744,7 @@ def main():
         figures = []
         notes, conv = build_notes(lang, figures)
         exams = {}
-        for e in EXAM_PAGES:
+        for e in EXAM_PAGES + MOCK_PAGES:
             source = EXAMS / e['key'] / 'latex' / f'{e["key"]}_{lang}.tex'
             if source.exists():
                 exams[e['key']] = build_exam(lang, e['key'], figures)
@@ -754,13 +778,14 @@ def main():
                          f'../{other}/{other_notes[k]["file"]}', pager_html(lang, prev, nxt))
             (SITE / lang / p['file']).write_text(page)
             search.append((f'{p["number"]}. {p["plain"]}', f'{lang}/{p["file"]}', body))
-        for e in EXAM_PAGES:
+        for e in EXAM_PAGES + MOCK_PAGES:
             if e['key'] not in exams:
                 continue
             body, headings, conv = exams[e['key']]
             body = put_references(put_figures(body, names, '../'), {**labels, **conv.labels}, notes=notes, notes_lang=lang)
             content = f'<h1>{e["title"][lang]}</h1>\n{on_this_page(lang, body)}{body}'
-            crumbs = [f'<a href="{home_href}">{t["home"]}</a>', t['exams'], e['title'][lang]]
+            group = t['grp_mock'] if e in MOCK_PAGES else t['exams']
+            crumbs = [f'<a href="{home_href}">{t["home"]}</a>', group, e['title'][lang]]
             page = frame(lang, '../', f'{e["title"][lang]} · {t["course"]}', crumbs, content,
                          sidebar(lang, '../', notes, None, headings, e['key']),
                          f'../{other}/{e["file"][other]}', pdf=(e['pdf'], e['short'][lang]))

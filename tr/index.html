@@ -41,6 +41,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   <ul class="toc exams"><li><a href="../tr/vize.html">Vize Alıştırmaları</a></li><li><a href="../tr/final.html">Final Alıştırmaları</a></li></ul>
   <p class="toc-caption">Proje</p>
   <ul class="toc exams"><li><a href="../tr/proje.html">Ders Projesi</a></li></ul>
+  <p class="toc-caption">Deneme sınavları</p>
+  <ul class="toc exams"><li><a href="../tr/vize-deneme-sinavlari.html">Vize Deneme Sınavları</a></li><li><a href="../tr/final-deneme-sinavi.html">Final Deneme Sınavı</a></li></ul>
 </nav>
 <div class="page">
   <header class="topbar">
@@ -51,7 +53,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="../index.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
   </header>
-  <div class="layout">
+  <div class="layout with-rail">
   <main class="content">
 <section class="hero">
 <div class="hero-text">
@@ -87,8 +89,23 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 </p>
 </section>
 </div>
+<h2 id="mock-exams">Deneme sınavları</h2>
+<p>Sınav tarzı sorular; her sorunun altında adım adım, eksiksiz çözüm.</p>
+<div class="exam-panels">
+<section class="exam-panel">
+  <h3>Vize Deneme Sınavları</h3>
+  <p class="exam-topics">Vize tarzı üç deneme sınavı: manifold ve atlas, tanjant uzay, 1-formlar ve tensörler, immersiyon ve submersiyon, Lie parantezi. 14 soru, adım adım çözümlü.</p>
+  <p class="exam-links"><a class="button" href="../tr/vize-deneme-sinavlari.html">Sayfayı aç</a>
+     <a href="../notes/mock-exams/Vize_Deneme_Sinavlari.pdf">PDF (Türkçe)</a> · <a href="../notes/mock-exams/Midterm_Mock_Exams.pdf">PDF (İngilizce)</a></p>
+</section><section class="exam-panel">
+  <h3>Final Deneme Sınavı</h3>
+  <p class="exam-topics">Bütün final konularını kapsayan bir deneme sınavı: Lie parantezi, φ-bağlılık, akış, Lie türevi, konneksiyon, torsiyon ve eğrilik, Bianchi. 10 soru, adım adım çözümlü.</p>
+  <p class="exam-links"><a class="button" href="../tr/final-deneme-sinavi.html">Sayfayı aç</a>
+     <a href="../notes/mock-exams/Final_Deneme_Sinavi.pdf">PDF (Türkçe)</a> · <a href="../notes/mock-exams/Final_Mock_Exam.pdf">PDF (İngilizce)</a></p>
+</section>
+</div>
   </main>
-  
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li class="h2"><a href="#exams">Alıştırmalar ve proje</a></li><li class="h2"><a href="#mock-exams">Deneme sınavları</a></li></ol></aside>
   </div>
   
   <footer class="footer"><p>Derleyen: Ahmet Çelik. <a href="https://avesis.yildiz.edu.tr/fatma.karaca">Prof. Dr. Fatma KARACA</a>'nın ders notlarından, izniyle derlenmiştir.</p></footer>

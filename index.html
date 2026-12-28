@@ -41,6 +41,8 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
   <ul class="toc exams"><li><a href="en/midterm.html">Midterm Exercises</a></li><li><a href="en/final.html">Final Exercises</a></li></ul>
   <p class="toc-caption">Project</p>
   <ul class="toc exams"><li><a href="en/project.html">Course Project</a></li></ul>
+  <p class="toc-caption">Mock exams</p>
+  <ul class="toc exams"><li><a href="en/midterm-mock-exams.html">Midterm Mock Exams</a></li><li><a href="en/final-mock-exam.html">Final Mock Exam</a></li></ul>
 </nav>
 <div class="page">
   <header class="topbar">
@@ -51,7 +53,7 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
       <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
       <div class="languages"><a href="#" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="tr/index.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></div></div>
   </header>
-  <div class="layout">
+  <div class="layout with-rail">
   <main class="content">
 <section class="hero">
 <div class="hero-text">
@@ -87,8 +89,23 @@ try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset
 </p>
 </section>
 </div>
+<h2 id="mock-exams">Mock exams</h2>
+<p>Exam-style questions; under each question a full step-by-step solution.</p>
+<div class="exam-panels">
+<section class="exam-panel">
+  <h3>Midterm Mock Exams</h3>
+  <p class="exam-topics">Three midterm-style mock exams: manifold and atlas, tangent space, 1-forms and tensors, immersion and submersion, Lie bracket. 14 questions with step-by-step solutions.</p>
+  <p class="exam-links"><a class="button" href="en/midterm-mock-exams.html">Open page</a>
+     <a href="notes/mock-exams/Midterm_Mock_Exams.pdf">PDF (English)</a> · <a href="notes/mock-exams/Vize_Deneme_Sinavlari.pdf">PDF (Turkish)</a></p>
+</section><section class="exam-panel">
+  <h3>Final Mock Exam</h3>
+  <p class="exam-topics">One final-style mock exam covering every final topic: Lie bracket, φ-relatedness, flows, Lie derivative, connection, torsion and curvature, Bianchi. 10 questions with step-by-step solutions.</p>
+  <p class="exam-links"><a class="button" href="en/final-mock-exam.html">Open page</a>
+     <a href="notes/mock-exams/Final_Mock_Exam.pdf">PDF (English)</a> · <a href="notes/mock-exams/Final_Deneme_Sinavi.pdf">PDF (Turkish)</a></p>
+</section>
+</div>
   </main>
-  
+  <aside class="toc-rail" aria-label="On this page"><p>On this page</p><ol><li class="h2"><a href="#exams">Exercises and project</a></li><li class="h2"><a href="#mock-exams">Mock exams</a></li></ol></aside>
   </div>
   
   <footer class="footer"><p>Compiled by Ahmet Çelik from the lecture notes of <a href="https://avesis.yildiz.edu.tr/fatma.karaca">Prof. Dr. Fatma KARACA</a>, with permission.</p></footer>

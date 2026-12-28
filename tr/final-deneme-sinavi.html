@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Deneme Sınavı · Diferansiyellenebilir Manifoldlar</title>
+<meta name="description" content="Diferansiyellenebilir manifoldlar üzerine ücretsiz ders notları (MAT5109, Yıldız Teknik Üniversitesi), Türkçe ve İngilizce: tanımlar, örnekler, çözümlü alıştırmalar ve animasyonlar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Diferansiyellenebilir Manifoldlar">
+<meta property="og:title" content="Final Deneme Sınavı · Diferansiyellenebilir Manifoldlar">
+<meta property="og:description" content="Diferansiyellenebilir manifoldlar üzerine ücretsiz ders notları (MAT5109, Yıldız Teknik Üniversitesi), Türkçe ve İngilizce: tanımlar, örnekler, çözümlü alıştırmalar ve animasyonlar.">
+<meta property="og:image" content="https://ahmettcelik1.github.io/differentiable-manifolds/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='8' rx='7' ry='4.2' fill='none' stroke='%232e63b8' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>/* theme before the first paint: the saved choice, else the setting of the computer */
+try { var t = localStorage.getItem('dm-theme'); document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=5d7ebfed">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/search-tr.js?v=5d7ebfed"></script>
+<script defer src="../assets/site.js?v=5d7ebfed"></script>
+<script defer src="../assets/torus.js?v=5d7ebfed"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar" aria-label="İçindekiler">
+  <a class="brand" href="../tr/index.html"><span class="brand-logo" aria-hidden="true"></span><span class="brand-formula"></span><span class="brand-code">MAT5109</span>
+    <span class="brand-title">Diferansiyellenebilir Manifoldlar</span><span class="brand-sub">Ders Notları</span></a>
+  <div class="search"><input type="search" id="search" placeholder="Notlarda ara…" autocomplete="off"
+    data-root="../" data-empty="Sonuç yok"><div id="search-results"></div></div>
+  <p class="toc-caption">Ders notları</p>
+  <ul class="toc"><li><a href="../tr/01-topolojik-uzaylar-ve-metrik-uzaylar.html" data-ch="1"><span class="secnum">1</span><span>Topolojik Uzaylar ve Metrik Uzaylar</span></a></li><li><a href="../tr/02-topolojik-manifoldlar.html" data-ch="2"><span class="secnum">2</span><span>Topolojik Manifoldlar</span></a></li><li><a href="../tr/03-harita-ve-atlas.html" data-ch="3"><span class="secnum">3</span><span>Harita ve Atlas</span></a></li><li><a href="../tr/06-manifold-uzerinde-diferansiyellenebilir-yapi.html" data-ch="6"><span class="secnum">6</span><span>Manifold Üzerinde Diferansiyellenebilir Yapı</span></a></li><li><a href="../tr/07-manifoldlar-arasinda-donusumler-ve-turev-donusum.html" data-ch="7"><span class="secnum">7</span><span>Manifoldlar Arasında Dönüşümler ve Türev Dönüşümü</span></a></li><li><a href="../tr/08-immersiyon-gomme-ve-submersiyon.html" data-ch="8"><span class="secnum">8</span><span>İmmersiyon, Gömme ve Submersiyon</span></a></li><li><a href="../tr/09-tanjant-vektor-ve-tanjant-uzay.html" data-ch="9"><span class="secnum">9</span><span>Tanjant Vektör ve Tanjant Uzay</span></a></li><li><a href="../tr/10-vektor-alanlari-dual-uzay-ve-1-formlar.html" data-ch="10"><span class="secnum">10</span><span>Vektör Alanları, Dual Uzay ve 1-Formlar</span></a></li><li><a href="../tr/11-tensorler.html" data-ch="11"><span class="secnum">11</span><span>Tensörler</span></a></li><li><a href="../tr/12-lie-parantez-operatoru.html" data-ch="12"><span class="secnum">12</span><span>Lie Parantez Operatörü</span></a></li><li><a href="../tr/14-diferansiyellenebilir-manifoldlar-ozet.html" data-ch="14"><span class="secnum">14</span><span>Diferansiyellenebilir Manifoldlar (Özet)</span></a></li><li><a href="../tr/15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html" data-ch="15"><span class="secnum">15</span><span>Lie Parantezi: Yerel İfade ve <span class="math">\phi</span>-Bağlı Vektör Alanları</span></a></li><li><a href="../tr/16-1-parametreli-donusum-gruplari-ve-lie-turevi.html" data-ch="16"><span class="secnum">16</span><span>1-Parametreli Dönüşüm Grupları ve Lie Türevi</span></a></li><li><a href="../tr/18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html" data-ch="18"><span class="secnum">18</span><span>Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik</span></a></li></ul>
+  <p class="toc-caption">Ek notlar</p>
+  <ul class="toc"><li><a href="../tr/04-ek-notlar-duzgun-smooth-manifoldlar.html" data-ch="4"><span class="secnum">4</span><span>Düzgün (Smooth) Manifoldlar</span></a></li><li><a href="../tr/05-ek-notlar-so-3-lie-grubu-uzerinde-turevler.html" data-ch="5"><span class="secnum">5</span><span><span class="math">SO(3)</span> Lie Grubu Üzerinde Türevler</span></a></li></ul>
+  <p class="toc-caption">Tekrar notları</p>
+  <ul class="toc"><li><a href="../tr/13-tekrar-notlari-i.html" data-ch="13"><span class="secnum">13</span><span>Tekrar Notları (I)</span></a></li><li><a href="../tr/17-tekrar-notlari-ii.html" data-ch="17"><span class="secnum">17</span><span>Tekrar Notları (II)</span></a></li><li><a href="../tr/19-tekrar-notlari-iii.html" data-ch="19"><span class="secnum">19</span><span>Tekrar Notları (III)</span></a></li></ul>
+  <p class="toc-caption">Alıştırmalar</p>
+  <ul class="toc exams"><li><a href="../tr/vize.html">Vize Alıştırmaları</a></li><li><a href="../tr/final.html">Final Alıştırmaları</a></li></ul>
+  <p class="toc-caption">Proje</p>
+  <ul class="toc exams"><li><a href="../tr/proje.html">Ders Projesi</a></li></ul>
+  <p class="toc-caption">Deneme sınavları</p>
+  <ul class="toc exams"><li><a href="../tr/vize-deneme-sinavlari.html">Vize Deneme Sınavları</a></li><li class="current"><a href="../tr/final-deneme-sinavi.html">Final Deneme Sınavı</a><ul class="toc-sub"><li><a href="#k1"><span class="secnum">1</span> Lie parantezi, yerel ifade ve <span class="math">\phi</span>-bağlılık</a></li><li><a href="#k2"><span class="secnum">2</span> Akış, 1-parametreli grup ve Lie türevi</a></li><li><a href="#k3"><span class="secnum">3</span> Afin konneksiyon, torsiyon ve eğrilik</a></li><li><a href="#k4"><span class="secnum">4</span> Bianchi özdeşlikleri</a></li></ul></li></ul>
+</nav>
+<div class="page">
+  <header class="topbar">
+    <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false">☰ <span>Menü</span></button>
+    <div class="crumbs"><a href="index.html">Ana sayfa</a> <span class="sep">/</span> Deneme sınavları <span class="sep">/</span> Final Deneme Sınavı</div>
+    <div class="topbar-links"><a class="pdf" href="../notes/mock-exams/Final_Mock_Exam.pdf" download title="Final Deneme Sınavı · EN (PDF)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg><span class="long">Final Deneme Sınavı · EN</span><span class="short">PDF EN</span></a><a class="pdf" href="../notes/mock-exams/Final_Deneme_Sinavi.pdf" download title="Final Deneme Sınavı · TR (PDF)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg><span class="long">Final Deneme Sınavı · TR</span><span class="short">PDF TR</span></a>
+      <a class="github" href="https://github.com/AhmettCelik1/differentiable-manifolds" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="word">GitHub</span></a>
+      <button type="button" id="theme" class="theme-button" aria-label="Theme"></button>
+      <div class="languages"><a href="../en/final-mock-exam.html" hreflang="en" lang="en" title="English">EN</a><a href="#" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a></div></div>
+  </header>
+  <div class="layout with-rail">
+  <main class="content">
+<h1>Final Deneme Sınavı</h1>
+<details class="onpage"><summary>Bu sayfada (14)</summary><ol><li class="h2"><a href="#k1">1 Lie parantezi, yerel ifade ve ϕ-bağlılık</a></li><li><a href="#q1">Soru 1 (Lie parantezi)</a></li><li><a href="#q2">Soru 2 (Lie parantezinin yerel ifadesi)</a></li><li><a href="#q3">Soru 3 (ϕ-bağlı vektör alanları)</a></li><li class="h2"><a href="#k2">2 Akış, 1-parametreli grup ve Lie türevi</a></li><li><a href="#q4">Soru 4 (1-parametreli dönüşüm grubu)</a></li><li><a href="#q5">Soru 5 (Lemma (*) ve Lie parantezinin akışla ifadesi)</a></li><li><a href="#q6">Soru 6 (Lie türevi)</a></li><li class="h2"><a href="#k3">3 Afin konneksiyon, torsiyon ve eğrilik</a></li><li><a href="#q7">Soru 7 (Afin konneksiyon, kovaryant türev, Eⁿ)</a></li><li><a href="#q8">Soru 8 (Torsiyon ve eğrilik tensördür)</a></li><li><a href="#q9">Soru 9 (Standart olmayan bir konneksiyon)</a></li><li class="h2"><a href="#k4">4 Bianchi özdeşlikleri</a></li><li><a href="#q10">Soru 10 (Bianchi özdeşlikleri)</a></li></ol></details>
+<p>Final konularının tamamını kapsayan bir deneme sınavı: 10 soru. Her sorunun altında adım adım çözümü vardır; önce kendiniz çözün, sonra adım adım karşılaştırın. Gösterim ders notlarıyla aynıdır. Vektör alanları <span class="math">\pdd{x_i}</span> cinsinden yazılır. <span class="math">\R^n</span>'de aksi söylenmedikçe <span class="math">\n</span> standart konneksiyondur: <span class="math">Y=\sum_i\mu_i\pdd{x_i}</span> için <span class="math">\n_XY=\sum_iX[\mu_i]\,\pdd{x_i}</span>.</p>
+<div class="center"><div class="table-wrap"><table class="tex-table line-below"><tr class="line-above"><td style="text-align:center"><strong>Soru</strong></td><td style="text-align:left"><strong>Konu</strong></td><td style="text-align:center"><strong>Ders notu</strong></td></tr><tr class="line-above"><td style="text-align:center">1</td><td style="text-align:left">Lie parantezi: tanım, özellikler, Jacobi, <span class="math">[fX,gY]</span>, tensör değildir</td><td style="text-align:center"><a href="12-lie-parantez-operatoru.html" title="Lie Parantez Operatörü">Bölüm&nbsp;12</a></td></tr><tr class="line-above"><td style="text-align:center">2</td><td style="text-align:left">Lie parantezinin yerel ifadesi (ispat ve <span class="math">\R^3</span>'te hesap)</td><td style="text-align:center"><a href="15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html" title="Lie Parantezi: Yerel İfade ve φ-Bağlı Vektör Alanları">Bölüm&nbsp;15</a></td></tr><tr class="line-above"><td style="text-align:center">3</td><td style="text-align:left"><span class="math">\phi</span>-bağlı vektör alanları (tanım, lemma ispatı, örnek)</td><td style="text-align:center"><a href="15-lie-parantezi-yerel-ifade-ve-bagli-vektor-alanla.html" title="Lie Parantezi: Yerel İfade ve φ-Bağlı Vektör Alanları">Bölüm&nbsp;15</a></td></tr><tr class="line-above"><td style="text-align:center">4</td><td style="text-align:left">1-parametreli grup, ürettiği vektör alanı, integral eğrisi</td><td style="text-align:center"><a href="16-1-parametreli-donusum-gruplari-ve-lie-turevi.html" title="1-Parametreli Dönüşüm Grupları ve Lie Türevi">Bölüm&nbsp;16</a></td></tr><tr class="line-above"><td style="text-align:center">5</td><td style="text-align:left">Lemma <span class="math">(*)</span> ve <span class="math">[X,Y]=\lim\frac1t[Y-(\varphi_t)_*Y]</span> teoremi</td><td style="text-align:center"><a href="16-1-parametreli-donusum-gruplari-ve-lie-turevi.html" title="1-Parametreli Dönüşüm Grupları ve Lie Türevi">Bölüm&nbsp;16</a></td></tr><tr class="line-above"><td style="text-align:center">6</td><td style="text-align:left">Lie türevi: özellikler, <span class="math">\Lie_{[X,Y]}=[\Lie_X,\Lie_Y]</span>, <span class="math">g</span>, 1-form, <span class="math">(1,1)</span> tensör</td><td style="text-align:center"><a href="18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html" title="Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik">Bölüm&nbsp;18</a></td></tr><tr class="line-above"><td style="text-align:center">7</td><td style="text-align:left">Afin konneksiyon, tensörün kovaryant türevi, <span class="math">\E^n</span> torsiyonsuz ve flat</td><td style="text-align:center"><a href="18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html" title="Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik">Bölüm&nbsp;18</a></td></tr><tr class="line-above"><td style="text-align:center">8</td><td style="text-align:left">Torsiyon ve eğrilik tensördür</td><td style="text-align:center"><a href="18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html" title="Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik">Bölüm&nbsp;18</a></td></tr><tr class="line-above"><td style="text-align:center">9</td><td style="text-align:left">Standart olmayan bir konneksiyonda <span class="math">T</span> ve <span class="math">R</span> hesabı</td><td style="text-align:center"><a href="18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html" title="Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik">Bölüm&nbsp;18</a></td></tr><tr class="line-above"><td style="text-align:center">10</td><td style="text-align:left">Birinci ve ikinci Bianchi özdeşlikleri, torsiyonlu hâlleri</td><td style="text-align:center"><a href="18-lie-turevi-afin-konneksiyon-torsiyon-ve-egrilik.html" title="Lie Türevi, Afin Konneksiyon, Torsiyon ve Eğrilik">Bölüm&nbsp;18</a></td></tr></table></div></div>
+<h2 id="k1"><span class="secnum">1</span> Lie parantezi, yerel ifade ve <span class="math">\phi</span>-bağlılık</h2>
+<div class="box problem" id="q1"><div class="problem-head"><span class="box-head">Soru 1</span> <span class="box-title">Lie parantezi</span> <span class="level level-orta">Orta</span></div><p><span class="math">M</span> bir manifold, <span class="math">X,Y,Z\in\vf</span>, <span class="math">f,g\in\Cinf(M,\R)</span> ve <span class="math">\lambda\in\R</span> olsun.</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p>Lie parantezini tanımlayınız. <span class="math">[X,Y]</span>'nin fonksiyonlar üzerinde toplamsal, <span class="math">\R</span>-lineer ve çarpım kuralını sağlayan bir işlem   (yani bir vektör alanı) olduğunu gösteriniz.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p>Jacobi özdeşliğini ispatlayınız: <span class="math">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</span>.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">[fX,gY]=fg\,[X,Y]+f\,X[g]\,Y-g\,Y[f]\,X</span> olduğunu gösteriniz.</p></div></li><li><span class="item-label">(d)</span><div class="item-body"><p>Lie parantezi bir tensör müdür? <span class="math">\R^2</span>'de <span class="math">X=\pdd x</span>, <span class="math">Y=\pdd y</span>, <span class="math">f=y</span> ile açıklayınız.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><strong>Tanım.</strong> <span class="math">[\,,\,]:\vf\times\vf\to\vf</span>,  <span class="math">\boxed{[X,Y](f)=X[Y[f]]-Y[X[f]]}</span>.</p>
+<p><strong>Adım 1.</strong> <em>Toplamsallık.</em> <span class="math">Y[f+g]=Y[f]+Y[g]</span> ve <span class="math">X</span> de toplamsal olduğundan</p>
+<div class="math display">\begin{aligned}[X,Y](f+g)&amp;=X\big[Y[f]+Y[g]\big]-Y\big[X[f]+X[g]\big]\\
+&amp;=X[Y[f]]+X[Y[g]]-Y[X[f]]-Y[X[g]]\\
+&amp;=\big(X[Y[f]]-Y[X[f]]\big)+\big(X[Y[g]]-Y[X[g]]\big)=[X,Y](f)+[X,Y](g).\end{aligned}</div>
+<p><strong>Adım 2.</strong> <em><span class="math">\R</span>-lineerlik.</em> <span class="math">\lambda</span> sabit olduğundan <span class="math">Y[\lambda f]=\lambda Y[f]</span> ve <span class="math">X[\lambda Y[f]]=\lambda X[Y[f]]</span>:</p>
+<div class="math display">[X,Y](\lambda f)=X[\lambda Y[f]]-Y[\lambda X[f]]=\lambda X[Y[f]]-\lambda Y[X[f]]=\lambda\,[X,Y](f).</div>
+<p><strong>Adım 3.</strong> <em>Çarpım kuralı.</em> Önce <span class="math">Y[fg]=Y[f]\,g+f\,Y[g]</span>. Buna <span class="math">X</span> uygulayıp her terimde yine çarpım kuralını kullanırız:</p>
+<div class="math display">\begin{aligned}X[Y[fg]]&amp;=X\big[Y[f]\,g\big]+X\big[f\,Y[g]\big]\\
+&amp;=X[Y[f]]\,g+Y[f]\,X[g]+X[f]\,Y[g]+f\,X[Y[g]] .\end{aligned}</div>
+<p><span class="math">X</span> ile <span class="math">Y</span>'nin yerini değiştirince:</p>
+<div class="math display">Y[X[fg]]=Y[X[f]]\,g+X[f]\,Y[g]+Y[f]\,X[g]+f\,Y[X[g]] .</div>
+<p>Çıkarınca ortadaki iki terim (<span class="math">Y[f]X[g]</span> ve <span class="math">X[f]Y[g]</span>) birbirini götürür:</p>
+<div class="math display">[X,Y](fg)=\big(X[Y[f]]-Y[X[f]]\big)g+f\big(X[Y[g]]-Y[X[g]]\big)=[X,Y](f)\,g+f\,[X,Y](g).</div>
+<p><strong>Adım 4.</strong> <em>Sonuç.</em> <span class="math">[X,Y]</span> toplamsal, <span class="math">\R</span>-lineer ve çarpım kuralını sağlar; yani bir türev işlemidir, dolayısıyla bir vektör alanıdır. <em>Not:</em> Tek başına <span class="math">XY</span> vektör alanı değildir, çünkü <span class="math">X[Y[fg]]</span>'de fazladan <span class="math">Y[f]X[g]+X[f]Y[g]</span> terimleri vardır. Bunlar ancak <span class="math">XY-YX</span> farkında sadeleşir.</p>
+<p><strong>(b)</strong></p>
+<p>Kısaca <span class="math">XYZ</span> ile <span class="math">X[Y[Z[f]]]</span>'yi gösterelim.</p>
+<p><strong>Adım 1.</strong> <span class="math">[A,B](f)=A[B[f]]-B[A[f]]</span> tanımını iç içe iki kez uygularız:</p>
+<div class="math display">\begin{aligned}[X,[Y,Z]](f)&amp;=X\big[[Y,Z](f)\big]-[Y,Z]\big[X[f]\big]\\
+&amp;=X\big[YZf-ZYf\big]-\big(YZXf-ZYXf\big)\\
+&amp;=XYZf-XZYf-YZXf+ZYXf .\end{aligned}</div>
+<p><strong>Adım 2.</strong> Aynı yolla diğer iki terim:</p>
+<div class="math display">\begin{aligned}-[Y,[X,Z]](f)&amp;=-\big(YXZf-YZXf-XZYf+ZXYf\big)\\
+&amp;=-YXZf+YZXf+XZYf-ZXYf,\\
+[Z,[X,Y]](f)&amp;=ZXYf-ZYXf-XYZf+YXZf .\end{aligned}</div>
+<p><strong>Adım 3.</strong> Üçünü alt alta toplayalım. Her terim bir kez <span class="math">+</span>, bir kez <span class="math">-</span> işaretle geçer:</p>
+<div class="math display">XYZ\ (+,-),\quad XZY\ (-,+),\quad YZX\ (-,+),\quad ZYX\ (+,-),\quad YXZ\ (-,+),\quad ZXY\ (-,+).</div>
+<p>Toplam <span class="math">0</span>'dır. Her <span class="math">f</span> için doğru olduğundan <span class="math">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</span>.</p>
+<p><em>Not:</em> <span class="math">[Y,[Z,X]]=-[Y,[X,Z]]</span> olduğundan aynı özdeşlik dairesel biçimde de yazılır: <span class="math">[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0</span>.</p>
+<p><strong>(c)</strong></p>
+<p>Herhangi bir <span class="math">h\in\Cinf(M,\R)</span> alalım.</p>
+<p><strong>Adım 1.</strong> Tanım:  <span class="math">[fX,gY](h)=fX\big[g\,Y[h]\big]-gY\big[f\,X[h]\big]</span>.</p>
+<p><strong>Adım 2.</strong> Çarpım kuralı:  <span class="math">X[g\,Y[h]]=X[g]\,Y[h]+g\,X[Y[h]]</span>  ve  <span class="math">Y[f\,X[h]]=Y[f]\,X[h]+f\,Y[X[h]]</span>.</p>
+<p><strong>Adım 3.</strong> Yerine koyalım:</p>
+<div class="math display">\begin{aligned}[fX,gY](h)&amp;=f\,X[g]\,Y[h]+fg\,X[Y[h]]-g\,Y[f]\,X[h]-gf\,Y[X[h]]\\
+&amp;=fg\big(X[Y[h]]-Y[X[h]]\big)+f\,X[g]\,Y[h]-g\,Y[f]\,X[h]\\
+&amp;=\big(fg\,[X,Y]+f\,X[g]\,Y-g\,Y[f]\,X\big)(h).\end{aligned}</div>
+<p>Her <span class="math">h</span> için doğru olduğundan <span class="math">[fX,gY]=fg\,[X,Y]+f\,X[g]\,Y-g\,Y[f]\,X</span>. <span class="hfill"></span><span class="math">\square</span></p>
+<p><strong>(d)</strong></p>
+<p><strong>Adım 1.</strong> Bir işlemin tensör olması için girdilerinde fonksiyonla lineer olması gerekir: <span class="math">[fX,Y]=f[X,Y]</span> olmalıydı.</p>
+<p><strong>Adım 2.</strong> (c)'de <span class="math">g=1</span> alırsak (<span class="math">X[1]=0</span>):  <span class="math">[fX,Y]=f[X,Y]-Y[f]\,X</span>. Fazladan <span class="math">-Y[f]X</span> terimi var.</p>
+<p><strong>Adım 3.</strong> Örnek: <span class="math">X=\pdd x</span>, <span class="math">Y=\pdd y</span>, <span class="math">f=y</span>. Kısmi türevler sıra değiştirdiğinden <span class="math">[X,Y]=0</span>, dolayısıyla <span class="math">f[X,Y]=0</span>. Öte yandan <span class="math">Y[f]=\pd yy=1</span> olduğundan</p>
+<div class="math display">[fX,Y]=[y\pdd x,\pdd y]=y\cdot0-1\cdot\pdd x=-\pdd x\neq0=f[X,Y].</div>
+<p>(Yerel formülle kontrol: <span class="math">fX=y\pdd x</span>'in bileşenleri <span class="math">u^1=y</span>, <span class="math">u^2=0</span>; <span class="math">Y=\pdd y</span>'nin bileşenleri <span class="math">v^1=0</span>, <span class="math">v^2=1</span>. <span class="math">\pdd x</span>-bileşeni <span class="math">(fX)[v^1]-Y[u^1]=0-\pd yy=-1</span>,  <span class="math">\pdd y</span>-bileşeni <span class="math">(fX)[v^2]-Y[u^2]=0-0=0</span>.)</p>
+<p><strong>Adım 4.</strong> Sonuç: Lie parantezi <strong>tensör değildir</strong>.</p></div></details></div>
+<div class="box problem" id="q2"><div class="problem-head"><span class="box-head">Soru 2</span> <span class="box-title">Lie parantezinin yerel ifadesi</span> <span class="level level-orta">Orta</span></div><ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p><span class="math">X=\sum_iu^i\pdd{x_i}</span>, <span class="math">Y=\sum_jv^j\pdd{x_j}</span> için   <span class="math">\displaystyle[X,Y]=\sum_{i,j}\Big(u^j\pd{v^i}{x_j}-v^j\pd{u^i}{x_j}\Big)\pdd{x_i}</span> olduğunu ispatlayınız.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">\R^3</span>'te <span class="math">X=y\pdd x-x\pdd y</span>  ve  <span class="math">Y=z\pdd y-y\pdd z</span> için <span class="math">[X,Y]</span>'yi bulunuz.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p>Sonucu <span class="math">f=xz</span> fonksiyonu için <span class="math">[X,Y](f)=X[Y[f]]-Y[X[f]]</span> tanımıyla kontrol ediniz.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><span class="math">f</span> düzgün bir fonksiyon olsun.</p>
+<p><strong>Adım 1.</strong> <span class="math">Y[f]=\sum_iv^i\pd f{x_i}</span>. Buna <span class="math">X=\sum_ju^j\pdd{x_j}</span> uygulayalım ve çarpımın türevini alalım:</p>
+<div class="math display">X[Y[f]]=\sum_{i,j}u^j\pdd{x_j}\Big(v^i\pd f{x_i}\Big)=\sum_{i,j}u^j\pd{v^i}{x_j}\pd f{x_i}+\sum_{i,j}u^jv^i\frac{\partial^2f}{\partial x_j\partial x_i}.</div>
+<p><strong>Adım 2.</strong> Aynı şekilde (<span class="math">u</span> ile <span class="math">v</span>'nin rolü değişir):</p>
+<div class="math display">Y[X[f]]=\sum_{i,j}v^j\pd{u^i}{x_j}\pd f{x_i}+\sum_{i,j}v^ju^i\frac{\partial^2f}{\partial x_j\partial x_i}.</div>
+<p><strong>Adım 3.</strong> İkinci mertebe terimleri karşılaştıralım. <span class="math">Y[X[f]]</span>'deki toplamda <span class="math">i</span> ile <span class="math">j</span>'nin adlarını değiştirirsek <span class="math">\sum_{i,j}v^iu^j\frac{\partial^2f}{\partial x_i\partial x_j}</span> olur. <span class="math">f</span> düzgün olduğundan <span class="math">\frac{\partial^2f}{\partial x_i\partial x_j}=\frac{\partial^2f}{\partial x_j\partial x_i}</span> (Schwarz). Yani iki ikinci mertebe toplam aynıdır.</p>
+<p><strong>Adım 4.</strong> Çıkarınca ikinci mertebe terimler gider:</p>
+<div class="math display">[X,Y](f)=\sum_{i,j}\Big(u^j\pd{v^i}{x_j}-v^j\pd{u^i}{x_j}\Big)\pd f{x_i}.</div>
+<p>Her <span class="math">f</span> için doğru olduğundan iddia ispatlanır. Kısaca: <span class="math">[X,Y]</span>'nin <span class="math">i</span>. bileşeni <span class="math">X[v^i]-Y[u^i]</span>'dir. <span class="hfill"></span><span class="math">\square</span></p>
+<p><strong>(b)</strong></p>
+<p><strong>Adım 1.</strong> Bileşenler: <span class="math">X</span> için <span class="math">u^1=y,\ u^2=-x,\ u^3=0</span>;  <span class="math">Y</span> için <span class="math">v^1=0,\ v^2=z,\ v^3=-y</span>.</p>
+<p><strong>Adım 2.</strong> <span class="math">i</span>. bileşen <span class="math">=X[v^i]-Y[u^i]</span>. Önce <span class="math">X</span> ve <span class="math">Y</span>'yi tek tek koordinat fonksiyonlarına uygulayalım:</p>
+<div class="math display">X[x]=y,\ X[y]=-x,\ X[z]=0;\qquad Y[x]=0,\ Y[y]=z,\ Y[z]=-y.</div>
+<p><strong>Adım 3.</strong></p>
+<div class="math display">\begin{aligned}\pdd x\text{-bileşeni:}&amp;\quad X[v^1]-Y[u^1]=X[0]-Y[y]=0-z=-z,\\
+\pdd y\text{-bileşeni:}&amp;\quad X[v^2]-Y[u^2]=X[z]-Y[-x]=0-0=0,\\
+\pdd z\text{-bileşeni:}&amp;\quad X[v^3]-Y[u^3]=X[-y]-Y[0]=-(-x)-0=x.\end{aligned}</div>
+<p><strong>Adım 4.</strong> <span class="math">\boxed{[X,Y]=-z\pdd x+x\pdd z}</span>.</p>
+<p><strong>(c)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">f=xz</span>:  <span class="math">Y[f]=z\cdot\pd{(xz)}{y}-y\cdot\pd{(xz)}{z}=0-xy=-xy</span>.</p>
+<p><strong>Adım 2.</strong> <span class="math">X[Y[f]]=X[-xy]=y\cdot\pd{(-xy)}{x}-x\cdot\pd{(-xy)}{y}=y(-y)-x(-x)=x^2-y^2</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">X[f]=y\cdot\pd{(xz)}{x}-x\cdot\pd{(xz)}{y}=yz-0=yz</span>.</p>
+<p><strong>Adım 4.</strong> <span class="math">Y[X[f]]=Y[yz]=z\cdot\pd{(yz)}{y}-y\cdot\pd{(yz)}{z}=z^2-y^2</span>.</p>
+<p><strong>Adım 5.</strong> <span class="math">[X,Y](f)=(x^2-y^2)-(z^2-y^2)=x^2-z^2</span>.</p>
+<p><strong>Adım 6.</strong> (b)'nin sonucuyla: <span class="math">\big(-z\pdd x+x\pdd z\big)(xz)=-z\cdot z+x\cdot x=x^2-z^2</span>.  Aynı. ✓</p></div></details></div>
+<div class="box problem" id="q3"><div class="problem-head"><span class="box-head">Soru 3</span> <span class="box-title"><span class="math">\phi</span>-bağlı vektör alanları</span> <span class="level level-orta">Orta</span></div><ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p><span class="math">\phi:M\to N</span> için <span class="math">X\in\chi(M)</span> ile <span class="math">\widetilde X\in\chi(N)</span>'nin <span class="math">\phi</span>-bağlı olmasını tanımlayınız.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">X</span> ile <span class="math">\widetilde X</span>, <span class="math">Y</span> ile <span class="math">\widetilde Y</span> <span class="math">\phi</span>-bağlı ise <span class="math">[X,Y]</span> ile <span class="math">[\widetilde X,\widetilde Y]</span>'nin de <span class="math">\phi</span>-bağlı olduğunu ispatlayınız.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">\phi:\R^2\to\R^2</span>, <span class="math">\phi(x,y)=(x,\ y+x^2)=(u,v)</span>;  <span class="math">X=\pdd x</span>, <span class="math">Y=x\pdd y</span> olsun. <span class="math">\widetilde X=\phi_*X</span> ve <span class="math">\widetilde Y=\phi_*Y</span>'yi <span class="math">(u,v)</span> cinsinden bulunuz   ve (b)'deki lemmayı bu örnekte doğrulayınız.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p>Her <span class="math">p\in M</span> için <span class="math">\phi_*(X_p)=\widetilde X_{\phi(p)}</span> ise <span class="math">X</span> ile <span class="math">\widetilde X</span>'e <strong><span class="math">\phi</span>-bağlı</strong> denir (kısaca <span class="math">\phi_*X=\widetilde X</span>).</p>
+<p><strong>(b)</strong></p>
+<p><span class="math">g\in\Cinf(N,\R)</span> alalım.</p>
+<p><strong>Adım 1.</strong> <em>Anahtar eşitlik.</em> Türev dönüşümünün tanımı <span class="math">\phi_*(X_p)g=X_p(g\circ\phi)</span>'dir. <span class="math">\phi</span>-bağlılıktan <span class="math">\phi_*(X_p)=\widetilde X_{\phi(p)}</span> olduğu için <span class="math">\widetilde X_{\phi(p)}g=X_p(g\circ\phi)</span>, yani fonksiyon olarak</p>
+<div class="math display">(*)\qquad \widetilde X(g)\circ\phi=X(g\circ\phi),\qquad \widetilde Y(g)\circ\phi=Y(g\circ\phi).</div>
+<p><strong>Adım 2.</strong> Parantezin tanımı ve <span class="math">(*)</span>'ın <span class="math">\widetilde Y(g)</span> fonksiyonuna uygulanması:</p>
+<div class="math display">\begin{aligned}\big([\widetilde X,\widetilde Y]g\big)\circ\phi&amp;=\widetilde X\big(\widetilde Y(g)\big)\circ\phi-\widetilde Y\big(\widetilde X(g)\big)\circ\phi\\
+&amp;\overset{(*)}{=}X\big(\widetilde Y(g)\circ\phi\big)-Y\big(\widetilde X(g)\circ\phi\big)\quad\text{(}(*)\text{, }\widetilde Y(g)\text{ ve }\widetilde X(g)\text{ fonksiyonlarına uygulandı)}\\
+&amp;\overset{(*)}{=}X\big(Y(g\circ\phi)\big)-Y\big(X(g\circ\phi)\big)\quad\text{(}(*)\text{ tekrar)}\\
+&amp;=[X,Y](g\circ\phi).\end{aligned}</div>
+<p><strong>Adım 3.</strong> <span class="math">p</span> noktasında okursak: <span class="math">[\widetilde X,\widetilde Y]_{\phi(p)}g=[X,Y]_p(g\circ\phi)=\phi_*\big([X,Y]_p\big)g</span>.</p>
+<p><strong>Adım 4.</strong> Her <span class="math">g</span> için doğru olduğundan <span class="math">\phi_*\big([X,Y]_p\big)=[\widetilde X,\widetilde Y]_{\phi(p)}</span>; yani <span class="math">[X,Y]</span> ile <span class="math">[\widetilde X,\widetilde Y]</span> <span class="math">\phi</span>-bağlıdır. <span class="hfill"></span><span class="math">\square</span></p>
+<p><strong>(c)</strong></p>
+<p><strong>Adım 1.</strong> <em>Jacobi matrisi.</em> <span class="math">u=x</span>, <span class="math">v=y+x^2</span>:</p>
+<div class="math display">J_\phi=\begin{pmatrix}\pd ux&amp;\pd uy\\[2pt]\pd vx&amp;\pd vy\end{pmatrix}=\begin{pmatrix}1&amp;0\\2x&amp;1\end{pmatrix}.</div>
+<p><strong>Adım 2.</strong> <em><span class="math">\phi_*X</span>.</em> <span class="math">X=\pdd x</span>'in bileşen sütunu <span class="math">\begin{pmatrix}1\\0\end{pmatrix}</span>:</p>
+<div class="math display">J_\phi\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}1\\2x\end{pmatrix}\ \Rightarrow\ \phi_*X=\pdd u+2x\pdd v .</div>
+<p>Görüntü noktasında <span class="math">x=u</span> olduğundan <span class="math">\widetilde X=\pdd u+2u\pdd v</span>.</p>
+<p><strong>Adım 3.</strong> <em><span class="math">\phi_*Y</span>.</em> <span class="math">Y=x\pdd y</span>'nin bileşen sütunu <span class="math">\begin{pmatrix}0\\x\end{pmatrix}</span>:</p>
+<div class="math display">J_\phi\begin{pmatrix}0\\x\end{pmatrix}=\begin{pmatrix}0\\x\end{pmatrix}\ \Rightarrow\ \phi_*Y=x\pdd v,\qquad \widetilde Y=u\pdd v .</div>
+<p><strong>Adım 4.</strong> <em>Sol taraf.</em> <span class="math">X</span>'in bileşenleri <span class="math">u^1=1</span>, <span class="math">u^2=0</span>; <span class="math">Y</span>'ninkiler <span class="math">v^1=0</span>, <span class="math">v^2=x</span>.</p>
+<div class="math display">\pdd x\text{-bileşeni: } X[0]-Y[1]=0,\qquad \pdd y\text{-bileşeni: } X[x]-Y[0]=1-0=1 .</div>
+<p><span class="math">[X,Y]=\pdd y</span>. Bileşen sütunu <span class="math">\begin{pmatrix}0\\1\end{pmatrix}</span>; <span class="math">J_\phi\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}0\\1\end{pmatrix}</span>, yani <span class="math">\phi_*[X,Y]=\pdd v</span>.</p>
+<p><strong>Adım 5.</strong> <em>Sağ taraf.</em> <span class="math">\widetilde X</span>'in bileşenleri <span class="math">1,\ 2u</span>; <span class="math">\widetilde Y</span>'ninkiler <span class="math">0,\ u</span>:</p>
+<div class="math display">\pdd u\text{-bileşeni: } \widetilde X[0]-\widetilde Y[1]=0,\qquad \pdd v\text{-bileşeni: } \widetilde X[u]-\widetilde Y[2u]=1-u\cdot\pd{(2u)}{v}=1-0=1.</div>
+<p><span class="math">[\widetilde X,\widetilde Y]=\pdd v</span>.</p>
+<p><strong>Adım 6.</strong> <span class="math">\phi_*[X,Y]=\pdd v=[\widetilde X,\widetilde Y]</span>. Lemma doğrulandı. ✓</p></div></details></div>
+<h2 id="k2"><span class="secnum">2</span> Akış, 1-parametreli grup ve Lie türevi</h2>
+<div class="box problem" id="q4"><div class="problem-head"><span class="box-head">Soru 4</span> <span class="box-title">1-parametreli dönüşüm grubu</span> <span class="level level-orta">Orta</span></div><p><span class="math">\varphi_t:\R^2\to\R^2</span>,  <span class="math">\varphi_t(x,y)=(x\cos t-y\sin t,\ \ x\sin t+y\cos t)</span>  (açısı <span class="math">t</span> olan dönme).</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p>1-parametreli grubun iki şartını yazınız ve <span class="math">\varphi_t</span>'nin bu şartları sağladığını gösteriniz.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">\varphi_t^{-1}=\varphi_{-t}</span> olduğunu ve <span class="math">\varphi_t</span>'nin diffeomorfizm olduğunu gösteriniz.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">\varphi_t</span>'nin ürettiği <span class="math">X</span> vektör alanını bulunuz.</p></div></li><li><span class="item-label">(d)</span><div class="item-body"><p><span class="math">p=(1,0)</span>'dan geçen integral eğrisini yazınız ve <span class="math">\gamma'(t)=X_{\gamma(t)}</span> olduğunu doğrulayınız.</p></div></li><li><span class="item-label">(e)</span><div class="item-body"><p><span class="math">p=(1,0)</span> için <span class="math">(\varphi_s)_*(X_p)=X_{\varphi_s(p)}</span> eşitliğini doğrudan kontrol ediniz.</p></div></li><li><span class="item-label">(f)</span><div class="item-body"><p><span class="math">Y=\pdd x</span> için <span class="math">\Lie_XY=\lim_{t\to0}\frac1t\big[Y-(\varphi_t)_*Y\big]</span>'yi limitle hesaplayınız ve <span class="math">[X,Y]</span> ile karşılaştırınız.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p>Kısaca <span class="math">Q_t=\begin{pmatrix}\cos t&amp;-\sin t\\ \sin t&amp;\cos t\end{pmatrix}</span> yazalım (dönme matrisi);  <span class="math">\varphi_t(x,y)</span>'nin sütunu <span class="math">Q_t\begin{pmatrix}x\\y\end{pmatrix}</span>'dir.</p>
+<p><strong>(a)</strong></p>
+<p><strong>Şartlar:</strong>  ① <span class="math">\varphi_0(p)=p</span>;  ② <span class="math">\varphi_s\circ\varphi_t(p)=\varphi_{s+t}(p)</span>.</p>
+<p><strong>Adım 1.</strong> <span class="math">t=0</span>: <span class="math">\cos0=1</span>, <span class="math">\sin0=0</span> <span class="math">\Rightarrow</span> <span class="math">\varphi_0(x,y)=(x,y)</span>.  ① sağlanır.</p>
+<p><strong>Adım 2.</strong> <span class="math">\varphi_s(\varphi_t(x,y))</span>'nin sütunu <span class="math">Q_sQ_t\begin{pmatrix}x\\y\end{pmatrix}</span>'dir. Matris çarpımı:</p>
+<div class="math display">Q_sQ_t=\begin{pmatrix}\cos s\cos t-\sin s\sin t&amp;-(\cos s\sin t+\sin s\cos t)\\ \sin s\cos t+\cos s\sin t&amp;\cos s\cos t-\sin s\sin t\end{pmatrix}.</div>
+<p><strong>Adım 3.</strong> Toplam formülleri: <span class="math">\cos(s+t)=\cos s\cos t-\sin s\sin t</span>,  <span class="math">\sin(s+t)=\sin s\cos t+\cos s\sin t</span>. O hâlde <span class="math">Q_sQ_t=Q_{s+t}</span>, yani <span class="math">\varphi_s\circ\varphi_t=\varphi_{s+t}</span>.  ② sağlanır.</p>
+<p><strong>Adım 4.</strong> Ayrıca <span class="math">\varphi(t,(x,y))=\varphi_t(x,y)</span>'nin bileşenleri <span class="math">\cos t,\sin t</span> ile <span class="math">x,y</span>'nin çarpımlarından oluştuğu için <span class="math">\varphi:\R\times\R^2\to\R^2</span> düzgündür.</p>
+<p><strong>(b)</strong></p>
+<p><strong>Adım 1.</strong> ②'de <span class="math">s=-t</span>:  <span class="math">\varphi_{-t}\circ\varphi_t=\varphi_0=\mathrm{id}</span>; benzer şekilde <span class="math">\varphi_t\circ\varphi_{-t}=\varphi_0=\mathrm{id}</span>.</p>
+<p><strong>Adım 2.</strong> Demek ki <span class="math">\varphi_t</span> birebir ve örtendir, tersi <span class="math">\varphi_t^{-1}=\varphi_{-t}</span>'dir.</p>
+<p><strong>Adım 3.</strong> <span class="math">\varphi_{-t}</span> de düzgün olduğundan <span class="math">\varphi_t</span> düzgün, tersi düzgün bir dönüşümdür: <strong>diffeomorfizm</strong>.</p>
+<p><strong>(c)</strong></p>
+<p><strong>Adım 1.</strong> Tanım: <span class="math">p</span> noktasında <span class="math">X_pf=\at{\frac{d}{dt}f(\varphi_t(p))}{t=0}</span>; yani <span class="math">X_p</span>, <span class="math">t\mapsto\varphi_t(p)</span> eğrisinin <span class="math">t=0</span>'daki hız vektörüdür.</p>
+<p><strong>Adım 2.</strong> <span class="math">\frac{d}{dt}\varphi_t(x,y)=(-x\sin t-y\cos t,\ \ x\cos t-y\sin t)</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">t=0</span>'da bileşenler <span class="math">-y</span> ve <span class="math">x</span> olur.  <span class="math">\boxed{X=-y\pdd x+x\pdd y}</span>.</p>
+<p><strong>(d)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\gamma(t)=\varphi_t(1,0)=(\cos t,\ \sin t)</span> (birim çember).</p>
+<p><strong>Adım 2.</strong> <span class="math">\gamma'(t)=-\sin t\,\pdd x+\cos t\,\pdd y</span>  (<span class="math">\gamma(t)</span> noktasında).</p>
+<p><strong>Adım 3.</strong> <span class="math">X_{\gamma(t)}=\big(-y\pdd x+x\pdd y\big)\big|_{(\cos t,\,\sin t)}=-\sin t\,\pdd x+\cos t\,\pdd y</span>.  Aynı. Ayrıca <span class="math">\gamma(0)=(1,0)=p</span>. ✓</p>
+<p><strong>(e)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\varphi_s</span> lineer olduğundan türev dönüşümü bileşen sütunlarına <span class="math">Q_s</span> ile çarparak etki eder.</p>
+<p><strong>Adım 2.</strong> <span class="math">X_p=\big(-y\pdd x+x\pdd y\big)\big|_{(1,0)}=0\cdot\at{\pdd x}{p}+1\cdot\at{\pdd y}{p}=\at{\pdd y}{p}</span>; bileşen sütunu <span class="math">\begin{pmatrix}0\\1\end{pmatrix}</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">Q_s\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}-\sin s\\ \cos s\end{pmatrix}</span>, yani <span class="math">(\varphi_s)_*(X_p)=-\sin s\,\pdd x+\cos s\,\pdd y</span>.</p>
+<p><strong>Adım 4.</strong> <span class="math">\varphi_s(p)=(\cos s,\sin s)</span> ve <span class="math">X_{\varphi_s(p)}=-\sin s\,\pdd x+\cos s\,\pdd y</span>.  Aynı. ✓ (Bu, (d)'deki <span class="math">\gamma'(s)</span>'nin de ta kendisidir.)</p>
+<p><strong>(f)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\big((\varphi_t)_*Y\big)_p=(\varphi_t)_*\big(Y_{\varphi_{-t}(p)}\big)</span>. <span class="math">Y=\pdd x</span>'in bileşenleri sabit (<span class="math">1</span> ve <span class="math">0</span>) olduğundan hangi noktada alınırsa alınsın bileşen sütunu <span class="math">\begin{pmatrix}1\\0\end{pmatrix}</span>'dır:</p>
+<div class="math display">Q_t\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}\cos t\\ \sin t\end{pmatrix},\qquad\text{yani}\quad \big((\varphi_t)_*Y\big)_p=\cos t\,\pdd x+\sin t\,\pdd y .</div>
+<p><strong>Adım 2.</strong> <span class="math">Y_p-\big((\varphi_t)_*Y\big)_p=(1-\cos t)\pdd x-\sin t\,\pdd y</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">t</span>'ye bölüp limit:</p>
+<div class="math display">\lim_{t\to0}\frac{1-\cos t}{t}=0\ \ (\text{L'Hôpital: }\lim_{t\to0}\tfrac{\sin t}{1}=0),\qquad \lim_{t\to0}\frac{-\sin t}{t}=-1 .</div>
+<p><span class="math">\Lie_XY=0\cdot\pdd x-1\cdot\pdd y=-\pdd y</span>.</p>
+<p><strong>Adım 4.</strong> <em>Parantezle kontrol.</em> <span class="math">X</span>'in bileşenleri <span class="math">u^1=-y</span>, <span class="math">u^2=x</span>; <span class="math">Y</span>'ninkiler <span class="math">v^1=1</span>, <span class="math">v^2=0</span>:</p>
+<div class="math display">\pdd x\text{-bileşeni: } X[1]-Y[-y]=0-\pd{(-y)}{x}=0,\qquad \pdd y\text{-bileşeni: } X[0]-Y[x]=0-1=-1 .</div>
+<p><span class="math">[X,Y]=-\pdd y</span>.  Aynı. ✓</p></div></details></div>
+<div class="box problem" id="q5"><div class="problem-head"><span class="box-head">Soru 5</span> <span class="box-title">Lemma <span class="math">(*)</span> ve Lie parantezinin akışla ifadesi</span> <span class="level level-zor">Zor</span></div><ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p><strong>Lemma <span class="math">(*)</span></strong>: <span class="math">f(t,p)</span>, <span class="math">I_\varepsilon\times M</span> üzerinde düzgün ve her <span class="math">p</span> için <span class="math">f(0,p)=0</span> ise <span class="math">f(t,p)=t\,g(t,p)</span> olacak şekilde düzgün bir <span class="math">g</span>   bulunduğunu ve <span class="math">g(0,p)=\pd ft(0,p)</span> olduğunu ispatlayınız.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">X</span>, <span class="math">\varphi_t</span> yerel 1-parametreli grubunu üretiyorsa <span class="math">\displaystyle[X,Y]=\lim_{t\to0}\frac1t\big[Y-(\varphi_t)_*Y\big]</span> olduğunu ispatlayınız.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p>Buradan <span class="math">\Lie_XY=[X,Y]</span> olduğunu çıkarınız.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><span class="math">f'=\pd ft</span> yazalım.</p>
+<p><strong>Adım 1.</strong> <span class="math">p</span> ve <span class="math">t</span>'yi sabit tutup <span class="math">s\in[0,1]</span> değişkenine göre <span class="math">h(s)=f(ts,p)</span> fonksiyonunu düşünelim. Zincir kuralı: <span class="math">h'(s)=t\,f'(ts,p)</span>.</p>
+<p><strong>Adım 2.</strong> Analizin temel teoremi: <span class="math">\int_0^1h'(s)\,ds=h(1)-h(0)=f(t,p)-f(0,p)=f(t,p)</span>  (çünkü <span class="math">f(0,p)=0</span>).</p>
+<p><strong>Adım 3.</strong> Yani <span class="math">f(t,p)=\int_0^1t\,f'(ts,p)\,ds=t\int_0^1f'(ts,p)\,ds</span>.</p>
+<p><strong>Adım 4.</strong> <span class="math">g(t,p)=\int_0^1f'(ts,p)\,ds</span> tanımlayalım. Böylece <span class="math">f(t,p)=t\,g(t,p)</span>. İntegrali alınan fonksiyon düzgün olduğundan (integral işareti altında türev) <span class="math">g</span> de düzgündür.</p>
+<p><strong>Adım 5.</strong> <span class="math">t=0</span>:  <span class="math">g(0,p)=\int_0^1f'(0,p)\,ds=f'(0,p)</span>. <span class="hfill"></span><span class="math">\square</span></p>
+<p><strong>(b)</strong></p>
+<p><span class="math">f</span>, <span class="math">M</span> üzerinde düzgün bir fonksiyon ve <span class="math">p\in M</span> olsun.</p>
+<p><strong>Adım 1.</strong> <em>Lemma <span class="math">(*)</span>'ı uygulayalım.</em> <span class="math">F(t,q)=f(\varphi_t(q))-f(q)</span> alalım. <span class="math">\varphi_0=\mathrm{id}</span> olduğundan <span class="math">F(0,q)=0</span>. Lemma <span class="math">(*)</span>'dan <span class="math">F(t,q)=t\,g_t(q)</span> olacak şekilde düzgün <span class="math">g_t</span> var ve</p>
+<div class="math display">g_0(q)=\at{\pd Ft}{t=0}=\at{\frac{d}{dt}f(\varphi_t(q))}{t=0}=X_qf .</div>
+<p>Yani  <span class="math">f\circ\varphi_t=f+t\,g_t</span>,  <span class="math">g_0=Xf</span>.</p>
+<p><strong>Adım 2.</strong> <em>İtilmiş alanı açalım.</em> <span class="math">p(t)=\varphi_t^{-1}(p)=\varphi_{-t}(p)</span> olsun. Tanımdan <span class="math">\big((\varphi_t)_*Y\big)_p=(\varphi_t)_*\big(Y_{p(t)}\big)</span> ve <span class="math">(\varphi_t)_*(v)f=v(f\circ\varphi_t)</span>. O hâlde</p>
+<div class="math display">\big((\varphi_t)_*Y\big)_pf=Y_{p(t)}\big(f\circ\varphi_t\big)=Y_{p(t)}\big(f+t\,g_t\big)=(Yf)\big(p(t)\big)+t\,(Yg_t)\big(p(t)\big).</div>
+<p><strong>Adım 3.</strong> <em>Farkı yazalım ve <span class="math">t</span>'ye bölelim.</em></p>
+<div class="math display">\frac1t\Big[Y_pf-\big((\varphi_t)_*Y\big)_pf\Big]=\underbrace{\frac{(Yf)(p)-(Yf)(p(t))}{t}}_{(\mathrm A)}-\underbrace{(Yg_t)\big(p(t)\big)}_{(\mathrm B)} .</div>
+<p><strong>Adım 4.</strong> <em>(A)'nın limiti.</em> <span class="math">p(t)=\varphi_{-t}(p)</span>. <span class="math">u=-t</span> yazalım (<span class="math">t\to0\iff u\to0</span>):</p>
+<div class="math display">(\mathrm A)=\frac{(Yf)(\varphi_u(p))-(Yf)(p)}{u}\ \xrightarrow{u\to0}\ \at{\frac{d}{du}(Yf)(\varphi_u(p))}{u=0}=X_p(Yf) .</div>
+<p>(Son eşitlik, <span class="math">X</span>'in <span class="math">\varphi</span> tarafından üretilmesinin tanımı; <span class="math">Yf</span> fonksiyonuna uygulandı.)</p>
+<p><strong>Adım 5.</strong> <em>(B)'nin limiti.</em> <span class="math">g_t</span>, <span class="math">t</span>'ye düzgün bağlıdır ve <span class="math">p(t)\to p</span>. O hâlde <span class="math">(Yg_t)(p(t))\to(Yg_0)(p)=Y_p(Xf)</span>.</p>
+<p><strong>Adım 6.</strong> <em>Birleştirelim.</em></p>
+<div class="math display">\lim_{t\to0}\frac1t\big[Y-(\varphi_t)_*Y\big]_pf=X_p(Yf)-Y_p(Xf)=[X,Y]_pf .</div>
+<p>Her <span class="math">f</span> ve <span class="math">p</span> için doğru olduğundan teorem ispatlanır. <span class="hfill"></span><span class="math">\square</span></p>
+<p><strong>(c)</strong></p>
+<p><strong>Adım 1.</strong> Lie türevinin tanımı: <span class="math">(\Lie_X\Phi)_p=\lim_{t\to0}\frac1t\big[\Phi_p-(\widetilde\varphi_t\Phi)_p\big]</span>.</p>
+<p><strong>Adım 2.</strong> Bir vektör alanı için <span class="math">\widetilde\varphi_tY=(\varphi_t)_*Y</span> ve <span class="math">(\widetilde\varphi_tY)_p=(\varphi_t)_*\big(Y_{\varphi_t^{-1}(p)}\big)</span>.</p>
+<p><strong>Adım 3.</strong> Yerine koyunca <span class="math">\Lie_XY=\lim_{t\to0}\frac1t[Y-(\varphi_t)_*Y]</span>; (b)'den bu <span class="math">[X,Y]</span>'dir.  <span class="math">\boxed{\Lie_XY=[X,Y]}</span>.</p></div></details></div>
+<div class="box problem" id="q6"><div class="problem-head"><span class="box-head">Soru 6</span> <span class="box-title">Lie türevi</span> <span class="level level-orta">Orta</span></div><ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p><span class="math">\Lie_X(\Phi\otimes\Omega)=\Lie_X\Phi\otimes\Omega+\Phi\otimes\Lie_X\Omega</span> olduğunu tanımdan gösteriniz.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p>Tanımdan <span class="math">\Lie_Xf=X[f]</span> olduğunu gösteriniz.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">\Lie_{[X,Y]}=[\Lie_X,\Lie_Y]</span> olduğunu fonksiyonlar ve vektör alanları üzerinde ispatlayınız.</p></div></li><li><span class="item-label">(d)</span><div class="item-body"><p><span class="math">\R^2</span>'de <span class="math">X=-y\pdd x+x\pdd y</span> olsun. <span class="math">g=dx\otimes dx+dy\otimes dy</span> (standart iç çarpım) için <span class="math">\Lie_Xg</span>'yi,  <span class="math">\omega=x\,dx+y\,dy</span> için <span class="math">\Lie_X\omega</span>'yı bulunuz.   Sonucu yorumlayınız.</p></div></li><li><span class="item-label">(e)</span><div class="item-body"><p>Aynı <span class="math">X</span> ve <span class="math">A(\pdd x)=\pdd x</span>, <span class="math">A(\pdd y)=-\pdd y</span> ile verilen <span class="math">(1,1)</span> tensör alanı <span class="math">A</span> için <span class="math">\Lie_XA</span>'yı bulunuz.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\widetilde\varphi_t</span> tensör cebirlerinin bir izomorfizmidir, yani tensör çarpımını korur: <span class="math">\widetilde\varphi_t(\Phi\otimes\Omega)=\widetilde\varphi_t\Phi\otimes\widetilde\varphi_t\Omega</span>. Tanımdan</p>
+<div class="math display">\Lie_X(\Phi\otimes\Omega)=\lim_{t\to0}\frac1t\Big[\Phi\otimes\Omega-\widetilde\varphi_t\Phi\otimes\widetilde\varphi_t\Omega\Big].</div>
+<p><strong>Adım 2.</strong> Köşeli paranteze <span class="math">\widetilde\varphi_t\Phi\otimes\Omega</span> terimini ekleyip çıkaralım:</p>
+<div class="math display">\Phi\otimes\Omega-\widetilde\varphi_t\Phi\otimes\Omega+\widetilde\varphi_t\Phi\otimes\Omega-\widetilde\varphi_t\Phi\otimes\widetilde\varphi_t\Omega
+=\big(\Phi-\widetilde\varphi_t\Phi\big)\otimes\Omega+\widetilde\varphi_t\Phi\otimes\big(\Omega-\widetilde\varphi_t\Omega\big).</div>
+<p><strong>Adım 3.</strong> <span class="math">\frac1t</span> ile çarpıp limit alalım. <span class="math">t\to0</span> iken <span class="math">\widetilde\varphi_t\Phi\to\Phi</span>:</p>
+<div class="math display">\Lie_X(\Phi\otimes\Omega)=\Big(\lim\tfrac1t[\Phi-\widetilde\varphi_t\Phi]\Big)\otimes\Omega+\Phi\otimes\Big(\lim\tfrac1t[\Omega-\widetilde\varphi_t\Omega]\Big)=\Lie_X\Phi\otimes\Omega+\Phi\otimes\Lie_X\Omega .</div>
+<p><strong>(b)</strong></p>
+<p><strong>Adım 1.</strong> Fonksiyon için <span class="math">(\widetilde\varphi_tf)(p)=f\big(\varphi_t^{-1}(p)\big)=f(\varphi_{-t}(p))</span>.</p>
+<p><strong>Adım 2.</strong> <span class="math">(\Lie_Xf)(p)=\lim_{t\to0}\frac1t\big[f(p)-f(\varphi_{-t}(p))\big]</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">u=-t</span>:  <span class="math">=\lim_{u\to0}\frac{f(\varphi_u(p))-f(p)}{u}=X_pf</span>  (ürettiği vektör alanının tanımı).  <span class="math">\boxed{\Lie_Xf=X[f]}</span>.</p>
+<p><strong>(c)</strong></p>
+<p><span class="math">[\Lie_X,\Lie_Y]=\Lie_X\Lie_Y-\Lie_Y\Lie_X</span> demektir.</p>
+<p><strong>Adım 1.</strong> <em>Fonksiyonda.</em> (b)'yi iki kez kullanalım:</p>
+<div class="math display">[\Lie_X,\Lie_Y]f=\Lie_X(Y[f])-\Lie_Y(X[f])=X[Y[f]]-Y[X[f]]=[X,Y][f]=\Lie_{[X,Y]}f .</div>
+<p><strong>Adım 2.</strong> <em>Vektör alanında.</em> <span class="math">\Lie_XZ=[X,Z]</span> (Soru 5c) iki kez:</p>
+<div class="math display">[\Lie_X,\Lie_Y]Z=\Lie_X[Y,Z]-\Lie_Y[X,Z]=[X,[Y,Z]]-[Y,[X,Z]] .</div>
+<p><strong>Adım 3.</strong> Jacobi (Soru 1b): <span class="math">[X,[Y,Z]]-[Y,[X,Z]]+[Z,[X,Y]]=0</span>, yani <span class="math">[X,[Y,Z]]-[Y,[X,Z]]=-[Z,[X,Y]]</span>.</p>
+<p><strong>Adım 4.</strong> Ters simetri: <span class="math">-[Z,[X,Y]]=[[X,Y],Z]=\Lie_{[X,Y]}Z</span>.  İki durumda da eşitlik var. <span class="hfill"></span><span class="math">\square</span></p>
+<p><strong>(d)</strong></p>
+<p><strong>Adım 1.</strong> <em>Gerekli parantezler</em> (yerel formül; <span class="math">X</span>'in bileşenleri <span class="math">u^1=-y</span>, <span class="math">u^2=x</span>; <span class="math">\pdd x</span> ve <span class="math">\pdd y</span>'nin bileşenleri sabit olduğundan <span class="math">X[\cdot]</span> terimleri <span class="math">0</span>):</p>
+<div class="math display">\begin{aligned}[X,\pdd x]&amp;:\ \pdd x\text{-bileşeni } 0-\pd{(-y)}{x}=0,\quad \pdd y\text{-bileşeni } 0-\pd xx=-1\ \Rightarrow\ [X,\pdd x]=-\pdd y,\\
+[X,\pdd y]&amp;:\ \pdd x\text{-bileşeni } 0-\pd{(-y)}{y}=1,\quad \pdd y\text{-bileşeni } 0-\pd xy=0\ \Rightarrow\ [X,\pdd y]=\pdd x .\end{aligned}</div>
+<p><strong>Adım 2.</strong> <em>Formül.</em> <span class="math">(\Lie_Xg)(Y,Z)=X\big[g(Y,Z)\big]-g([X,Y],Z)-g(Y,[X,Z])</span>. <span class="math">g(\pdd x,\pdd x)=g(\pdd y,\pdd y)=1</span>, <span class="math">g(\pdd x,\pdd y)=0</span>; sabitlere <span class="math">X</span> uygulanınca <span class="math">0</span> çıkar.</p>
+<p><strong>Adım 3.</strong> Bazda hesap:</p>
+<div class="math display">\begin{aligned}(\Lie_Xg)(\pdd x,\pdd x)&amp;=X[1]-g(-\pdd y,\pdd x)-g(\pdd x,-\pdd y)=0+0+0=0,\\
+(\Lie_Xg)(\pdd x,\pdd y)&amp;=X[0]-g(-\pdd y,\pdd y)-g(\pdd x,\pdd x)=0+1-1=0,\\
+(\Lie_Xg)(\pdd y,\pdd x)&amp;=X[0]-g(\pdd x,\pdd x)-g(\pdd y,-\pdd y)=0-1+1=0,\\
+(\Lie_Xg)(\pdd y,\pdd y)&amp;=X[1]-g(\pdd x,\pdd y)-g(\pdd y,\pdd x)=0 .\end{aligned}</div>
+<p><span class="math">\boxed{\Lie_Xg=0}</span>.</p>
+<p><strong>Adım 4.</strong> <em>1-form.</em> <span class="math">(\Lie_X\omega)(Y)=X[\omega(Y)]-\omega([X,Y])</span>.  <span class="math">\omega(\pdd x)=x</span>, <span class="math">\omega(\pdd y)=y</span>:</p>
+<div class="math display">\begin{aligned}(\Lie_X\omega)(\pdd x)&amp;=X[x]-\omega(-\pdd y)=-y+y=0,\\
+(\Lie_X\omega)(\pdd y)&amp;=X[y]-\omega(\pdd x)=x-x=0 .\end{aligned}</div>
+<p><span class="math">\boxed{\Lie_X\omega=0}</span>.</p>
+<p><strong>Adım 5.</strong> <em>Yorum.</em> <span class="math">X</span>'in akışı dönmedir (Soru 4). Dönme uzunlukları ve açıları korur, bu yüzden <span class="math">\Lie_Xg=0</span>. Ayrıca <span class="math">\omega</span>, <span class="math">\frac12(x^2+y^2)</span> fonksiyonunun diferansiyelidir; dönme <span class="math">x^2+y^2</span>'yi korur, bu yüzden <span class="math">\Lie_X\omega=0</span>.</p>
+<p><strong>(e)</strong></p>
+<p><strong>Adım 1.</strong> Formül: <span class="math">(\Lie_XA)(Y)=[X,AY]-A[X,Y]</span>.</p>
+<p><strong>Adım 2.</strong> <span class="math">Y=\pdd x</span>:  <span class="math">[X,A\pdd x]=[X,\pdd x]=-\pdd y</span>;  <span class="math">A[X,\pdd x]=A(-\pdd y)=\pdd y</span>.  <span class="math">(\Lie_XA)(\pdd x)=-\pdd y-\pdd y=-2\pdd y</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">Y=\pdd y</span>:  <span class="math">[X,A\pdd y]=[X,-\pdd y]=-\pdd x</span>;  <span class="math">A[X,\pdd y]=A(\pdd x)=\pdd x</span>.  <span class="math">(\Lie_XA)(\pdd y)=-\pdd x-\pdd x=-2\pdd x</span>.</p>
+<p><strong>Adım 4.</strong> Sonuç: <span class="math">(\Lie_XA)(\pdd x)=-2\pdd y</span>,  <span class="math">(\Lie_XA)(\pdd y)=-2\pdd x</span>.  <span class="math">\Lie_XA\neq0</span>: dönme <span class="math">A</span>'yı (yansımayı) korumaz.</p></div></details></div>
+<h2 id="k3"><span class="secnum">3</span> Afin konneksiyon, torsiyon ve eğrilik</h2>
+<div class="box problem" id="q7"><div class="problem-head"><span class="box-head">Soru 7</span> <span class="box-title">Afin konneksiyon, kovaryant türev, <span class="math">\E^n</span></span> <span class="level level-orta">Orta</span></div><ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p>Afin konneksiyonun dört şartını yazınız. <span class="math">\E^n</span>'de <span class="math">Y=\sum_i\mu_i\pdd{x_i}</span> için <span class="math">\n_XY=\sum_iX[\mu_i]\pdd{x_i}</span> ile verilen standart konneksiyonun   bu dört şartı sağladığını gösteriniz.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">(\n_XK)(X_1,\dots,X_r)</span> formülünü yazınız. Standart konneksiyon için <span class="math">g=\sum_idx_i\otimes dx_i</span> tensörünün paralel (<span class="math">\n g=0</span>) olduğunu gösteriniz.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">\E^n</span>'in standart konneksiyonunun torsiyonsuz ve flat olduğunu gösteriniz.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><strong>Şartlar</strong> (<span class="math">X,Y,Z\in\vf</span>, <span class="math">f\in\Cinf(M,\R)</span>):</p>
+<div class="center"><p>① <span class="math">\n_{X+Y}Z=\n_XZ+\n_YZ</span>,  ② <span class="math">\n_X(Y+Z)=\n_XY+\n_XZ</span>,<br> ③ <span class="math">\n_{fX}Y=f\,\n_XY</span>,  ④ <span class="math">\n_X(fY)=X[f]\,Y+f\,\n_XY</span>.</p></div>
+<p><span class="math">X=\sum_i\lambda_i\pdd{x_i}</span>, <span class="math">Y=\sum_i\mu_i\pdd{x_i}</span>, <span class="math">Z=\sum_i\gamma_i\pdd{x_i}</span> olsun.</p>
+<p><strong>Adım 1.</strong> ①:  <span class="math">\n_{X+Y}Z=\sum_i(X+Y)[\gamma_i]\pdd{x_i}=\sum_i\big(X[\gamma_i]+Y[\gamma_i]\big)\pdd{x_i}=\n_XZ+\n_YZ</span>.</p>
+<p><strong>Adım 2.</strong> ②:  <span class="math">Y+Z</span>'nin bileşenleri <span class="math">\mu_i+\gamma_i</span>.  <span class="math">\n_X(Y+Z)=\sum_iX[\mu_i+\gamma_i]\pdd{x_i}=\sum_i\big(X[\mu_i]+X[\gamma_i]\big)\pdd{x_i}=\n_XY+\n_XZ</span>.</p>
+<p><strong>Adım 3.</strong> ③:  <span class="math">(fX)[\mu_i]=f\,X[\mu_i]</span>.  <span class="math">\n_{fX}Y=\sum_if\,X[\mu_i]\pdd{x_i}=f\,\n_XY</span>.</p>
+<p><strong>Adım 4.</strong> ④:  <span class="math">fY</span>'nin bileşenleri <span class="math">f\mu_i</span>. Çarpım kuralı <span class="math">X[f\mu_i]=X[f]\,\mu_i+f\,X[\mu_i]</span>:</p>
+<div class="math display">\n_X(fY)=\sum_i\big(X[f]\,\mu_i+f\,X[\mu_i]\big)\pdd{x_i}=X[f]\sum_i\mu_i\pdd{x_i}+f\sum_iX[\mu_i]\pdd{x_i}=X[f]\,Y+f\,\n_XY .</div>
+<p>Dört şart da sağlanır; standart konneksiyon bir afin konneksiyondur.</p>
+<p><strong>(b)</strong></p>
+<p><strong>Adım 1.</strong> Formül (<span class="math">r</span>. mertebeden kovaryant tensör alanı <span class="math">K</span> için):</p>
+<div class="math display">(\n_XK)(X_1,\dots,X_r)=X\big[K(X_1,\dots,X_r)\big]-\sum_{i=1}^rK(X_1,\dots,\n_XX_i,\dots,X_r).</div>
+<p><strong>Adım 2.</strong> <span class="math">r=2</span>, <span class="math">K=g</span>:  <span class="math">(\n_Xg)(Y,Z)=X\big[g(Y,Z)\big]-g(\n_XY,Z)-g(Y,\n_XZ)</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">Y=\sum_i\mu_i\pdd{x_i}</span>, <span class="math">Z=\sum_i\gamma_i\pdd{x_i}</span> için <span class="math">g(Y,Z)=\sum_i\mu_i\gamma_i</span>. Çarpım kuralı:</p>
+<div class="math display">X\big[g(Y,Z)\big]=\sum_i\big(X[\mu_i]\,\gamma_i+\mu_i\,X[\gamma_i]\big).</div>
+<p><strong>Adım 4.</strong> <span class="math">\n_XY=\sum_iX[\mu_i]\pdd{x_i}</span> olduğundan <span class="math">g(\n_XY,Z)=\sum_iX[\mu_i]\,\gamma_i</span>; aynı şekilde <span class="math">g(Y,\n_XZ)=\sum_i\mu_i\,X[\gamma_i]</span>.</p>
+<p><strong>Adım 5.</strong> Çıkarınca: <span class="math">(\n_Xg)(Y,Z)=\sum_i\big(X[\mu_i]\gamma_i+\mu_iX[\gamma_i]\big)-\sum_iX[\mu_i]\gamma_i-\sum_i\mu_iX[\gamma_i]=0</span>.</p>
+<p><strong>Adım 6.</strong> Her <span class="math">X,Y,Z</span> için sıfır: <span class="math">\n g=0</span>, <span class="math">g</span> paraleldir.</p>
+<p><strong>(c)</strong></p>
+<p><span class="math">X=\sum_i\lambda_i\pdd{x_i}</span>, <span class="math">Y=\sum_j\mu_j\pdd{x_j}</span>, <span class="math">Z=\sum_k\gamma_k\pdd{x_k}</span> olsun.</p>
+<p><strong>1) Torsiyonsuz.</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\n_XY=\sum_jX[\mu_j]\pdd{x_j}</span>,  <span class="math">\n_YX=\sum_jY[\lambda_j]\pdd{x_j}</span>.</p>
+<p><strong>Adım 2.</strong> <span class="math">\n_XY-\n_YX=\sum_j\big(X[\mu_j]-Y[\lambda_j]\big)\pdd{x_j}</span>.</p>
+<p><strong>Adım 3.</strong> Lie parantezinin yerel ifadesi (Soru 2a): <span class="math">[X,Y]</span>'nin <span class="math">j</span>. bileşeni <span class="math">X[\mu_j]-Y[\lambda_j]</span>. Yani <span class="math">\n_XY-\n_YX=[X,Y]</span>.</p>
+<p><strong>Adım 4.</strong> <span class="math">T(X,Y)=\n_XY-\n_YX-[X,Y]=[X,Y]-[X,Y]=0</span>.</p>
+<p><strong>2) Flat.</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\n_YZ=\sum_kY[\gamma_k]\pdd{x_k}</span>. Bunun bileşenleri <span class="math">Y[\gamma_k]</span> olduğundan <span class="math">\n_X\n_YZ=\sum_kX\big[Y[\gamma_k]\big]\pdd{x_k}</span>.</p>
+<p><strong>Adım 2.</strong> Aynı şekilde <span class="math">\n_Y\n_XZ=\sum_kY\big[X[\gamma_k]\big]\pdd{x_k}</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">\n_X\n_YZ-\n_Y\n_XZ=\sum_k\big(X[Y[\gamma_k]]-Y[X[\gamma_k]]\big)\pdd{x_k}=\sum_k[X,Y][\gamma_k]\pdd{x_k}</span>.</p>
+<p><strong>Adım 4.</strong> Standart konneksiyonun tanımı, <span class="math">[X,Y]</span> vektör alanı ile: <span class="math">\n_{[X,Y]}Z=\sum_k[X,Y][\gamma_k]\pdd{x_k}</span>. Yani <span class="math">\n_X\n_YZ-\n_Y\n_XZ=\n_{[X,Y]}Z</span>.</p>
+<p><strong>Adım 5.</strong> <span class="math">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z=0</span>.</p>
+<p><span class="math">T=0</span> ve <span class="math">R=0</span>: <span class="math">\E^n</span>'in standart konneksiyonu torsiyonsuz ve flattır. <span class="hfill"></span><span class="math">\square</span></p></div></details></div>
+<div class="box problem" id="q8"><div class="problem-head"><span class="box-head">Soru 8</span> <span class="box-title">Torsiyon ve eğrilik tensördür</span> <span class="level level-orta">Orta</span></div><p><span class="math">\n</span> bir afin konneksiyon, <span class="math">T(X,Y)=\n_XY-\n_YX-[X,Y]</span>,  <span class="math">R(X,Y)Z=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z</span> olsun.</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p><span class="math">T(X,Y)=-T(Y,X)</span> ve <span class="math">T(X,fY)=f\,T(X,Y)</span> olduğunu gösteriniz.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">R(X,Y)Z=-R(Y,X)Z</span>,  <span class="math">R(fX,Y)Z=f\,R(X,Y)Z</span>  ve  <span class="math">R(X,Y)(fZ)=f\,R(X,Y)Z</span> olduğunu gösteriniz.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">T_p</span>'nin yalnızca <span class="math">X_p</span> ve <span class="math">Y_p</span> değerlerine bağlı olduğunu açıklayınız.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><strong>Adım 1.</strong> <em>Ters simetri.</em> <span class="math">[Y,X]=-[X,Y]</span> olduğundan</p>
+<div class="math display">\begin{aligned}T(Y,X)&amp;=\n_YX-\n_XY-[Y,X]=-\n_XY+\n_YX+[X,Y]\\
+&amp;=-\big(\n_XY-\n_YX-[X,Y]\big)=-T(X,Y).\end{aligned}</div>
+<p><strong>Adım 2.</strong> <em>İkinci girdide fonksiyonla lineerlik.</em> Üç terimi ayrı ayrı açalım:</p>
+<div class="math display">\begin{aligned}\n_X(fY)&amp;=X[f]\,Y+f\,\n_XY &amp;&amp;\text{(4. şart)}\\
+\n_{fY}X&amp;=f\,\n_YX &amp;&amp;\text{(3. şart)}\\
+[X,fY]&amp;=f[X,Y]+X[f]\,Y &amp;&amp;\text{(Soru 1c, }f\to1,\ g\to f\text{)}\end{aligned}</div>
+<p><strong>Adım 3.</strong> Yerine koyalım:</p>
+<div class="math display">T(X,fY)=X[f]Y+f\n_XY-f\n_YX-f[X,Y]-X[f]Y=f\big(\n_XY-\n_YX-[X,Y]\big)=f\,T(X,Y).</div>
+<p><span class="math">X[f]Y</span> terimleri birbirini götürdü.</p>
+<p><strong>Adım 4.</strong> Birinci girdi için: <span class="math">T(fX,Y)=-T(Y,fX)=-f\,T(Y,X)=f\,T(X,Y)</span>. Toplamsallık şart ①, ②'den. <span class="math">T</span> bir <span class="math">(2,1)</span> tensördür.</p>
+<p><strong>(b)</strong></p>
+<p><strong>Adım 1.</strong> <em>Ters simetri.</em> <span class="math">[Y,X]=-[X,Y]</span> ve şart ③ (<span class="math">f=-1</span>) ile <span class="math">\n_{[Y,X]}Z=-\n_{[X,Y]}Z</span>:</p>
+<div class="math display">R(Y,X)Z=\n_Y\n_XZ-\n_X\n_YZ+\n_{[X,Y]}Z=-R(X,Y)Z .</div>
+<p><strong>Adım 2.</strong> <em><span class="math">R(fX,Y)Z</span>.</em> Üç terim:</p>
+<div class="math display">\begin{aligned}\n_{fX}\n_YZ&amp;=f\,\n_X\n_YZ &amp;&amp;\text{(3. şart)}\\
+\n_Y\n_{fX}Z&amp;=\n_Y\big(f\,\n_XZ\big)=Y[f]\,\n_XZ+f\,\n_Y\n_XZ &amp;&amp;\text{(3. şart, sonra 4. şart)}\\
+\n_{[fX,Y]}Z&amp;=\n_{f[X,Y]-Y[f]X}Z=f\,\n_{[X,Y]}Z-Y[f]\,\n_XZ &amp;&amp;\text{(Soru 1c, sonra 1. ve 3. şart)}\end{aligned}</div>
+<p><strong>Adım 3.</strong> Yerine koyalım:</p>
+<div class="math display">R(fX,Y)Z=f\n_X\n_YZ-Y[f]\n_XZ-f\n_Y\n_XZ-f\n_{[X,Y]}Z+Y[f]\n_XZ=f\,R(X,Y)Z .</div>
+<p><strong>Adım 4.</strong> İkinci girdi: <span class="math">R(X,fY)Z=-R(fY,X)Z=-f\,R(Y,X)Z=f\,R(X,Y)Z</span>.</p>
+<p><strong>Adım 5.</strong> <em><span class="math">R(X,Y)(fZ)</span>.</em> Şart ④'ü art arda uygulayalım:</p>
+<div class="math display">\begin{aligned}\n_Y(fZ)&amp;=Y[f]\,Z+f\,\n_YZ,\\
+\n_X\n_Y(fZ)&amp;=X[Y[f]]\,Z+Y[f]\,\n_XZ+X[f]\,\n_YZ+f\,\n_X\n_YZ,\\
+\n_Y\n_X(fZ)&amp;=Y[X[f]]\,Z+X[f]\,\n_YZ+Y[f]\,\n_XZ+f\,\n_Y\n_XZ,\\
+\n_{[X,Y]}(fZ)&amp;=[X,Y][f]\,Z+f\,\n_{[X,Y]}Z .\end{aligned}</div>
+<p><strong>Adım 6.</strong> İlk ikisini çıkaralım: ortadaki terimler (<span class="math">Y[f]\n_XZ</span> ve <span class="math">X[f]\n_YZ</span>) gider:</p>
+<div class="math display">\begin{aligned}\n_X\n_Y(fZ)-\n_Y\n_X(fZ)&amp;=\big(X[Y[f]]-Y[X[f]]\big)Z+f\big(\n_X\n_YZ-\n_Y\n_XZ\big)\\
+&amp;=[X,Y][f]\,Z+f\big(\n_X\n_YZ-\n_Y\n_XZ\big).\end{aligned}</div>
+<p><strong>Adım 7.</strong> Son terimi de çıkaralım: <span class="math">[X,Y][f]Z</span> terimleri gider:</p>
+<div class="math display">R(X,Y)(fZ)=f\big(\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z\big)=f\,R(X,Y)Z .</div>
+<p>Üç girdide de fonksiyonla lineer: <span class="math">R</span> bir <span class="math">(3,1)</span> tensördür.</p>
+<p><strong>(c)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">p</span> civarında koordinatlarla <span class="math">X=\sum_i\lambda_i\pdd{x_i}</span>, <span class="math">Y=\sum_j\mu_j\pdd{x_j}</span> yazalım.</p>
+<p><strong>Adım 2.</strong> (a)'daki fonksiyonla lineerlik ve toplamsallık: <span class="math">T(X,Y)=\sum_{i,j}\lambda_i\mu_j\,T\big(\pdd{x_i},\pdd{x_j}\big)</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">p</span> noktasında: <span class="math">T(X,Y)_p=\sum_{i,j}\lambda_i(p)\mu_j(p)\,T\big(\pdd{x_i},\pdd{x_j}\big)_p</span>. Burada yalnızca <span class="math">\lambda_i(p)</span> ve <span class="math">\mu_j(p)</span> sayıları, yani <span class="math">X_p</span> ve <span class="math">Y_p</span> geçer.</p>
+<p><strong>Adım 4.</strong> Demek ki <span class="math">X_p=X'_p</span> ve <span class="math">Y_p=Y'_p</span> ise <span class="math">T(X,Y)_p=T(X',Y')_p</span>. Aynı akıl yürütme (b) ile <span class="math">R</span> için de geçerlidir.</p>
+<p><em>Karşılaştırma:</em> <span class="math">\n_XY</span> ikinci girdide fonksiyonla lineer değildir (şart ④), bu yüzden <span class="math">Y</span>'nin yalnızca <span class="math">p</span>'deki değerine bağlı değildir; konneksiyon tensör değildir.</p></div></details></div>
+<div class="box problem" id="q9"><div class="problem-head"><span class="box-head">Soru 9</span> <span class="box-title">Standart olmayan bir konneksiyon</span> <span class="level level-orta">Orta</span></div><p><span class="math">\R^2</span>'de <span class="math">\n</span> standart konneksiyon ve <span class="math">\omega=x\,dy</span> 1-formu olsun; yani <span class="math">X=\lambda_1\pdd x+\lambda_2\pdd y</span> için <span class="math">\omega(X)=x\,\lambda_2</span>.</p>
+<div class="math display">\widetilde\n_XY=\n_XY+\omega(X)\,Y</div>
+<p>tanımlansın. <span class="math">\widetilde T</span> ve <span class="math">\widetilde R</span>, <span class="math">\widetilde\n</span>'nin torsiyon ve eğrilik tensörleri olsun.</p>
+<ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p><span class="math">\widetilde\n</span>'nin bir afin konneksiyon olduğunu gösteriniz.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p><span class="math">\widetilde\n_{\pdd x}\pdd x</span>,  <span class="math">\widetilde\n_{\pdd x}\pdd y</span>,  <span class="math">\widetilde\n_{\pdd y}\pdd x</span>,  <span class="math">\widetilde\n_{\pdd y}\pdd y</span>'yi bulunuz.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p><span class="math">\widetilde T\big(\pdd x,\pdd y\big)</span>'yi hesaplayınız. <span class="math">\widetilde\n</span> torsiyonsuz mudur?</p></div></li><li><span class="item-label">(d)</span><div class="item-body"><p><span class="math">\widetilde R\big(\pdd x,\pdd y\big)\pdd x</span>,  <span class="math">\widetilde R\big(\pdd x,\pdd y\big)\pdd y</span>  ve  <span class="math">\widetilde R\big(\pdd y,\pdd x\big)\pdd x</span>'i hesaplayınız. <span class="math">\widetilde\n</span> flat mıdır?</p></div></li><li><span class="item-label">(e)</span><div class="item-body"><p>Birinci Bianchi özdeşliği (teorem olarak) <span class="math">\widetilde\n</span>'ye uygulanabilir mi?</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\omega</span> bir 1-formdur: <span class="math">\omega(X+Y)=\omega(X)+\omega(Y)</span>,  <span class="math">\omega(fX)=f\,\omega(X)</span>.</p>
+<p><strong>Adım 2.</strong> ①:  <span class="math">\widetilde\n_{X+Y}Z=\n_XZ+\n_YZ+\big(\omega(X)+\omega(Y)\big)Z=\widetilde\n_XZ+\widetilde\n_YZ</span>.</p>
+<p><strong>Adım 3.</strong> ②:  <span class="math">\widetilde\n_X(Y+Z)=\n_XY+\n_XZ+\omega(X)\,Y+\omega(X)\,Z=\widetilde\n_XY+\widetilde\n_XZ</span>.</p>
+<p><strong>Adım 4.</strong> ③:  <span class="math">\widetilde\n_{fX}Y=f\,\n_XY+f\,\omega(X)\,Y=f\,\widetilde\n_XY</span>.</p>
+<p><strong>Adım 5.</strong> ④:  <span class="math">\widetilde\n_X(fY)=X[f]\,Y+f\,\n_XY+\omega(X)\,fY=X[f]\,Y+f\big(\n_XY+\omega(X)\,Y\big)=X[f]\,Y+f\,\widetilde\n_XY</span>.  Dört şart sağlanır.</p>
+<p><strong>(b)</strong></p>
+<p><strong>Adım 1.</strong> Standart konneksiyonda <span class="math">\n_{\pdd{x_i}}\pdd{x_j}=0</span> (bileşenler sabit).</p>
+<p><strong>Adım 2.</strong> <span class="math">\omega\big(\pdd x\big)=x\cdot0=0</span>,  <span class="math">\omega\big(\pdd y\big)=x\cdot1=x</span>. O hâlde</p>
+<div class="math display">\widetilde\n_{\pdd x}\pdd x=0,\qquad \widetilde\n_{\pdd x}\pdd y=0,\qquad \widetilde\n_{\pdd y}\pdd x=x\pdd x,\qquad \widetilde\n_{\pdd y}\pdd y=x\pdd y .</div>
+<p><strong>(c)</strong></p>
+<p><strong>Adım 1.</strong> <span class="math">\big[\pdd x,\pdd y\big]=0</span> (kısmi türevler sıra değiştirir).</p>
+<p><strong>Adım 2.</strong> <span class="math">\widetilde T\big(\pdd x,\pdd y\big)=\widetilde\n_{\pdd x}\pdd y-\widetilde\n_{\pdd y}\pdd x-\big[\pdd x,\pdd y\big]=0-x\pdd x-0=-x\pdd x</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">x\neq0</span> olan noktalarda sıfır değil: <span class="math">\widetilde\n</span> <strong>torsiyonsuz değildir</strong>.</p>
+<p><strong>(d)</strong></p>
+<p><span class="math">\big[\pdd x,\pdd y\big]=0</span> olduğundan tanımdaki üçüncü terim <span class="math">\widetilde\n_0Z=0</span> olur.</p>
+<p><strong>Adım 1.</strong> <span class="math">\widetilde R\big(\pdd x,\pdd y\big)\pdd x=\widetilde\n_{\pdd x}\Big(\widetilde\n_{\pdd y}\pdd x\Big)-\widetilde\n_{\pdd y}\Big(\widetilde\n_{\pdd x}\pdd x\Big)=\widetilde\n_{\pdd x}\Big(x\pdd x\Big)-\widetilde\n_{\pdd y}(0)</span>.</p>
+<p><strong>Adım 2.</strong> Şart ④: <span class="math">\widetilde\n_{\pdd x}\Big(x\pdd x\Big)=\pd xx\,\pdd x+x\,\widetilde\n_{\pdd x}\pdd x=1\cdot\pdd x+0=\pdd x</span>.  <span class="math">\widetilde R\big(\pdd x,\pdd y\big)\pdd x=\pdd x</span>.</p>
+<p><strong>Adım 3.</strong> <span class="math">\widetilde R\big(\pdd x,\pdd y\big)\pdd y=\widetilde\n_{\pdd x}\Big(x\pdd y\Big)-\widetilde\n_{\pdd y}(0)=\pd xx\,\pdd y+x\,\widetilde\n_{\pdd x}\pdd y=\pdd y</span>.</p>
+<p><strong>Adım 4.</strong> <span class="math">\widetilde R\big(\pdd y,\pdd x\big)\pdd x=\widetilde\n_{\pdd y}\Big(\widetilde\n_{\pdd x}\pdd x\Big)-\widetilde\n_{\pdd x}\Big(\widetilde\n_{\pdd y}\pdd x\Big)=0-\pdd x=-\pdd x</span>.  Bu, <span class="math">\widetilde R(Y,X)Z=-\widetilde R(X,Y)Z</span> ters simetrisiyle uyumludur. ✓</p>
+<p><strong>Adım 5.</strong> <span class="math">\widetilde R\neq0</span>: <span class="math">\widetilde\n</span> <strong>flat değildir</strong>. (Her <span class="math">Z</span> için <span class="math">\widetilde R\big(\pdd x,\pdd y\big)Z=Z</span> bulunur.)</p>
+<p><strong>(e)</strong></p>
+<p>Teoremin şartı “konneksiyon torsiyonsuz” idi. Burada <span class="math">\widetilde T\neq0</span> olduğundan teorem doğrudan uygulanamaz; torsiyonlu formül (Soru 10c) kullanılmalıdır. <em>Not:</em> Bu, <span class="math">\mathfrak S\{\widetilde R(X,Y)Z\}</span>'nin mutlaka sıfırdan farklı çıktığı anlamına gelmez; yalnızca ispattaki “<span class="math">\widetilde\n_XY-\widetilde\n_YX=[X,Y]</span>” adımı burada geçersizdir.</p></div></details></div>
+<h2 id="k4"><span class="secnum">4</span> Bianchi özdeşlikleri</h2>
+<div class="box problem" id="q10"><div class="problem-head"><span class="box-head">Soru 10</span> <span class="box-title">Bianchi özdeşlikleri</span> <span class="level level-zor">Zor</span></div><ul class="tex-list numbers" style="--label:2.8em"><li><span class="item-label">(a)</span><div class="item-body"><p>Birinci Bianchi özdeşliğini ifade edip ispatlayınız.</p></div></li><li><span class="item-label">(b)</span><div class="item-body"><p>İkinci Bianchi özdeşliğini ifade edip ispatlayınız.</p></div></li><li><span class="item-label">(c)</span><div class="item-body"><p>Torsiyonlu durumdaki Bianchi özdeşliklerini yazınız ve <span class="math">T=0</span> iken (a) ile (b)'yi verdiğini gösteriniz.</p></div></li></ul>
+<details class="solution"><summary>Çözümü göster</summary><div class="box-body"><p class="sol-head"><strong>Çözüm.</strong></p><p><strong>(a)</strong></p>
+<p><strong>İfade.</strong> <span class="math">\n</span> <strong>torsiyonsuz</strong> bir afin konneksiyon ve <span class="math">R</span> eğrilik tensörü ise her <span class="math">X,Y,Z\in\vf</span> için</p>
+<div class="math display">\boxed{R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0} .</div>
+<p><strong>Adım 1.</strong> Tanımı üç kez yazalım:</p>
+<div class="math display">\begin{aligned}&amp;R(X,Y)Z+R(Y,Z)X+R(Z,X)Y\\
+&amp;\quad=\n_X\n_YZ-\n_Y\n_XZ-\n_{[X,Y]}Z\\
+&amp;\qquad+\n_Y\n_ZX-\n_Z\n_YX-\n_{[Y,Z]}X\\
+&amp;\qquad+\n_Z\n_XY-\n_X\n_ZY-\n_{[Z,X]}Y .\end{aligned}</div>
+<p><strong>Adım 2.</strong> Aynı <span class="math">\n</span> ile başlayan terimleri gruplayalım (şart ②):</p>
+<div class="math display">=\n_X\big(\n_YZ-\n_ZY\big)+\n_Y\big(\n_ZX-\n_XZ\big)+\n_Z\big(\n_XY-\n_YX\big)-\n_{[X,Y]}Z-\n_{[Y,Z]}X-\n_{[Z,X]}Y .</div>
+<p><strong>Adım 3.</strong> <strong>Torsiyonsuzluk (1. kullanım):</strong> <span class="math">T=0</span> <span class="math">\Rightarrow</span> <span class="math">\n_UV-\n_VU=[U,V]</span>:</p>
+<div class="math display">=\n_X[Y,Z]+\n_Y[Z,X]+\n_Z[X,Y]-\n_{[X,Y]}Z-\n_{[Y,Z]}X-\n_{[Z,X]}Y .</div>
+<p><strong>Adım 4.</strong> Eşleri yan yana getirelim:</p>
+<div class="math display">=\big(\n_X[Y,Z]-\n_{[Y,Z]}X\big)+\big(\n_Y[Z,X]-\n_{[Z,X]}Y\big)+\big(\n_Z[X,Y]-\n_{[X,Y]}Z\big).</div>
+<p><strong>Adım 5.</strong> <strong>Torsiyonsuzluk (2. kullanım):</strong> her parantez bir Lie parantezidir:</p>
+<div class="math display">=[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]] .</div>
+<p><strong>Adım 6.</strong> <strong>Jacobi</strong> (Soru 1b, dairesel biçim): toplam <span class="math">0</span>. <span class="hfill"></span><span class="math">\square</span></p>
+<p><strong>(b)</strong></p>
+<p><strong>İfade.</strong> <span class="math">\n</span> torsiyonsuz ise her <span class="math">X,Y,Z\in\vf</span> için</p>
+<div class="math display">\boxed{(\n_XR)(Y,Z)+(\n_YR)(Z,X)+(\n_ZR)(X,Y)=0} .</div>
+<p><em>Gösterim.</em> <span class="math">R(Y,Z)</span>'yi <span class="math">V\mapsto R(Y,Z)V</span> işlemi olarak düşünürüz. İki işlem için <span class="math">[A,B]=AB-BA</span>. Böylece tanım <span class="math">R(Y,Z)=[\n_Y,\n_Z]-\n_{[Y,Z]}</span> olur. <span class="math">\mathfrak S</span>, <span class="math">X\to Y\to Z\to X</span> dairesel toplamıdır.</p>
+<p><strong>Adım 1.</strong> <em>Kovaryant türev formülü.</em> <span class="math">(r,1)</span> mertebeli bir <span class="math">K</span> tensör alanı için</p>
+<div class="math display">(\n_XK)(X_1,\dots,X_r)=\n_X\big(K(X_1,\dots,X_r)\big)-\sum_{i=1}^rK(X_1,\dots,\n_XX_i,\dots,X_r).</div>
+<p><span class="math">R</span>, <span class="math">(3,1)</span> mertebelidir: <span class="math">(Y,Z,V)\mapsto R(Y,Z)V</span>. <span class="math">r=3</span> alınırsa:</p>
+<div class="math display">(\n_XR)(Y,Z)V=\n_X\big(R(Y,Z)V\big)-R(\n_XY,Z)V-R(Y,\n_XZ)V-R(Y,Z)\n_XV .</div>
+<p>İlk ve son terim birlikte <span class="math">\big(\n_X\circ R(Y,Z)-R(Y,Z)\circ\n_X\big)V=[\n_X,R(Y,Z)]V</span>'dir. Yani</p>
+<div class="math display">(\n_XR)(Y,Z)=[\n_X,R(Y,Z)]-R(\n_XY,Z)-R(Y,\n_XZ).</div>
+<p><strong>Adım 2.</strong> <em>Dairesel toplam ve torsiyonsuzluk.</em> <span class="math">\mathfrak S</span> alınca ortadaki altı terim şunlardır:</p>
+<div class="math display">-R(\n_XY,Z)-R(\n_YZ,X)-R(\n_ZX,Y)\ -R(Y,\n_XZ)-R(Z,\n_YX)-R(X,\n_ZY).</div>
+<p>Ters simetriyle <span class="math">-R(Z,\n_YX)=+R(\n_YX,Z)</span>,  <span class="math">-R(X,\n_ZY)=+R(\n_ZY,X)</span>,  <span class="math">-R(Y,\n_XZ)=+R(\n_XZ,Y)</span>. Aynı ikinci girdiye sahip olanları toplayalım (<span class="math">R</span> birinci girdide toplamsal):</p>
+<div class="math display">\begin{aligned}-R(\n_XY,Z)+R(\n_YX,Z)&amp;=-R(\n_XY-\n_YX,\,Z)=-R([X,Y],Z),\\
+-R(\n_YZ,X)+R(\n_ZY,X)&amp;=-R([Y,Z],X),\\
+-R(\n_ZX,Y)+R(\n_XZ,Y)&amp;=-R([Z,X],Y)\end{aligned}</div>
+<p>(her satırda <span class="math">T=0</span> kullanıldı). O hâlde</p>
+<div class="math display">\mathfrak S\{(\n_XR)(Y,Z)\}=\mathfrak S\{[\n_X,R(Y,Z)]\}-\mathfrak S\{R([X,Y],Z)\}.</div>
+<p><strong>Adım 3.</strong> <em>Tanımı yerine koyalım.</em> <span class="math">R(Y,Z)=[\n_Y,\n_Z]-\n_{[Y,Z]}</span> ve <span class="math">R([X,Y],Z)=[\n_{[X,Y]},\n_Z]-\n_{[[X,Y],Z]}</span>:</p>
+<div class="math display">\mathfrak S\{(\n_XR)(Y,Z)\}=\underbrace{\mathfrak S\{[\n_X,[\n_Y,\n_Z]]\}}_{(\mathrm I)}
+\underbrace{-\,\mathfrak S\{[\n_X,\n_{[Y,Z]}]\}-\mathfrak S\{[\n_{[X,Y]},\n_Z]\}}_{(\mathrm{II})}
++\underbrace{\mathfrak S\{\n_{[[X,Y],Z]}\}}_{(\mathrm{III})} .</div>
+<p><strong>Adım 4.</strong> <em><span class="math">(\mathrm I)=0</span>: işlemler için Jacobi.</em> <span class="math">A=\n_X</span>, <span class="math">B=\n_Y</span>, <span class="math">C=\n_Z</span> yazalım ve açalım:</p>
+<div class="math display">\begin{aligned}[A,[B,C]]&amp;=ABC-ACB-BCA+CBA,\\
+[B,[C,A]]&amp;=BCA-BAC-CAB+ACB,\\
+[C,[A,B]]&amp;=CAB-CBA-ABC+BAC .\end{aligned}</div>
+<p>Toplayınca her terim bir <span class="math">+</span>, bir <span class="math">-</span> ile geçer: toplam <span class="math">0</span>.</p>
+<p><strong>Adım 5.</strong> <em><span class="math">(\mathrm{II})=0</span>.</em> İkinci toplamın terimlerini açıp <span class="math">[A,B]=-[B,A]</span> kullanalım:</p>
+<div class="math display">\begin{aligned}\mathfrak S\{[\n_{[X,Y]},\n_Z]\}&amp;=[\n_{[X,Y]},\n_Z]+[\n_{[Y,Z]},\n_X]+[\n_{[Z,X]},\n_Y]\\
+&amp;=-[\n_Z,\n_{[X,Y]}]-[\n_X,\n_{[Y,Z]}]-[\n_Y,\n_{[Z,X]}]=-\mathfrak S\{[\n_X,\n_{[Y,Z]}]\}.\end{aligned}</div>
+<p>O hâlde <span class="math">(\mathrm{II})=-\mathfrak S\{[\n_X,\n_{[Y,Z]}]\}+\mathfrak S\{[\n_X,\n_{[Y,Z]}]\}=0</span>.</p>
+<p><strong>Adım 6.</strong> <em><span class="math">(\mathrm{III})=0</span>.</em> Şart ①: <span class="math">\n_U+\n_V=\n_{U+V}</span>. Böylece</p>
+<div class="math display">\mathfrak S\{\n_{[[X,Y],Z]}\}=\n_{[[X,Y],Z]+[[Y,Z],X]+[[Z,X],Y]} .</div>
+<p><span class="math">[[X,Y],Z]=-[Z,[X,Y]]</span> vb. olduğundan alt indis <span class="math">-\big([Z,[X,Y]]+[X,[Y,Z]]+[Y,[Z,X]]\big)=0</span> (Jacobi). <span class="math">\n_0=0</span>.</p>
+<p><strong>Adım 7.</strong> <span class="math">(\mathrm I)+(\mathrm{II})+(\mathrm{III})=0</span>:  <span class="math">(\n_XR)(Y,Z)+(\n_YR)(Z,X)+(\n_ZR)(X,Y)=0</span>. <span class="hfill"></span><span class="math">\square</span></p>
+<p><em>Not:</em> Defterdeki ispat aynı yolu izler, ama bütün terimleri açık yazıp sadeleştirir. Sınavda ikisinden biri yazılabilir.</p>
+<p><strong>(c)</strong></p>
+<p><strong>İfade.</strong> <span class="math">\n</span> herhangi bir afin konneksiyon, <span class="math">T</span> torsiyonu, <span class="math">R</span> eğriliği ise</p>
+<div class="math display">\begin{aligned}\text{1. Bianchi:}&amp;\quad \mathfrak S\{R(X,Y)Z\}=\mathfrak S\big\{T(T(X,Y),Z)+(\n_XT)(Y,Z)\big\},\\
+\text{2. Bianchi:}&amp;\quad \mathfrak S\big\{(\n_XR)(Y,Z)+R(T(X,Y),Z)\big\}=0 .\end{aligned}</div>
+<p><strong>Adım 1.</strong> <span class="math">T=0</span> olsun. Her <span class="math">X,Y</span> için <span class="math">T(X,Y)=0</span>, dolayısıyla <span class="math">T(T(X,Y),Z)=T(0,Z)=0</span>.</p>
+<p><strong>Adım 2.</strong> <span class="math">T</span> sıfır tensör olduğundan kovaryant türevi de sıfırdır: <span class="math">(\n_XT)(Y,Z)=\n_X\big(T(Y,Z)\big)-T(\n_XY,Z)-T(Y,\n_XZ)=0-0-0=0</span>.</p>
+<p><strong>Adım 3.</strong> 1. Bianchi'nin sağ tarafı <span class="math">0</span> olur: <span class="math">\mathfrak S\{R(X,Y)Z\}=0</span>, yani (a).</p>
+<p><strong>Adım 4.</strong> <span class="math">R(T(X,Y),Z)=R(0,Z)=0</span> (<span class="math">R</span> tensör, girdide lineer). 2. Bianchi <span class="math">\mathfrak S\{(\n_XR)(Y,Z)\}=0</span> olur, yani (b). <span class="hfill"></span><span class="math">\square</span></p></div></details></div>
+<div class="box remark"><p><span class="box-head">Not</span> <span class="box-title">(Kontrol listesi: sınavda en çok unutulanlar)</span>.</p>
+<ul class="tex-list bullets" style="--label:1.5em"><li><span class="item-label">•</span><div class="item-body"><p><span class="math">T</span> ve <span class="math">R</span> tanımında üçüncü terim: <span class="math">-[X,Y]</span> ve <span class="math">-\n_{[X,Y]}Z</span>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Bianchi ifadesinde “<span class="math">\n</span> torsiyonsuz” şartı; ispatta torsiyonsuzluk iki yerde, Jacobi bir yerde kullanılır.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">\Lie_XY=[X,Y]</span> ama <span class="math">\n_XY\neq[X,Y]</span>; <span class="math">\n_XY-\n_YX=[X,Y]</span> ancak <span class="math">T=0</span> iken doğrudur.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p>Lie parantezi ve konneksiyon tensör <strong>değildir</strong>; <span class="math">T</span> ve <span class="math">R</span> tensör<strong>dür</strong>.</p></div></li><li><span class="item-label">•</span><div class="item-body"><p><span class="math">(\varphi_t)_*Y</span>'nin <span class="math">p</span>'deki değeri <span class="math">Y</span>'nin <span class="math">\varphi_{-t}(p)</span>'deki değerinin itilmişidir.</p></div></li></ul></div>
+  </main>
+  <aside class="toc-rail" aria-label="Bu sayfada"><p>Bu sayfada</p><ol><li class="h2"><a href="#k1">1 Lie parantezi, yerel ifade ve ϕ-bağlılık</a></li><li><a href="#q1">Soru 1 (Lie parantezi)</a></li><li><a href="#q2">Soru 2 (Lie parantezinin yerel ifadesi)</a></li><li><a href="#q3">Soru 3 (ϕ-bağlı vektör alanları)</a></li><li class="h2"><a href="#k2">2 Akış, 1-parametreli grup ve Lie türevi</a></li><li><a href="#q4">Soru 4 (1-parametreli dönüşüm grubu)</a></li><li><a href="#q5">Soru 5 (Lemma (*) ve Lie parantezinin akışla ifadesi)</a></li><li><a href="#q6">Soru 6 (Lie türevi)</a></li><li class="h2"><a href="#k3">3 Afin konneksiyon, torsiyon ve eğrilik</a></li><li><a href="#q7">Soru 7 (Afin konneksiyon, kovaryant türev, Eⁿ)</a></li><li><a href="#q8">Soru 8 (Torsiyon ve eğrilik tensördür)</a></li><li><a href="#q9">Soru 9 (Standart olmayan bir konneksiyon)</a></li><li class="h2"><a href="#k4">4 Bianchi özdeşlikleri</a></li><li><a href="#q10">Soru 10 (Bianchi özdeşlikleri)</a></li></ol></aside>
+  </div>
+  
+  <footer class="footer"><p>Derleyen: Ahmet Çelik. <a href="https://avesis.yildiz.edu.tr/fatma.karaca">Prof. Dr. Fatma KARACA</a>'nın ders notlarından, izniyle derlenmiştir.</p></footer>
+</div>
+</body>
+</html>
